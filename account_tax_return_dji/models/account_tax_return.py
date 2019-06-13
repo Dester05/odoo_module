@@ -13,9 +13,9 @@ import time, datetime
 from dateutil import parser
 import odoo.addons.decimal_precision as dp
 from odoo.exceptions import *
-from fpdf import FPDF
+#from fpdf import FPDF
 import os
-from PyPDF2 import PdfFileMerger, PdfFileReader, PdfFileWriter
+#from PyPDF2 import PdfFileMerger, PdfFileReader, PdfFileWriter
 import json
 import logging
 
