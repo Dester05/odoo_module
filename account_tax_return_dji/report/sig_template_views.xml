@@ -66,7 +66,7 @@
                                 </td>
                                 <td rowspan="2" align="center">
                                     <div class="">Exercice N-1 <br/>
-                                        <span t-esc="doc.get_date_year_n_1()"/><br/>
+                                        <span t-esc="doc.get_date_year_n_1()"/>&#160; &#160; &#160;&#160; &#160; &#160;
                                         <span t-field="doc.duration" />
                                     </div>
                                 </td>
