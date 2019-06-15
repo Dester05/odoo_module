@@ -10,7 +10,7 @@ import base64
 from odoo import fields, models, api, _
 from datetime import time, date, timedelta
 import time, datetime
-from dateutil import parser
+from dateutil import parser, relativedelta
 import odoo.addons.decimal_precision as dp
 from odoo.exceptions import *
 #from fpdf import FPDF
@@ -42,7 +42,7 @@ class AccountTaxReturn(models.TransientModel):
     ]
 
     def _default_name(self):
-        return "Liasse fiscale " + str(date.today().year)
+        return "Liasse fiscale "
 
     def _default_country(self):
         cnt = None
@@ -55,9 +55,8 @@ class AccountTaxReturn(models.TransientModel):
     name = fields.Char(string=_("Liasse Fiscale"), required=True, default=_default_name, help=u"")
     date_start = fields.Date(string=_("Date ouverture Exercice"), required=True, help=u"")
     date_close = fields.Date(string=_("Date cloture Exercice"), required=True, help=u"")
-    year = fields.Selection(LISTE_YEARS, string=_("Année"), default=current_year,
-                            help=u"Indique l'année N de la liasse fiscale")
-    duration = fields.Integer(string=_("Durée (en mois)"), default=12, help=u"")
+    year = fields.Selection(LISTE_YEARS, string=_("Année"), compute="_compute_yaer", store=True, help=u"Indique l'année N de la liasse fiscale")
+    duration = fields.Integer(string=_("Durée (en mois)"), compute="_compute_duration", store=True, help=u"")
     nif = fields.Char(string=_("Numéro d'identification"), help="Indique le numéro NIF de la société")
     secu_number = fields.Char(string=_("Numéro Caisse Social"), compute="_compute_secu_number", store=True,
                               help="Indique le numéro sécurité sociale de la société")
@@ -89,6 +88,14 @@ class AccountTaxReturn(models.TransientModel):
 
     def get_year_n_1(self):
         return (self.year - 1)
+
+    def get_date_year_n(self):
+        return self.date_close.strftime('%d/%m/%Y')
+
+    def get_date_year_n_1(self):
+        return parser.parse(str(self.get_year_n_1())+"-"+str(self.date_close.month)+"-"+str(self.date_close.day)).strftime('%d/%m/%Y')
+
+
 
     # Button imprimer compte resultat
     def button_print_sig(self):
@@ -122,27 +129,41 @@ class AccountTaxReturn(models.TransientModel):
             bissextile = False
         return bissextile
 
-    @api.onchange("name", "year")
-    def onchange_name(self):
-        setting = self.env['res.config.settings'].search([('company_id', '=',
-                                                           self.env.user.company_id.id)])  # recherche du jour configurer dans les paramètres systeme
-        month_last_year_fiscal_setting = 12
-        day_last_year_fiscal_setting = 31
-        for s in setting:
-            if s.fiscalyear_last_month != False:
-                month_last_year_fiscal_setting = s.fiscalyear_last_month
-            if s.fiscalyear_last_day != False:
-                day_last_year_fiscal_setting = s.fiscalyear_last_day
-        self.date_close = str(self.year) + "-" + str(month_last_year_fiscal_setting) + "-" + str(
-            day_last_year_fiscal_setting)
+    # @api.onchange("name", "year")
+    # def onchange_name(self):
+    #     setting = self.env['res.config.settings'].search([('company_id', '=',
+    #                                                        self.env.user.company_id.id)])  # recherche du jour configurer dans les paramètres systeme
+    #     month_last_year_fiscal_setting = 12
+    #     day_last_year_fiscal_setting = 31
+    #     for s in setting:
+    #         if s.fiscalyear_last_month != False:
+    #             month_last_year_fiscal_setting = s.fiscalyear_last_month
+    #         if s.fiscalyear_last_day != False:
+    #             day_last_year_fiscal_setting = s.fiscalyear_last_day
+    #     self.date_close = str(self.year) + "-" + str(month_last_year_fiscal_setting) + "-" + str(
+    #         day_last_year_fiscal_setting)
+    #
+    #     if self.bissextile(self.year):
+    #         self.date_start = (parser.parse(self.date_close.strftime('%Y-%m-%d')) - timedelta(days=(365))).strftime(
+    #             '%Y-%m-%d')
+    #     else:
+    #         self.date_start = (parser.parse(self.date_close.strftime('%Y-%m-%d')) - timedelta(days=(364))).strftime(
+    #             '%Y-%m-%d')
 
-        if self.bissextile(self.year):
-            self.date_start = (parser.parse(self.date_close.strftime('%Y-%m-%d')) - timedelta(days=(365))).strftime(
-                '%Y-%m-%d')
-        else:
-            self.date_start = (parser.parse(self.date_close.strftime('%Y-%m-%d')) - timedelta(days=(364))).strftime(
-                '%Y-%m-%d')
+    @api.one
+    @api.depends("date_close","date_start")
+    def _compute_duration(self):
+        if self.date_close and self.date_start:
+            d2 = parser.parse(self.date_close.strftime('%Y-%m-%d'))
+            d1 = parser.parse(self.date_start.strftime('%Y-%m-%d'))
+            r = relativedelta.relativedelta(d2, d1)
+            self.duration = 1+r.months
 
+    @api.one
+    @api.depends("date_close")
+    def _compute_yaer(self):
+        if self.date_close:
+            self.year = str(self.date_close.year)
 
 
     # Fonction transformant les données json (chaine de caractère) en list ou dictionnaire
@@ -181,14 +202,6 @@ class AccountTaxReturn(models.TransientModel):
     def list_to_data_json(self, list_value):
         return json.dumps(list_value)
 
-    def get_year_n(self):
-        return self.year
-
-    def get_year_n_chaine(self):
-        return str(self.year)
-
-    def get_year_n_1(self):
-        return (self.year - 1)
 
     def separateur_millier(self, n, sep = "."):
         s = str(n)
@@ -472,17 +485,18 @@ class AccountTaxReturn(models.TransientModel):
         list_account_value = [
             {'list_G_VMP': ['g', 'Vente  marchandises + Production','t_g0'],
              'list_vente_marchandise': ['+', "vente de marchandises", 'g1', '707','7097'],
-             'list_achat_marchandises_vendues': ['-/+', "Coût d'achat des marchandises vendues", 'g1', '6037','607','6097'],
+             'list_achat_marchandises_vendues': ['-/+', "Coût d'achat des marchandises vendues", 'g1', '6037','607','608','6097'],
              'list_G_MC': ['g', 'Marge Commerçiale','t_g1'],
              'list_production_vendue': ['+', "Production vendue", 'g2','701','702','703','704','705','706','708','709','_7097'],
              'list_production_stockee_destockage': ['-/+', "Production stockée ou déstockag", 'g2','713'],
              'list_production_immobilisee': ['+', "Production immobilisé", 'g2','72'],
              'list_G_PE': ['g', "Production de l'exercice", 't_g2'],
-             'list_matieres_p_approvisionnements_c': ['-/+', "Matières premières, approvisionnements consommés", 'g3','601', '602','6031','6032','608', '609','_6097'],
+             'list_matieres_p_approvisionnements_c': ['-/+', "Matières premières, approvisionnements consommés", 'g3','601', '602','6031','6032','609','_6097'],
              'list_sous_traitance_direct': ['-', "Sous traitance direct", 'g3', '604', '605'],
              'list_G_MBP': ['g', "Marge brute de production", 't_g3'],
              'list_G_MBG': ['g', "Marge brute globale", 't_g4'],
-             'list_autre_achat_charge_externe': ['-', "Autres achats + charges externes", 'g5', '606', '610','611','612','613','614','615','616','617','618','619','621','622','623','624','625','626','627','628','629'],
+             'list_autre_achat_charge_externe': ['-', "Autres achats + charges externes", 'g5', '606', '610','611','612','613','614','615','616','617','618','619','621',
+                                                 '622','623','624','625','626','627','628','629'],
              'list_G_VA': ['g', "Valeur Ajoutée", 't_g5'],
              'list_subventions_exploitation': ['+', "Subventions d'exploitation", 'g6', '74'],
              'list_impots_taxes_versements_assimile': ['-', "Impôts, taxes et versements assimilé", 'g6', '63'],
