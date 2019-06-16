@@ -701,28 +701,28 @@ class AccountTaxReturn(models.TransientModel):
             solde_n_moins_1 = 0
             #Obtenir liste des comptes details (list des compte lié à un radical)
             for l_account in list_account.get(ref)[3:len(list_account.get(ref))]:
-                accounts = None
+                accounts = False
                 if l_account[0] != '_':
                     accounts = self.env["account.account"].search([('code','=like',str(l_account)+'%'),('company_id', '=', self.env.user.company_id.id)])#liste des compte lié a un radical
-                for ac in accounts:#solde des comptes inclus dans chaque radical
-                    solde_n = self.solde_debit_credit([str(ac.code)], date_start_n, date_close_n)[0]
-                    solde_n_moins_1 = self.solde_debit_credit([str(ac.code)], date_start_n_moins_1,date_close_n_moins_1)[0]
-                    if list_account.get(ref)[0] in ['+', '-']:#(solde_n !=0 or solde_n_moins_1 != 0) and
-                        sig_data.append(
-                            {'signe': list_account.get(ref)[0], 'ref': ac.code, 'libelle': ac.code +" "+ ac.name,
-                             'groupe': ac.code,
-                             'solde_n': round(abs(solde_n)), 'taux_n': 0.0, 'solde_n_1': round(abs(solde_n_moins_1)),
-                             'taux_n_1': 0.0, 'ecart_n_n1': (round(abs(solde_n)) - round(abs(solde_n_moins_1))),
-                             'taux_ecart_n_n1': 0.0
-                             })
-                    if list_account.get(ref)[0] in ['-/+']:
-                        sig_data.append(
-                            {'signe': self.get_signe_account_line(ref[5:len(ref)], solde_n), 'ref': ac.code,
-                             'libelle': ac.code +" "+ ac.name, 'groupe': ac.code,
-                             'solde_n': round(abs(solde_n)), 'taux_n': 0.0, 'solde_n_1': round(abs(solde_n_moins_1)),
-                             'taux_n_1': 0.0, 'ecart_n_n1': (round(abs(solde_n)) - round(abs(solde_n_moins_1))),
-                             'taux_ecart_n_n1': 0.0
-                             })
+                    for ac in accounts:#solde des comptes inclus dans chaque radical
+                        solde_n = self.solde_debit_credit([str(ac.code)], date_start_n, date_close_n)[0]
+                        solde_n_moins_1 = self.solde_debit_credit([str(ac.code)], date_start_n_moins_1,date_close_n_moins_1)[0]
+                        if list_account.get(ref)[0] in ['+', '-']:#(solde_n !=0 or solde_n_moins_1 != 0) and
+                            sig_data.append(
+                                {'signe': list_account.get(ref)[0], 'ref': ac.code, 'libelle': ac.code +" "+ ac.name,
+                                 'groupe': ac.code,
+                                 'solde_n': round(abs(solde_n)), 'taux_n': 0.0, 'solde_n_1': round(abs(solde_n_moins_1)),
+                                 'taux_n_1': 0.0, 'ecart_n_n1': (round(abs(solde_n)) - round(abs(solde_n_moins_1))),
+                                 'taux_ecart_n_n1': 0.0
+                                 })
+                        if list_account.get(ref)[0] in ['-/+']:
+                            sig_data.append(
+                                {'signe': self.get_signe_account_line(ref[5:len(ref)], solde_n), 'ref': ac.code,
+                                 'libelle': ac.code +" "+ ac.name, 'groupe': ac.code,
+                                 'solde_n': round(abs(solde_n)), 'taux_n': 0.0, 'solde_n_1': round(abs(solde_n_moins_1)),
+                                 'taux_n_1': 0.0, 'ecart_n_n1': (round(abs(solde_n)) - round(abs(solde_n_moins_1))),
+                                 'taux_ecart_n_n1': 0.0
+                                 })
 
         self.sig_report_data = self.list_to_data_json(sig_data)
         sig_data_list = self.sig_report_data_json_to_list()
