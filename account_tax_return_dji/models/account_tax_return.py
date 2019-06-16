@@ -701,7 +701,9 @@ class AccountTaxReturn(models.TransientModel):
             solde_n_moins_1 = 0
             #Obtenir liste des comptes details (list des compte lié à un radical)
             for l_account in list_account.get(ref)[3:len(list_account.get(ref))]:
-                accounts = self.env["account.account"].search([('code','=like',str(l_account)+'%')])#liste des compte lié a un radical
+                accounts = None
+                if l_account[0] != '_':
+                    accounts = self.env["account.account"].search([('code','=like',str(l_account)+'%'),('company_id', '=', self.env.user.company_id.id)])#liste des compte lié a un radical
                 for ac in accounts:#solde des comptes inclus dans chaque radical
                     solde_n = self.solde_debit_credit([str(ac.code)], date_start_n, date_close_n)[0]
                     solde_n_moins_1 = self.solde_debit_credit([str(ac.code)], date_start_n_moins_1,date_close_n_moins_1)[0]
