@@ -589,10 +589,10 @@ class AccountTaxReturn(models.TransientModel):
                 val = self.get_resultat_courant(sig_data_list)
                 sig.update({'solde_n': val.get('som_n'), 'solde_n_1': val.get('som_n_1'), 'ecart_n_n1': (val.get('som_n')- val.get('som_n_1'))})
             if sig.get('ref') == "G_REX":
-                val = self.get_resultat_courant(sig_data_list)
+                val = self.get_resultat_exceptionel(sig_data_list)
                 sig.update({'solde_n': val.get('som_n'), 'solde_n_1': val.get('som_n_1'), 'ecart_n_n1': (val.get('som_n')- val.get('som_n_1'))})
             if sig.get('ref') == "G_RNE":
-                val = self.get_resultat_courant(sig_data_list)
+                val = self.get_resultat_net(sig_data_list)
                 sig.update({'solde_n': val.get('som_n'), 'solde_n_1': val.get('som_n_1'), 'ecart_n_n1': (val.get('som_n')- val.get('som_n_1'))})
 
         self.sig_report_data = self.list_to_data_json(sig_data_list)
@@ -770,11 +770,11 @@ class AccountTaxReturn(models.TransientModel):
                 sig.update({'solde_n': val.get('som_n'), 'solde_n_1': val.get('som_n_1'),
                             'ecart_n_n1': (val.get('som_n') - val.get('som_n_1'))})
             if sig.get('ref') == "G_REX":
-                val = self.get_resultat_courant(sig_data_list)
+                val = self.get_resultat_exceptionel(sig_data_list)
                 sig.update({'solde_n': val.get('som_n'), 'solde_n_1': val.get('som_n_1'),
                             'ecart_n_n1': (val.get('som_n') - val.get('som_n_1'))})
             if sig.get('ref') == "G_RNE":
-                val = self.get_resultat_courant(sig_data_list)
+                val = self.get_resultat_net(sig_data_list)
                 sig.update({'solde_n': val.get('som_n'), 'solde_n_1': val.get('som_n_1'),
                             'ecart_n_n1': (val.get('som_n') - val.get('som_n_1'))})
 
