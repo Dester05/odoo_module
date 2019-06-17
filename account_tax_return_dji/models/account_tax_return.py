@@ -440,18 +440,8 @@ class AccountTaxReturn(models.TransientModel):
         som = 0
         som_n_1 = 0
         for value in data_list_all:
-            if value.get('ref') in ['vente_marchandise', 'achat_marchandises_vendues', 'production_vendue',
-                                    'production_stockee_destockage', 'production_immobilisee',
-                                    'matieres_p_approvisionnements_c', 'sous_traitance_direct',
-                                    'autre_achat_charge_externe', 'subventions_exploitation',
-                                    'impots_taxes_versements_assimile', 'salaires_du_personnel',
-                                    'charges_sociales_du_personnel',
-                                    'autres_produits_gestion_courant', 'autres_charge_gestion_courant',
-                                    'reprises_amortissements_provisions_t_c',
-                                    'dotations_aux_amortissement', 'dotations_aux_provisions',
-                                    'quotes_parts_resultat_operations_commun','produits_financier','charges_financieres'
-                                    'produits_exceptionnels', 'charges_exceptionnels','impot_sur_benefice','participation_salarier' ]:
-                if value.get('signe') == '+':
+            if value.get('ref') in ['G_RCO','G_REX','impot_sur_benefice','participation_salarier' ]:
+                if value.get('signe') in ['+','g']:
                     som = som + value.get('solde_n')
                     som_n_1 = som_n_1 + value.get('solde_n_1')
                 else:
