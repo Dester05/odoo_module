@@ -449,9 +449,8 @@ class AccountTaxReturn(models.TransientModel):
                                     'autres_produits_gestion_courant', 'autres_charge_gestion_courant',
                                     'reprises_amortissements_provisions_t_c',
                                     'dotations_aux_amortissement', 'dotations_aux_provisions',
-                                    'quotes_parts_resultat_operations_commun','produits_financier','charges_financieres',
-                                    'produits_exceptionnels', 'charges_exceptionnels'
-                                    ]:
+                                    'quotes_parts_resultat_operations_commun','produits_financier','charges_financieres'
+                                    'produits_exceptionnels', 'charges_exceptionnels','impot_sur_benefice','participation_salarier' ]:
                 if value.get('signe') == '+':
                     som = som + value.get('solde_n')
                     som_n_1 = som_n_1 + value.get('solde_n_1')
