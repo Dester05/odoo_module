@@ -80,6 +80,7 @@ class AccountTaxReturn(models.TransientModel):
     list_account_inverse = []
     #['7091','7092','7093','7094','7095','7096','7098','6037','6031','6032']
     list_index_stock_delta = ['achat_marchandises_vendues','production_stockee_destockage','matieres_p_approvisionnements_c']
+    list_index_acount_plus_moins = ['7091','7092','7093','7094','7095','7096','7098','6037','6031','6032']
 
     def get_year_n(self):
         return self.year
@@ -267,8 +268,10 @@ class AccountTaxReturn(models.TransientModel):
                             0])
                 else:
                     if l[0] == '_':
-                        solde = solde - abs(
-                            self.sum_debit(l, date_deb, date_fin)[0] - self.sum_credit(l, date_deb, date_fin)[0])
+                        if (self.sum_debit(l, date_deb, date_fin)[0] - self.sum_credit(l, date_deb, date_fin)[0]) < 0:
+                            solde = solde + abs(self.sum_debit(l, date_deb, date_fin)[0] - self.sum_credit(l, date_deb, date_fin)[0])
+                        else:
+                            solde = solde - abs(self.sum_debit(l, date_deb, date_fin)[0] - self.sum_credit(l, date_deb, date_fin)[0])
                     else:
                         solde = solde + self.sum_debit(l, date_deb, date_fin)[0] - \
                                 self.sum_credit(l, date_deb, date_fin)[0]
@@ -475,21 +478,17 @@ class AccountTaxReturn(models.TransientModel):
         list_account_value = [
             {'list_G_VMP': ['g', 'Vente  marchandises + Production', 't_g0'],
              'list_vente_marchandise': ['+', "vente de marchandises", 'g1', '707', '7097'],
-             'list_achat_marchandises_vendues': ['-/+', "Coût d'achat des marchandises vendues", 'g1', '6037', '607',
-                                                 '608', '6097'],
+             'list_achat_marchandises_vendues': ['-/+', "Coût d'achat des marchandises vendues", 'g1', '6037', '607','608', '6097'],
              'list_G_MC': ['g', 'Marge Commerçiale', 't_g1'],
-             'list_production_vendue': ['+', "Production vendue", 'g2', '701', '702', '703', '704', '705', '706', '708',
-                                        '709', '_7097'],
+             'list_production_vendue': ['+', "Production vendue", 'g2', '701', '702', '703', '704', '705', '706', '708', '709', '_7097'],
              'list_production_stockee_destockage': ['-/+', "Production stockée ou déstockag", 'g2', '713'],
              'list_production_immobilisee': ['+', "Production immobilisé", 'g2', '72'],
              'list_G_PE': ['g', "Production de l'exercice", 't_g2'],
-             'list_matieres_p_approvisionnements_c': ['-', "Matières premières, approvisionnements consommés", 'g3',
-                                                      '601', '602', '6031', '6032', '609', '_6097'],
+             'list_matieres_p_approvisionnements_c': ['-/+', "Matières premières, approvisionnements consommés", 'g3','601', '602', '6031', '6032', '609', '_6097'],
              'list_sous_traitance_direct': ['-', "Sous traitance direct", 'g3', '604', '605'],
              'list_G_MBP': ['g', "Marge brute de production", 't_g3'],
              'list_G_MBG': ['g', "Marge brute globale", 't_g4'],
-             'list_autre_achat_charge_externe': ['-', "Autres achats + charges externes", 'g5', '606', '610', '611',
-                                                 '612', '613', '614', '615', '616', '617', '618', '619', '621',
+             'list_autre_achat_charge_externe': ['-', "Autres achats + charges externes", 'g5', '606', '610', '611','612', '613', '614', '615', '616', '617', '618', '619', '621',
                                                  '622', '623', '624', '625', '626', '627', '628', '629'],
              'list_G_VA': ['g', "Valeur Ajoutée", 't_g5'],
              'list_subventions_exploitation': ['+', "Subventions d'exploitation", 'g6', '74'],
