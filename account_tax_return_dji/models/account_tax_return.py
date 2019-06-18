@@ -78,6 +78,7 @@ class AccountTaxReturn(models.TransientModel):
 
     list_account_doublon_of_exclude = []
     list_account_inverse = []
+    #['7091','7092','7093','7094','7095','7096','7098','6037','6031','6032']
     list_index_stock_delta = ['achat_marchandises_vendues','production_stockee_destockage','matieres_p_approvisionnements_c']
 
     def get_year_n(self):
@@ -459,8 +460,8 @@ class AccountTaxReturn(models.TransientModel):
 
     # Permet de retourner le signe du solde connaissant son radical compte
     def get_signe_account_line(self, index, solde):
-        if index in self.list_index_stock_delta:
-            return self.get_signe_line(-1 * solde)
+        # if index in self.list_index_stock_delta:
+        return self.get_signe_line(-1 * solde)
 
     def test_(self):
         som1 = 12
@@ -482,7 +483,7 @@ class AccountTaxReturn(models.TransientModel):
              'list_production_stockee_destockage': ['-/+', "Production stockée ou déstockag", 'g2', '713'],
              'list_production_immobilisee': ['+', "Production immobilisé", 'g2', '72'],
              'list_G_PE': ['g', "Production de l'exercice", 't_g2'],
-             'list_matieres_p_approvisionnements_c': ['-/+', "Matières premières, approvisionnements consommés", 'g3',
+             'list_matieres_p_approvisionnements_c': ['-', "Matières premières, approvisionnements consommés", 'g3',
                                                       '601', '602', '6031', '6032', '609', '_6097'],
              'list_sous_traitance_direct': ['-', "Sous traitance direct", 'g3', '604', '605'],
              'list_G_MBP': ['g', "Marge brute de production", 't_g3'],
@@ -504,7 +505,6 @@ class AccountTaxReturn(models.TransientModel):
                                                              'g7', '781', '791'],
              'list_dotations_aux_amortissement': ['-', "Dotations aux amortissements", 'g7', '6811', '6812', '6868'],
              'list_dotations_aux_provisions': ['-', "Dotations aux provisions", 'g7', '6875', '6815'],
-             # '_6874','_6865', '_6872', '_6873'
              'list_G_REP': ['g', "Résultat d'exploitation", 't_g7'],
              'list_quotes_parts_resultat_operations_commun': ['+', "Quotes parts de résultat sur opérations en commun",
                                                               'g8', '755'],
@@ -614,7 +614,7 @@ class AccountTaxReturn(models.TransientModel):
              'list_production_stockee_destockage': ['-/+', "Production stockée ou déstockag", 'g2', '713'],
              'list_production_immobilisee': ['+', "Production immobilisé", 'g2', '72'],
              'list_G_PE': ['g', "Production de l'exercice", 't_g2'],
-             'list_matieres_p_approvisionnements_c': ['-/+', "Matières premières, approvisionnements consommés", 'g3',
+             'list_matieres_p_approvisionnements_c': ['-', "Matières premières, approvisionnements consommés", 'g3',
                                                       '601', '602', '6031', '6032', '609', '_6097'],
              'list_sous_traitance_direct': ['-', "Sous traitance direct", 'g3', '604', '605'],
              'list_G_MBP': ['g', "Marge brute de production", 't_g3'],
