@@ -15,9 +15,8 @@
 
     'author': "Dester Rodrigue rodrigue.tchuenche@myrabilys.com",
     'website': "http://web.myrabilys.com",
-    'license':  'OPL-1', #'AGPL-3',#LGPL
+    'license':  'AGPL-3',  #'OPL-1', #'AGPL-3',#LGPL
     'currency': 'EUR',
-    'license': 'OPL-1',
     'price': 150.00,
 
 
