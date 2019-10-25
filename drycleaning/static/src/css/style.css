@@ -1,0 +1,66 @@
+
+.th_color{
+   background-color: #AEB6BF;
+   font-size:18px;
+   font-weight: normal;
+}
+
+.td_color{
+   background-color: #87ff14;
+   font-size:20px;
+   font-weight: bold;
+}
+
+.th{
+    font-size:1.1em;
+    font-weight: bold;
+    background-color: #a9a9a9;
+}
+
+.tr_total{
+    font-size:1.1em;
+    font-weight: bold;
+    background-color: #AEB6BF;
+}
+
+.tr_s_total{
+    font-size:1.1em;
+    font-weight: bold;
+    background-color: #D5D8DC;
+}
+
+.text-center{
+    text-align: center;
+}
+
+.table > thead > tr > th {
+    border-bottom: 3px solid black;
+    padding : 2px;
+}
+
+.table > tbody > tr > td {
+    padding : 1px;
+    border-bottom: 1px solid black;
+}
+
+.tab > tbody > tr > td {
+    padding : 1px;
+    border:1px solid black;
+}
+
+
+.case_tr{
+    border: 1px solid #000;
+    margin:1px;
+    padding:4px;
+    width:15px;
+}
+.page_background{
+    background-image:url(/multitransit/static/src/img/logo_os.jpg);
+    background-size:95mm 182mm;
+    background-repeat:no-repeat;
+    background-position: center center;
+    opacity: 0.5;
+}
+
+

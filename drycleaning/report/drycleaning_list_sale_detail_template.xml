@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_sale_list" model="report.paperformat">
+            <field name="name">French Check report sal list</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+       <report id="drycleaning_etat_sale_list_detail"
+               model="sale.order"
+               string="etat caisse"
+               report_type="qweb-pdf"
+               attachment_use="True"
+               name="drycleaning.sale_list_detail_action"
+               file="drycleaning.sale_list_detail_action"
+               paperformat="paperformat_report_sale_list"
+               print_report_name="'liste lavage detail - %s' % (object.company_id.name)"
+               menu="False"
+               />
+
+       <template id="sale_list_detail_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="drycleaning.sale_list_detail_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  user.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="sale_list_detail_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                           <div class="row">
+                               <div class="col-xs-6" style="font-family:serif;">
+                                    <strong><span t-field="doc.company_id.name"/></strong>
+                                    <strong>Tel: <span t-field="doc.company_id.phone"/></strong>
+                               </div>
+                               <div class="col-xs-6">
+
+                               </div>
+                           </div>
+                            <div style="">
+                                <h2 align="center"><font style="border-bottom: 1px solid black;"><strong>LISTE VENTE</strong></font></h2>
+                            </div>
+
+                       </div>
+                       <div class="page" style="font-family:serif;font-size:0.9em;">
+                           <br/>
+
+                                MOIS ENCOURS: <strong><span t-esc="doc.get_month()"/></strong><br/>
+                               <table class="table table-bordered tab">
+                                <thead class="th">
+                                    <th>Date.Vente</th>
+                                    <th>Client</th>
+                                    <th>Vente.N°</th>
+                                    <th><br/>
+                                    &#160;  &#160;Article(s)&#160; &#160;
+                                    </th>
+                                    <th> Montant.vente</th>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.get_operation_sale_customer()" t-as="data">
+                                        <t t-foreach="data['list']" t-as="l">
+                                           <tr>
+                                                <td align="center"><span t-esc="l['date_vente']" /></td>
+                                                <td align="center"><span t-esc="l['client']" /></td>
+                                                <td align="center">
+                                                    <span t-esc="l['vente']" />
+                                                    <table class="table">
+                                                        <t t-foreach="l['article']" t-as="a">
+                                                            <tr>
+                                                                <td><span t-esc="a['produit']" /></td>
+                                                                <td><span t-esc="a['qty']" />
+                                                                    <span t-esc="a['unite']" />
+                                                                </td>
+                                                            </tr>
+                                                        </t>
+                                                    </table>
+                                                </td>
+                                                <td align="center"><span t-esc="doc.separateur_millier(l['montant'],' ' )" /></td>
+    <!--                                            <td align="center"><span t-esc="v['time']" /></td>-->
+                                           </tr>
+                                        </t>
+                                        <tr class="tr_total">
+                                            <td colspan="3" align="center"> Total</td>
+                                            <td align="center"><span t-esc="doc.separateur_millier(data['total'],' ' )" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                               </table>
+
+
+                            <div  class="row">
+                               <div class="col-xs-7"></div>
+                               <div class="col-xs-5">
+                               </div>
+                       </div>
+                       </div>
+                       <div class="footer ">
+                            <hr color="black"/>
+                            <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                                <span t-field="res_company.name"/>&#160; &#160;<span t-field="res_company.street"/>&#160; &#160;<span t-field="res_company.phone"/>
+                            </div>
+
+                       </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+   </data>
+ </odoo>

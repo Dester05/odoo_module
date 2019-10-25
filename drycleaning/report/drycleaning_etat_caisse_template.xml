@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_etat_caisse" model="report.paperformat">
+            <field name="name">French Check report caisse</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+       <report id="drycleaning_etat_caisse_report"
+               model="account.payment"
+               string="Liste lavage detail"
+               report_type="qweb-pdf"
+               attachment_use="True"
+               name="drycleaning.etat_caisse_action"
+               file="drycleaning.etat_caisse_action"
+               paperformat="paperformat_report_etat_caisse"
+               print_report_name="'etat caisse - %s' % (object.company_id.name)"
+               menu="False"
+               />
+
+       <template id="etat_caisse_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="drycleaning.etat_caisse_detail_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  user.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="etat_caisse_detail_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                       <div class="row">
+                           <div class="col-xs-6" style="font-family:serif;">
+                                <strong><span t-field="doc.company_id.name"/></strong>
+                                <strong>Tel: <span t-field="doc.company_id.phone"/></strong>
+                           </div>
+                           <div class="col-xs-6">
+
+                           </div>
+                       </div>
+                        <div style="">
+                            <h2 align="center"><font style="border-bottom: 1px solid black;"><strong>ETAT CAISSE</strong></font></h2>
+                        </div>
+
+                   </div>
+                       <div class="page" style="font-family:serif;font-size:0.9em;">
+                           <br/>
+
+                                MOIS ENCOURS: <strong><span t-esc="doc.get_month()"/></strong><br/>
+                               <table class="table table-bordered table-condensed">
+                                <thead class="th">
+                                    <th width="15%">Date.du.jour</th>
+                                    <th class="text-center" width="25%" >Partenaire </th>
+                                    <th class="text-center" width="25%">opération</th>
+                                    <th class="text-center" width="10%" >Entrée</th>
+                                    <th class="text-center" width="10%" >Sortie</th>
+                                    <th class="text-center" width="15%">Etat.Caisse</th>
+
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.get_detail_mouvement_caisse()" t-as="data">
+                                        <t t-foreach="data['list']" t-as="l">
+                                           <tr>
+                                                <td class="text-left"><span t-esc="l['date_jour']" /></td>
+                                                <td class="text-left"><span t-esc="l['partner']" /></td>
+                                                <td class="text-left"><span t-esc="l['nature']" /></td>
+                                                <td class="text-center"><span t-esc="doc.separateur_millier_with_vide(l['entree'], ' ')" /></td>
+                                                <td class="text-center"><span t-esc="doc.separateur_millier_with_vide(l['sortie'], ' ')" /></td>
+                                                <td class="text-right"><span t-esc="doc.separateur_millier_with_vide(l['caisse'], ' ')" /></td>
+
+                                           </tr>
+                                        </t>
+                                        <tr class="tr_total">
+                                            <td colspan="5" class="text-left"> Montant Caisse Total</td>
+                                            <td class="text-right"><span t-esc="doc.separateur_millier(data['caisse'],' ' )" /></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                               </table>
+
+                            <div  class="row">
+                               <div class="col-xs-7"></div>
+                               <div class="col-xs-5">
+                               </div>
+                       </div>
+                       </div>
+                       <div class="footer ">
+                            <hr color="black"/>
+                            <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                                <span t-field="res_company.name"/>&#160; &#160;<span t-field="res_company.street"/>&#160; &#160;<span t-field="res_company.phone"/>
+                            </div>
+
+                       </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+   </data>
+ </odoo>

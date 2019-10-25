@@ -1,0 +1,222 @@
+<odoo>
+    <data>
+
+        <record id="drycleaning_sale_order_views_form" model="ir.ui.view">
+	    <field name="name">drycleaning.sale.order.form</field>
+	    <field name="model">sale.order</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+
+                <field name="state" position="replace">
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,sale,deliver"/>
+                </field>
+                <xpath expr="//field[@name='validity_date']" position="attributes">
+                    <attribute name="attrs">{'invisible': [('state', 'not in', ['draft','sale','done'])], 'readonly': [('state', 'in', ['done'])] , 'required': [('state', 'in', ['draft','sale'])] }</attribute>
+                </xpath>
+
+                <xpath expr="/form/*" position="before">
+                <header>
+                       <button string="Imprimer Liste vente" name="drycleaning.action_drycleaning_report_wizard"
+                               type="action" class="btn-info"
+                               groups="drycleaning.group_officer"
+                               context="{'sale_id':active_id,'operation':'list_sale'}" />
+
+                       <button string="Imprimer Liste vente detail" name="drycleaning.action_drycleaning_report_wizard"
+                               type="action" class="btn-info"
+                               groups="drycleaning.group_officer"
+                               context="{'sale_id':active_id,'operation':'list_sale_detail'}" />
+
+
+                        <button name="set_sale"
+                            string="marquer comme non livré" type="object"
+                            states="deliver"
+                            groups="drycleaning.group_manager"
+                            class="btn btn-default"/>
+
+                        <button name="print_ticket"
+                            string="imprimer facture" type="object"
+                            states="sale,deliver"
+                            class="btn btn-primary"/>
+                </header>
+            </xpath>
+
+            <button name="action_confirm" position="replace">
+                <button name="action_confirm" class="btn btn-success" string="Confirmer" type="object" attrs="{'invisible': [('state', 'not in', ['draft'])]}"/>
+            </button>
+
+            <xpath expr="//field[@name='validity_date']" position="after">
+                <field name="phone_partner" required="1"  />
+            </xpath>
+
+            <xpath expr="//field[@name='validity_date']" position="before">
+                <field name="date_order" required="1"  />
+            </xpath>
+
+            <xpath expr="//field[@name='note']" position="before">
+                <div class="row" string="Simulation Remise">
+<!--                    <div class="col-3">-->
+<!--                        <label for="total_amount" /><br/>-->
+<!--                        <label for="sale_discount" /><br/>-->
+<!--                        <label for="amount_to_get" /><br/>-->
+<!--                    </div>-->
+                    <div class="col-6">
+                        <label for="total_amount" /><field name="total_amount" /><br/>
+                        <label for="sale_discount" /><field name="sale_discount" /><br/>
+                        <label for="amount_to_get" /><field name="amount_to_get" /><br/>
+                        <button name="update_sale_discount"
+                                class="btn btn-info"
+                                string="actualiser remise"
+                                type="object"
+                                icon="fa-rotate-left"
+                                attrs="{'invisible': [('state', 'not in', ['draft'])]}"/>
+
+                    </div>
+                </div>
+            </xpath>
+
+            </field>
+        </record>
+
+        <record id="drycleaning_sale_order_views_tree" model="ir.ui.view">
+            <field name="name">drycleaning.sale.order.tree</field>
+            <field name="model">sale.order</field>
+            <field name="arch" type="xml">
+                <tree string="Lavage" class="o_sale_order" decoration-bf="message_needaction==True" decoration-muted="state=='cancel'">
+                    <field name="message_needaction" invisible="1"/>
+                    <field name="name" string="Numéro"/>
+                    <field name="date_order" string="Date Lavage"/>
+                    <field name="commitment_date" groups="sale.group_sale_order_dates"/>
+                    <field name="expected_date" groups="sale.group_sale_order_dates"/>
+                    <field name="partner_id"/>
+                    <field name="user_id"/>
+                    <field name="amount_total" sum="Total" widget="monetary"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="drycleaning_sale_order_kanban" model="ir.ui.view">
+            <field name="name">drycleaning.sale.order</field>
+            <field name="model">sale.order</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="amount_total"/>
+                    <field name="date_order"/>
+                    <field name="validity_date"/>
+                    <field name="state"/>
+                    <field name="currency_id"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_record_top mb16">
+                                    <div class="o_kanban_record_headings mt4">
+                                        <strong class="o_kanban_record_title"><span><t t-esc="record.partner_id.value"/></span></strong>
+                                    </div>
+                                    <strong><field name="amount_total" widget="monetary"/></strong>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left text-muted">
+                                        <span><t t-esc="record.name.value"/> <t t-esc="record.date_order.value"/> - <t t-esc="record.validity_date.value"/></span>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <field name="state" widget="label_selection" options="{'classes': {'draft': 'default', 'cancel': 'default', 'done': 'success'}}"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="drycleaning_sale_order_search" model="ir.ui.view">
+            <field name="name">drycleaning.sale.order.search</field>
+            <field name="model">sale.order</field>
+            <field name="arch" type="xml">
+                <search>
+                 <field name="name" string="Sales Order" filter_domain="['|','|','|','|','|',('name','ilike',self),('ticket_number','iliek',self),('client_order_ref','ilike',self),('partner_id','child_of',self),('validity_date','ilike',self),('phone_partner','ilike',self)]"/>
+                        <field name="partner_id" operator="child_of"/>
+                        <field name="user_id"/>
+                        <field name="team_id" string="Sales Team"/>
+                        <field name="analytic_account_id" groups="analytic.group_analytic_accounting"/>
+                        <!-- We only allow to search on the following sale order line fields (product, name) because the other fields, such as price, quantity, ...
+                            will not be searched as often, and if they need to be searched it's usually in the context of products
+                            and then they can be searched from the page listing the sale order lines related to a product (from the product itself).
+                        -->
+                        <field name="order_line" string="Product" filter_domain="[('order_line.product_id', 'ilike', self)]"/>
+                        <filter string="Mes lavages" domain="[('user_id','=',uid)]" name="my_sale_orders_filter"/>
+                        <separator/>
+                        <filter string="Mes activités" name="activities_my"
+                            domain="[('activity_ids.user_id', '=', uid)]"/>
+                        <separator/>
+                        <filter string="Late Activities" name="activities_overdue"
+                            domain="[('activity_ids.date_deadline', '&lt;', context_today().strftime('%Y-%m-%d'))]"
+                            help="Show all records which has next action date is before today"/>
+                        <filter string="Today Activities" name="activities_today"
+                            domain="[('activity_ids.date_deadline', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                        <filter string="Future Activities" name="activities_upcoming_all"
+                            domain="[('activity_ids.date_deadline', '&gt;', context_today().strftime('%Y-%m-%d'))
+                            ]"/>
+                        <group expand="0" string="Group By">
+                            <filter string="Utilisateur" name="salesperson" domain="[]" context="{'group_by':'user_id'}"/>
+                            <filter name="customer" string="Clients" domain="[]" context="{'group_by':'partner_id'}"/>
+                            <filter string="Date lavage" name="order_month" domain="[]" context="{'group_by':'date_order'}"/>
+                            <filter string="Date validité" name="order_month" domain="[]" context="{'group_by':'date_order'}"/>
+                        </group>
+                   </search>
+            </field>
+        </record>
+
+
+        <record id="drycleaning_sale_order_action" model="ir.actions.act_window">
+            <field name="name">DryCleaning Ventes</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">sale.order</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_type">form</field>
+            <field name="view_id" ref="drycleaning_sale_order_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une vente.
+                </p>
+            </field>
+        </record>
+
+
+        <record model="ir.actions.act_window.view" id="action_drycleaning_sale_order_views_form">
+            <field name="act_window_id" ref="drycleaning_sale_order_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="drycleaning_sale_order_views_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_drycleaning_sale_order_views_tree">
+            <field name="act_window_id" ref="drycleaning_sale_order_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="drycleaning_sale_order_views_tree"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_drycleaning_sale_order_kanban">
+            <field name="act_window_id" ref="drycleaning_sale_order_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="drycleaning_sale_order_kanban"/>
+        </record>
+
+        <menuitem id="menu_drycleaning_sale_orde"
+			parent="menu_drycleaning_root"
+			sequence="5"
+			action="drycleaning_sale_order_action"
+			name="Ventes"/>
+
+
+    </data>
+</odoo>

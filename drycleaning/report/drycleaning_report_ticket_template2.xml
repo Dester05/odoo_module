@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_drycleaning_ticket2" model="report.paperformat">
+            <field name="name">drycleaning ticket 2</field>
+            <field name="margin_top">10</field> <!-- definir marge haut entete -->
+             <field name="margin_bottom">5</field> <!-- definir marge bas entete  -->
+             <field name="header_spacing">5</field> <!-- definir hauteur entete  -->
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+       <report id="drycleaning_sale_ticket_report2"
+               model="sale.order"
+               string="Ticket Liste lavage 2"
+               report_type="qweb-pdf"
+               attachment_use="True"
+               name="drycleaning.sale_ticket2_action"
+               file="drycleaning.sale_ticket2_action"
+               paperformat="paperformat_report_drycleaning_ticket2"
+               print_report_name="'ticket - %s' % (object.name)"
+               menu="True"
+               />
+
+       <template id="sale_ticket2_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="drycleaning.sale_ticket2_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  user.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="sale_ticket2_template">
+           <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+
+                    </div>
+                    <div class="page" style="font-family: 'Inconsolata';font-size:1.1em;margin-left:0px; padding-left:0px; ">
+                        <table class="table table-bordered" >
+                            <tr>
+                                <td colspan="3" width="38%" style="border: 1px solid black;">
+                                    <div style="font-size:1.1em;"><strong><span t-esc="doc.company_id.name.upper()"/></strong></div>
+                                    Tel: &#160;<span t-esc="doc.company_id.phone"/><br/>
+                                    Adresse: &#160;<span t-esc="doc.company_id.street"/><br/>
+                                    B.P: &#160;<span t-esc="doc.company_id.zip"/>&#160;<span t-esc="doc.company_id.city"/><br/>
+                                    Vendeuse: &#160;<span t-field="doc.user_id.partner_id.name"/><br/>
+                                </td>
+                                <td colspan="4" width="29%" style="border: 1px solid black;">
+                                    VENTE N°: &#160; <span t-field="doc.name"/><br/>
+                                    FACTURE N°: &#160; <span t-field="doc.ticket_number"/><br/>
+                                    NOM CLT: &#160; <span t-field="doc.partner_id.name"/><br/>
+                                    ADR CLT: &#160; <span t-field="doc.partner_id.street"/>&#160;Tel: &#160; <span t-field="doc.partner_id.phone"/><br/>
+                                    DATE DEPOT: &#160; <span t-esc="doc.date_order.strftime('%d-%m-%Y')"/><br/>
+                                </td>
+                                <td colspan="3" width="33%" style="border: 1px solid black;">
+                                    VENTE N°: &#160; <span t-field="doc.name"/><br/>
+                                    FACTURE N°: &#160; <span t-field="doc.ticket_number"/><br/>
+                                    NOM CLT: &#160; <span t-field="doc.partner_id.name"/><br/>
+                                    ADR CLT: &#160; <span t-field="doc.partner_id.street"/>&#160;Tel: &#160; <span t-field="doc.partner_id.phone"/><br/>
+                                    DATE DEPOT: &#160; <span t-esc="doc.date_order.strftime('%d-%m-%Y')"/><br/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td width="5%" class="text-center" style="border: 1px solid black;">Code</td>
+                                <td colspan="2" width="33%" class="text-center" style="border: 1px solid black;">Libellé et Observation</td>
+                                <td width="4%" class="text-center" style="border: 1px solid black;">Qté</td>
+                                <td class="text-center" style="border: 1px solid black;">P.U.</td>
+                                <td class="text-center" style="border: 1px solid black;">R.(%)</td>
+<!--                                <td class="text-right" style="border: 1px solid black;" t-if="display_discount" groups="sale.group_discount_per_so_line">-->
+<!--                                        <span>Rem.(%)</span>-->
+<!--                                        <t t-set="colspan" t-value="colspan+1"/>-->
+<!--                                    </td>-->
+                                <td width="13%" class="text-center" style="border: 1px solid black;">Montant</td>
+
+                                <td colspan="2" width="29%" class="text-center" style="border: 1px solid black;">Libellé et Observation</td>
+                                <td width="4%" class="text-center" style="border: 1px solid black;">Qté</td>
+                            </tr>
+                            <t t-foreach="doc.order_line" t-as="line">
+                                <tr>
+                                    <td class="text-center" style="border: 1px solid black; border-bottom: 1px solid white;"><span t-field="line.product_id.default_code"/></td>
+                                    <td colspan="2" class="text-left" style="border: 1px solid black; border-bottom: 1px solid white;">
+                                        <span t-field="line.product_id.name"/>&#160;-&#160;
+                                        <span t-field="line.name"/>
+                                    </td>
+                                    <td class="text-center" style="border: 1px solid black; border-bottom: 1px solid white;"><span t-esc="round(line.product_uom_qty,1)"/></td>
+                                    <td class="text-center" style="border: 1px solid black; border-bottom: 1px solid white;"><span t-esc="doc.separateur_millier_with_vide(line.price_unit, ' ')" /></td>
+<!--                                    <td class="text-center" style="border: 1px solid black; border-bottom: 1px solid white;" t-if="display_discount" groups="sale.group_discount_per_so_line">-->
+<!--                                            <span t-field="line.discount"/>&#160; &#160;-->
+<!--                                        </td>-->
+                                    <td class="text-center" style="border: 1px solid black; border-bottom: 1px solid white;">
+                                            <span t-field="line.discount"/>
+                                         </td>
+                                    <td class="text-center" style="border: 1px solid black; border-bottom: 1px solid white;">
+                                            <span t-esc="doc.separateur_millier_with_vide(line.price_subtotal, ' ')" />
+                                         </td>
+
+                                    <td colspan="2" class="text-left" style="border: 1px solid black; border-bottom: 1px solid white;">
+                                        <span t-field="line.product_id.name"/>&#160;-&#160;
+                                        <span t-field="line.name"/>
+                                    </td>
+                                    <td class="text-center" style="border: 1px solid black; border-bottom: 1px solid white;"><span t-esc="round(line.product_uom_qty,1)"/></td>
+
+                                </tr>
+                            </t>
+                            <tr>
+                                <td style="border: 1px solid black; ">&#160;<br/><br/><br/></td>
+                                <td colspan="2" style="border: 1px solid black; ">&#160;<br/></td>
+                                <td style="border: 1px solid black; "></td>
+                                <td style="border: 1px solid black; "></td>
+                                <td style="border: 1px solid black; "></td>
+                                <td style="border: 1px solid black; "></td>
+                                <td colspan="2" style="border: 1px solid black; "></td>
+                                <td style="border: 1px solid black; "></td>
+
+                            </tr>
+
+                            <tr>
+                                <td colspan="2" class="text-center" style="border: 1px solid black;">CONDITIONS: <br/> (Voir ci-dessous) </td>
+                                <td colspan="3" class="text-center" style="border: 1px solid black;">RESTE A PAYER <br/>
+                                    <span t-esc="doc.get_reste()" t-options='{"widget": "monetary", "display_currency": doc.pricelist_id.currency_id}' />
+                                </td>
+                                <td colspan="2" class="text-center" style="border: 1px solid black;">TOTAL AVANCE <br/>
+                                    <span t-esc="doc.get_avance()" t-options='{"widget": "monetary", "display_currency": doc.pricelist_id.currency_id}'/>
+                                </td>
+                                <td colspan="3" class="text-center" style="border: 1px solid black;">RESTE A PAYER <br/>
+                                    <span t-esc="doc.get_reste()" t-options='{"widget": "monetary", "display_currency": doc.pricelist_id.currency_id}' />
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td style="border: 1px solid black;">&#160;<br/></td>
+                                <td style="border: 1px solid black;">&#160;<br/></td>
+                                <td style="border: 1px solid black;">&#160;<br/></td>
+                                <td style="border: 1px solid black;"></td>
+                                <td style="border: 1px solid black;"></td>
+                                <td style="border: 1px solid black;"></td>
+                                <td style="border: 1px solid black;"></td>
+                                <td style="border: 1px solid black;"></td>
+                                <td style="border: 1px solid black;"></td>
+                                <td style="border: 1px solid black;"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="10" style="border: 1px solid black;">
+                                    <div style="font-size:0.5em;">
+                                        A1. Les relations de notre maison avec sa clientèle sont et resterons d'abord et mutuellement des relations d'amour
+                                        et d'estime profonds, de respect, d'honnêteté et de confiance constante.
+                                        A2. Notre maison assure à notre aimable clientèle un maximum de soin, deligence professionalité pour le nettoyage et
+                                        repassage des pièces qui nous sont confiées.
+                                        B. Les nettoyages sont exécutés soit au solvant(à sec), soit à la vapeur (humide) suivant l'indication du symbole international
+                                        ou la préférence du client. En l'absence de ces précisions, la maison adopte un système suivant sa propre expérience sans garantie.
+                                        C. Les retraits de linge se font sur présentation de l'étiquette remis au dépôt. La maison décline toute responsabilité responsabilité
+                                        sur l'identité du porteur.
+                                        E. au retrait, les clients sont priés de contrôler l'état des vêtements: les réclamations ultérieures ne sont pas acceptés.
+                                        F. Tout litige pour linge abîmé ou perdu est réglé comme suit: (au choix):
+                                        1. A l'amiable
+                                        2. Par notre compagnie d'assurance disposant d'experts en la matière. Tous frais à la charge du client.
+                                        3. Par le tribunal de Yaoundé, seul compétent.
+                                        G. les règlements de factures se font de règle au dépôt du linge et en espèces(tarif affichés à notre réception).
+                                        H. En nous confiant votre linge pour le nettoyage, le repassage ou tout autre travail, vous accepter implicitement toutes nos conditions.
+                                        <strong>NB: Les retraits partiels ne sont pas acceptés</strong>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+<!--                        Permet de creer une nouvelle page pdf -->
+<!--                        <p style="page-break-after:always;">   </p>-->
+<!--                            <p> Test New Page  </p>-->
+
+                    </div>
+                </t>
+           </t>
+       </template>
+
+   </data>
+</odoo>

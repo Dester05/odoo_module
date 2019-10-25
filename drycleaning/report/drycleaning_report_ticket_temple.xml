@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_drycleaning_ticket" model="report.paperformat">
+            <field name="name">drycleaning ticket</field>
+<!--            <field name="format">A5</field>-->
+<!--            <field name="margin_top">25</field> &lt;!&ndash; definir marge haut entete &ndash;&gt;-->
+<!--            <field name="margin_left">4</field> &lt;!&ndash; definir marge bas entete  &ndash;&gt;-->
+<!--            <field name="margin_right">4</field> &lt;!&ndash; definir marge bas entete  &ndash;&gt;-->
+<!--            <field name="header_spacing">20</field> &lt;!&ndash; definir hauteur entete  &ndash;&gt;-->
+<!--            <field name="orientation">Portrait</field>-->
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+       <report id="drycleaning_sale_ticket_report"
+               model="sale.order"
+               string="Ticket Liste lavage"
+               report_type="qweb-pdf"
+               attachment_use="True"
+               name="drycleaning.sale_ticket_action"
+               file="drycleaning.sale_ticket_action"
+               paperformat="paperformat_report_drycleaning_ticket"
+               print_report_name="'ticket - %s' % (object.name)"
+               menu="True"
+               />
+
+       <template id="sale_ticket_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="drycleaning.sale_ticket_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  user.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="sale_ticket_template">
+           <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row col-12" style="font-family: 'Inconsolata';font-size:0.7em;">
+                            <span t-field="doc.date_order"/> - <span t-field="doc.validity_date"/>
+                        </div>
+                       <div class="row" style="font-family: 'Inconsolata';font-size:0.7em;">
+                           <div class="col-6" style="font-family: 'Inconsolata';">
+                                <span t-field="doc.company_id.name"/><br/>
+                                Téléphone: <span t-field="doc.company_id.phone"/><br/>
+                                Utilisateur: <span t-field="doc.user_id.partner_id.name"/><br/>
+                                Adresse: <span t-field="doc.company_id.street"/> &#160;<br/>
+                                BP. <span t-field="doc.company_id.zip"/> &#160; <span t-field="doc.company_id.city"/> <br/>
+                           </div>
+                           <div class="col-6 text-right mb4">
+<!--                                <h4 class="mt0" t-field="res_company.report_header"/>-->
+
+                                <div name="company_address" class="mb4">
+                                    Client: <br/>
+                                    <span class="company_address" t-field="doc.partner_id"
+                                        t-options='{"widget": "contact", "fields": ["address", "name", "phone","mobile"], "no_marker": true}'/>
+                                </div>
+                            </div>
+                       </div>
+
+                    </div>
+                   <div class="page" style="font-family: 'Inconsolata';font-size:0.7em;margin-left:0px; padding-left:0px; ">
+                        <div class="row">
+                           <div class="col-4" align="center">TICKET N° &#160; <span t-field="doc.name" /> </div>
+                           <div class="col-4">  Vente: &#160;  <span t-field="doc.name" /> &#160; &#160; &#160; </div>
+                           <div class="col-4"><img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', doc.name, 400, 80)" style="width:180px;height:10px;"/></div>
+                        </div>
+
+                       <br/>
+                       <table  class="table">
+                            <thead>
+                                <tr>
+                                    <th>code</th>
+                                    <th>Product</th>
+                                    <th>Description</th>
+                                    <th class="text-right">Qty</th>
+                                    <th class="text-right">P.U</th>
+                                    <th class="text-right" t-if="display_discount" groups="sale.group_discount_per_so_line">
+                                        <span>Rem.(%)</span>
+                                        <t t-set="colspan" t-value="colspan+1"/>
+                                    </th>
+                                    <th class="text-right">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.order_line" t-as="line">
+                                     <tr>
+                                         <td><span t-field="line.product_id.default_code"/></td>
+                                         <td><span t-field="line.product_id.name"/></td>
+                                         <td class="text-left"><span t-field="line.name"/>&#160; &#160;</td>
+                                         <td class="text-right"><span t-esc="round(line.product_uom_qty,1)"/>&#160; &#160;</td>
+                                         <td class="text-right">
+                                            <span t-esc="doc.separateur_millier_with_vide(line.price_unit, ' ')" />&#160; &#160;
+                                        </td>
+                                         <td t-if="display_discount" class="text-right" groups="sale.group_discount_per_so_line">
+                                            <span t-field="line.discount"/>&#160; &#160;
+                                        </td>
+                                         <td class="text-right">
+                                            <span t-esc="doc.separateur_millier_with_vide(line.price_subtotal, ' ')" />
+                                         </td>
+                                     </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                       <table class="table" >
+                            <tr class="">
+                                <td><strong>Total HT</strong></td>
+                                <td class="text-right">
+                                    &#160; &#160;<span t-field="doc.amount_untaxed"/>
+                                </td>
+                            </tr>
+
+                            <t t-foreach="doc.amount_by_group" t-as="amount_by_group">
+                                <tr style="">
+                                    <t t-if="amount_by_group[3] == 1 and doc.amount_untaxed == amount_by_group[2]">
+                                        <td>
+                                            &#160; &#160;<span t-esc="amount_by_group[0]"/>
+                                            <span>&amp;nbsp;<span>on</span>&amp;nbsp;<t t-esc="amount_by_group[2]" t-options='{"widget": "monetary", "display_currency": doc.pricelist_id.currency_id}'/></span>
+                                        </td>
+                                        <td class="text-right">
+                                            &#160; &#160;<span t-esc="amount_by_group[1]"
+                                                t-options='{"widget": "monetary", "display_currency": doc.pricelist_id.currency_id}'/>
+                                        </td>
+                                    </t>
+                                    <t t-else ="">
+                                        <td>
+                                            &#160; &#160;<span t-esc="amount_by_group[0]"/>
+                                        </td>
+                                        <td class="text-right">
+                                            &#160; &#160;<span t-esc="amount_by_group[1]"
+                                                t-options='{"widget": "monetary", "display_currency": doc.pricelist_id.currency_id}'/>
+                                        </td>
+                                    </t>
+                                </tr>
+                            </t>
+                            <tr class="td_net_color">
+                                <td><strong>Total</strong></td>
+                                <td class="text-right">
+                                    &#160; &#160;<span t-field="doc.amount_total"/>
+                                </td>
+                            </tr>
+                        </table>
+                    <div class="row">
+                        <div class="col-8"></div>
+                        <div class="col-4">
+                        <strong>
+                            Avance: &#160; &#160;<span t-esc="doc.get_avance()" t-options='{"widget": "monetary", "display_currency": doc.pricelist_id.currency_id}'/><br/>
+                            Reste: &#160; &#160;<span t-esc="doc.get_reste()" t-options='{"widget": "monetary", "display_currency": doc.pricelist_id.currency_id}' />
+                        </strong>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-8">
+
+                        </div>
+                        <div class="col-4">
+                            Signature:<br/><br/>
+                        </div>
+                    </div>   
+                    <div align="center">
+                        ******** Votre linge à une vie ********<br/>
+                        ******** Merci ********
+                    </div>
+                   </div>
+                    <div class="footer ">
+
+                    </div>
+                </t>
+           </t>
+       </template>
+   </data>
+</odoo>

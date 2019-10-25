@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_statistic_sale_products_user,statistic.sale.products.user,model_statistic_sale_products,drycleaning.group_user,1,1,1,0
+
+
+
+access_statistic_sale_products_officer,statistic.sale.products.officer,model_statistic_sale_products,drycleaning.group_officer,1,1,1,0
+
+
+
+access_statistic_sale_products_manager,statistic.sale.products.manager,model_statistic_sale_products,drycleaning.group_manager,1,1,1,0

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+	    <menuitem id="menu_drycleaning_root"
+		sequence="32"
+		name="Dry Cleaning"
+		web_icon="drycleaning,static/description/icon.png"/>
+
+		<menuitem id="menu_drycleaning_partner"
+			parent="menu_drycleaning_root"
+			sequence="10"
+			action="contacts.action_contacts"
+			name="Clients"/>
+
+		<menuitem id="menu_drycleaning_product"
+			parent="menu_drycleaning_root"
+			sequence="15"
+			action="sale.product_template_action"
+			name="Articles"/>
+
+		<menuitem id="menu_drycleaning_purchase"
+			parent="menu_drycleaning_root"
+			sequence="20"
+			action="purchase.purchase_form_action"
+			name="Achats"/>
+
+		<menuitem id="menu_drycleaning_expense"
+			parent="menu_drycleaning_root"
+			sequence="25"
+			action="hr_expense.hr_expense_actions_my_unsubmitted"
+			name="Dépenses"/>
+
+		<menuitem id="menu_drycleaning_paiement"
+			parent="menu_drycleaning_root"
+			sequence="30"
+			action="account.action_account_payments"
+			name="Paiement"/>
+
+<!--		<menuitem id="menu_drycleaning_caisse"-->
+<!--			parent="menu_drycleaning_root"-->
+<!--			sequence="35"-->
+<!--			name="Caisse"/>-->
+
+<!--		<menuitem id="menu_caisse"-->
+<!--            parent="menu_drycleaning_caisse"-->
+<!--            sequence="40"-->
+<!--            name="Caisse/paiement"-->
+<!--            action="account.action_account_payments"/>-->
+
+
+    </data>
+</odoo>
