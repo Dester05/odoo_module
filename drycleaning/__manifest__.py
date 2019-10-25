@@ -13,8 +13,8 @@
         Management (Purchase, Sale, Billing, listing, expense,  etc ...) of a pressing
     """,
 
-    'author': "Dester Rodrigue rodrigue.tchuenche@myrabilys.com",
-    'website': "http://web.myrabilys.com",
+    'author': "Dester Rodrigue",
+    'website': "https://web.myrabilys.com",
     'license':  'AGPL-3',  #'OPL-1', #'AGPL-3',#LGPL
     'currency': 'EUR',
     'price': 150.00,
