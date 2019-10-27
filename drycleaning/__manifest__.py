@@ -3,14 +3,14 @@
     'name': "Wash Management",
 
     'summary': """
-        Gestion d'un pressing / Management of a pressing""",
+        Gestion d'un pressing / Laundry Management""",
 
     'description': """
 =============================================================
         Gestion (Achat, Vente, Facturation, listing, depense , etc...) d'un pressing
         
         --------------------------------------
-        Management (Purchase, Sale, Billing, listing, expense,  etc ...) of a pressing
+        Management (Purchase, Sale, Billing, listing, expense,  etc ...) of laundry
     """,
 
     'author': "Dester Rodrigue",
