@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "drycleaning",
+    'name': "Wash Management",
 
     'summary': """
         Gestion d'un pressing / Management of a pressing""",
@@ -55,10 +55,6 @@
         'data/drycleaning_data_views.xml',
         'data/drycleaning_sequence.xml',
     ],
-    # only loaded in demonstration mode
-    # 'demo': [
-    #     #     'demo/demo.xml',
-    #     # ],
 
     'application': True,
 	'installable': True,
