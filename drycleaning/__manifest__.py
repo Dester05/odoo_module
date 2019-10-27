@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "Wash Management",
+    'name': "Laundry Management",
 
     'summary': """
         Gestion d'un pressing / Laundry Management""",
