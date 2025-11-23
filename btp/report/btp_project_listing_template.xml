@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+        <record id="paperformat_frenchcheck_btp_listing_project" model="report.paperformat">
+            <field name="name">French Check</field>
+            <field name="default" eval="True"/>
+            <field name="orientation" >Portrait</field>
+       </record>
+
+<!--       <report id="btp_project_listing_wizard_report"-->
+<!--               model="btp.project.listing.wizard"-->
+<!--               string="Listing projet réalisé"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="btp.btp_project_listing_wizard_action"-->
+<!--               file="btp.btp_project_listing_wizard_action"-->
+<!--               paperformat="paperformat_frenchcheck_btp_listing_project"-->
+<!--       />-->
+
+
+<!--       <template id="btp_project_listing_wizard_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="e">-->
+<!--                    <t t-call="btp.btp_project_listing_wizard_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="btp_project_listing_wizard_report" model="ir.actions.report">
+            <field name="name">Listing projet réalisé</field>
+            <field name="model">btp.project.listing.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">btp.btp_project_listing_wizard_template</field>
+            <field name="report_file">btp.btp_project_listing_wizard_template</field>
+            <field name="paperformat_id" ref="btp.paperformat_frenchcheck_btp_listing_project"/>
+            <field name="print_report_name">'list_project_realise_'</field>
+            <field name="binding_model_id" ref="model_btp_project_listing_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="btp_project_listing_wizard_template">
+            <t t-foreach="docs" t-as="e">
+			<t t-call="web.basic_layout">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" >-->
+                    <t t-set="e" t-value="e.with_context({'lang':user.lang})" />
+                       <div class="header o_boxed_header">
+                           <div class="row" >
+                               <div class="col-5" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+                                   <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:85px;width:100px;" alt="Logo"/>
+
+                               </div>
+                               <div class="col-1"></div>
+                               <div class="col-6 ">
+                                <p style="text-align:right">
+                                    <h3>Récapitulatif des principaux travaux réalisés</h3>
+                                </p>
+                               </div>
+                           </div>
+                       </div>
+                       <div class="page" style="font-family:serif;margin:2px;font-size:1.4em;">
+                           <br/>
+                            <h5>(Du plus récent au plus ancien)</h5>
+                           <table class="table table-bordered table-condensed">
+                               <thead>
+                                   <tr class="th__color">
+                                       <th class="text-center">N°</th>
+                                       <th class="text-center">Designation du projet</th>
+                                       <th class="text-center">Type de projet</th>
+                                       <th class="text-center">Adress client &#x26; Montant</th>
+                                       <th class="text-center">Début travaux</th>
+                                       <th class="text-center">Fin travaux</th>
+                                       <th class="text-center">role du soumissionnaire</th>
+                                   </tr>
+                               </thead>
+                               <tbody>
+                                   <t t-foreach="e.lines_ids" t-as="l">
+                                        <tr>
+                                            <td class="text-center"><span t-esc="l.item" /></td>
+                                            <td class="text-center"><span t-esc="l.project_id.object" /></td>
+                                            <td class="text-center"><span t-esc="l.project_id.project_nature_id.name" /></td>
+                                            <td class="text-center">
+                                                <span t-esc="l.project_id.partner_id.name" /><br/>
+                                                <span t-esc="l.project_id.partner_id.street" /> <br/>
+                                                Tel. <span t-esc="l.project_id.partner_id.phone" /><br/>
+                                                BP. <span t-esc="l.project_id.partner_id.zip" /> <span t-esc="l.project_id.partner_id.city" /><br/>
+                                                <strong><span t-esc="e.separateur_millier_with_vide(l.project_id.cumul_res_sale_amount, ' ')" /></strong>
+                                            </td>
+                                            <td class="text-center">
+                                                <t t-if="l.project_id.date_open">
+                                                    <span t-esc="l.project_id.date_open.strftime('%d-%m-%Y')" />
+                                                </t>
+                                            </td>
+                                            <td class="text-center">
+                                                <t t-if="l.project_id.date_close">
+                                                    <span t-esc="l.project_id.date_close.strftime('%d-%m-%Y')" />
+                                                </t>
+                                            </td>
+                                            <td class="text-center">Entrepreneur</td>
+                                        </tr>
+                                   </t>
+                               </tbody>
+                           </table>
+                           <br/>
+
+                       </div>
+
+                       <div class="footer ">
+                           <hr color="#0f6fab" size='2'/>
+                            <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                                  <strong><h5 style="font-weight: bold;font-size:0.9em;"> Réponse à l'appel d'offres national N° <span t-esc="e.dao_id.name" /> </h5></strong>
+                                 <span t-esc="e.dao_id.description" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                            </div>
+
+                       </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+
+
+
+   </data>
+</odoo>

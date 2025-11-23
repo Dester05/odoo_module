@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_report_bilan_ca_glo" model="report.paperformat">
+            <field name="name">French Check report ca global</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+
+        <record id="bilan_ca_global_detail_report" model="ir.actions.report">
+            <field name="name">bilan ca global detail</field>
+            <field name="model">folio.report.wizard</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">hotel.bilan_ca_global_detail_template</field>
+            <field name="report_file">hotel.bilan_ca_global_detail_template</field>
+            <field name="paperformat_id" ref="hotel.paperformat_report_bilan_ca_glo"/>
+            <field name="print_report_name">'bilan_ca_global_du_%s' % (object.get_report_data_json_to_list()[0].get('last_j'))</field>
+            <field name="binding_model_id" ref="model_folio_report_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="bilan_ca_global_detail_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col- 3 mb4">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-height:55px;" alt="Logo"/>
+
+                            </div>
+                            <div class="col-4 text-left"   name="company_address">
+                             </div>
+                            <div class="col-5 text-right"   name="company_address">
+                            </div>
+                        </div>
+                        <div t-if="doc.company_id.logo" class="row zero_min_height">
+                        </div>
+
+                    </div>
+                    <div >
+                        <h3 align="center"><font style="border-bottom: 1px solid black;"><strong>DETAIL BILAN CHIFFRE AFFAIRE DU <span t-esc="doc.date_in.strftime('%d-%m-%Y %H:%M')"/> AU <span t-esc="doc.date_out.strftime('%d-%m-%Y %H:%M')"/> </strong></font></h3>
+                    </div>
+
+                    <div class="page" style="font-family:Verdana, Arial, Helvetica, sans-serif;font-size:0.9em;">
+                        DATE DU JOUR: <strong><span t-esc="doc.date.strftime('%d-%m-%Y')"/></strong><br/>
+                        AGENCE: <strong><span t-esc="doc.agence_id.name"/></strong><br/>
+                        INTERVALE: <strong><span t-esc="doc.date_in.strftime('%d-%m-%Y %H:%M')"/> - <span t-esc="doc.date_out.strftime('%d-%m-%Y %H:%M')"/></strong>
+                        <br/>
+                        <table class="table table-bordered tab">
+                            <tbody>
+                                <t t-foreach="doc.get_chiffre_affaire_global_periode()" t-as="data">
+                                    <t t-if=" 'section_room' in data ">
+                                        <t t-foreach="data['section_room']" t-as="l">
+                                            <tr class="th_color">
+                                                <td colspan="4" align="center" style="color:white">STATISTIQUE DES CHAMBRES</td>
+                                            </tr>
+<!--                                            <tr>-->
+<!--                                                <td colspan="2">Capacité</td>-->
+<!--                                                <td colspan="2" align="right"><span t-esc="doc.separateur_millier(l['room_capacity'],' ' )" /></td>-->
+<!--                                            </tr>-->
+                                            <tr>
+                                                <td colspan="2">Chambre disponible à la vente</td>
+                                                <td colspan="2" align="right"><span t-esc="doc.separateur_millier(l['room_avalable_to_sale'],' ' )" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2">Chambre HS</td>
+                                                <td colspan="2" align="right"><span t-esc="doc.separateur_millier(l['room_hs'],' ' )" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2">Chambre en gratuité</td>
+                                                <td colspan="2" align="right"><span t-esc="doc.separateur_millier(l['room_free'],' ' )" /></td>
+                                            </tr>
+
+                                            <tr>
+                                                <td colspan="2">Nombre de chambre vendues</td>
+                                                <td colspan="2" align="right" t-att-style="'background-color:#A0F1A0;color:black;' if l['room_vendue'] &gt; 64 else 'background-color:red;color:black;' if l['room_vendue'] &lt; 50 else '' " ><span t-esc="doc.separateur_millier(l['room_vendue'],' ' )" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2">Taux occupation</td>
+                                                <td colspan="2" align="right"  t-att-style="'background-color:#A0F1A0;color:black;' if l['taux_occupation'] &gt; 80 else 'background-color:red;color:black;' if l['taux_occupation'] &lt; 60 else '' "><span t-esc="round(l['taux_occupation'],2 )" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2">CA Hebergement</td>
+                                                <td colspan="2" align="right" t-att-style="'background-color:#A0F1A0;color:black;' if l['ca'] &gt; 1000000 else 'background-color:red;color:black;'"><span t-esc="doc.separateur_millier(l['ca'],' ' )" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2">Prix moyen des chambres</td>
+                                                <td colspan="2" align="right" t-att-style="'background-color:#A0F1A0;color:black;' if l['room_average'] &gt; 20000 else 'background-color:red;color:black;' if l['room_average'] &lt; 18000 else '' "><span t-esc="doc.separateur_millier(l['room_average'],' ' )" /></td>
+                                            </tr>
+
+                                        </t>
+                                    </t>
+
+                                    <tr>
+                                        <td colspan="4">.</td>
+                                    </tr>
+
+                                    <t t-if=" 'section_cat_stat' in data ">
+                                        <tr class="th_color">
+                                            <td colspan="2" align="center" style="color:white">Catégorie</td>
+                                            <td colspan="2" align="center" style="color:white">Montant</td>
+                                        </tr>
+                                        <t t-set="som_cat_t" t-value="0"/>
+                                        <t t-foreach="data['section_cat_stat']" t-as="line">
+
+                                            <tr >
+                                                <td colspan="2" align="" ><span  t-esc="line.get('cat')" /></td>
+                                                <td colspan="2" align="right" >  <span t-esc="doc.separateur_millier(line.get('total'),' ' )" /></td>
+                                                <t t-set="som_cat_t" t-value="som_cat_t + line.get('total')"/>
+                                            </tr>
+
+                                        </t>
+                                        <tr style="background-color:#A0F1A0;color:black">
+                                            <td colspan="2" align="" >CA Total</td>
+                                            <td colspan="2" align="right" ><span t-esc="doc.separateur_millier(som_cat_t,' ' )" /></td>
+                                        </tr>
+                                    </t>
+
+                                    <tr>
+                                        <td colspan="4">.</td>
+                                    </tr>
+
+                                    <t t-if=" 'section_offert' in data ">
+                                        <t t-foreach="data['section_offert']" t-as="l">
+                                            <tr>
+                                                <td colspan="2">Inclus dans Chambre</td>
+                                                <td colspan="2" align="right"><span t-esc="doc.separateur_millier(l['offert_inclus_chambre'],' ' )" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2">Offert Direction</td>
+                                                <td colspan="2" align="right"><span t-esc="doc.separateur_millier(l['offert_direction'],' ' )" /></td>
+                                            </tr>
+                                            <tr style="background-color:#A0F1A0;color:black">
+                                                <td colspan="2" align="" >CA REEL</td>
+                                                <td colspan="2" align="right" ><span t-esc="doc.separateur_millier((som_cat_t - data['total_offert']),' ' )" /></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <tr>
+                                        <td colspan="4">.</td>
+                                    </tr>
+
+                                    <t t-if=" 'section_caisse' in data ">
+                                        <t t-set="total_entree" t-value="0"/>
+                                        <t t-set="total_sorti" t-value="0"/>
+                                        <t t-set="total_espece" t-value="0"/>
+                                        <t t-set="total_other" t-value="0"/>
+
+                                        <t t-foreach="data['section_caisse']" t-as="bloc">
+                                            <t t-foreach="bloc['ligne']" t-as="line_val">
+                                                <t t-if="line_val.get('amount') &gt;= 0 ">
+<!--                                                    <tr>-->
+<!--                                                        <td align="left"><span t-esc="l['user']" /></td>-->
+<!--                                                        <td align="left"><span t-esc="l['method'].upper()" /></td>-->
+<!--                                                        <td align="left"><span t-esc="l['partner']" /></td>-->
+<!--                                                        <td align="left"><span t-esc="l['memo']" /></td>-->
+<!--                                                        <td align="right"><span t-esc="doc.separateur_millier(l['amount'],' ' )" /></td>-->
+<!--                                                        -->
+<!--                                                    </tr>-->
+                                                    <t t-set="total_entree" t-value="total_entree + line_val.get('amount')"/>
+                                                </t>
+                                                <t t-if="line_val.get('amount') &lt; 0 ">
+                                                    <t t-set="total_sorti" t-value="total_sorti + line_val.get('amount')"/>
+                                                </t>
+                                            </t>
+
+                                            <t t-foreach="bloc['total']" t-as="line">
+                                                <t t-if="line.get('aff') == True ">
+<!--                                                    <tr >-->
+<!--                                                        <td colspan="2" align="" ><span  t-esc="line.get('name')" /></td>-->
+<!--                                                        <td colspan="2" align="right" > <span t-esc="doc.separateur_millier(line.get('total'),' ' )" /></td>-->
+<!--                                                    </tr>-->
+                                                    <t t-if=" line.get('type') in ['cash','bank'] ">
+                                                        <t t-if=" line.get('signe') in ['+'] ">
+                                                            <t t-set="total_espece" t-value="total_espece + line.get('total')"/>
+                                                        </t>
+                                                        <t t-if=" line.get('signe') in ['-'] ">
+                                                            <t t-set="total_espece" t-value="total_espece - line.get('total')"/>
+                                                        </t>
+                                                    </t>
+                                                </t>
+                                            </t>
+
+                                        </t>
+                                        <tr class="th_color">
+                                            <td colspan="4" align="center" style="color:white">Encaissement</td>
+                                        </tr>
+                                        <tr >
+                                            <td colspan="2" align="" >Montant</td>
+                                            <td colspan="2" align="right" > <span t-esc="doc.separateur_millier(total_entree,' ' )" /></td>
+                                        </tr>
+                                        <tr class="th_color">
+                                            <td colspan="4" align="center" style="color:white">Decaissement</td>
+                                        </tr>
+                                        <tr >
+                                            <td colspan="2" align="" >Montant</td>
+                                            <td colspan="2" align="right" > <span t-esc="doc.separateur_millier(total_sorti,' ' )" /></td>
+                                        </tr>
+
+                                    </t>
+
+                                    <t t-if=" 'total_section_caisse' in data ">
+                                        <t t-foreach="data['total_section_caisse']" t-as="line">
+<!--                                            <tr style="background-color:#A0F1A0;color:black">-->
+<!--                                                <td colspan="2" align="" >Solde Mouvement</td>-->
+<!--                                                <td colspan="2" align="right" ><span t-esc="doc.separateur_millier(total_espece,' ' )" /></td>-->
+<!--                                            </tr>-->
+
+                                            <tr style="background-color:#A0F1A0;color:black">
+                                                <td colspan="2" align="" >Total Global</td>
+                                                <td colspan="2" align="right" ><span t-esc="doc.separateur_millier(line.get('total_caisse'),' ' )" /></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+
+<!--                                    <tr>-->
+<!--                                        <td colspan="4">.</td>-->
+<!--                                    </tr>-->
+
+<!--                                    <t t-if=" 'section_room_categ' in data ">-->
+<!--                                        <tr class="th_color">-->
+<!--                                            <td  align="center" style="color:white">Type chambre</td>-->
+<!--                                            <td  align="center" style="color:white">Nombre</td>-->
+<!--                                            <td  align="center" style="color:white">CA</td>-->
+<!--                                            <td  align="center" style="color:white">Prix moyen des chambres</td>-->
+<!--                                        </tr>-->
+<!--                                        <t t-foreach="data['section_room_categ']" t-as="line">-->
+<!--                                            <tr >-->
+<!--                                                <td align="" ><span t-esc="line.get('categ')" /></td>-->
+<!--                                                <td align="right" ><span t-esc="line.get('nb_categ')" /></td>-->
+<!--                                                <td align="right" ><span t-esc="doc.separateur_millier(line.get('ca_categ_room'),' ' )" /></td>-->
+<!--                                                <td align="right" ><span t-esc="doc.separateur_millier(line.get('ca_categ_average'),' ' )" /></td>-->
+<!--                                            </tr>-->
+<!--                                        </t>-->
+<!--                                    </t>-->
+<!--                                    <tr style="background-color:#A0F1A0;color:black">-->
+<!--                                        <td align="" >Total</td>-->
+<!--                                        <td align="right" ><span t-esc="doc.separateur_millier(data.get('total_nb_room_categ'),' ' )" /></td>-->
+<!--                                        <td align="right" ><span t-esc="doc.separateur_millier(data.get('total_somme_ca_room_categ'),' ' )" /></td>-->
+<!--                                        <td align="right" ><span t-esc="doc.separateur_millier(data.get('total_somme_ca_room_categ_average'),' ' )" /></td>-->
+<!--                                    </tr>-->
+
+
+                                </t>
+                            </tbody>
+                        </table>
+                        <div class="row">
+                            <div class="col-6">
+
+                            </div>
+                            <div class="col-6" >
+                                Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong><br/>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">Signature: </div>
+
+                            <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+
+
+                        </div>
+
+
+
+                    </div>
+                </t>
+            </t>
+        </template>
+
+
+
+
+
+
+
+    </data>
+</odoo>
+
+

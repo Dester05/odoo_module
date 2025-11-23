@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record id="email_template_solde_student_student" model="mail.template">
+            <field name="name">Solde Eleve Send by email</field>
+            <field name="model_id" ref="school.model_student_student"/>
+            <field name="email_from">{{object.create_uid.email_formatted |safe}}</field>
+            <field name="partner_to">{{object.user_id.partner_id.id}}</field>
+            <field name="subject">SITUATION ELEVE {{object.name}} (Ref {{object.reg_code or 'n/a' }})</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Cher {{object.get_parent_name()}}
+
+                        <br /><br />
+                        Le solde de l'élève <strong>{{object.name}}</strong> enregistré dans notre établissement sous votre tutel s'élève à <br />
+                        <strong>{{format_amount(object.solde, object.company_id.currency_id)}}</strong>
+
+                        <br /><br />
+
+                       En fichier joint la situation détaillée de 'élève:
+
+                        <br /><br />
+
+                        N'hésitez pas à nous contacter si vous avez des questions.
+                    </p>
+                </div>
+            </field>
+<!--            <field name="report_template" ref="school.solde_student_report"/>-->
+<!--            <field name="report_name">Situation_eleve_ {{(object.name or '').replace('/','_')}}</field>-->
+            <field name="lang">{{object.user_id.partner_id.lang}}</field>
+<!--            <field name="user_signature" eval="True"/>-->
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </data>
+</odoo>

@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--Surcharge pos session form-->
+        <record id="sale_hotel_pos_order_views_form" model="ir.ui.view">
+	    <field name="name">sale_hotel.pos.order.form</field>
+	    <field name="model">pos.order</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="replace">
+                    <field name="partner_id" context="{'res_partner_search_mode': 'customer'}"
+                           options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"
+                           readonly="state in ['invoiced']"/>
+                </xpath>
+
+                <xpath expr="//button[@name='refund']" position="after">
+
+                    <button name="%(sale_hotel.action_pos_payment_methode_update_wizard)d"
+                            type="action" string="Modifier méthode paiement"
+                            groups="sale_hotel.group_user"
+                            class="btn btn-default"
+                            context="{'pos_order_id': id}"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!--Surcharge pos config form-->
+        <record id="sale_hotel_pos_config_views_form" model="ir.ui.view">
+	    <field name="name">sale_hotel.pos.config.form</field>
+	    <field name="model">pos.config</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="point_of_sale.pos_config_view_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form" position="attributes">
+                    <attribute name="duplicate">0</attribute>
+                    <attribute name="delete">false</attribute>
+                </xpath>
+
+                <xpath expr="//form/sheet/div[@class='oe_title']" position="after">
+
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <label for="agence_id"/>
+                       <field name="agence_id" placeholder="Agence"/>
+                    </div>
+
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <label for="work_place_id"/>
+                        <field name="work_place_id" placeholder="Lieu de travail"/>
+                    </div>
+
+                </xpath>
+            </field>
+        </record>
+
+        <record id="sale_hotel_pos_config_views_tree" model="ir.ui.view">
+	    <field name="name">sale_hotel.pos.config.tree</field>
+	    <field name="model">pos.config</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="point_of_sale.view_pos_config_tree"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="duplicate">0</attribute>
+                    <attribute name="delete">false</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+        <!--Surcharge pos session form-->
+        <record id="sale_hotel_pos_session_views_form" model="ir.ui.view">
+	    <field name="name">sale_hotel.pos.session.form</field>
+	    <field name="model">pos.session</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="point_of_sale.view_pos_session_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form" position="attributes">
+                    <attribute name="duplicate">0</attribute>
+                    <attribute name="delete">false</attribute>
+                </xpath>
+
+<!--                <xpath expr="//button[@name='action_pos_session_validate']" position="after">-->
+
+<!--                    <button name="set_open"-->
+<!--                            string="set opened"-->
+<!--                            states="closing_control"-->
+<!--                            type="object" class="btn-default"-->
+<!--                            groups="base.group_no_one"/>-->
+<!--                </xpath>-->
+
+                <xpath expr="//field[@name='stop_at']" position="after">
+                    <field name="work_place_id" options="{'no_create': True}" />
+                </xpath>
+            </field>
+        </record>
+
+         <!--Surcharge pos session form-->
+
+
+        <record id="sale_hotel_pos_order_views_tree" model="ir.ui.view">
+	    <field name="name">sale_hotel.pos.order.tree</field>
+	    <field name="model">pos.order</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="point_of_sale.view_pos_order_tree"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="duplicate">0</attribute>
+<!--                    <attribute name="delete">false</attribute>-->
+                </xpath>
+
+                <xpath expr="//field[@name='amount_total']" position="after">
+                    <field name="paiement_method_name"/>
+                </xpath>
+
+            </field>
+        </record>
+
+
+        <record id="sale_hotel_pos_order_views_search" model="ir.ui.view">
+	    <field name="name">sale_hotel.pos.order.search</field>
+	    <field name="model">pos.order</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="point_of_sale.view_pos_order_filter"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='session_id']" position="after">
+                    <filter
+                        name="date_order"
+                        string="Commandes du Jour"
+                        domain="[('date_order','&gt;=',datetime.datetime.now().replace(hour=0, minute=0, second=0)),('date_order','&lt;=',datetime.datetime.now().replace(hour=23, minute=59, second=59))]"
+                    />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="pos_payment_views_kanban" model="ir.ui.view">
+            <field name="name">pos.payment.kanban</field>
+            <field name="model">pos.payment</field>
+            <field name="arch" type="xml">
+                <kanban create="0" delete="1" update="0" class="o_kanban_mobile">
+                    <field name="name"/>
+                    <field name="payment_date"/>
+                    <field name="payment_method_id"/>
+                    <field name="pos_order_id"/>
+                    <field name="amount"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_record_top mb8">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title"><span><t t-esc="record.name.value"/></span></strong>
+                                    </div>
+                                    <br/>
+                                    <field name="payment_method_id"/><br/>
+                                    <field name="amount"/>
+
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <t t-esc="record.pos_order_id.value"/>
+                                        <field name="pos_order_id" />
+                                    </div>
+
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+
+<!--        LOANDING REFUND PRODUCT   -->
+        <record id="sale_hotel_pos_order_transientmodel_views_form" model="ir.ui.view">
+	    <field name="name">pos.order.transientmodel.form</field>
+	    <field name="model">pos.order.transientmodel</field>
+        <field name="arch" type="xml">
+            <form string="Produit à retourné" >
+                <header>
+
+                </header>
+                <sheet>
+                    <group>
+                            <group>
+                                <field name="partner_id" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="order_id" readonly="1"/>
+                            </group>
+                    </group>
+                    <notebook>
+                        <page string="Products">
+                            <field name="lines">
+                                <tree string="Order lines" editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="qty"/>
+                                    <field name="price_unit"/>
+                                    <field name="discount" string="Rem.%"/>
+                                    <field name="tax_ids" string="Taxe"/>
+                                    <field name="price_subtotal" string="Sous Total HT"/>
+                                    <field name="price_subtotal_incl" string="Sous Total"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                     <group>
+                         <group>
+                             <button name="compute_amount_all" string=""  type="object" icon="fa-rotate-left" class="btn btn-success" />
+                         </group>
+                         <group>
+                            <field name="amount_tax" readonly="1"/>
+                            <field name="amount_total" readonly="1"/>
+                        </group>
+                     </group>
+
+                </sheet>
+                <footer>
+                    <button name="validated" string="Valider"  type="object" class="oe_highlight" />
+                    <button string="Quit" class="btn-default" special="cancel"/>
+                </footer>
+
+            </form>
+        </field>
+        </record>
+
+        <!--  -->
+        <record id="sale_hotel_pos_order_transientmodel_views_action" model="ir.actions.act_window">
+            <field name="name">Retourné Produit</field>
+            <field name="res_model">pos.order.transientmodel</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="sale_hotel_pos_order_transientmodel_views_form"/>
+            <field name="target">new</field>
+            <field name="context">{}</field>
+            <field name="domain">[]</field>
+        </record>
+
+<!--        <menuitem id="hotel_menu_pos_payment"-->
+<!--                  parent="point_of_sale.menu_point_of_sale"-->
+<!--                  action="point_of_sale.action_pos_payment_form"-->
+<!--                  sequence="30"-->
+<!--                  name="Paiements"-->
+<!--                  groups="sale_hotel.group_manager"/>-->
+
+
+        <record id="pos_payment_method_views_form" model="ir.ui.view">
+	    <field name="name">pos.payment.method.form</field>
+	    <field name="model">pos.payment.method</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='company_id']" position="after">
+                    <field name="agence_id" options="{'no_create': True}" groups="base.group_system"  />
+                    <field name="work_place_id" options="{'no_create': True}" groups="base.group_system"  />
+                    <field name="is_treso_reel" groups="base.group_system" />
+                </xpath>
+
+                <xpath expr="//form/sheet/*" position="inside">
+
+                    <div class="oe_button_box" name="button_box" groups="base.group_user">
+                        <button name="toggle_active" type="object"
+                                        class="oe_stat_button" icon="fa-archive">
+                                    <field name="active" widget="boolean_button"
+                                        options='{"terminology": "archive"}'/>
+                                </button>
+
+                    </div>
+                </xpath>
+
+            </field>
+        </record>
+
+        <!--        POS LINE MENU-->
+
+        <record id="view_pos_order_line_tree" model="ir.ui.view">
+            <field name="name">pos.order.line.tree</field>
+            <field name="model">pos.order.line</field>
+            <field name="arch" type="xml">
+                <tree string="POS Order lines" >
+                    <field name="product_id" readonly="1"/>
+                    <field name="qty" readonly="1" sum="Total qty"/>
+                    <field name="discount" readonly="1" widget="monetary"/>
+                    <field name="price_unit" readonly="1" widget="monetary"/>
+                    <field name="price_subtotal" readonly="1" sum="Sum of subtotals" widget="monetary"/>
+                    <field name="price_subtotal_incl" readonly="1" sum="Sum of subtotals" widget="monetary"/>
+                    <field name="create_date" readonly="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_pos_order_line_form" model="ir.ui.view">
+            <field name="name">pos.order.line.form</field>
+            <field name="model">pos.order.line</field>
+            <field name="arch" type="xml">
+                <form string="POS Order line"  >
+                    <group col="4">
+                        <field name="product_id" />
+                        <field name="qty" />
+                        <field name="discount" widget="monetary"/>
+                        <field name="price_unit" widget="monetary"/>
+                        <field name="create_date" />
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="pos_order_line_view_graph" model="ir.ui.view">
+            <field name="name">pos.order.line.graph</field>
+            <field name="model">pos.order.line</field>
+            <field name="arch" type="xml">
+                <graph string="Ligne vente">
+                    <field name="price_unit"/>
+                    <field name="order_id" type="measure" />
+                </graph>
+            </field>
+        </record>
+
+        <record id="pos_order_line_view_pivot" model="ir.ui.view">
+            <field name="name">pos.order.line.pivot</field>
+            <field name="model">pos.order.line</field>
+            <field name="arch" type="xml">
+                <pivot string="Ligne vente">
+                    <field name="product_id"/>
+                    <field name="price_unit" type="row"/>
+                    <field name="order_id" type="measure" />
+                </pivot>
+            </field>
+        </record>
+
+        <record id="view_pos_order_line_filter" model="ir.ui.view">
+            <field name="name">pos.order.line</field>
+            <field name="model">pos.order.line</field>
+            <field name="arch" type="xml">
+                <search string="Search POS Order">
+
+                    <field name="name" filter_domain="['|','|','|','|',('product_id','ilike',self), ('qty','ilike',self),('price_unit','ilike',self),('order_id','ilike',self),('work_place_id','ilike',self)]" string="Ligne vente"/>
+
+                    <separator/>
+                    <field name="order_id"/>
+                    <field name="product_id"/>
+
+                    <group expand="0" string="Group By">
+                        <filter string="Produit" name="product" domain="[]" context="{'group_by':'product_id'}"/>
+                        <filter string="Commende" name="order" domain="[]" context="{'group_by':'order_id'}"/>
+                        <filter string="Caissier" name="user_id" domain="[]" context="{'group_by':'user_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="ntph_pos_order_line_action" model="ir.actions.act_window">
+            <field name="name">Ligne Vente POS</field>
+            <field name="res_model">pos.order.line</field>
+            <field name="view_mode">tree,form,pivot,graph</field>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_product':1}</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="view_pos_order_line_filter"/>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Clic pour initier une ligne de vente pos
+              </p><p>
+
+              </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_pos_order_line_view_pivot">
+            <field name="act_window_id" ref="ntph_pos_order_line_action"/>
+            <field name="sequence" eval="80"/>
+            <field name="view_mode">pivot</field>
+            <field name="view_id" ref="pos_order_line_view_pivot"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_pos_order_line_view_graph">
+            <field name="act_window_id" ref="ntph_pos_order_line_action"/>
+            <field name="sequence" eval="70"/>
+            <field name="view_mode">graph</field>
+            <field name="view_id" ref="pos_order_line_view_graph"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_view_pos_order_line_form">
+            <field name="act_window_id" ref="ntph_pos_order_line_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_pos_order_line_form"/>
+        </record>
+
+
+        <record model="ir.actions.act_window.view" id="action_pos_order_line_tree">
+            <field name="act_window_id" ref="ntph_pos_order_line_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_pos_order_line_tree"/>
+        </record>
+
+        <menuitem id="menu_pos_order_line"
+            parent="menu_sale_hotel_line_cmd"
+            sequence="8"
+            name="Ligne Vente POS"
+            action="ntph_pos_order_line_action"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>  
+    <data>
+        <!-- Form to select the salesperson, start date, and end date -->
+        <record id="btp_export_excel_wizard_form" model="ir.ui.view">
+            <field name="name">Export Cotation En Excel</field>
+            <field name="model">btp.export.excel.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Export Cotation En Excel">
+                    <group>
+                        <group>
+                            <field name="user_id" required="1" />
+                            <field name="project_id" options="{'no_quick_create':True, 'no_create_edit' : True}" />
+                            <field name="decompte_id" options="{'no_quick_create':True, 'no_create_edit' : True}" />
+                            <field name="purchase_id" options="{'no_quick_create':True, 'no_create_edit' : True}" />
+                        </group>
+                        <group>
+                            <field name="start_date" />
+                            <field name="end_date" />
+                        </group>
+                    </group>
+                    <footer>
+                        <!-- a button to start the download process -->                       
+                        <button name="get_sale_excel_report" string="Cotation Export (XLS)" type="object"
+                                class="btn-primary"/>
+
+                        <button name="get_purchase_excel_report" string="Achat Export (XLS)" type="object"
+                                class="btn-primary"/>
+
+                        <button name="get_sdpu_excel_report" string="SDPU Export (XLS)" type="object"
+                                class="btn-primary"/>
+
+                        <button name="get_decompte_excel_report" string="Decompte Export (XLS)" type="object"
+                                class="btn-primary"/>
+                        <!-- a cancel button to close the form -->
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record> 
+ 
+        <!-- the action to open the form above -->
+        <record model="ir.actions.act_window" id="action_open_btp_sale_export_excel_wizard">
+            <field name="name">Export Cotation En Excel</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">btp.export.excel.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="btp_export_excel_wizard_form"/>
+        </record>
+         
+        <!-- The menu item in Sale >> Reporting menu, to invoke the above action, so the user can see the form -->
+        <menuitem name="Export Cotation En Excel"
+                id="menu_sale_report_in_excel"
+                parent="sale.menu_sale_report"
+                action="action_open_btp_sale_export_excel_wizard" />
+
+
+        <menuitem name="Export Cotation En Excel"
+                id="menu_prject_sale_report_in_excel"
+                parent="btp.menu_btp_report_root"
+                  sequence="15"
+                action="action_open_btp_sale_export_excel_wizard" />
+
+
+        <!-- EXPORT GENERATE PURCHASE  ..  DATA-->
+        <record id="purchase_task_resource_excel_wizard_form" model="ir.ui.view">
+            <field name="name">Export Purchase And Excel Resource Data</field>
+            <field name="model">btp.export.excel.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Export Cotation En Excel">
+                    <group>
+                        <group>
+                            <field name="user_id" required="1" />
+                            <field name="project_id" options="{'no_quick_create':True, 'no_create_edit' : True}" />
+                            <field name="partner_ids"  widget="many2many_tags"  />
+                        </group>
+                        <group>
+                            <field name="category_ids"  widget="many2many_tags" readonly="0" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                        </group>
+                    </group>
+                    <notebook>
+
+                        <page name="Taches Resources" string="Tâches Ressource">
+                              <field name="task_resource_ids"
+                                     domain="[('project_id','=',project_id),('category_id','in',category_ids)]"
+                                     context="{'search_default_resource':1}"
+                              >
+                                 <tree>
+                                    <field name="project_id"  optional="show"  options="{'no_create': True}"/>
+                                    <field name="category_id"  optional="hide"  options="{'no_create': True}"/>
+                                    <field name="resource_id"  options="{'no_create': True}"/>
+                                    <field name="resource_type" optional="hide" />
+                                    <field name="quantity" />
+                                    <field name="coefficient" optional="hide" />
+                                    <field name="rate" optional="hide" />
+                                    <field name="resource_time_prev"  optional="hide"  />
+                                    <field name="uom_id"  options="{'no_create': True}"/>
+                                    <field name="price_unit_prev" optional="hide" />
+                                    <field name="total_resource_time_prev" sum="total" optional="hide" />
+                                    <field name="total_amount_prev" sum="total" optional="hide" />
+
+                                    <field name="resource_time_reel"  optional="hide" />
+                                    <field name="price_unit_reel" optional="hide" />
+                                    <field name="total_resource_time_reel" sum="total" optional="hide" />
+                                    <field name="total_amount_reel" sum="total" optional="hide" />
+
+                                </tree>
+                              </field>
+                        </page>
+
+                    </notebook>
+                    <footer>
+                        <!-- a button to start the download process -->
+                        <button name="generate_purchase_by_task_resource" string="Generer Demande de Prix" type="object"
+                                class="btn-primary"/>
+
+                        <button name="get_data_task_ressource_project_excel" string="Generer Donnée Taches Ressource Excel" type="object"
+                                class="btn-success"/>
+                        <!-- a cancel button to close the form -->
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- the action to open the form above -->
+        <record model="ir.actions.act_window" id="action_open_purchase_task_resource_excel_wizard">
+            <field name="name">Export Purchase And Excel Resource Data</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">btp.export.excel.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="purchase_task_resource_excel_wizard_form"/>
+        </record>
+
+        <!-- The menu item in Sale >> Reporting menu, to invoke the above action, so the user can see the form -->
+
+
+        <menuitem name="Génerer Demande de Prix"
+                id="menu_purchase_task_resource_excel"
+                parent="btp.menu_btp_report_root"
+                  sequence="17"
+                action="action_open_purchase_task_resource_excel_wizard" />
+ 
+         
+    </data>
+</odoo>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo >
+
+    <data noupdate="1">
+        <!--        MODE DE PAIEMENT-->
+        <record id="hotel_journal_partner_room_account_journal" model="account.journal">
+            <field name="name">CLIENT-LOGE</field>
+            <field name="code">LOGE</field>
+            <field name="type">cash</field>
+            <field name="sequence">100</field>
+        </record>
+
+        <record id="hotel_pos_payment_method_to_partner_loge" model="pos.payment.method">
+            <field name="name">CLIENT-LOGE-BAR-RESTO</field>
+            <field name="receivable_account_id" search="[('code','=like','411300%')]"/>
+            <field name="journal_id" ref="hotel_journal_partner_room_account_journal"/>
+        </record>
+
+        <record id="hotel_pos_payment_method_to_partner_loge_recp" model="pos.payment.method">
+            <field name="name">CLIENT-LOGE-RECEPTION</field>
+            <field name="receivable_account_id" search="[('code','=like','411300%')]"/>
+            <field name="journal_id" ref="hotel_journal_partner_room_account_journal"/>
+        </record>
+
+        <record id="hotel_pos_payment_method_offert_bar" model="pos.payment.method">
+            <field name="name">OFFERT-BAR-RESTO</field>
+            <field name="receivable_account_id" search="[('code','=like','411300%')]"/>
+            <field name="journal_id" ref="hotel_journal_partner_room_account_journal"/>
+        </record>
+
+        <record id="hotel_pos_payment_method_offert_recept" model="pos.payment.method">
+            <field name="name">OFFERT-RECEPTION</field>
+            <field name="receivable_account_id" search="[('code','=like','411300%')]"/>
+            <field name="journal_id" ref="hotel_journal_partner_room_account_journal"/>
+        </record>
+
+        <record id="hotel_pos_payment_method_salary_bar" model="pos.payment.method">
+            <field name="name">SALARIER-BAR-RESTO</field>
+            <field name="receivable_account_id" search="[('code','=like','411300%')]"/>
+            <field name="journal_id" ref="hotel_journal_partner_room_account_journal"/>
+        </record>
+
+        <record id="hotel_pos_payment_method_salary_recep" model="pos.payment.method">
+            <field name="name">SALARIER-RECEPTION</field>
+            <field name="receivable_account_id" search="[('code','=like','411300%')]"/>
+            <field name="journal_id" ref="hotel_journal_partner_room_account_journal"/>
+        </record>
+
+        <record id="hotel_pos_payment_method_creance" model="pos.payment.method">
+            <field name="name">CREANCE</field>
+            <field name="receivable_account_id" search="[('code','=like','411300%')]"/>
+            <field name="journal_id" ref="hotel_journal_partner_room_account_journal"/>
+        </record>
+
+        <record id="product_category_pos_regular" model="product.category">
+            <field name="name">POS-REGULAR</field>
+        </record>
+
+         <record id="product_product_pos_regular" model="product.product">
+            <field name="name">POS régulation paiement</field>
+            <field name="list_price">0.0</field>
+            <field name="standard_price">1.0</field>
+            <field name="type">service</field>
+            <field name="default_code">POS-REGULAR</field>
+            <field name="categ_id" ref="product_category_pos_regular"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="can_be_expensed" eval="False"/>
+        </record>
+
+        <record id="product_category_token_product" model="product.category">
+            <field name="name">TOKEN PRODUCT</field>
+        </record>
+
+    </data>
+</odoo>

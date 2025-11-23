@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+         <!--        WIZARD-->
+
+        <record id="asset_managment_wizard_form" model="ir.ui.view">
+            <field name="name">asset.managment.wizard.form</field>
+            <field name="model">asset.managment.wizard</field>
+            <field name="arch" type="xml">
+                <form string="print asset managment wizard">
+                    <sheet>
+                        <notebook>
+                            <page name="liste Reference" string="infos">
+                                <field name="asset_ids" />
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer>
+                        <button
+                                name="print_list_qr_code_bare_code"
+                                string="Imprimer"
+                                type="object"
+                                class="oe_highlight"
+                        />
+
+                        <button
+                                string="Quit"
+                                icon="fa-close"
+                                class="btn btn-primary"
+                                special="cancel"
+                        />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="asset_managment_wizard_action" model="ir.actions.act_window">
+            <field name="name">Printer QrCode/BareCode</field>
+            <field name="res_model">asset.managment.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="asset_managment_wizard_form"/>
+        </record>
+
+
+        <act_window
+                name="Imprimer liste QrCode/BareCode"
+                res_model="asset.managment.wizard"
+                binding_model="asset.managment"
+                binding_views="list"
+                view_mode="form"
+                target="new"
+                view_id="asset_managment_wizard_form"
+                id="print_asset_managment_wizard_list"
+        />
+
+        <record id="asset_managment_form" model="ir.ui.view">
+            <field name="name">asset.managment.form</field>
+            <field name="model">asset.managment</field>
+            <field name="arch" type="xml">
+                <form string="Parc Matériels">
+                    <header>
+
+                        <button name="asset_managment.asset_managment_wizard_action"
+                                 string="Imprimer QrCode/BareCode" type="action"
+                                 context="{'id_asset': id ,'type':'one'}"
+                                 class="btn"/>
+                        <button name="asset_managment.asset_managment_wizard_action"
+                                 string="Imprimer All QrCode/BareCode" type="action"
+                                 context="{'id_asset': id,'type':'all' }"
+                                 class="btn"/>
+
+                        <button name="button_print_asset_reference_qrcode_barcode"
+                            string="imprimer liste reference qr_code/barecode"
+                            type="object" class="btn" invisible="1"
+                            groups="asset_managment.group_user"/>
+
+
+
+                        <button name="generate_old_ref"
+                            string="Generer Ref Manuel"
+                            type="object" class="btn"
+                            groups="asset_managment.group_user"/>
+
+
+                        <button name="print_fiche_detenteur"
+                                class="btn btn-primary"
+                                type="object"
+                                string="Imprimer fiche detenteur"
+                                invisible="holder_id == False"
+
+                        />
+                        <button name="print_entre_materiel"
+                                class="btn btn-primary"
+                                type="object"
+                                string="Imprimer fiche entrée Materiel"
+
+                        />
+
+                        <field name="status" options="{'clickable': '0'}" widget="statusbar" />
+
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" groups="base.group_user">
+
+                            <button class="oe_stat_button"
+                                    name="action_open_quants_lgd"
+                                    type="object"
+                                    icon="fa-cubes"
+                                    invisible="type != 'product'" >
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_value">
+                                        <field name="qty_available" widget="statinfo" nolabel="1" class="mr4"/>
+                                    </span>
+                                    <span class="o_stat_text">Disponible</span>
+                                </div>
+                            </button>
+
+                            <button  class="oe_stat_button"
+                                     name="action_get_account_asset"
+                                     string="Immobilisation"
+                                     invisible="is_account_asset == False"
+                                     type="object" icon="fa-tasks"
+                                     groups="account.group_account_manager,asset_managment.group_dg,asset_managment.group_comptable">
+
+                            </button>
+
+                            <button  class="oe_stat_button"
+                                     name="action_get_maintenance_request"
+                                     invisible="is_maintenance == False"
+                                     groups="asset_managment.group_maintenance_asset,asset_managment.group_dg,asset_managment.group_comptable"
+                                     type="object" icon="fa-wrench">
+                                <field string="Maintenance" name="maintenance_count" widget="statinfo"/>
+                            </button>
+
+                            <button  class="oe_stat_button"
+                                     name="action_get_asset_attribution"
+                                     string="Attributions"
+                                     invisible="status_attrib == 'Attribué'"
+                                     type="object" icon="fa-tasks"
+                                     groups="asset_managment.group_manager">
+
+                            </button>
+
+                            <button  class="oe_stat_button"
+                                     name="action_get_asset_insurance"
+                                     string="Assurance(s)"
+                                     type="object" icon="fa-tasks">
+                            </button>
+
+                            <button  class="oe_stat_button"
+                                     name="action_get_asset_running"
+                                     string="Les Encours"
+                                     type="object" icon="fa-tasks">
+                            </button>
+
+                            <button  class="oe_stat_button"
+                                     name="action_get_attachment_tree_view"
+                                     type="object" icon="fa-files-o">
+                                <field string="Documents" name="doc_number" widget="statinfo"/>
+                            </button>
+
+                            <button name="toggle_active" type="object"
+                                    class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button"
+                                       options='{"terminology": "archive"}'/>
+                            </button>
+
+                        </div>
+
+                        <widget name="web_ribbon" title="Archived" invisible="1" bg_color="bg-danger"/>
+                        <field name="id" invisible="True"/>
+                        <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name"  required="1" />
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="product_id" string="Article Lié" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="name" required="1"/>
+                                <field name="is_maintenance"/>
+                                <field name="is_account_asset"/>
+                                <field name="equipment_id" readonly="1" invisible="is_maintenance == False"  options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="category_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" domain="[('is_parent','=',False)]"/>
+                                <field name="financial_source_id" required="1"  options="{'no_open': False,'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="tag_ids" widget="many2many_tags" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                                <field name="user_id" string="Comptable Matiere"/>
+                                <field name="id" invisible="1"/>
+                                <field name="status_defini"/>
+                                <field name="document_id" domain="[('res_id','=',id)]" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+
+                            </group>
+                            <group>
+                                <field name="qr_code" widget='image' class="oe_avatar"/>
+                                <field name="qr_code_url"/>
+                                <field name="original_value"/>
+                                <field name="acquisition_type"/>
+                                <field name="new_original_value"/>
+                                <field name="acquisition_date"/>
+                                <field name="commissioning_date" invisible="status_attrib != 'Attribué'"/>
+                                <field name="scrap_date"/>
+                                <field name="status_attrib" readonly="1"/>
+
+                            </group>
+
+                        </group>
+                        <notebook>
+                            <page string="infos" name="infos">
+                                <group>
+                                    <group string="Mouvement">
+                                        <field name="mouvement"/>
+                                        <field name="date_mouvement"/>
+                                        <field name="origin"/>
+                                        <field name="destination"/>
+                                    </group>
+                                    <group string="Localisation/Détenteur">
+                                        <field name="direction_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                                        <field name="delegation_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                                        <field name="sector_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                                        <field name="antenna_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+
+                                        <field name="holder_id" readonly="1" />
+                                        <field name="holder_partner_id" readonly="1" />
+                                    </group>
+                                    <group string="Modèle/Serie">
+                                        <field name="model_number"/>
+                                        <field name="serial_number"/>
+                                        <field name="mark"/>
+                                        <field name="immatriculation"/>
+                                    </group>
+
+                                    <group>
+
+                                        <field name="account_asset_ref" readonly="1" />
+                                        <field name="code" string="Référence Interne" readonly="1"/>
+                                        <field name="old_ref" />
+                                        <field name="type" invisible="1"/>
+                                        <field name="minister_id" readonly="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                                        <field name="department_id" readonly="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                                        <field name="service_id" readonly="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                                    </group>
+
+                                </group>
+                                <group>
+
+                                    <group>
+                                        <field name="company_id" groups="base.group_multi_company"/>
+                                    </group>
+
+                                </group>
+                                <separator string="Ajouter une configuration"/>
+                                <field name="configuration" placeholder="Renseigné une configuration du materiel"/>
+                            </page>
+                            <page string="Description" name="config">
+                                <field name="description" />
+                            </page>
+                            <page string="Liste Attribution" name="asset_attribution">
+                                <field name="asset_attribution_ids" readonly="1" />
+                            </page>
+                            <page string="Localisation GPS" name="localisation">
+                                <group>
+                                    <group string="Localisation">
+                                        <field name="place_now" />
+                                        <field name="city"/>
+                                        <field name="country_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                                    </group>
+                                    <group>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <button class="btn btn-info" type="object" string="géolocaliser"
+                                                        name="geo_localize" icon="fa-check">
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <field name="latitude"/>
+                                        <field name="longitude"/>
+                                        <field name="link_map" widget="url" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Comptabilité" name="asset_immo">
+                                <group>
+                                    <group>
+                                        <field name="account_asset_ref" readonly="1" />
+                                        <field name="old_ref" />
+                                    </group>
+                                    <group>
+                                        <field name="purchase_order_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="asset_managment_tree" model="ir.ui.view">
+            <field name="name">asset.managment.tree</field>
+            <field name="model">asset.managment</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="category_id"/>
+                    <field name="place_now" invisible="1"/>
+                    <field name="quantity" invisible="1"/>
+                    <field name="origin"/>
+                    <field name="original_value"/>
+                    <field name="acquisition_date"/>
+                    <field name="destination"/>
+                    <field name="department_id" invisible="1" />
+                    <field name="service_id" />
+                    <field name="delegation_id" />
+                    <field name="sector_id" />
+                    <field name="antenna_id" />
+
+                </tree>
+            </field>
+        </record>
+
+<!--        <record id="asset_managment_map" model="ir.ui.view">-->
+<!--            <field name="name">asset.managment.map</field>-->
+<!--            <field name="model">asset.managment</field>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <map res_partner="partner_locator_id" default_order="acquisition_date" routing="true">-->
+<!--                    <marker-popup>-->
+<!--                        <field name="name" string="Nom "/>-->
+<!--                        <field name="user_id" string="User Create "/>-->
+<!--                        <field name="holder_partner_id" string="Detenteur "/>-->
+<!--                        <field name="city" string="Ville "/>-->
+<!--                        <field name="color" string="color"/>-->
+<!--                    </marker-popup>-->
+<!--                </map>-->
+<!--            </field>-->
+<!--        </record>-->
+
+        <record id="asset_managment_search" model="ir.ui.view">
+            <field name="model">asset.managment</field>
+            <field name="arch" type="xml">
+                <search string="Patrimoine">
+                    <field name="name" filter_domain="['|','|','|','|','|','|',('product_id','ilike',self),('holder_partner_id','ilike',self),('holder_id','ilike',self),('name','ilike',self),('old_ref','ilike',self),('account_asset_ref','ilike',self),('code_asset','ilike',self)]" string="Patrimoine"/>
+                    <field name="name" filter_domain="['|','|','|','|','|','|',('product_id','ilike',self),('holder_partner_id','ilike',self),('holder_id','ilike',self),('name','ilike',self),('old_ref','ilike',self),('account_asset_ref','ilike',self),('code_asset','ilike',self)]" string="Patrimoine2"/>
+                    <filter string="Pat" name="name" />
+                    <filter string="Categorie" name="category_id" />
+                    <filter string="Famille Materiel" name="product_id" />
+                    <filter string="Détenteur" name="holder_partner_id" />
+                    <filter string="Compte d'immobilisation" name="code_asset" />
+                    <separator/>
+                    <field name="create_uid"/>
+
+                    <filter string="Attribué" name="status_attrib_1" domain="[('status_attrib','=','Attribué')]"/>
+                    <filter string="Non Attribué" name="status_attrib_0" domain="[('status_attrib','=','Non Attribué')]"/>
+
+                    <filter string="Immobilisé" name="is_asset_1" domain="[('is_asset','=',True)]"/>
+                    <filter string="Non Immobilisé" name="is_asset_0" domain="[('is_asset','=',False)]"/>
+
+                    <filter string="Archivé" name="inactive" domain="[('active','=',False)]"/>
+
+                    <group expand="0" string="Group By">
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="category_id" string="Categorie" domain="[]" context="{'group_by':'category_id'}" />
+                        <filter name="status" string="Status" domain="[]" context="{'group_by':'status'}" />
+                        <filter name="model_number" string="Modèle" domain="[]" context="{'group_by':'model_number'}" />
+                        <filter name="materiel" string="Materiel" domain="[]" context="{'group_by':'product_id'}" />
+                        <filter name="holder_partner" string="Détenteur" domain="[]" context="{'group_by':'holder_partner_id'}" />
+                        <filter name="status_defini" string="Status Defini" domain="[]" context="{'group_by':'status_defini'}" />
+                        <filter name="month_created" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="asset_managment_kanban" model="ir.ui.view">
+        <field name="name">asset.managment.kanban</field>
+        <field name="model">asset.managment</field>
+        <field name="arch" type="xml">
+        <kanban sample="1">
+            <field name="product_id"/>
+            <field name="id" />
+            <field name="mouvement"/>
+            <field name="equipment_id"/>
+            <field name="origin"/>
+            <field name="destination"/>
+            <field name="category_id"/>
+            <field name="status"/>
+            <field name="link_map" />
+            <field name="user_id" />
+            <field name="image_128" />
+            <field name="image_1920" />
+            <field name="qty_available" />
+            <field name="status_attrib" />
+            <field name="status_defini" />
+            <field name="name" />
+            <field name="color" />
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record_has_image_fill o_res_partner_kanban">
+                            <t t-set="avatar_image" t-value="kanban_image('asset.managment', 'image_1920', record.id.raw_value)"/>
+                        </div>
+                        <div class="oe_kanban_details d-flex flex-column justify-content-between">
+                            <div class="o_kanban_record_top">
+                                    <b class="o_kanban_record_title"><field name="name"/></b>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <span><field name="category_id"/></span>
+
+                                    <div style="color:red;"><field name="status_attrib"/></div>
+                                    <field name="status_defini"/>
+
+                                </div>
+                                <div class="o_kanban_record_bottom">
+
+                                    <div class="oe_kanban_bottom_right">
+                                        <field name="user_id" widget="many2one_avatar_user"/>
+                                        <field name="status" />
+
+                                    </div>
+                                </div>
+                        </div>
+                    </t>
+
+                </templates>
+            </kanban>
+        </field>
+        </record>
+
+        <record id="asset_managment_action" model="ir.actions.act_window">
+            <field name="name">Patrimoine</field>
+            <field name="res_model">asset.managment</field>
+            <field name="view_mode">tree,kanban,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_category_id': 1 }</field>
+            <field name="search_view_id" ref="asset_managment_search"/>
+            <field name="view_id" ref="asset_managment_kanban"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Clic pour ajouter un Patrimoine
+                </p><p>
+            </p>
+            </field>
+        </record>
+
+<!--        <record model="ir.actions.act_window.view" id="action_asset_managment_map">-->
+<!--            <field name="act_window_id" ref="asset_managment_action"/>-->
+<!--            <field name="sequence" eval="70"/>-->
+<!--            <field name="view_mode">map</field>-->
+<!--            <field name="view_id" ref="asset_managment_map"/>-->
+<!--        </record>-->
+
+        <record model="ir.actions.act_window.view" id="action_asset_managment_form">
+            <field name="act_window_id" ref="asset_managment_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="asset_managment_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_managment_kanban">
+            <field name="act_window_id" ref="asset_managment_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="asset_managment_kanban"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_managment_tree">
+            <field name="act_window_id" ref="asset_managment_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="asset_managment_tree"/>
+        </record>
+
+
+
+        <menuitem id="menu_asset_managment"
+                  parent="asset_managment.menu_asset_managment_root"
+                  sequence="5"
+                  name="Patrimoine"
+                  action="asset_managment_action"/>
+
+    </data>
+
+</odoo>

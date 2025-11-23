@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_frenchcheck_student_certificate" model="report.paperformat">
+           <field name="name">French Check school invoice</field>
+           <field name="default" eval="True"/>
+           <field name="orientation">Landscape</field>
+       </record>
+
+<!--       <report id="student_certificate_scolary"-->
+<!--               model="student.student"-->
+<!--               string="Certificat de scolarité"-->
+<!--               report_type="qweb-pdf"-->
+<!--               name="school.student_certificate_action"-->
+<!--               file="school.student_certificate_action"-->
+<!--               paperformat="paperformat_frenchcheck_student_certificate"-->
+<!--               print_report_name="'Certificat_de_scolarite_ %s' % (object.name)"-->
+<!--       />-->
+
+
+<!--       <template id="student_certificate_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="school.student_certificate_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="student_certificate_scolary" model="ir.actions.report">
+            <field name="name">Certificat de scolarité</field>
+            <field name="model">student.student</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">school.student_certificate_template</field>
+            <field name="report_file">school.student_certificate_template</field>
+            <field name="paperformat_id" ref="school.paperformat_frenchcheck_student_certificate"/>
+            <field name="print_report_name">'Certificat_de_scolarite_ %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_student_student"/>
+            <field name="binding_type">report</field>
+        </record>
+
+
+       <template id="student_certificate_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" >-->
+                    <t t-set="doc" t-value="doc.with_context({'lang':user.lang})" />
+                    <div class="header">
+                        <div class="row">
+                            <div class="col-4" style="text-align:center;" >
+                                <font style="font-size:0.9em;text-align:center;">
+                                    REPUBLIQUE DU CAMEROUN <br/>
+                                    *******<br/>
+                                    REGION<t t-if="doc.school_id.x_region" > <span t-esc="doc.school_id.x_region.upper()"/> </t><br/>
+                                    *******<br/>
+                                    DEPARTEMENT<t t-if="doc.school_id.x_region" > <span t-esc="doc.school_id.x_departement.upper()"/></t><br/>
+                                </font>
+                            </div>
+                            <div class="col-4" align="center" >
+                                <img t-if="doc.school_id.logo" t-att-src="image_data_uri(doc.school_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+                            <div class="col-4" style="text-align:center;" >
+                                <font style="font-size:0.9em;text-align:center;">
+                                    ETABLISSEMENT <br/>
+                                    <span t-esc="doc.school_id.name"/><br/>
+                                    ANNEE SCOLAIRE <br/>
+                                    <span t-esc="doc.year.name"/> <br/>
+                                </font>
+                            </div>
+
+                        </div>
+                        <div t-if="doc.school_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <br/>
+                       <div class="page o_school_layout_background" style="font-family:Comic Sans Ms;margin:10px;font-size:1.3em;">
+                           <br/>
+
+                               <strong><h2 align="center" style="text-decoration:underline;"><font style="border-bottom: 1px double black;">CERTIFICAT DE SCOLARITÉ</font></h2></strong><br/>
+
+
+                           <p style="line-height:1.6em; text-align: justify;text-justify: inter-word;" >
+                               &#160; &#160; &#160; &#160; &#160;<span t-esc="doc.school_id.name"/>, représentée par son Directeur, Monsieur <span t-field="res_company.x_company_dg" /><br/>
+                               Certifie que l'élève
+                               <div align="center"><strong> <span t-field="doc.name"/></strong></div>
+                               née le <span t-esc="doc.date_of_birth.strftime('%d-%m-%Y')" /> à <span t-esc="doc.place_of_birth" /><br/>
+                               est effectivement inscrit(e) dans ledit établissement sous le N° <span t-esc="doc.reg_code" /> pour le compte de l'année scolaire
+                               <span t-esc="doc.year.name" /> et y poussuit ses études en classe de <span t-field="doc.standard_id.name"/>
+                               avec les appréciations suivantes:<br/>
+                               * <strong>Assiduité :............................</strong><br/>
+                               * <strong>Conduite :.............................</strong><br/>
+                               * <strong>Travail :..............................</strong><br/>
+
+                               </p><br/>
+                           <div class="row">
+                               <div class="col-4"></div>
+                               <div class="col-2"></div>
+                                    <div class="col-6">
+                                       <div style="font-family:Comic Sans Ms;margin:10px;"><br/>
+                                            Fait à <span t-field="res_company.city"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.<br/>
+                                           Le Directeur:<br/>
+                                          <div class="text-center"><strong> <span  t-field="res_company.x_company_dg" /> </strong></div>
+
+                                       <br/>
+
+
+                                        </div>
+                                    </div>
+                           </div>
+
+                       </div>
+
+                    <div class="footer">
+                        <hr color="#4682B4" size='1'/>
+                        <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                            <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                            <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                            <span t-field="res_company.x_footer_commercial_informations_l3" />
+                        </div>
+                    </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+   </data>
+ </odoo>

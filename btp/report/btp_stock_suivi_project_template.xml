@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_stock_project" model="report.paperformat">
+            <field name="name">French Check report stock location</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+       <report id="stock_project_report"
+               model="project.project"
+               string="Stock projet"
+               report_type="qweb-pdf"
+               attachment_use="False"
+               name="project_managment.stock_project_action"
+               file="project_managment.stock_project_action"
+               paperformat="paperformat_report_stock_project"
+               print_report_name="'stock_%s' % (object.name)"
+               menu="True"
+               />
+        <template id="stock_project_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="project_managment.stock_project_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  user.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="stock_project_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col- 3 mb4">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+                            <div class="col-4 text-left"   name="company_address">
+                                <span t-field="doc.company_id.street"/><br/>
+                                BP. <span t-field="doc.company_id.zip"/>  <span t-field="doc.company_id.city"/> <br/>
+                            </div>
+                            <div class="col-5 text-right"   name="company_address">
+                                <br/>
+                                <strong>Tel: </strong> <span t-field="doc.company_id.phone" /><br/>
+                            </div>
+                        </div>
+                        <div t-if="doc.company_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div >
+                        <h3 align="center"><font style="border-bottom: 1px solid black;"><strong>FICHE STOCK <strong><span t-esc="doc.name.upper()"></span></strong></strong></font></h3>
+                    </div>
+
+                    <div class="page" style="font-family:verdana, serif;font-size:0.75em;">
+                        DATE DU JOUR: <strong><span t-esc="time.strftime('%d-%m-%Y')"/></strong><br/>
+                        <br/>
+                        <table class="table table-bordered tab">
+                            <thead>
+                                <tr class="tr_s_total" style="background-color:#0b71af;color:white;">
+                                    <th  class="text-center">Désignation</th>
+                                    <th width="8%" class="text-center"> Date last mouvement</th>
+                                    <th width="8%" class="text-center"> SI</th>
+                                    <th width="8%" class="text-center"> S Livré (Transfer Entrant)</th>
+                                    <th width="8%" class="text-center"> S Consommé</th>
+                                    <th width="8%" class="text-center"> Transfer sortant</th>
+                                    <th width="8%" class="text-center"> S perdu</th>
+                                    <th width="8%" class="text-center"> S Final</th>
+                                    <th width="8%" class="text-center"> Total Livré</th>
+                                    <th width="8%" class="text-center"> Total Cons</th>
+                                    <th width="10%" class="text-center"> Obs</th>
+                                </tr>
+
+                            </thead>
+                            <tbody>
+                                <t t-set="total" t-value="0"/>
+                                <t t-foreach="doc.get_stock_projet()" t-as="l">
+
+                                    <tr>
+                                        <td align="left"><span t-esc="l['product'].lower()" /></td>
+                                        <td align="center"><span t-esc="l['date_last_move']" /></td>
+                                        <td align="center"><span t-esc="l['quantity_init']" /></td>
+                                        <td align="center"><span t-esc="l['quantity_deliver']" /></td>
+                                        <td align="center"><span t-esc="l['quantity_consumed']" /></td>
+                                        <td align="center"><span t-esc="l['quantity_transferer']" /></td>
+                                        <td align="center"><span t-esc="l['quantity_lost']" /></td>
+                                        <td style="background-color:##E3EAF0;color:black;" align="center"><span t-esc="l['quantity_rest']" /></td>
+                                        <td align="center"><span t-esc="l['total_deliver']" /></td>
+                                        <td align="center"><span t-esc="l['total_consumed']" /></td>
+                                        <td align="right">.</td>
+                                    </tr>
+
+                                </t>
+
+                            </tbody>
+                        </table>
+                        <div class="row">
+                            <div class="col-6">
+
+                            </div>
+                            <div class="col-6" >
+                                Fait à <strong><span t-field="res_company.city"/>, Le <span t-esc="time.strftime('%d-%m-%Y')"/>.</strong><br/>
+
+                            </div>
+                        </div>
+                        <div class="row">
+<!--                            <div class="col-6">Signature: </div>-->
+
+                            <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+
+
+                       </div>
+
+
+
+                    </div>
+                </t>
+            </t>
+       </template>
+
+   </data>
+</odoo>

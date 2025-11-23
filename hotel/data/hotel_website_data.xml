@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="reservation" model="ir.ui.view">
+            <field name="name">Laissez Nous Votre Réservation</field>
+            <field name="type">qweb</field>
+            <field name="key">website.reservation</field>
+            <field name="arch" type="xml">
+                <t name="Laissez Nous Votre Réservation" t-name="website.reservation">
+                    <t t-call="website.layout">
+
+                        <div id="wrap">
+                            <div class="oe_structure">
+                                <section class="pt8 pb8">
+                                    <div class="container">
+                                        <div class="row s_nb_column_fixed">
+                                            <div class="col-lg-12 s_title pt16 pb16">
+                                                <h1>Laissez Nous Votre Réservation</h1>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                            <div class="container mt-2">
+                                <form id="reservation_form" t-ignore="true" action="/hotel/reservation" method="post"  enctype="multipart/form-data" data-success_page="/contactus-thank-you">
+
+                                    <div t-if=" 'error' in checkout and checkout['error'] " style="color:red;font-weight:bold;">
+                                        <span t-esc="checkout['error']" />
+                                    </div>
+
+                                <div class="row" name="reservation_form">
+                                    <div class="col-lg-6">
+                                        <div class="oe_structure">
+                                            <section class="s_text_block">
+                                                <div class="container">
+                                                    <div class="row">
+                                                        <div class="col-lg-12">
+                                                            <p>
+                                                                Votre séjour de rêve en toute détente chez nous.<br/>
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </section>
+                                        </div>
+                                        <div class="text-center my-3" >
+                                                <div class="form-group row form-field o_website_form_custom o_website_form_required_custom">
+                                                        <div class="col-lg-3 col-md-4">
+                                                            <label class="col-form-label" for="Name">Votre Nom</label>
+                                                        </div>
+                                                        <div class="col-lg-7 col-md-8">
+                                                            <input type="text" class="form-control o_website_form_input" name="name" required="" t-att-value="'name' in checkout and checkout['name']"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group row form-field o_website_form_custom o_website_form_required_custom ">
+                                                        <div class="col-lg-3 col-md-4">
+                                                            <label class="col-form-label" for="phone">Téléphone</label>
+                                                        </div>
+                                                        <div class="col-lg-7 col-md-8">
+                                                            <input type="text" class="form-control o_website_form_input" name="phone" required="" t-att-value="'phone' in checkout and checkout['phone']"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group row form-field o_website_form_required_custom">
+                                                        <div class="col-lg-3 col-md-4">
+                                                            <label class="col-form-label" for="email">Email</label>
+                                                        </div>
+                                                        <div class="col-lg-7 col-md-8">
+                                                            <input type="email" class="form-control o_website_form_input" name="email" required="" t-att-value="'email' in checkout and checkout['email']"/>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group row form-field o_website_form_custom o_website_form_required_custom">
+                                                        <div class="col-lg-3 col-md-4">
+                                                            <label class="col-form-label" for="birthday">Date Naissance</label>
+                                                        </div>
+                                                        <div class="col-lg-7 col-md-8">
+                                                            <input type="date" class="form-control o_website_form_input" name="birthday" data-date-format="DD MMMM YYYY" required="" t-att-value="'birthday' in checkout and checkout['birthday']"></input>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group row form-field o_website_form_custom o_website_form_required_custom">
+                                                        <div class="col-lg-3 col-md-4">
+                                                            <label class="col-form-label" for="place_birthday">Lieu Naissance</label>
+                                                        </div>
+                                                        <div class="col-lg-7 col-md-8">
+                                                            <input type="text" class="form-control o_website_form_input" name="place_birthday" required="" t-att-value="'place_birthday' in checkout and checkout['place_birthday']"></input>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group row form-field o_website_form_input">
+                                                        <div class="col-lg-3 col-md-4">
+                                                            <label class="col-form-label" for="identification">N° Pièce Identification</label>
+                                                        </div>
+                                                        <div class="col-lg-7 col-md-8">
+                                                            <input type="text" class="form-control o_website_form_input" name="identification" t-att-value="'identification' in checkout and checkout['identification']" placeholder="N° CNI ou PASSPORT ou CS"/>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group row form-field o_website_form_custom">
+                                                        <div class="col-lg-3 col-md-4">
+                                                            <label class="col-form-label" for="Partner Name">Votre Société</label>
+                                                        </div>
+                                                        <div class="col-lg-7 col-md-8">
+                                                            <input type="text" class="form-control o_website_form_input" name="company_name" t-att-value="'company_name' in checkout and checkout['company_name']"/>
+                                                        </div>
+                                                    </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+
+                                            <div class="form-group row form-field o_website_form_custom o_website_form_required_custom">
+                                                <div class="col-lg-3 col-md-4">
+                                                    <label class="col-form-label" for="room_type">Type Chambre</label>
+                                                </div>
+                                                <div class="col-lg-7 col-md-8">
+
+                                                    <select class="col-form-label o_website_form_input" name="room_type_id" id="room_type_id" required="">
+                                                        <t t-foreach="room_types" t-as="t">
+                                                            <option t-att-value="t.id" t-att-selected="t.id == (room_type and room_type.id or -1)">
+                                                                <t t-esc="t.name" />
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row form-field o_website_form_custom o_website_form_required_custom">
+                                                <div class="col-lg-3 col-md-4">
+                                                    <label class="col-form-label" for="agence">Agence Concerné</label>
+                                                </div>
+                                                <div class="col-lg-7 col-md-8">
+
+                                                    <select class="col-form-label o_website_form_input" name="branch_id" id="branch_id" required="">
+                                                       <t t-foreach="branches" t-as="b">
+                                                            <option t-att-value="b.id" t-att-selected="b.id == (branch and branch.id or -1)">
+                                                                <t t-esc="b.name" />
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row form-field o_website_form_custom o_website_form_required_custom">
+                                                <div class="col-lg-3 col-md-4">
+                                                    <label class="col-form-label" for="checkin">Date Arrivée</label>
+                                                </div>
+                                                <div class="col-lg-7 col-md-8">
+                                                    <input type="date" class="form-control o_website_form_input" name="checkin" data-date-format="DD MMMM YYYY" required="" t-att-value="'checkin' in checkout and checkout['checkin']"></input>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row form-field o_website_form_custom o_website_form_required_custom">
+                                                <div class="col-lg-3 col-md-4">
+                                                    <label class="col-form-label" for="checkout">Date Départ</label>
+                                                </div>
+                                                <div class="col-lg-7 col-md-8">
+                                                    <input type="date" class="form-control o_website_form_input" name="checkout" data-date-format="DD MMMM YYYY" required="" t-att-value="'checkout' in checkout and checkout['checkout']"></input>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row form-field o_website_form_custom o_website_form_custom">
+                                                <div class="col-lg-3 col-md-4">
+                                                    <label class="col-form-label" for="origin">Venant De</label>
+                                                </div>
+                                                <div class="col-lg-7 col-md-8">
+                                                    <input type="text" class="form-control o_website_form_input" name="origin" t-att-value="'origin' in checkout and checkout['origin']"></input>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row form-field o_website_form_custom o_website_form_custom">
+                                                <div class="col-lg-3 col-md-4">
+                                                    <label class="col-form-label" for="destination">Allant A</label>
+                                                </div>
+                                                <div class="col-lg-7 col-md-8">
+                                                    <input type="text" class="form-control o_website_form_input" name="destination" t-att-value="'destination' in checkout and checkout['destination']"></input>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row form-field o_website_form_custom o_website_form_custom">
+                                                <div class="col-lg-3 col-md-4">
+                                                    <label class="col-form-label" for="male">Nombre Homme</label>
+                                                </div>
+                                                <div class="col-lg-7 col-md-8">
+                                                    <input type="number" class="form-control o_website_form_input" name="male" t-att-value="'male' in checkout and checkout['male']"/>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row form-field o_website_form_custom o_website_form_custom">
+                                                <div class="col-lg-3 col-md-4">
+                                                    <label class="col-form-label" for="female">Nombre Femme</label>
+                                                </div>
+                                                <div class="col-lg-7 col-md-8">
+                                                    <input type="number" class="form-control o_website_form_input" name="female" t-att-value="'female' in checkout and checkout['female']"/>
+                                                </div>
+                                            </div>
+                                            <div class="form-group row form-field o_website_form_custom o_website_form_custom">
+                                                <div class="col-lg-3 col-md-4">
+                                                    <label class="col-form-label" for="children">Nombre Enfant</label>
+                                                </div>
+                                                <div class="col-lg-7 col-md-8">
+                                                    <input type="number" class="form-control o_website_form_input" name="children" t-att-value="'children' in checkout and checkout['children']" />
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row form-field o_website_form_custom o_website_form_custom">
+                                                <div class="col-lg-3 col-md-4">
+                                                    <label class="col-form-label" for="code_promo">Code Promo</label>
+                                                </div>
+                                                <div class="col-lg-7 col-md-8">
+                                                    <input type="code_promo" class="form-control o_website_form_input" name="code_promo" t-att-value="'code_promo' in checkout and checkout['code_promo']" />
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <div class="offset-lg-3 offset-md-4 col-md-8 col-lg-7">
+
+                                                    <button type="submit" class="btn btn-primary ">Reservé</button>
+
+                                                </div>
+                                            </div>
+                                    </div>
+                                </div>
+                                </form>
+                            </div>
+                            <div class="oe_structure mt-2"/>
+                        </div>
+                    </t>
+                </t>
+            </field>
+        </record>
+
+        <record id="reservation_lost" model="ir.ui.view">
+            <field name="name">Problème de Reservation</field>
+            <field name="type">qweb</field>
+            <field name="key">website.reservation_lost</field>
+            <field name="arch" type="xml">
+                <t name="reservation_lost" t-name="website.reservation_lost">
+                    <t t-call="website.layout">
+
+                        <div id="wrap" class="oe_structure oe_empty">
+                            <div class="row col-12" align="center">
+                                <div class="btn btn-danger">
+                                    Votre reservation n'a pas été envoyé, veuillez vous assurez que la date d'entrée saisie est inférieure a la date de sortie, <br/>
+                                    Assurez vous de la véracité des informations saisies
+                                </div>
+                            </div>
+                            <div class="row col-12" align="center">
+                                <div class="btn btn-success">
+                                    <a style="color:white;"  href="/hotel_reservation">Retour Sur Réservation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </field>
+        </record>
+
+        <record id="room_occupied" model="ir.ui.view">
+            <field name="name">Chambre non disponible</field>
+            <field name="type">qweb</field>
+            <field name="key">website.room_occupied</field>
+            <field name="arch" type="xml">
+                <t name="room_occupied" t-name="website.room_occupied">
+                    <t t-call="website.layout">
+
+                        <div id="wrap" class="oe_structure oe_empty">
+                            <div class="row col-12" align="center">
+                                <div class="btn btn-danger">
+                                    Chambre non disponible!!!<br/>
+                                    Il n'existe plus de chambres libres dans le type de chambre choisi, veuillez recommencer en choisissant un autre type de chambre
+                                </div>
+                            </div>
+                            <div class="row col-12" align="center">
+                                <div class="btn btn-success">
+                                    <a style="color:white;" href="/hotel_reservation">Retour Sur Réservation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </field>
+        </record>
+
+    </data>
+    <data noupdate="1">
+        <!--        PAGES WEB     -->
+
+        <record id="reservation_page" model="website.page">
+            <field name="website_published">True</field>
+            <field name="url">/hotel_reservation</field>
+            <field name="view_id" ref="reservation"/>
+            <field name="website_id" ref="website.default_website"/>
+        </record>
+
+        <record id="reservation_lost_page" model="website.page">
+            <field name="website_published">True</field>
+            <field name="url">/hotel_reservation/bad</field>
+            <field name="view_id" ref="reservation_lost"/>
+            <field name="website_id" ref="website.default_website"/>
+        </record>
+
+        <record id="room_occupied_page" model="website.page">
+            <field name="website_published">True</field>
+            <field name="url">/room_occupied</field>
+            <field name="view_id" ref="room_occupied"/>
+            <field name="website_id" ref="website.default_website"/>
+        </record>
+
+<!--        MENU-->
+        <record id="menu_reservation" model="website.menu">
+            <field name="name">Reservation</field>
+            <field name="url">/hotel_reservation</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">13</field>
+        </record>
+
+    </data>
+
+
+</odoo>

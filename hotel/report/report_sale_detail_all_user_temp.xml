@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_sale_detail_all" model="report.paperformat">
+            <field name="name">French Check report sale detail all</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+
+       <record id="sale_detail_all_report" model="ir.actions.report">
+            <field name="name">stat vente paiement all</field>
+            <field name="model">caisse.dayly</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">hotel.sale_detail_all_template</field>
+            <field name="report_file">hotel.sale_detail_all_template</field>
+            <field name="paperformat_id" ref="hotel.paperformat_report_sale_pay"/>
+            <field name="print_report_name">'_statistique_vente_encaissemet_%s_%s_du_%s' % (object.user_id.partner_id.name,object.date_debut.strftime('%d/%m/%Y'),object.date_fin.strftime('%d/%m/%Y'))</field>
+            <field name="binding_model_id" ref="model_caisse_dayly"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="sale_detail_all_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col- 3 mb4">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+                            <div class="col-4 text-left"   name="company_address">
+<!--                                <span t-field="doc.company_id.street"/><br/>-->
+<!--                                BP. <span t-field="doc.company_id.zip"/>  <span t-field="doc.company_id.city"/> <br/>-->
+<!--                                <strong>Tel: </strong> <span t-field="doc.company_id.phone" /><br/>-->
+                            </div>
+                            <div class="col-5 text-right"   name="company_address">
+<!--                                <br/>-->
+<!--                                <strong>RC: </strong><span t-field="doc.company_id.company_registry"/><br/>-->
+<!--                                <strong>NIU: </strong> <span t-field="doc.company_id.vat" /><br/>-->
+<!--                                <strong>CBC BANK: </strong> 10008 00050 37150246101-13-->
+                            </div>
+                        </div>
+                        <div t-if="doc.company_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div >
+                        <h3 align="center"><font style="border-bottom: 1px solid black;"><strong>DETAIL DES VENTES ET ENAISSEMENTS  </strong></font></h3>
+                    </div>
+
+                    <div class="page " style="font-family:Georgia, serif;font-size:1em;">
+                        Utilisateur: <strong><span t-esc="doc.user_id.partner_id.name"></span></strong><br/>
+                        DATE DU JOUR: <strong><span t-esc="doc.date.strftime('%d-%m-%Y')"/></strong><br/>
+                        AGENCE: <strong><span t-esc="doc.agence_id.name"/></strong><br/>
+                        INTERVALE: <span t-esc="doc.date_debut.strftime('%d/%m/%Y')"/> - <span t-esc="doc.date_fin.strftime('%d/%m/%Y')"/>
+
+
+                        <br/>
+                        <table class="table table-bordered tab">
+                            <thead class="th" style="color:white;">
+                                <tr>
+                                    <th colspan="3" class="text-center"> VENTES</th>
+                                    <th colspan="3" class="text-center"> PAIEMENTS</th>
+                                </tr>
+                                <tr>
+                                    <th class="text-center"> Client</th>
+                                    <th class="text-center"> Vente</th>
+                                    <th class="text-center"> Montant</th>
+                                    <th class="text-center"> Client</th>
+                                    <th class="text-center"> Encaissement</th>
+                                    <th class="text-center"> Montant</th>
+                                </tr>
+
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.get_operation_sale_customer_all()" t-as="data">
+                                    <t t-if=" 'ligne' in data ">
+
+                                        <t t-foreach="data['ligne']" t-as="dd">
+                                            <tr>
+                                                <td colspan="6" class="text-center">Date du <span t-esc="dd['day']" /></td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="3">
+                                                    <table class="table table-bordered tab">
+                                                    <t t-if=" 'list' in dd ">
+                                                         <t t-foreach="dd['list']" t-as="l">
+
+                                                            <tr>
+                                                                <td align="right"><span t-esc="l['client']" /></td>
+                                                                <td align="right"><span t-esc="l['vente']" /> - <span t-esc="l['name']" /></td>
+                                                                <td align="right"><span t-esc="doc.separateur_millier(l['montant'],' ' )" /></td>
+                                                            </tr>
+                                                        </t>
+                                                    </t>
+                                                    </table>
+                                                </td>
+                                                <td colspan="3">
+                                                   <table class="table table-bordered tab">
+                                                    <t t-if=" 'list_pay' in dd ">
+                                                         <t t-foreach="dd['list_pay']" t-as="ll">
+                                                            <tr>
+                                                                <td align="right"><span t-esc="ll['client']" /></td>
+                                                                <td align="right"><span t-esc="ll['vente']" /> - <span t-esc="ll['name']" /></td>
+                                                                <td align="right"><span t-esc="doc.separateur_millier(ll['montant'],' ' )" /></td>
+                                                            </tr>
+                                                        </t>
+                                                    </t>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr style="background-color:green;color:white;">
+                                                <td colspan="2" align="left">TOTAL DAY <span t-esc="dd['day']" /></td>
+                                                <td style="background-color:yellow;color:black;" align="right"><span t-esc="doc.separateur_millier(dd['total_vente_day'],' ' )" /></td>
+                                                <td colspan="2" align="left">TOTAL DAY <span t-esc="dd['day']" /></td>
+                                                <td style="background-color:yellow;color:black;" align="right"><span t-esc="doc.separateur_millier(dd['total_pay_day'],' ' )" /></td>
+                                            </tr>
+                                             <tr>
+                                                <td colspan="6" class="text-center">.</td>
+                                            </tr>
+                                        </t>
+
+                                    </t>
+                                    <tr style="background-color:red;color:black;">
+                                        <td colspan="2" align="left">TOTAL GLOBAL</td>
+                                        <td style="background-color:yellow;color:black;" align="right"><span t-esc="doc.separateur_millier(data['total_vente'],' ' )" /></td>
+                                        <td colspan="2" align="left">TOTAL GLOBAL</td>
+                                        <td style="background-color:yellow;color:black;" align="right"><span t-esc="doc.separateur_millier(data['total_pay'],' ' )" /></td>
+                                    </tr>
+
+                                </t>
+                            </tbody>
+                        </table>
+                        <div class="row">
+                            <div class="col-6">
+
+                            </div>
+                            <div class="col-6" >
+                                Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong><br/>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">Signature: </div>
+
+                            <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+
+
+                       </div>
+
+
+
+                    </div>
+                </t>
+            </t>
+       </template>
+
+   </data>
+</odoo>

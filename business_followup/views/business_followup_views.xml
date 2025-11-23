@@ -1,0 +1,364 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="crm_business_followup_view_form" model="ir.ui.view">
+            <field name="name">crm.business.followup.form</field>
+            <field name="model">crm.business.followup</field>
+            <field name="arch" type="xml">
+                <form delete="false" duplicate="false" string="Affaire">
+                    <header>
+
+                        <button name="compute_count"
+                                string="" type="object"
+                                invisible="state not in ['draft','open']"
+                                class="btn btn-warning"/>
+
+                        <field name="state" readonly="1" widget="statusbar" />
+
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button  class="oe_stat_button" name="action_get_attachment_tree_view" type="object" icon="fa-files-o">
+                                <field string="Documents" name="doc_count" widget="statinfo"/>
+                            </button>
+
+                            <button class="oe_stat_button" type="object"
+                                name="crm_business_expense_action"  icon="fa-th">
+                                <field string="Dépense(s)" name="expense_count" widget="statinfo"/>
+                            </button>
+
+                            <button class="oe_stat_button" type="object"
+                                name="crm_business_purchase_action"  icon="fa-pencil-square-o">
+                                <field string="Achat(s)" name="purchase_order_count" widget="statinfo"/>
+                            </button>
+
+                            <button class="oe_stat_button" type="object"
+                                name="crm_business_sale_action"  icon="fa-pencil-square-o">
+                                <field string="Cotation(s)" name="sale_order_count" widget="statinfo"/>
+                            </button>
+
+                            <button class="oe_stat_button" type="object"
+                                name="crm_business_invoice_action"  icon="fa-usd">
+                                <field string="Facture(s)" name="invoice_count" widget="statinfo"/>
+                            </button>
+
+                            <button class="oe_stat_button" type="object" string="Projet"
+                                    invisible="project_id == False"
+                                name="crm_business_project_action"  icon="fa-tasks">
+                            </button>
+
+                            <button class="oe_stat_button" type="object" string="Planification"
+                                name="crm_calendar_planning_action"  icon="fa-tasks">
+                            </button>
+
+                            <button class="oe_stat_button" type="object" string="Commission"
+                                name="crm_project_repartition_action"  icon="fa-tasks">
+                            </button>
+
+<!--                            <button class="oe_stat_button" type="object" string="Projet(s)" icon="fa-tasks">-->
+<!--                                <field string="Projet(s)" name="project_ids" widget="statinfo"/>-->
+<!--                            </button>-->
+
+                            <button name="toggle_active" type="object"
+                                    class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button"
+                                    options='{"terminology": "archive"}'/>
+                            </button>
+                        </div>
+
+                        <div class="oe_title">
+                            <label for="crm_id">Opportunité</label>
+                            <field name="crm_id"  readonly="state in ['close']" />
+
+                            <h1>
+                                <field name="name" placeholder="Nom de l'affaire" required="1" readonly="state in ['close']"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id" readonly="state in ['close']" />
+                                <field name="partner_from_id" readonly="state in ['close']" domain="[('resource_type','in',['user'])]" groups="base.group_erp_manager,business_followup.group_manager" />
+                                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}" readonly="state in ['close']"/>
+                                <field name="color" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="business_followup_number" readonly="1"/>
+                                <field name="date_start" widget="date" required="1" readonly="state in ['close']" />
+                                <field name="date_end" widget="date" readonly="state in ['close']" />
+                                <field name="priority" widget="priority" readonly="state in ['close']"/>
+                                <field name="analytic_account_id"  readonly="state in ['close']"/>
+                                <field name="id" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="information sur l'affaire" name="infos">
+                                <group>
+                                    <group>
+                                         <field name="responsible_id" readonly="state in ['close']" domain="[('resource_type','in',['user'])]" />
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="description" readonly="state in ['close']" />
+                                </group>
+                            </page>
+                            <page name="locate" string="localisation">
+                                <group>
+                                    <group>
+                                        <field name="country_id" />
+                                        <field name="region" />
+                                        <field name="city" />
+                                    </group>
+                                    <group>
+                                        <field name="departement" />
+                                        <field name="place_of_execution" />
+                                    </group>
+                                    <group string="Géolocalisation">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <button class="btn btn-info" type="object" string="géolocaliser"
+                                                    name="geo_localize" icon="fa-check">
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <field name="latitude" />
+                                        <field name="longitude" />
+                                        <field name="date_localization" />
+                                    </group>
+                                    <group>
+                                        <field name="partner_locator_id" readonly="1" />
+                                    </group>
+                                </group>
+                            </page>
+                            <page name="project" string="Dossier">
+                                <field name="project_ids" readonly="1"/>
+                            </page>
+
+
+                            <page name="other" string="Autres infos">
+                                <group>
+                                    <group>
+                                        <field name="project_id" readonly="1"/>
+<!--                                        <field name="is_btp" invisible="1" />-->
+<!--                                        <field name="budget_id" readonly="1"/>-->
+                                        <field name="analytic_account_id" readonly="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="user_id" readonly="state in ['close']" />
+                                        <field name="is_aconage_create" invisible="1" />
+                                        <field name="is_fret_create" invisible="1" />
+                                        <field name="is_shipping_create" invisible="1" />
+                                        <field name="is_transit_create" invisible="1" />
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez cette activité btp pour suivre automatiquement les événements associés aux tâches et aux problèmes de ce projet." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="crm_business_followup_view_tree" model="ir.ui.view">
+            <field name="name">crm.business.followup.tree</field>
+            <field name="model">crm.business.followup</field>
+            <field name="arch" type="xml">
+                <tree delete="false" duplicate="false" string="Suivi affaire">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="date_start"/>
+                    <field name="date_end"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="crm_business_followup_view_graph" model="ir.ui.view">
+            <field name="name">crm.business.followup.graph</field>
+            <field name="model">crm.business.followup</field>
+            <field name="arch" type="xml">
+                <graph string="Suivi affaire" sample="1">
+                    <field name="state" type="col"/>
+                    <field name="user_id" type="row"/>
+                    <field name="color" invisible="1"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="crm_business_followup_view_pivot" model="ir.ui.view">
+            <field name="name">crm.business.followup.pivot</field>
+            <field name="model">crm.business.followup</field>
+            <field name="arch" type="xml">
+                <pivot string="Suivi Affaire" sample="1">
+                    <field name="date_start" interval="month" type="row"/>
+                    <field name="state" type="col"/>
+                    <field name="crm_id" type="measure"/>
+                    <field name="partner_id" type="measure"/>
+                    <field name="color" invisible="1"/>
+                </pivot>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="crm_business_followup_view_kanban">
+            <field name="name">crm.business.followup.kanban</field>
+            <field name="model">crm.business.followup</field>
+            <field name="arch" type="xml">
+<!--                on_create="quick_create" quick_create_view="crm.quick_create_opportunity_form"-->
+                <kanban default_group_by="stage_id" class="o_kanban_small_column o_opportunity_kanban"
+                    archivable="false" sample="1">
+                    <field name="state" options='{"group_by_tooltip": {"requirements": "Description"}}'/>
+                    <field name="color"/>
+                    <field name="priority"/>
+                    <field name="stage_id"/>
+                    <field name="date_start"/>
+                    <field name="date_end"/>
+                    <field name="user_id"/>
+                    <field name="partner_id"/>
+                    <field name="responsible_id"/>
+                    <field name="active"/>
+                    <field name="currency_id"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="#{!selection_mode ? kanban_color(record.color.raw_value) : ''} oe_kanban_global_click">
+                                <div class="o_dropdown_kanban dropdown">
+
+                                    <a class="dropdown-toggle o-no-caret btn" role="button" data-toggle="dropdown" data-display="static" href="#" aria-label="Dropdown menu" title="Dropdown menu">
+                                        <span class="fa fa-ellipsis-v"/>
+                                    </a>
+                                    <div class="dropdown-menu" role="menu">
+                                        <t t-if="widget.editable"><a role="menuitem" type="edit" class="dropdown-item">Edit</a></t>
+                                        <t t-if="widget.deletable"><a role="menuitem" type="delete" class="dropdown-item">Delete</a></t>
+                                        <ul class="oe_kanban_colorpicker" data-field="color"/>
+                                    </div>
+                                </div>
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_title">
+                                        <strong><field name="name"/></strong>
+
+                                    </div>
+                                    <div>
+                                        <span t-if="record.partner_id.value" t-esc="record.partner_id.value"></span><br/>
+                                        Responsable: <span t-if="record.responsible_id.value" t-esc="record.responsible_id.value"></span><br/>
+                                        Compte Analytique: [<field name="analytic_account_id"/>]<br/>
+                                    </div>
+                                    <div>
+                                        <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                    </div>
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left">
+                                            <field name="priority" widget="priority" groups="base.group_user"/>
+                                        </div>
+                                        <div class="oe_kanban_bottom_right">
+                                            <field name="user_id" widget="many2one_avatar_user"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="oe_clear"/>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="crm_business_followup_search" model="ir.ui.view">
+            <field name="name">crm.business.followup.search</field>
+            <field name="model">crm.business.followup</field>
+            <field name="arch" type="xml">
+                <search string="Suivi Affaire ">
+                    <field name="name" string="Affaire" filter_domain="['|','|','|','|','|',('name','ilike',self),('responsible_id','ilike',self),('user_id','ilike',self),('partner_id','ilike',self), ('city','ilike',self),('analytic_account_id','ilike',self)]"/>
+                    <field name="name" string="Affaire 2" filter_domain="['|','|','|','|','|',('name','ilike',self),('responsible_id','ilike',self),('user_id','ilike',self),('partner_id','ilike',self), ('city','ilike',self),('analytic_account_id','ilike',self)]"/>
+
+                    <filter string="En Attente" name="open" domain="[('state', '=','draft')]"/>
+                    <filter string="En Cours" name="open" domain="[('state', '=','execution')]"/>
+                    <filter string="Terminé" name="close" domain="[('state', '=','close')]"/>
+                    <filter name="analytic_account_id"/>
+                    <field name="tag_ids" string="Tag" filter_domain="[('tag_ids', 'ilike', self)]"/>
+                    <field name="user_id"/>
+                    <field name="team_id"/>
+
+                    <separator/>
+                    <filter string="Archivé" name="active" domain="[('active', '=', False)]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter name="state" string="Etat" domain="[]" context="{'group_by':'state'}"/>
+                        <filter name="crm_id" string="Opportunité" domain="[]" context="{'group_by':'crm_id'}"/>
+                        <filter name="partner_id" string="Client" domain="[]" context="{'group_by':'partner_id'}"/>
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="date_start" string="Date début" domain="[]" context="{'group_by':'date_start'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="crm_business_followup_action" model="ir.actions.act_window">
+            <field name="name">Suivi d'affaires </field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">crm.business.followup</field>
+            <field name="view_mode">kanban,tree,form,graph,pivot</field>
+            <field name="view_id" ref="crm_business_followup_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter un nouvel suivi d'affaire.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_crm_business_followup_view_kanban">
+            <field name="act_window_id" ref="crm_business_followup_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="crm_business_followup_view_kanban"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_crm_business_followup_view_tree">
+            <field name="act_window_id" ref="crm_business_followup_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="crm_business_followup_view_tree"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_crm_business_followup_view_form">
+            <field name="act_window_id" ref="crm_business_followup_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="crm_business_followup_view_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_crm_business_followup_view_graph">
+            <field name="act_window_id" ref="crm_business_followup_action"/>
+            <field name="sequence" eval="70"/>
+            <field name="view_mode">graph</field>
+            <field name="view_id" ref="crm_business_followup_view_graph"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_crm_business_followup_view_pivot">
+            <field name="act_window_id" ref="crm_business_followup_action"/>
+            <field name="sequence" eval="80"/>
+            <field name="view_mode">pivot</field>
+            <field name="view_id" ref="crm_business_followup_view_pivot"/>
+        </record>
+
+        <menuitem id="menu_business_followup_root"
+			parent="menu_business_followup"
+			sequence="5"
+			name="Affaires"
+            action="crm_business_followup_action"
+        />
+
+<!--        <menuitem id="menu_crm_business_followup"-->
+<!--            parent="menu_btp_root"-->
+<!--            sequence="5"-->
+<!--            name="Affaires"-->
+<!--            action="crm_business_followup_action"/>-->
+
+
+
+    </data>
+</odoo>

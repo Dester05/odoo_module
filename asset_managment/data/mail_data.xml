@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+
+        <!-- Email Templates -->
+        <template id="request_need_template">
+            <p>La Demande <t t-esc="name"/>  vous a été soumise pour validation</p>
+            <ul class="o_timeline_tracking_value_list">
+                <li>Date Demande: <t t-esc="date"/></li>
+                <li>Responsable : <t t-esc="responsible"/></li>
+                <li>Utilisateur : <t t-esc="user"/></li>
+            </ul>
+        </template>
+
+        <template id="request_need_submit_template">
+            <p>La Demande <t t-esc="name"/>  vous a été approuvé</p>
+            <ul class="o_timeline_tracking_value_list">
+                <li>Date Demande: <t t-esc="date"/></li>
+                <li>Responsable : <t t-esc="responsible"/></li>
+                <li>Utilisateur : <t t-esc="user"/></li>
+            </ul>
+        </template>
+
+        <template id="request_need_refused_template">
+            <p>La Demande <t t-esc="name"/>  vous a été refusé</p>
+            <ul class="o_timeline_tracking_value_list">
+                <li>Date Demande: <t t-esc="date"/></li>
+                <li>Responsable : <t t-esc="responsible"/></li>
+                <li>Utilisateur : <t t-esc="user"/></li>
+            </ul>
+        </template>
+
+        <template id="asset_attribution_submit_template">
+            <p>le patrimoine <t t-esc="asset_name"/> est en attante d'attribution <t t-esc="asset_user"/> </p>
+            <ul class="o_timeline_tracking_value_list">
+                <li>Date Attribution: <t t-esc="date"/></li>
+                <li>Responsable : <t t-esc="responsible"/></li>
+                <li>Departement : <t t-esc="department"/></li>
+            </ul>
+        </template>
+
+        <template id="asset_attribution_template">
+            <p>le patrimoine <t t-esc="asset_name"/> a été attribué à <t t-esc="asset_user"/> </p>
+            <ul class="o_timeline_tracking_value_list">
+                <li>Date Attribution: <t t-esc="date"/></li>
+                <li>Responsable : <t t-esc="responsible"/></li>
+                <li>Departement : <t t-esc="department"/></li>
+            </ul>
+        </template>
+
+
+    </data>
+    <data>
+
+
+        <record id="email_template_request_need_submit" model="mail.template">
+            <field name="name">email_template_request_need_submit</field>
+            <field name="email_from">${object.user_id.email_formatted |safe}</field> <!-- employee qui envoie  -->
+            <field name="subject">${object.company_id.company_small_code} - SOUMISSION DEMANDE-BESOIN</field>
+            <field name="partner_to">${object.responsible_id.partner_id.id}</field> <!-- employee responsable qui reçois  -->
+            <field name="model_id" ref="model_request_need_asset"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="lang">${object.company_id.partner_id.lang}</field>
+            <field name="body_html" type="html">
+                <!--<![CDATA[ content here ]]>-->
+                <div>
+                    <p>
+                        <h2>Bonjour/Bonsoir,</h2>
+                        La demande ${object.name} vous a été soumise pour validation  <br/>
+                        <h3>
+                            Date:  ${object.date}  <br/>
+                            Responsable:  ${object.responsible_id.partner_id.name}  <br/>
+                            Utilisateur:  ${object.user_id.partner_id.name}  <br/>
+                        </h3>
+                        Merci
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <record id="email_template_request_need_refused" model="mail.template">
+            <field name="name">email_template_request_need_refused</field>
+            <field name="email_from">${object.responsible_id.email_formatted |safe}</field> <!-- employee qui envoie  -->
+            <field name="subject">${object.company_id.company_small_code} - REFUS - BESOIN</field>
+            <field name="partner_to">${object.get_list_mail_partner()}</field> <!-- employee responsable qui reçois  -->
+            <field name="model_id" ref="model_request_need_asset"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="lang">${object.company_id.partner_id.lang}</field>
+            <field name="body_html" type="html">
+                <!--<![CDATA[ content here ]]>-->
+                <div>
+                    <p>
+                        <h2>Bonjour/Bonsoir,</h2>
+                        La demande ${object.name} a été refusé  <br/>
+                        <h3>
+                            Date:  ${object.date}  <br/>
+                            Responsable:  ${object.responsible_id.partner_id.name}  <br/>
+                            Utilisateur:  ${object.user_id.partner_id.name}  <br/>
+                        </h3>
+                        Merci
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <record id="email_template_request_need_validated" model="mail.template">
+            <field name="name">email_template_request_need_validated</field>
+            <field name="email_from">${object.responsible_id.email_formatted |safe}</field> <!-- employee qui envoie  -->
+            <field name="subject">${object.company_id.company_small_code} - APPROBATION - BESOIN</field>
+            <field name="partner_to">${object.get_list_mail_partner()}</field> <!-- employee responsable qui reçois  -->
+            <field name="model_id" ref="model_request_need_asset"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="lang">${object.company_id.partner_id.lang}</field>
+            <field name="body_html" type="html">
+                <!--<![CDATA[ content here ]]>-->
+                <div>
+                    <p>
+                        <h2>Bonjour/Bonsoir,</h2>
+                        La demande ${object.name} a été approuvé  <br/>
+                        <h3>
+                            Date:  ${object.date}  <br/>
+                            Responsable:  ${object.responsible_id.partner_id.name}  <br/>
+                            Utilisateur:  ${object.user_id.partner_id.name}  <br/>
+                        </h3>
+                        Merci
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <record id="email_template_asset_attribution_submit" model="mail.template">
+            <field name="name">email_template_asset_attribution_submit</field>
+            <field name="email_from">${object.company_id.partner_id.email |safe}</field> <!-- employee qui envoie  -->
+            <field name="subject">${object.company_id.company_small_code} - ATTRIBUTION EN ATTENTE</field>
+            <field name="partner_to">${object.get_list_mail_partner()}</field> <!-- employee responsable qui reçois  -->
+            <field name="model_id" ref="model_request_need_asset"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="lang">${object.company_id.partner_id.lang}</field>
+            <field name="body_html" type="html">
+                <!--<![CDATA[ content here ]]>-->
+                <div>
+                    <p>
+                        <h2>Bonjour/Bonsoir,</h2>
+                        La demande ${object.name} est en attente d'attribution  <br/>
+                        <h3>
+                            Date:  ${object.date}  <br/>
+                            Responsable:  ${object.responsible_id.partner_id.name}  <br/>
+                            Utilisateur:  ${object.user_id.partner_id.name}  <br/>
+                        </h3>
+                        Merci
+                    </p>
+                </div>
+            </field>
+        </record>
+
+    </data>
+</odoo>

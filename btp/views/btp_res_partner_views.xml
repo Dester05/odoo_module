@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="transit_res_partner_form" model="ir.ui.view">
+            <field name="name">transit.res.partner.form</field>
+            <field name="model">res.partner</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+<!--            <xpath expr="//div[@name='button_box']" position="inside">-->
+<!--                <button name="action_get_attachment_tree_view" class="oe_stat_button" icon="fa-book" type="object">-->
+<!--                    <field name="attachment_number" widget="statinfo" string="Documents"/>-->
+<!--                </button>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//field[@name='vat']" position="after">-->
+<!--  				<field name="activity_sector"/>-->
+<!--  				<field name="commodity_ids" widget="many2many_tags" />-->
+<!--			</xpath>-->
+<!--            <xpath expr="//field[@name='name']" position="after">-->
+<!--                <div>-->
+<!--  				<field name="sigle" placeholder="Sigle Société" attrs="{'invisible': [('company_type','!=','company')] }"/>-->
+<!--                </div>-->
+<!--			</xpath>-->
+                <xpath expr="//field[@name='vat']" position="after">
+                    <field name="is_synchronized"/>
+                </xpath>
+
+            </field>
+        </record>
+
+<!--        <record id="transit_res_partner_search_view" model="ir.ui.view">-->
+<!--            <field name="name">transit.res.partner.search</field>-->
+<!--            <field name="model">res.partner</field>-->
+<!--            <field name="priority" eval="8"/>-->
+<!--            <field name="inherit_id" ref="base.view_res_partner_filter"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <xpath expr="//field[@name='name']" position="replace">-->
+<!--                    <field name="name" string="all" filter_domain="['|','|','|','|','|','|','|','|',('sigle','ilike',self),('display_name','ilike',self),('ref','=',self),('email','ilike',self),('phone','ilike',self),('activity_sector','ilike',self),('category_id','ilike',self),('city','ilike',self),('street','ilike',self)]"/>-->
+<!--                </xpath>-->
+<!--                <xpath expr="//search[1]" position="inside">-->
+<!--                    <field name="name" string="all2" filter_domain="['|','|','|','|','|','|','|','|',('sigle','ilike',self),('display_name','ilike',self),('ref','=',self),('email','ilike',self),('phone','ilike',self),('activity_sector','ilike',self),('category_id','ilike',self),('city','ilike',self),('street','ilike',self)]"/>-->
+<!--                </xpath>-->
+<!--            </field>-->
+<!--        </record>-->
+
+    </data>
+</odoo>
+

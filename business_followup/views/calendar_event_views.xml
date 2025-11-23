@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="calendar_event_view_form" model="ir.ui.view">
+            <field name="name">calendar.event.form</field>
+            <field name="model">calendar.event</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="calendar.view_calendar_event_form"/>
+            <field name="arch" type="xml">
+
+               <xpath expr="//field[@name='location']" position="after">
+                    <field name="business_followup_id" />
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

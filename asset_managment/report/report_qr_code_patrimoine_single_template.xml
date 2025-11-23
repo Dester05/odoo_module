@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_report_report_asset_qr_code" model="report.paperformat">
+            <field name="name">French Check report sale voucher</field>
+            <field name="default" eval="True"/>
+            <field name="margin_top">10</field> <!-- definir marge haut entete -->
+            <field name="margin_bottom">5</field> <!-- definir marge bas entete  -->
+            <field name="header_spacing">5</field> <!-- definir hauteur entete  -->
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--        <report id="report_asset_asset_qr_code_single"-->
+<!--                model="asset.managment.wizard"-->
+<!--                string="Reference QrCode/BareCode"-->
+<!--                report_type="qweb-pdf"-->
+<!--                attachment_use="True"-->
+<!--                name="asset_managment.report_asset_asset_qr_code_action"-->
+<!--                file="asset_managment.report_asset_asset_qr_code_action"-->
+<!--                paperformat="paperformat_report_report_asset_qr_code"-->
+<!--                print_report_name="'reference_qr_code_bare_code'"-->
+<!--                menu="True"-->
+<!--        />-->
+<!--        <template id="report_asset_asset_qr_code_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="asset_managment.report_asset_asset_qr_code_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+        <record id="report_asset_asset_qr_code_single" model="ir.actions.report">
+            <field name="name">Reference QrCode/BareCode</field>
+            <field name="model">asset.managment.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">asset_managment.report_asset_asset_qr_code_template</field>
+            <field name="report_file">asset_managment.report_asset_asset_qr_code_template</field>
+            <field name="paperformat_id" ref="asset_managment.paperformat_report_report_asset_qr_code"/>
+            <field name="print_report_name">'reference_qr_code_bare_code'</field>
+            <field name="binding_model_id" ref="model_asset_managment_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+
+        <template id="report_asset_asset_qr_code_template">
+            <t t-foreach="docs" t-as="doc">
+            <t t-call="web.basic_layout">
+                <t t-set="i" t-value="1"/>
+                <t t-set="cpt" t-value="1"/>
+                <div class="page" style="height: 1px;">
+
+                    <t t-foreach="doc.get_list_asset_data()" t-as="data">
+                        <table align="center" width="95%" style="border: 1px solid white;">
+                            <tr>
+                            <t t-foreach="data['ligne']" t-as="line">
+
+
+                                <td>
+
+                                    <t t-if=" line.get('cpt') % 2 != 0 ">
+
+                                        <div class="col-11" style="font-family:'Times New Roman',Times,serif;font-size:0.9em;border: 1px solid blue;padding:10px;">
+                                            <table align="center">
+                                                <tr>
+                                                    <td align="center" colspan="2">
+                                                        <strong>
+                                                            QR CODE <t t-if="line.get('asset').category_id.name">
+                                                                        <span t-esc="line.get('asset').category_id.name" /><br/>
+                                                                    </t>
+                                                        </strong>
+                                                    </td>
+
+                                                </tr>
+
+                                                <tr>
+
+                                                    <td  width="50%">
+                                                           <img src='/asset_managment/static/img/logo_sic.png' style="height:120px;width=120px" alt="Logo"/>
+                                                    </td>
+                                                    <td width="50%" align="right" >
+                                                        <img t-if="line.get('asset').qr_code_url" t-att-src="'data:image/png;base64,%s' % to_text(line.get('asset').qr_code_url)"
+                                                                 style="height:200px;width=200px" />
+                                                    </td>
+                                                </tr>
+
+                                                 <tr>
+                                                    <td align="center" colspan="2">
+                                                        <strong>
+                                                            CID:    <t t-if="line.get('asset').account_asset_ref">
+                                                                        <span t-esc="line.get('asset').account_asset_ref" /><br/>
+                                                                    </t>
+
+                                                                    <t t-if=" not line.get('asset').account_asset_ref and  line.get('asset').old_ref">
+                                                                        <span t-esc="line.get('asset').old_ref" /><br/>
+                                                                    </t>
+                                                        </strong>
+                                                    </td>
+
+                                                </tr>
+
+                                            </table>
+                                            <t t-set="i" t-value="i + 1"/>
+                                        </div>
+
+                                    </t>
+
+                                </td>
+
+                                <td>
+
+                                    <t t-if=" line.get('cpt') % 2 == 0 ">
+
+                                        <div class="col-11" style="font-family:'Times New Roman',Times,serif;font-size:0.9em;border: 1px solid blue;padding:10px;">
+                                            <table align="center">
+                                                <tr>
+                                                    <td align="center" colspan="2">
+                                                        <strong>
+                                                            QR CODE <t t-if="line.get('asset').category_id.name">
+                                                                        <span t-esc="line.get('asset').category_id.name" /><br/>
+                                                                    </t>
+                                                        </strong>
+                                                    </td>
+
+                                                </tr>
+
+                                                <tr>
+
+                                                    <td  width="50%">
+                                                           <img src='/asset_managment/static/img/logo_sic.png' style="height:120px;width=120px" alt="Logo"/>
+                                                    </td>
+                                                    <td width="50%" align="right" >
+                                                        <img t-if="line.get('asset').qr_code_url" t-att-src="'data:image/png;base64,%s' % to_text(line.get('asset').qr_code_url)"
+                                                                 style="height:200px;width=200px" />
+                                                    </td>
+                                                </tr>
+
+                                                 <tr>
+                                                    <td align="center" colspan="2">
+                                                        <strong>
+                                                            CID:    <t t-if="line.get('asset').account_asset_ref">
+                                                                        <span t-esc="line.get('asset').account_asset_ref" /><br/>
+                                                                    </t>
+
+                                                                    <t t-if=" not line.get('asset').account_asset_ref and  line.get('asset').old_ref">
+                                                                        <span t-esc="line.get('asset').old_ref" /><br/>
+                                                                    </t>
+                                                        </strong>
+                                                    </td>
+
+                                                </tr>
+
+                                            </table>
+                                        </div>
+
+                                        </t>
+
+                                </td>
+
+
+                            </t>
+                            </tr>
+                        </table>
+
+                        <t t-set="i" t-value="i + 1"/>
+                        <br/>
+                        <t t-if="i == 10 ">
+                            <p style="page-break-before:always;">.</p>
+                            <t t-set="i" t-value="1"/>
+                        </t>
+
+                    </t>
+                </div>
+            </t>
+            </t>
+        </template>
+
+
+
+
+    </data>
+</odoo>

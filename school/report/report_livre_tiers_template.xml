@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_balance_tier" model="report.paperformat">
+            <field name="name">French Check report balance tier</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report id="livre_tiers_report"-->
+<!--               model="report.account.accountant.wizard"-->
+<!--               string="livre des tiers"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="school.livre_tiers_report_action"-->
+<!--               file="school.livre_tiers_report_action"-->
+<!--               paperformat="paperformat_report_balance_tier"-->
+<!--               print_report_name="'livre_tiers_%s' % (object.company_id.name)"-->
+<!--               menu="False"-->
+<!--               />-->
+
+<!--       <template id="livre_tiers_report_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="school.livre_tiers_report_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="livre_tiers_report" model="ir.actions.report">
+            <field name="name">livre des tiers</field>
+            <field name="model">report.account.accountant.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">school.livre_tiers_report_template</field>
+            <field name="report_file">school.livre_tiers_report_template</field>
+            <field name="paperformat_id" ref="school.paperformat_report_balance_tier"/>
+            <field name="print_report_name">'livre_tiers_%s' % (object.company_id.name)</field>
+            <field name="binding_model_id" ref="model_report_account_accountant_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="livre_tiers_report_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                        <div class="header">
+                            <div class="row">
+                                <div class="col-3">
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:55px;" alt="Logo"/>
+                                </div>
+                                <div class="col-4 text-left"   name="company_address">
+                                    <span t-field="res_company.street"/><br/>
+                                    BP. <span t-field="res_company.zip"/>  <span t-field="res_company.city"/> <br/>
+                                    <strong>Tel: </strong> <span t-field="res_company.phone" /><br/>
+                                </div>
+                                <div class="col-5 text-end"   name="company_address">
+                                    <br/>
+                                    <strong>RC: </strong><span t-field="res_company.company_registry"/><br/>
+                                    <strong>N.IU: </strong> <span t-field="res_company.vat" /><br/>
+
+                                </div>
+                            </div>
+                            <div t-if="res_company.logo" class="row zero_min_height">
+                                <div class="col-12">
+                                    <div style="border-bottom: 1px solid black;"/>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                       <div class="page" style="font-family:Georgia, serif;font-size:0.9em;">
+                           <br/>
+                           <div >
+                                <h2 align="center"><font style="border-bottom: 1px solid black;"><strong> LIVRE DES TIERS (SITUATION ELEVE) </strong></font></h2>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    Partenaire: <strong><span t-esc="doc.report_data_json_to_list()[0].get('partner_name')"></span></strong><br/>
+                                    MOIS ENCOURS: <strong><span t-esc="doc.get_month()"/></strong>
+                                </div>
+                                <div class="col-6">
+                                    INTERVALE: <strong><span t-esc="doc.date_start.strftime('%d-%m-%Y')"/> - <span t-esc="doc.date_end.strftime('%d-%m-%Y')"/></strong>
+                                </div>
+                            </div>
+                                <span class="text-end" style="font-size:0.9em;">
+                                      <strong>
+                                          NB:
+                                          Solde positif client est une créance client et négatif est une dette entreprise <br/>
+                                          Solde positif fournisseur est une créance entreprise et négatif est une dette fournisseur
+                                      </strong>
+                                </span>
+                                <br/>
+                               <table class="table table-bordered tab">
+                                <thead class="tr_s_total">
+                                    <th width="10%" class="left"> Date </th>
+                                    <th class="center">libelle</th>
+                                    <th class="text-center">Ref.</th>
+                                    <th width="10%" class="center">Nature</th>
+                                    <th width="11%" class="text-end">Debit </th>
+                                    <th width="11%" class="text-end">Credit </th>
+                                    <th width="13%" class="text-end"> Solde</th>
+                                </thead>
+
+                                <tbody>
+                                    <t t-foreach="doc.report_data_json_to_list()" t-as="data">
+                                        <t t-if="data['partner_type'] == 'one' ">
+                                            <t t-if=" 'list' in data ">
+                                                <t t-foreach="data['list']" t-as="l">
+                                                    <tr >
+                                                        <td align="left"><span t-esc="l['date']" /></td>
+                                                        <td align="center"><span t-esc="l['libelle']" /></td>
+                                                        <td align="center"><span t-esc="l['ref']" /></td>
+                                                        <td align="center"><span t-esc="l['type_piece']" /></td>
+                                                        <td align="right"><span t-esc="doc.separateur_millier(l['debit'],' ' )" /></td>
+                                                        <td align="right"><span t-esc="doc.separateur_millier(l['credit'],' ' )" /></td>
+                                                        <td align="right"><span t-esc="doc.separateur_millier(l['solde'],' ' )" /></td>
+
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                            <tr class="tr_s_total tr_total ">
+                                                <td colspan="6" align="left"> Solde</td>
+                                                <td align="right"><span t-esc="doc.separateur_millier(data['total_solde'],' ' )" /></td>
+                                            </tr>
+                                        </t>
+
+                                    </t>
+
+                                </tbody>
+                               </table>
+
+                            <br/><br/>
+                            <div class="row">
+                                <div class="col-6">
+
+                                </div>
+                                <div class="col-6" >
+                                    Fait à <strong><span t-field="res_company.city"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong><br/>
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">Signature: </div>
+
+                                <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+                             </div>
+
+                       </div>
+                       <div class="footer ">
+                            <hr color="black"/>
+                            <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                                <span t-field="res_company.name"/>&#160; &#160;<span t-field="res_company.street"/>&#160; &#160;<span t-field="res_company.phone"/>
+                                <div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                            </div>
+
+                       </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+   </data>
+ </odoo>

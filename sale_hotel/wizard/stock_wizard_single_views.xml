@@ -1,0 +1,74 @@
+<odoo>
+    <!--Form view for room hs wizard -->
+    <record id="view_stock_single_wizard_wizard" model="ir.ui.view">
+        <field name="name">stock.wizard.single.wizard</field>
+        <field name="model">stock.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stock Produit">
+                <group>
+                    <group>
+                        <field name="name" />
+                        <field name="stock_location_id" domain="[('usage','in',['internal'])]" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                    </group>
+                    <group>
+                        <field name="pricelist_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                    </group>
+                </group>
+                <footer>
+                    <button
+                        name="print_stock_single"
+                        string="Imprimer"
+                        type="object"
+                        class="oe_highlight"
+                    />
+
+                    <button
+                        name="get_get_stock_location_excel"
+                        string="Export Stock Emplacement Excel"
+                        type="object"
+                        class="oe_highlight"
+                    />
+
+                    <button
+                        name="get_get_stock_location_all_excel"
+                        string="Export Stock All Emplacement Excel"
+                        type="object"
+                        class="oe_highlight"
+                    />
+
+                    <button
+                        string="Quit"
+                        icon="fa-close"
+                        class="btn btn-primary"
+                        special="cancel"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <!--Action for folio report wizard -->
+    <record id="stock_single_wizard_action" model="ir.actions.act_window">
+        <field name="name">Stock Produits</field>
+        <field name="res_model">stock.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_stock_single_wizard_wizard"/>
+        <field name="target">new</field>
+    </record>
+
+
+    <menuitem id="menu_stock_single"
+            parent="stock.menu_stock_warehouse_mgmt"
+            sequence="100"
+            name="Stock Emplacement"
+            groups="sale_hotel.group_officer"
+            action="stock_single_wizard_action"/>
+
+    <menuitem id="menu_stock_single_report"
+            parent="menu_pdf_stock_report"
+            sequence="5"
+            name="Stock Emplacement"
+            groups="sale_hotel.group_officer"
+            action="stock_single_wizard_action"/>
+
+
+</odoo>

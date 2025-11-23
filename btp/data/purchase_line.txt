@@ -1,0 +1,144 @@
+Agglos de 15;900; 1800   ; 1900   ;u;; -     
+Alu extra/étanchéité;3; 6   ; 6   ;Rouleau;; -     
+Antirouille;2; 4   ; 4   ;Pot;; -     
+Armement BT type DPH3 ;9; 9   ; 15   ;u;; -     
+Armement complet HTA, Herse Double, type 3 (e=1,20m), avec 6 chaînes d'isolateurs AN3+1 AL2+ Ponts+Pinces et CBO;8; 8   ; 9   ;Ens;; -     
+Armement complet HTA, Herse Simple type 2 (e=1,20m), avec 3 chaînes d'isolateurs AN3+RL+Ponts+Pince et CBO;4; 4   ; 5   ;Ens;; -     
+Armement complet HTA, type NVR1 avec 3 isolateurs VHT-20 Fixrapp-54,6²;5; 5   ; 6   ;Ens;; -     
+Armements BT EADS 54-14;43; 43   ; 50   ;u;; -     
+Armements BT EAS 54-14;47; 47   ; 50   ;u;; -     
+Armements BT ES 54-14;81; 81   ; 90   ;u;; -     
+Ball socket;60; 324   ; 350   ;u;; -     
+Barette de terre;2; 4   ; 5   ;u;; -     
+Bloc de sécurité;2; 4   ; 5   ;u;; -     
+Boite de dérivation apparent;1; 2   ; 2   ;u;; -     
+Boite extrémité extérieur ;1; 1   ; 1   ;u ;; -     
+Boucle à feuillard de 20 (paquet);1; 2   ; 2   ;u;; -     
+câble 3x1,5mm²;50; 100   ; 100   ;ml;; -     
+Câble aérien torsadé BT de 3x70²+54,6²+2x16²;9500; 9500   ; 10000   ;ml;; -     
+Câble BT souterrain type HN33 S33 de  3x95²+50² alu;180; 180   ; 200   ;ml;; -     
+Cable gainé;3; 48   ; 50   ;ml;; -     
+Cable nu de 25 mm²;100; 200   ; 200   ;ml;; -     
+Cable souple vert-jaune 25mm²;20; 160   ; 200   ;ml;; -     
+Câbles  souterrains  HTA 3x150² alu type C33 226;315; 315   ; 350   ;ml;; -     
+Câbles 3x95² souterrains HTA ;25; 25   ; 50   ;ml;; -     
+Cc;1; 190   ; 200   ;u;; -     
+Cellule interrupteur arrivée/départ réseau modulaire étanche 24 kV-400 A type Ormazabal ou équivalent;1; 1   ; 1   ;U;; -     
+Cellule protection transformateur modulaire étanche 24 kV-400 A type Ormazabal ou équivalent;1; 1   ; 1   ;U;; -     
+Chaine isolateur de type 3 / phase;18; 360   ; 370   ;u;; -     
+chape (paquet);1; 2   ; 2   ;Pq;; -     
+chemin de câble de 300;1; 2   ; 2   ;Lg;; -     
+cheville à laiton (paquet);1; 2   ; 2   ;Boite;; -     
+Cheville de 12 (paquet);1; 2   ; 2   ;Boite;; -     
+Cheville de 8 (paquet);1; 2   ; 2   ;Boite;; -     
+Chevrons de 3 m;10; 20   ; 20   ;u;; -     
+Chevrons de 4 m;8; 16   ; 20   ;u;; -     
+Ciment;3; 507   ; 510   ;u;; -     
+coffret électrique BT de type TRAFFIX-SP2 de 250 A avec Fusible taille-2/115 à 250 A;1; 1   ; 1   ;Ens;; -     
+Collier colsons de 16 (paquet);2; 4   ; 4   ;Boite;; -     
+Collier colsons de 20 (paquet);1; 2   ; 2   ;Boite;; -     
+Colorant;8; 16   ; 16   ;u;; -     
+Conducteur aérien nu HTA type Almélec 54,6mm²;3300; 3300   ; 3500   ;ml;; -     
+Cones de signalisation;;; 30   ;u;; -     
+Connecteur 16;2; 18   ; 25   ;u;; -     
+Connecteur 95/70;4; 36   ; 40   ;u;; -     
+Connecteur à broche 54,6 HTA;6; 120   ; 130   ;u;; -     
+Connecteur CBO;3; 6   ; 10   ;u;; -     
+Connecteur KZ 95/70;2; 380   ; 400   ;u;; -     
+Contreplaqué de 8 mm;5; 10   ; 10   ;u;; -     
+Cosse 150 HTA;3; 21   ; 25   ;u;; -     
+Cosse 240 HTA;16; 32   ; 40   ;u;; -     
+Cosse 50;4; 82   ; 90   ;u;; -     
+Cosse 95;12; 216   ; 220   ;u;; -     
+Cosse CBM à serrage mécanique;6; 18   ; 25   ;u;; -     
+Dominos de 16;3; 6   ; 6   ;u;; -     
+Dominos de 25;1; 2   ; 2   ;u;; -     
+Embase 20 (paquet);1; 2   ; 2   ;u;; -     
+Embouts thermorétractables (extr.);26; 1   ; 1   ;u;; -     
+Fer diamètre 10;20; 40   ; 40   ;u;; -     
+Fer diamètre 6;10; 20   ; 20   ;u;; -     
+Fer diamètre 8;20; 40   ; 40   ;u;; -     
+Feuillard de 20 (en lot);1; 35   ; 35   ;u;; -     
+Fond de 15;10; 20   ; 20   ;u;; -     
+Gaine grise de 25 ;50; 1675   ; 1600   ;ml;; -     
+Gaine thermoretrable 5 longueur de 5m;5; 40   ; 40   ;ml;; -     
+Gaine thermoretrable à 4 sortis ;4; 32   ; 35   ;u;; -     
+Gaine thermorétractable 95mm;5; 50   ; 50   ;u;; -     
+Gaz en bombonne;10; 20   ; 20   ;u;; -     
+Gravier en camionnette;3; 6   ; 6   ;u;; -     
+Gravier en sac;6; 694   ; 690   ;u;; -     
+IACM de 50 A et accessoires de commande avec confection de la plateforme de manœuvres;3; 3   ; 3   ;u;; -     
+interrupteur vas-vient apparent;2; 4   ; 5   ;u;; -     
+Isolateur de type 3;9; 18   ; 20   ;u;; -     
+Isolateur VHT20;9; 45   ; 50   ;U;; -     
+Jeu de 3 plaques et plages ;1; 2   ; 2   ;u;; -     
+Jeu de fusibles (3)  HTA 43 A;2; 2   ; 2   ;u;; -     
+Jeu de manchon 95/70;4; 117   ; 120   ;u;; -     
+Jeu de parafoudres 24 kV / 10 kA;2; 4   ; 4   ;Ens ;; -     
+Jeu d'extrémités de type E3UP-20 kV-400 A;2; 2   ; 2   ;Ens;; -     
+Kit de secourisme et de danger poste PUM DP (Affiches et panneaux de secourisme contre électrisés et de danger );2; 2   ; 2   ;u;; -     
+Kit de sécurité normalisés (gants isolants, perche, tapis isolant et extincteur);2; 2   ; 2   ;u;; -     
+Lattes de 4 m;10; 20   ; 20   ;u;; -     
+Manchonnage entre deux T70², type MJPT;17; 17   ; 20   ;u;; -     
+Morpion;1; 64   ; 70   ;u;; -     
+Œillet;6; 324   ; 340   ;U;; -     
+Panneaux ATTENTION TRAVAUX;;; 5   ;U;; -     
+Panneaux CASSIS OU DOS D'ANE;;; 5   ;U;; -     
+Panneaux CHAUSSEE RETRECIE;;; 5   ;U;; -     
+Panneaux DANGER;;; 5   ;U;; -     
+Panneaux DEVIATION;;; 5   ;U;; -     
+Panneaux d'information public;13; 13   ; 13   ;U;; -     
+Panneaux LIMITATION DE VITESSE 30 Km;;; 5   ;U;; -     
+Panneaux STATIONNEMENT INTERDIT;;; 5   ;U;; -     
+Pantex sol;2; 4   ; 4   ;Pot;; -     
+Paquet de cosse de 25;1; 2   ; 2   ;u;; -     
+Peinture à eau;2; 4   ; 4   ;seau;; -     
+Pince API;2; 380   ; 400   ;u;; -     
+Pince d'ancrage HTA 54,6 (en arrêt);18; 324   ; 350   ;u;; -     
+Piquet de terre;5; 75   ; 80   ;u;; -     
+Planche de coffrage de 4 m;30; 60   ; 60   ;u;; -     
+PME 250 A pour raccordement câble 95² sur transformateur;2; 2   ; 2   ;U;; -     
+PME 250 droit (boite);1; 2   ; 2   ;Boite;; -     
+PME 250 équerre (boite);1; 2   ; 2   ;Boite;; -     
+PME 400 A pour raccordement câble 95² sur cellule protection transfo;1; 1   ; 1   ;U;; -     
+PME pour raccordement câble 95² sur transfo PBS;1; 1   ; 1   ;U;; -     
+PME/PMD pour raccordement 1 câble 150² sur cellule arrivée/départ ;1; 1   ; 1   ;U;; -     
+Pointe ordinaire de 80;5; 10   ; 10   ;Kg;; -     
+Pointe ordinaire de 90;5; 10   ; 10   ;Kg;; -     
+Pointe toc ;4; 8   ; 8   ;Pq;; -     
+Pont gainé Almelec 54,6² avec CBO;16; 16   ; 20   ;u;; -     
+Prises apparente et étanche;2; 4   ; 4   ;u;; -     
+Protection mécanique 30/30;1; 3   ; 3   ;ml;; -     
+Protection mécanique 60/60;4; 67   ; 67   ;u;; -     
+Protection métallique 90/90;1; 2   ; 2   ;u;; -     
+PVC 120;2; 4   ; 4   ;Lg;; -     
+PVC 160;2; 4   ; 4   ;Lg;; -     
+PVC 40;1; 2   ; 2   ;Lg;; -     
+Rallonge;6; 18   ; 20   ;u;; -     
+Rallonge HTA;3; 6   ; 10   ;u;; -     
+Réglette étanche 120 cm;2; 4   ; 4   ;u;; -     
+Relais bardin;;;;;; -     
+Rouleau de feuillard de diamètre 20;1; 2   ; 2   ;u;; -     
+Rouleau de gaine de protection feuillard de diamètre 20;1; 2   ; 2   ;u;; -     
+Rouleau de polyane;1; 2   ; 2   ;u;; -     
+Sable en camionnette;4; 8   ; 8   ;u;; -     
+Sable en sac;9; 1041   ; 1040   ;u;; -     
+Support métallique 10-650;31; 31   ; 31   ;u;; -     
+Support métallique de 10-1040 daN;48; 48   ; 48   ;u;; -     
+Support métallique de 10-420 daN;66; 66   ; 66   ;u;; -     
+Support parafoudre;1; 2   ; 2   ;u;; -     
+Support type  PBA de 12-400 daN;6; 6   ; 6   ;U;; -     
+Support type  PBA de 12-650 daN;3; 3   ; 3   ;U;; -     
+Support type  PBA de 12-800 daN;3; 3   ; 3   ;U;; -     
+Support type PBA de 12-1250;6; 6   ; 6   ;U;; -     
+Tableau TUR 8 équipé de fusible 1200A ;2; 2   ; 2   ;u;; -     
+Tète thermorétractable à 4 sorties;1; 35   ; 40   ;u;; -     
+Tige de fixation;9; 45   ; 50   ;u;; -     
+tige filetée de 12 avec écrou et rondelles (L=1m);12; 100   ; 100   ;u;; -     
+tige filetée de 14 avec écrou rondelles (L=1m);12; 100   ; 100   ;u;; -     
+tige filetée de 8 avec écrou et rondelles (L=1m);12; 24   ; 25   ;u;; -     
+Tor ;1; 2   ; 2   ;u;; -     
+Transfo H59 250  kVA BE-20/0,41 kV;1; 1   ; 1   ;U;; -     
+Transfo H59 400  kVA BE-20/0,41 kV;1; 1   ; 1   ;U;; -     
+Transfo H61 de 160 kVA;1; 1   ; 1   ;Ens;; -     
+Tube IRO de 20 (paquet);1; 2   ; 2   ;u;; -     

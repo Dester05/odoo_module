@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="0">
+    <!--            HOTEL POSTE GROUP-->
+    <record id="hotel_job_group_category" model="ir.module.category">
+        <field name="name">Hotel Poste</field>
+        <field name="description">Poste Hotel</field>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="group_receptioniste" model="res.groups">
+        <field name="name">RECEPTIONISTE</field>
+        <field name="category_id" ref="hotel_job_group_category"/>
+        <field eval="[(4, ref('hotel.group_hotel_manager')),
+         (4, ref('account.group_account_invoice')),
+         (4, ref('point_of_sale.group_pos_user'))]" name="implied_ids"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="group_pos_bar_resto" model="res.groups">
+        <field name="name">POS BAR RESTO</field>
+        <field name="category_id" ref="hotel_job_group_category"/>
+        <field eval="[(4, ref('hotel.group_visitor')),
+        (4, ref('sale_hotel.group_user')),
+         (4, ref('account.group_account_invoice')),
+         (4, ref('point_of_sale.group_pos_user')), (4, ref('stock.group_stock_user'))]" name="implied_ids"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="group_chef_comptable" model="res.groups">
+        <field name="name">CHEF COMPTABLE</field>
+        <field name="category_id" ref="hotel_job_group_category"/>
+        <field eval="[(4, ref('hotel.group_hotel_manager')),
+        (4, ref('sale_hotel.group_manager')),
+         (4, ref('account.group_account_manager')),
+         (4, ref('point_of_sale.group_pos_manager')), (4, ref('stock.group_stock_manager')),
+         (4, ref('hr.group_hr_manager')),
+          (4, ref('hr_contract.group_hr_contract_manager')),(4, ref('hr_expense.group_hr_expense_manager')),
+          ]" name="implied_ids"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+<!--     (4, ref('myrapayroll.group_financial')),(4, ref('myrapayroll.group_manager')),(4, ref('grh.group_manager')),-->
+<!--          (4, ref('hr_payroll.group_hr_payroll_manager')),(4, ref('hr_recruitment.group_hr_recruitment_manager')),-->
+
+    <record id="group_agent_comptable" model="res.groups">
+        <field name="name">AGENT COMPTABLE</field>
+        <field name="category_id" ref="hotel_job_group_category"/>
+        <field eval="[(4, ref('hotel.group_visitor')),
+        (4, ref('sale_hotel.group_officer')),(4, ref('account.group_account_manager')),
+         (4, ref('account.group_account_user')),(4, ref('stock.group_stock_manager')),
+         (4, ref('point_of_sale.group_pos_manager')), (4, ref('stock.group_stock_manager')),
+          (4, ref('hr.group_hr_user')),(4, ref('hr_expense.group_hr_expense_manager')),
+          ]" name="implied_ids"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+<!--    <record id="group_grh" model="res.groups">-->
+<!--        <field name="name">GRH</field>-->
+<!--        <field name="category_id" ref="hotel_job_group_category"/>-->
+<!--        <field eval="[-->
+<!--        (4, ref('sale_hotel.group_officer')),(4, ref('grh.group_responsible')),-->
+<!--         (4, ref('account.group_account_invoice')),(4, ref('hr_contract.group_hr_contract_manager')),-->
+<!--          (4, ref('hr.group_hr_manager')),(4, ref('hr_recruitment.group_hr_recruitment_manager')),-->
+<!--          ]" name="implied_ids"/>-->
+<!--        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>-->
+<!--    </record>-->
+
+    <record id="group_caisse" model="res.groups">
+        <field name="name">CAISSE</field>
+        <field name="category_id" ref="hotel_job_group_category"/>
+        <field eval="[
+        (4, ref('sale_hotel.group_officer')),(4, ref('sale_hotel.group_financial')),
+         (4, ref('account.group_account_user')),(4, ref('hr_expense.group_hr_expense_team_approver')),
+          (4, ref('hr.group_hr_user'))
+          ]" name="implied_ids"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+<!--    ACCESS RULE VISIBLY-->
+
+    <record id="htph_move_rule_receptioniste" model="ir.rule">
+        <field name="name"> move rule receptioniste</field>
+        <field name="model_id" ref="model_account_move"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids),('move_type','in',['out_invoice','out_refund'])]</field>
+        <field name="groups" eval="[(4, ref('group_receptioniste'))]"/>
+    </record>
+
+<!--    <record id="hotel_payment_rule_receptioniste" model="ir.rule">-->
+<!--        <field name="name">Payment rule receptioniste</field>-->
+<!--        <field name="model_id" ref="account.model_account_payment"/>-->
+<!--        <field name="global" eval="True"/>-->
+<!--        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids),('is_payslip','=',False)]</field>-->
+<!--        <field name="groups" eval="[(4, ref('group_receptioniste'))]"/>-->
+<!--    </record>-->
+
+<!--    <record id="hotel_payment_rule_agent_comptable" model="ir.rule">-->
+<!--        <field name="name">Payment rule agent comptable</field>-->
+<!--        <field name="model_id" ref="account.model_account_payment"/>-->
+<!--        <field name="global" eval="True"/>-->
+<!--        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids),('is_payslip','=',False)]</field>-->
+<!--        <field name="groups" eval="[(4, ref('group_agent_comptable'))]"/>-->
+<!--    </record>-->
+
+
+</odoo>

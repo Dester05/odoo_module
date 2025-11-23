@@ -1,0 +1,1012 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <!-- Form View 1 Of Student's Profiles -->
+    <record id="view_student_student_form_1" model="ir.ui.view">
+        <field name="name">student.student.form.1</field>
+        <field name="model">student.student</field>
+        <field name="arch" type="xml">
+            <form string="Information élève" create="false" delete="false">
+                <header>
+                    <button class="btn default"
+                            name="%(school.action_terminate_wizard)d"
+                            string="Terminate" type="action" icon="fa-ban"
+                            invisible="state not in ['done']" groups="school.group_school_administration" />
+
+                    <button class="btn default"
+                            name="set_alumni"
+                            string="Set Ancien eleve" type="object" icon="fa-archive"
+                            invisible="state not in ['done']" groups="school.group_school_administration" />
+
+                    <button class="btn default"
+                            name="set_exclu"
+                            string="Set Exclu" type="object" icon="fa-archive"
+                            invisible="state not in ['done','alumni']" groups="school.group_school_administration" />
+
+                    <button class="btn success" icon="fa-check"
+                            name="admission_done" type="object"
+                            string="Validé" invisible="state not in ['draft']"
+                            groups="school.group_school_administration" />
+
+                    <button class="btn btn-default" icon="fa-ban"
+                            name="admission_draft" type="object"
+                            string="Annuler" invisible="state not in ['done','alumni','terminate']"
+                            groups="school.group_school_administration"/>
+
+                    <button class="btn success" icon="fa-check"
+                            name="set_done" type="object"
+                            string="Validé" invisible="state not in ['alumni','terminate']"
+                            groups="base.group_no_one" />
+
+                    <button class="btn btn-primary" icon="fa-print"
+                            name="button_print_identity_card" type="object"
+                            string="Print Identity Card" invisible="state not in ['done','alumni','terminate']"
+                            groups="school.group_school_administration"/>
+
+                    <button string="Imprimer liste elève"
+                            name="button_print_list_student"
+                            type="object"
+                            class="btn-info"
+                            icon="fa-print"
+                    />
+
+                    <button string="Imprimer certificat de scolarité"
+                            name="button_print_certificate_student"
+                            type="object"
+                            class="btn-info"
+                            icon="fa-print"
+                            groups="school.group_school_administration,school.group_school_censor,school.group_is_admission"
+                    />
+
+                    <button string="Changer de classe eleève"
+                            name="school.student_student_change_class_wizard_action"
+                            type="action"
+                            class="btn-warning"
+                            icon="fa-print"
+                            invisible="state not in ['done','terminate']"
+                            context="{'default_student_student_id':id,'default_standard_id': standard_id}"
+                            groups="school.group_school_administration,school.group_school_censor,school.group_is_admission"
+                    />
+
+                    <button string="Reprise d'un elève exclu"
+                            name="school.view_student_exclu_to_done_wizard_action"
+                            type="action"
+                            class="btn-danger"
+                            icon="fa-print"
+                            invisible="state not in ['exclu','alumni']"
+                            context="{'default_student_student_id':id}"
+                            groups="school.group_school_administration,school.group_school_censor,school.group_is_admission"
+                    />
+
+                    <button string="Actualiser Solde Elève"
+                            name="get_solde_student"
+                            type="object"
+                            class="btn-warning"
+                            icon="fa-rotate"
+                            groups="school.group_school_director,school.group_school_censor,school.group_is_admission"
+                    />
+
+                    <button string="Imprimer Situation Elève"
+                            name="button_situation_student_student"
+                            type="object"
+                            class="btn-info"
+                            icon="fa-print"
+                            groups="school.group_school_director,school.group_school_censor,school.group_is_admission"
+                    />
+
+                    <button string="Imprimer Situation Tous Les Elèves"
+                            name="%(school.report_account_accountant_wizard_lvt_action)d"
+                            type="action"
+                            class="btn-info"
+                            icon="fa-print"
+                            groups="school.group_school_director,school.group_school_censor,school.group_is_admission"
+                    />
+
+                    <button string="Envoyer Situation Par Email"
+                            name="action_solde_student_student_send"
+                            type="object"
+                            class="btn-success"
+                            icon="fa-print"
+                            groups="school.group_school_director,school.group_school_censor,school.group_is_admission"
+                    />
+
+                    <button name="%(school.student_student_card_visit_wizard_form_action)d"
+                                string="Impression Carte d'access"
+                                class="btn btn-success"
+                                type="action" />
+
+                    <button name="%(school.view_move_fee_add_wizard_action)d"
+                                string="Ajout Facture"
+                                class="btn btn-default"
+                                context="{'default_student_student_id': id}"
+                                type="action" />
+
+                    <field name="state" widget="statusbar" statusbar_visible="alumni,terminate"  invisible="state == 'done'"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box" >
+                        <button  class="oe_stat_button" name="action_get_attachment_tree_view" type="object" icon="fa-files-o">
+                            <field string="Documents" name="doc_count" widget="statinfo"/>
+                        </button>
+
+                        <button class="oe_stat_button" type="object"
+                            name="school_out_invoice_action" icon="fa-money"  >
+                            <field string="Facture(s)" name="invoice_out_count" widget="statinfo" /> <br/>
+                        </button>
+
+                        <button class="oe_stat_button" type="object"
+                            name="school_payment_action" icon="fa-money"  >
+                            <field string="Dépots/Paiement" name="payment_count" widget="statinfo" /> <br/>
+                        </button>
+
+                        <button class="oe_stat_button" type="object" style="color:red;font-size:1.1em;"
+                            name="school_payment_action" icon="fa-money" >
+                            <field  name="solde" widget="statinfo" /> <br/>
+                        </button>
+
+                    </div>
+                    <div class="oe_inline">
+                        <newline />
+
+                        <b>
+
+                        </b>
+                        <br />
+                        <field name="photo" widget="image" readonly="state in ['alumni','terminate']" class="oe_avatar oe_left" style="max-width:100px;max-height:117px;"/>
+
+                    </div>
+                    <separator string="Informations personnelles" />
+                    <group >
+                        <group>
+                            <field name="name" placeholder="First Name"  required="1" readonly="state in ['alumni','terminate']"/>
+                            <br />
+                            <field name="middle" placeholder="Middle Name"  readonly="state in ['alumni','terminate']"/>
+                            <br />
+                            <field name="last" placeholder="Last Name"  readonly="state in ['alumni','terminate']"/>
+                            <br />
+                            <field name="pid" invisible="1"/>
+                            <field name="id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="qr_code" readonly="1" widget='image' class="oe_avatar"/>
+                            <field name="qr_code_url" readonly="1"/>
+                            <field name="student_id" readonly="state not in ['draft']" />
+                            <field name="reg_code" readonly="1" />
+                            <field name="pid" readonly="1" />
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Information élève">
+                            <field name="student_code" readonly="1" />
+                            <field name="roll_no" help="Roll number of Student" readonly="1"/>
+                            <field name="year" placeholder="Year" widget="selection" help="Academic year of Student"  readonly="state in ['alumni','terminate','done'] or teachr_user_grp == True"/>
+                            <field name="school_id" placeholder="School" widget="selection" help="School of Student" readonly="state in ['alumni','terminate','done'] or teachr_user_grp == True"/>
+                            <field name="school_club_ids"  widget="many2many_tags" readonly="state in ['alumni','terminate']" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+
+                        </group>
+                        <group string="Information classe">
+                            <field name="standard_id" placeholder="Standard" domain="[('school_id','=',school_id)]" widget="selection" readonly="state in ['alumni','terminate','done']"/>
+                            <field name="division_id" placeholder="Division" invisible="1" widget="selection"  readonly="state in ['alumni','terminate','done']"/>
+                            <field name="medium_id" placeholder="Medium" widget="selection" readonly="state in ['alumni','terminate','done']"/>
+
+                            <field name="school_fee_ids"  widget="many2many_tags" placeholder="Frais Scolaire"  readonly="state in ['done','alumni','terminate','done']" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                            <field name="discount_student_type" placeholder="Type Remise"  readonly="state in ['done','alumni','terminate']"/>
+                            <field name="discount" placeholder="Remise" readonly="state in ['done','alumni','terminate','done'] " invisible="discount_student_type == 'rate'" />
+                            <field name="discount_rate" placeholder="Remise " readonly="state in ['done','alumni','terminate']" invisible="discount_student_type == 'amount' " />
+                            <field name="school_fee_id" options="{'no_quick_create': True, 'no_create_edit' : True}" placeholder="Modèle de frais pour Remise"   widget="selection" readonly="state in ['done','alumni','terminate']" invisible="discount == 0 or discount_rate == 0" required="discount != 0 or discount_rate != 0" />
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <label for="street" string="Address" />
+                            <div class="o_address_format">
+                                <field name="street" class="o_address_street" placeholder="Street..." readonly="state in ['alumni','terminate']"/>
+                                <field name="street2" class="o_address_street" placeholder="Street2..." readonly="state in ['alumni','terminate']"/>
+                                <field name="city" placeholder="City" class="o_address_city" required="1" readonly="state in ['alumni','terminate']"/>
+                                <field name="state_id" domain="[('country_id','=',country_id)]" class="o_address_state" required="0" placeholder="Région" options="{&quot;no_open&quot;: True}" readonly="state in ['alumni','terminate']"/>
+                                <field name="zip" placeholder="ZIP" class="o_address_zip" readonly="state in ['alumni','terminate']"/>
+                                <field name="country_id" placeholder="Country" class="o_address_country,oe_no_button" options="{&quot;no_open&quot;: True}" required="1" readonly="state in ['alumni','terminate']"/>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="phone" placeholder="Phone Number" readonly="state in ['alumni','terminate']"/>
+                            <field name="mobile" placeholder="Mobile Number" readonly="state in ['alumni','terminate']"/>
+                            <field name="email" placeholder="Email Address" String="Email" readonly="state in ['alumni','terminate']"/>
+                            <field name="website" widget="url" placeholder="e.g. www.serpentcs.com" readonly="state in ['alumni','terminate']"/>
+                            <field name="teachr_user_grp" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Général" name="general">
+                            <group>
+                                <group>
+                                    <field name="cast_id" readonly="state in ['alumni','terminate']" widget="selection" placeholder="Religion/Caste"/>
+                                    <field name="date_of_birth" widget="date" placeholder="Birthdate" readonly="state in ['alumni','terminate']"/>
+                                    <field name="place_of_birth" placeholder="Lieu de naissance" readonly="state in ['alumni','terminate']"/>
+                                    <field name="gender" readonly="state in ['alumni','terminate']" placeholder="Gender" required="1"/>
+                                    <field name="age"/>
+                                </group>
+                                <group>
+                                    <field name="mother_tongue" readonly="state in ['alumni','terminate']"  widget="selection" placeholder="Mother Tounge"/>
+                                    <field name="admission_date" widget="date" placeholder="Admission Date" readonly="state in ['alumni','terminate']" />
+                                    <field name="maritual_status" readonly="state in ['alumni','terminate']" placeholder="Maritial Status"/>
+                                </group>
+                                <newline />
+                                <separator string="Détails Contact d'Urgence" colspan="4" />
+                                <newline />
+                                <group colspan="4" col="4">
+                                    <field name="contact_phone" readonly="state in ['alumni','terminate']" placeholder="Phone Number"/>
+                                    <field name="contact_mobile" readonly="state in ['alumni','terminate']" placeholder="Mobile Number"/>
+                                </group>
+                                <newline />
+                            </group>
+                            <newline/>
+                            <separator string="Raison d'exclusion"/>
+                            <group>
+                                    <field name="terminate_reason" invisible="state in ['draft','done','alumni']" readonly="1"/>
+                              </group>
+                        </page>
+                        <page string="Parents">
+                            <field name="parent_ids"
+                                        readonly="state in ['alumni','terminate']" 
+                                        context="{'form_view_ref':'school.view_parent_form'}"
+                                        options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                        </page>
+                        <page string="Reférences">
+                            <field name="reference_ids" nolabel="1" colspan="4" readonly="state in ['alumni','terminate']">
+                                <tree string="Reférence" editable="top">
+                                    <field name="name" />
+                                    <field name="middle" />
+                                    <field name="last" />
+                                    <field name="designation" />
+                                    <field name="phone" />
+                                    <field name="gender" />
+                                </tree>
+                                <form string="Reférence">
+                                    <group col="4" colspan="4">
+                                        <field name="name" placeholder="First Name"/>
+                                        <field name="gender"/>
+                                        <field name="middle" placeholder="Middle Name"/>
+                                        <field name="designation" placeholder="Designation"/>
+                                        <field name="last" placeholder="Last Name"/>
+                                        <field name="phone" placeholder="Phone Number"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Ancien école">
+                            <field name="previous_school_ids" nolabel="1" colspan="4" readonly="state in ['alumni','terminate']">
+                                <tree string="Détails de l'école précédente">
+                                    <field name="name" />
+                                    <field name="registration_no" />
+                                    <field name="admission_date" />
+                                    <field name="exit_date" />
+                                    <field name="course_id" widget="selection" />
+                                </tree>
+                                <form string="Ancien Détails école">
+                                    <separator string="Détails de l'école précédente" />
+                                    <group col="4" colspan="4">
+                                        <field name="name" placeholder="School Name" />
+                                        <field name="registration_no" placeholder="Registration No" />
+                                        <field name="admission_date" />
+                                        <field name="exit_date" />
+                                        <field name="course_id" widget="selection"/>
+                                        <newline />
+                                        <separator string="Subjects Details"/>
+                                        <field name="add_sub" nolabel="1" colspan="4" />
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Info Récompenses/Prix">
+                            <field name="award_list" nolabel="1" colspan="4" readonly="state in ['alumni','terminate']">
+                                <tree string="Reference" editable="top">
+                                    <field name="name" required="1" placeholder="Name"/>
+                                    <field name="description" placeholder="Description"/>
+                                </tree>
+                                <form string="Réference">
+                                    <group col="4" colspan="4">
+                                        <field name="name" placeholder="Enter Name"/>
+                                        <field name="description" placeholder="Enter Description"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Infos Famille">
+                            <field name="family_con_ids" nolabel="1" colspan="4" readonly="state in ['alumni','terminate']">
+                                <form string="Coordonnées de la famille">
+                                    <group>
+                                        <group>
+                                            <field name="rel_name" />
+                                            <field name="stu_name" placeholder="Create or Select Name" invisible="rel_name != 'exist'" options="{&quot;no_create&quot;: True}"/>
+                                            <field name="name" placeholder="Name" invisible="rel_name != 'new'"/>
+                                            <field name="relation" placeholder="Enter or select Relation" />
+                                        </group>
+                                        <group>
+                                            <field name="phone" placeholder="Phone Number" />
+                                            <field name="email" placeholder="Email ID" />
+                                        </group>
+                                    </group>
+                                </form>
+                                <tree string="Détails Contact Famille">
+                                    <field name="relative_name"/>
+                                    <field name="relation" />
+                                    <field name="phone" />
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Médical">
+                            <group>
+                                <group string="Informations sur le médecin">
+                                    <field name="designation" placeholder="Doctor Designation" readonly="state in ['alumni','terminate']"/>
+                                    <field name="doctor_phone" placeholder="Doctor's Contact No" readonly="state in ['alumni','terminate']"/>
+                                </group>
+                                <group string="Information physique">
+                                    <field name="blood_group" placeholder="e.g.B+,Ab+" readonly="state in ['alumni','terminate']"/>
+                                    <field name="height" readonly="state in ['alumni','terminate']" placeholder="Height"/>
+                                    <field name="weight" readonly="state in ['alumni','terminate']" placeholder="Weight"/>
+                                </group>
+                            </group>
+                            <separator string="Le demandeur a-t-il un handicap?" colspan="4" />
+                            <group col="6" colspan="4">
+                                <field name="eye" readonly="state in ['alumni','terminate']"/>
+                                <field name="ear" readonly="state in ['alumni','terminate']"/>
+                                <field name="nose_throat" readonly="state in ['alumni','terminate']"/>
+                                <field name="respiratory" readonly="state in ['alumni','terminate']"/>
+                                <field name="cardiovascular" readonly="state in ['alumni','terminate']"/>
+                                <field name="neurological" readonly="state in ['alumni','terminate']"/>
+                                <field name="muskoskeletal" readonly="state in ['alumni','terminate']"/>
+                                <field name="dermatological" readonly="state in ['alumni','terminate']"/>
+                                <field name="blood_pressure" readonly="state in ['alumni','terminate']"/>
+                            </group>
+                            <separator string="Notes" colspan="4" />
+                            <group col="6" colspan="4">
+                                <field name="comment" placeholder="Notes About Medical.." nolabel="1" readonly="state in ['alumni','terminate']"/>
+                            </group>
+                        </page>
+                        <page string="Certificats">
+                            <field name="certificate_ids" nolabel="1" colspan="4" readonly="state in ['alumni','terminate']">
+                                <form string="Certificat">
+                                    <group col="4">
+                                        <field name="description" placeholder="Description About Certificate" />
+                                        <field name="certi" />
+                                    </group>
+                                </form>
+                                <tree string="Certifaicat" editable="top">
+                                    <field name="description" required="1" placeholder="Enter Description"/>
+                                    <field name="certi" required="1" placeholder="Upload Certi"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Remarques">
+                            <field name="description" nolabel="1" colspan="4" readonly="state in ['alumni','terminate']">
+                                <form string="Extra Details">
+                                    <group col="4" colspan="2">
+                                        <field name="name" placeholder="Field Name" />
+                                        <field name="description" placeholder="Description" />
+                                    </group>
+                                </form>
+                                <tree string="Remarque" editable="top">
+                                    <field name="name" required="1" placeholder="Enter Name"/>
+                                    <field name="description" placeholder="Enter Description"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="diplmone" string="Diplomes">
+                            <field name="diplomes_ids" readonly="state in ['alumni','terminate']" />
+                        </page>
+                        <page string="Historique" groups="school.group_school_administration,school.group_school_teacher,school.group_school_parent,school.group_school_student">
+                            <field name="history_ids" nolabel="1" colspan="4" readonly="state in ['alumni','terminate']"
+                                options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}">
+                                <tree string="History">
+                                    <field name="academice_year_id" required="1"/>
+                                    <field name="standard_id" required="1"/>
+                                    <field name="percentage"/>
+                                    <field name="result"/>
+                                </tree>
+                                <form string="Historique">
+                                    <group col="4" colspan="4">
+                                        <field name="academice_year_id" placeholder="Acadamic Year" />
+                                        <field name="standard_id" placeholder="Select or Create Standard" />
+                                        <field name="percentage" />
+                                        <field name="result" />
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+
+                        <page name="invoices" string="Détail Frais">
+                            <field name="invoice_ids" context="{'default_search_move_type':'out_invoice','move_type':'out_invoice'}" domain="[('move_type','=','out_invoice')]" options="{&quot;no_create&quot;: True}">
+
+                                <tree string="Invoices"
+                                      decoration-info="state == 'draft'"
+                                      decoration-muted="state == 'cancel'"
+                                      banner_route="/account/account_invoice_onboarding"
+                                      js_class="account_tree">
+                                    <field name="name"/>
+                                    <field name="partner_id" string="Payeur"/>
+                                     <field name="student_student_id" string="Elève"/>
+                                    <field name="invoice_source_email" invisible="1"/>
+                                    <field name="invoice_partner_display_name" invisible="context.get('default_move_type') not in ('in_invoice', 'in_refund','in_receipt')" groups="base.group_user" string="Vendor" />
+                                    <field name="invoice_partner_display_name" invisible="context.get('default_move_type') not in ('out_invoice', 'out_refund','out_receipt')" groups="base.group_user" string="Customer" />
+                                    <field name="invoice_date" optional="show" invisible="context.get('default_move_type') not in ('in_invoice', 'in_refund','in_receipt')" string="Bill Date"/>
+                                    <field name="invoice_date" optional="show" invisible="context.get('default_move_type') not in ('out_invoice', 'out_refund','out_receipt')" string="Invoice Date"/>
+                                    <field name="invoice_origin" optional="hide" string="Source Document"/>
+                                    <field name="ref" optional="show"/>
+                                    <field name="invoice_user_id" optional="show" invisible="context.get('default_move_type') not in ('out_invoice', 'out_refund','out_receipt')" string="Sales Person"/>
+                                    <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}" optional="hide"/>
+                                    <field name="invoice_date_due" optional="show"/>
+                                    <field name="amount_untaxed_signed" string="Tax Excluded" sum="Total" optional="show"/>
+                                    <field name="amount_tax_signed" string="Tax" sum="Total" optional="hide"/>
+                                    <field name="amount_total_signed" string="Total" sum="Total" optional="show"/>
+                                    <field name="amount_residual_signed" string="Amount Due" sum="Amount Due" optional="show"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="company_currency_id" invisible="1"/>
+                                    <field name="state" optional="show"/>
+                                    <field name="payment_state" optional="hide"/>
+                                    <field name="move_type" invisible="context.get('default_move_type', True)"/>
+                                    <button name="put_remise"
+                                            invisible="state not in ['draft']"
+                                            type="object"
+                                            string="inserrer remise"
+                                            icon="fa-money"
+                                    />
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page name="payments" string="Paiements Frais">
+                            <field name="account_payment_ids" delete="false"/>
+                        </page>
+
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés à cet element" />
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!-- Tree View 1 Of Student's Profiles -->
+    <record id="view_student_student_tree_1" model="ir.ui.view">
+        <field name="name">student.student.tree.1</field>
+        <field name="model">student.student</field>
+        <field name="arch" type="xml">
+            <tree string="Information élève/Etudiant" create="false" delete="false">
+                <header>
+                    <button name="%(view_student_validate_admission_wizard_action)d" string="Valider les Inscriptions" type="action" groups="account.group_account_invoice"/>
+                </header>
+                <field name="pid" />
+                <field name="name" />
+                <field name="middle" />
+                <field name="last" />
+                <field name="student_name" invisible="1" />
+                <field name="year" widget="selection" optional="hide" />
+                <field name="admission_date" />
+                <field name="gender" />
+                <field name="state" />
+                <field name="standard_id" />
+                <field name="school_id" optional="hide" />
+            </tree>
+        </field>
+    </record>
+    <!-- Search View 1 Of Student's Profiles -->
+    <record id="view_student_student_search_1" model="ir.ui.view">
+        <field name="name">student.student.search.1</field>
+        <field name="model">student.student</field>
+        <field name="arch" type="xml">
+            <search string="Information élève/Etudiant">
+
+                <field name="name" string="Inscription" filter_domain="['|','|','|','|','|',('name','ilike',self),('pid','ilike',self),('student_code','ilike',self),('standard_id','ilike',self),('middle','ilike',self),('last','ilike',self)]"/>
+
+                <group col="10" colspan="4">
+                    <field name="pid" />
+                    <field name="student_name" invisible="1" />
+                    <field name="year" />
+                    <field name="gender" />
+                    <field name="school_id" placeholder="School"/>
+                </group>
+                <newline />
+                <group expand="0" string="Group By..." colspan="12" col="10">
+                    <filter name="class" string="Classe Année" help="By Class" context="{'group_by':'standard_id'}" />
+                    <filter name="gender" string="Sexe" help="By Gender" context="{'group_by':'gender'}" />
+                    <filter name="name" string="Nom" help="By Class" context="{'group_by':'student_name'}" />
+                    <filter name="school" string="Ecole" help="By School" context="{'group_by':'school_id'}" />
+                    <filter name="state" string="Etat" help="By State" context="{'group_by':'state'}"/>
+                </group>
+                <separator/>
+                <filter name="alumni" string="Ancien" domain="[('state','=', 'alumni'),('active','=', False)]" help="Admission In Alumine State"/>
+                <filter name="terminate" string="Terminé" domain="[('state','=', 'terminate')]" help="Admission In Pending State"/>
+                <filter name="done" string="EnCours" domain="[('state','=', 'done')]" help="Admission In Done State"/>
+                <filter name="exclu" string="Exclu" domain="[('state','=', 'exclu'),('active','=', False)]" help="Admission In Done State"/>
+                <separator/>
+                <filter name="active_false" string="Archivés" domain="[('active','=', False)]" help="active false"/>
+            </search>
+        </field>
+    </record>
+    <!-- Kanban View Of Student's Profiles -->
+    <record id="student_student_kanban_view" model="ir.ui.view">
+        <field name="name">Student.student KANBAN</field>
+        <field name="model">student.student</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="standard_id" nocreate="1" create="false">
+                <field name="color"/>
+                <field name="id"/>
+                <field name="name"/>
+                <field name="email"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <t t-set="color" t-value="kanban_color(record.color.raw_value || record.name.raw_value)" />
+                        <div t-att-class="color + (record.color.raw_value == 1 ? ' oe_kanban_color_alert' : '')">
+                            <div class="oe_kanban_box oe_kanban_color_border">
+                                <div class="oe_kanban_box_header oe_kanban_color_bgdark oe_kanban_color_border oe_kanban_draghandle">
+                                    <table class="oe_kanban_table">
+                                        <tr>
+                                            <td class="oe_kanban_title1" align="left" valign="middle" style="padding-left:10px;">
+                                                <h4>
+                                                    <a type="open">
+                                                        <field name="name" />
+                                                        <field name="student_name" invisible="1" />
+                                                        <field name="standard_id" invisible="1" />
+                                                        <field name="school_id" invisible="1" />
+                                                        <field name="gender" invisible="1" />
+                                                        <field name="state" invisible="1" />
+                                                    </a>
+                                                </h4>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="oe_kanban_box_content oe_kanban_color_bglight oe_kanban_box_show_onclick_trigger oe_kanban_color_border">
+                                    <table class="oe_kanban_table">
+                                        <tr width="300">
+                                            <td valign="top" width="64" align="left">
+                                                <a type="open">
+                                                    <img heigh="80" width="80" t-att-src="kanban_image('student.student', 'photo', record.id.raw_value)" alt="image"/>
+                                                </a>
+                                            </td>
+                                            <td valign="top" align="left" style="padding-left:10px;">
+                                                <table>
+                                                    <tr>
+                                                        <td>Stud.ID :</td>
+                                                        <td style="padding-left:10px;">
+                                                            <b>
+                                                                <field name="pid" />
+                                                            </b>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Classe: </td>
+                                                        <td style="padding-left:10px;">
+                                                            <b>
+                                                                <field name="standard_id" />
+                                                            </b>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Admission Date: </td>
+                                                        <td style="padding-left:10px;">
+                                                            <b>
+                                                                <field name="admission_date" />
+                                                            </b>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <center>
+                                                    <b>
+                                                        <field name="gender" />
+                                                    </b>
+                                                </center>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="oe_kanban_buttons_set oe_kanban_color_border oe_kanban_color_bglight oe_kanban_box_show_onclick">
+                                    <div class="oe_kanban_left">
+                                        <a role="button" string="Edit" class="btn btn-sm btn-default fa fa-pencil" type="edit" groups="school.group_school_administration"/>
+                                        <a role="button" string="Change Color" icon="color-picker" type="color" name="color" />
+                                    </div>
+                                    <br class="oe_kanban_clear" />
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <!-- Form View Of Registre d'Admission Information -->
+    <record id="view_student_student_form_2" model="ir.ui.view">
+        <field name="name">student.student.form.2</field>
+        <field name="model">student.student</field>
+        <field name="arch" type="xml">
+            <form string="Registre d'Admission">
+                <header>
+                    <button class="btn default" name="set_terminate" string="Terminate" type="object" icon="fa-ban" invisible="state not in ['done']" groups="school.group_school_administration"/>
+                    <button class="btn default" name="set_alumni" string="Set Ancien eleve" type="object" icon="fa-archive" invisible="state not in ['done']" groups="school.group_school_administration" />
+                    <button class="btn success" icon="fa-check" name="admission_done" type="object" string="Valider" invisible="state not in ['draft']" groups="school.group_school_administration" />
+                    <button class="oe_stat_button" icon="fa-ban" name="cancel_admission" type="object" string="Annuler" invisible="state not in ['draft']"  groups="school.group_school_administration"/>
+                    <button class="btn btn-default" icon="fa-ban" name="admission_draft" type="object" string="Annuler" invisible="state not in ['done','terminate','alumni']" groups="school.group_school_administration"/>
+                    <button name="%(school.student_student_card_visit_wizard_form_action)d"
+                                string="Impression Carte d'access"
+                                class="btn btn-success"
+                                type="action" />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,cancel"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+
+                        <button  class="oe_stat_button" name="action_get_attachment_tree_view" type="object" icon="fa-files-o">
+                            <field string="Documents" name="doc_count" widget="statinfo"/>
+                        </button>
+
+                        <button class="oe_stat_button" type="object"
+                            name="school_out_invoice_action" icon="fa-money"  >
+                            <field string="Facture(s)" name="invoice_out_count" widget="statinfo" /> <br/>
+                        </button>
+
+                        <button class="oe_stat_button" type="object"
+                            name="school_payment_action" icon="fa-money"  >
+                            <field string="Dépots/Paiement" name="payment_count" widget="statinfo" /> <br/>
+                        </button>
+
+                    </div>
+                    <div class="oe_inline">
+                        <newline />
+
+                        <field name="photo" widget="image" class="oe_avatar oe_left" style="max-width:100px;max-height:117px;" />
+                    </div>
+                    <separator string="Information Personnelle" />
+                    <group >
+                            <group>
+                                <field name="student_id" nolabel="1" required="1" placeholder="Elève/étudiant"  readonly="state not in ['draft']" />
+                                <br/>
+                                <field name="pid" nolabel="1" readonly="1"/>
+                                <br />
+                                <field name="name" placeholder="Nom " nolabel="1" required="1" readonly="state in ['alumni']"/>
+                                <br />
+                                <field name="middle" placeholder="Deuxième nom" nolabel="1" readonly="state in ['alumni']"/>
+                                <br />
+                                <field name="last" placeholder="Prénom" nolabel="1" readonly="state in ['alumni']"/>
+                                <br/>
+                                <field name="active" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="qr_code" readonly="1" widget='image' class="oe_avatar"/>
+                                <field name="qr_code_url" readonly="1"/>
+                            </group>
+                        </group>
+                    <group>
+                        <group string="Information école">
+                            <field name="school_id" placeholder="School Name" required="1" 
+                                readonly="state in ['alumni']" options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                            <field name="year" widget="selection" placeholder="Academic Year" readonly="1"/>
+                            <field name="company_id" invisible="1"/>
+                             <field name="school_club_ids"  widget="many2many_tags" readonly="state in ['alumni','terminate']" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+
+                        </group>
+                        <group string="Information classe">
+                            <field name="medium_id" placeholder="Medium" required="1" widget="selection" readonly="state in ['alumni']"/>
+                            <field name="standard_id" placeholder="Class" required="1" domain="[('school_id','=',school_id),('medium_id','=',medium_id)]" widget="selection" readonly="state in ['alumni']"/>
+                            <field name="division_id" placeholder="Division" widget="selection" readonly="state in ['alumni']" />
+
+<!--                            <field name="school_fee_id" placeholder="Modèle de frais" widget="selection" readonly="state not in ['done','alumni','terminate']"/>-->
+                            <field name="school_fee_ids" placeholder="Frais Scolaire"  widget="many2many_tags"  readonly="state not in ['done','alumni','terminate']" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                            <field name="discount_student_type" placeholder="Type Remise"  readonly="state not in ['done','alumni','terminate']"/>
+                            <field name="discount" placeholder="Remise" readonly="state not in ['done','alumni','terminate']" invisible="discount_student_type == 'rate'"  />
+                            <field name="discount_rate" placeholder="Remise " readonly="state not in ['done','alumni','terminate']" invisible="discount_student_type == 'amount'"/>
+                            <field name="school_fee_id" placeholder="Modèle de frais pour Remise"  widget="selection" readonly="state not in ['done','alumni','terminate']" invisible="discount == 0 or discount_rate == 0 " required="discount != 0 or discount_rate != 0 " />
+
+
+                        </group>
+                    </group>
+                    <group colspan="4">
+                        <group>
+                            <label for="street" string="Address" />
+                            <div class="o_address_format">
+                                <field name="street" placeholder="Street..." class="o_address_street" readonly="state in ['alumni']"/>
+                                <field name="street2" placeholder="Street2..." class="o_address_street" readonly="state in ['alumni']"/>
+                                <field name="country_id" placeholder="Country" class="o_address_country,oe_no_button" required="1" options="{&quot;no_open&quot;: True}" readonly="state in ['alumni']"/>
+                                <field name="city" placeholder="City" class="o_address_city" required="0" readonly="state in ['alumni']"/>
+                                <field name="state_id" class="o_address_state" domain="[('country_id','=',country_id)]" placeholder="Région" options="{&quot;no_open&quot;: True}" required="0" readonly="state in ['alumni']"/>
+                                <field name="zip" placeholder="ZIP" class="o_address_zip" readonly="state in ['alumni']"/>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="phone" placeholder="Phone Number" readonly="state in ['alumni']"/>
+                            <field name="mobile" placeholder="Mobile Number" readonly="state in ['alumni']"/>
+                            <field name="email" placeholder="Email Address" String="Email" readonly="state in ['alumni']"/>
+                            <field name="website" widget="url" placeholder="e.g. www.serpentcs.com" readonly="state in ['alumni']"/>
+                        </group>
+                    </group>
+                    <notebook colspan="4">
+                        <page string="Géneral">
+                            <form string="Géneral">
+                                <sheet>
+                                    <group string="Information Géneral ">
+                                        <group>
+                                            <field name="gender" placeholder="Gender" readonly="state in ['alumni']" required="1"/>
+                                            <field name="place_of_birth" placeholder="Lieu de naissance" readonly="state in ['alumni','terminate']"/>
+                                            <field name="date_of_birth" placeholder="Birthdate" readonly="state in ['alumni']"/>
+                                            <field name="age" />
+                                        </group>
+                                        <group>
+                                            <field name="mother_tongue" widget="selection" placeholder="Mother Tongue" readonly="state in ['alumni']"/>
+                                            <field name="admission_date" placeholder="Admission Date" readonly="state in ['alumni']" />
+                                            <field name="maritual_status" placeholder="Select Maritual Status" readonly="state in ['alumni']"/>
+                                        </group>
+                                        <newline />
+                                        <separator string="Détails Contact d'Urgence" colspan="4" />
+                                        <newline />
+                                        <group colspan="4" col="4">
+                                            <field name="contact_phone" readonly="state in ['alumni']" placeholder="Phone Number"/>
+                                            <field name="contact_mobile" readonly="state in ['alumni']" placeholder="Mobile Number"/>
+                                        </group>
+                                    </group>
+                                </sheet>
+                            </form>
+                        </page>
+                        <page string="Parents">
+                            <field name="parent_ids" readonly="state in ['alumni']"
+                                context="{'form_view_ref':'school.view_parent_form'}"
+                                options="{&quot;no_open&quot;: True, &quot;no_create&quot;: False}"/>
+                        </page>
+                        <page string="Réferences">
+                            <field name="reference_ids" nolabel="1" colspan="4" readonly="state in ['alumni']">
+                                <tree string="Réference" editable="top">
+                                    <field name="name" placeholder="Firstname"/>
+                                    <field name="middle" placeholder="Middlename"/>
+                                    <field name="last" placeholder="Surname"/>
+                                    <field name="designation" placeholder="Designation"/>
+                                    <field name="phone" placeholder="Phone"/>
+                                    <field name="gender" placeholder="Gender"/>
+                                </tree>
+                                <form string="Réference">
+                                    <group col="4" colspan="4">
+                                        <field name="name" placeholder="First Name" required="True"/>
+                                        <field name="middle" placeholder="Middle Name" />
+                                        <field name="last" placeholder="Last Name" />
+                                        <field name="designation" placeholder="Designation" />
+                                        <field name="phone" placeholder="Phone Number" />
+                                        <field name="gender" placeholder="Gender"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Ancien école">
+                            <field name="previous_school_ids" nolabel="1" colspan="4" readonly="state in ['alumni']">
+                                <tree string="Détails ancien école">
+                                    <field name="name" />
+                                    <field name="registration_no" />
+                                    <field name="admission_date" />
+                                    <field name="exit_date" />
+                                    <field name="course_id" widget="selection" />
+                                </tree>
+                                <form string="Détails ancien école">
+                                    <separator string="Détails ancien école" />
+                                    <group col="4" colspan="4">
+                                        <field name="name" placeholder="Nom Ecole" />
+                                        <field name="registration_no" placeholder="Registration No" />
+                                        <field name="admission_date" placeholder="Admission Date"/>
+                                        <field name="exit_date" placeholder="Exit Date"/>
+                                        <field name="course_id" placeholder="Course" widget="selection"/>
+                                        <newline />
+                                        <separator string="Détails Matières" />
+                                        <field name="add_sub" nolabel="1" colspan="4"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Détails Famille">
+                            <field name="family_con_ids" nolabel="1" colspan="4" readonly="state in ['alumni']">
+                                <tree string="Détails Contact Famille">
+                                    <field name="relative_name"/>
+                                    <field name="relation" />
+                                    <field name="phone" />
+                                </tree>
+                                <form string="Détails Contact Famille">
+                                    <group>
+                                        <group>
+                                            <field name="rel_name" placeholder="Nom" />
+                                            <field name="stu_name" placeholder="Create or Select Name" invisible="rel_name != 'exist'" options="{&quot;no_create&quot;: True}"/>
+                                            <field name="name" placeholder="Name" invisible="rel_name != 'new'"/>
+                                            <field name="relation" placeholder="Enter or select Relation" />
+                                            <field name="relative_name" invisible="1"/>
+                                        </group>
+                                        <group>
+                                            <field name="phone" placeholder="Phone Number" />
+                                            <field name="email" placeholder="Email Address" />
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Remarques">
+                            <form string="Remarque">
+                                <field name="remark" placeholder="Remarque" nolabel="1" colspan="4" readonly="state in ['alumni']"/>
+                            </form>
+                        </page>
+                        <page name="diplmone" string="Diplomes">
+                            <field name="diplomes_ids" readonly="state in ['alumni','terminate']" />
+                        </page>
+                        <page name="invoices" string="Détail Frais">
+                            <field name="invoice_ids" context="{'default_search_move_type':'out_invoice','move_type':'out_invoice'}" domain="[('move_type','=','out_invoice')]" options="{&quot;no_create&quot;: True}">
+                                <tree string="Invoices"
+                                      decoration-info="state == 'draft'"
+                                      decoration-muted="state == 'cancel'"
+                                      banner_route="/account/account_invoice_onboarding"
+                                      js_class="account_tree">
+                                    <field name="name"/>
+                                    <field name="partner_id" string="Payeur"/>
+                                     <field name="student_student_id" string="Elève"/>
+                                    <field name="invoice_source_email" invisible="1"/>
+                                    <field name="invoice_partner_display_name" invisible="context.get('default_move_type') not in ('in_invoice', 'in_refund','in_receipt')" groups="base.group_user" string="Vendor" />
+                                    <field name="invoice_partner_display_name" invisible="context.get('default_move_type') not in ('out_invoice', 'out_refund','out_receipt')" groups="base.group_user" string="Customer" />
+                                    <field name="invoice_date" optional="show" invisible="context.get('default_move_type') not in ('in_invoice', 'in_refund','in_receipt')" string="Bill Date"/>
+                                    <field name="invoice_date" optional="show" invisible="context.get('default_move_type') not in ('out_invoice', 'out_refund','out_receipt')" string="Invoice Date"/>
+                                    <field name="invoice_origin" optional="hide" string="Source Document"/>
+                                    <field name="ref" optional="show"/>
+                                    <field name="invoice_user_id" optional="show" invisible="context.get('default_move_type') not in ('out_invoice', 'out_refund','out_receipt')" string="Sales Person"/>
+                                    <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}" optional="hide"/>
+                                    <field name="invoice_date_due" optional="show"/>
+                                    <field name="amount_untaxed_signed" string="Tax Excluded" sum="Total" optional="show"/>
+                                    <field name="amount_tax_signed" string="Tax" sum="Total" optional="hide"/>
+                                    <field name="amount_total_signed" string="Total" sum="Total" optional="show"/>
+                                    <field name="amount_residual_signed" string="Amount Due" sum="Amount Due" optional="show"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="company_currency_id" invisible="1"/>
+                                    <field name="state" optional="show"/>
+                                    <field name="payment_state" optional="hide"/>
+                                    <field name="move_type" invisible="context.get('default_move_type', True)"/>
+                                    <button name="put_remise"
+                                            invisible="state not in ['draft']"
+                                            type="object"
+                                            string="inserrer remise"
+                                            icon="fa-money"
+                                    />
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page name="payments" string="Paiements Frais">
+                            <field delete="false" name="account_payment_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés à cet element" />
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!-- Tree View Of Registre d'Admission Information -->
+    <record id="view_student_student_tree_2" model="ir.ui.view">
+        <field name="name">student.student.tree.2</field>
+        <field name="model">student.student</field>
+        <field name="arch" type="xml">
+            <tree string="Registre d'Admission">
+                <header>
+                    <button name="%(view_student_validate_admission_wizard_action)d" string="Valider les Inscriptions" type="action" groups="account.group_account_invoice"/>
+                </header>
+                <field name="pid" />
+                <field name="name" />
+                <field name="middle" />
+                <field name="last" />
+                <field name="student_name" invisible="1" />
+                <field name="year" widget="selection" optional="hide" />
+                <field name="admission_date" />
+                <field name="gender" />
+                <field name="state" />
+                <field name="standard_id" />
+                <field name="school_id" optional="hide" />
+            </tree>
+        </field>
+    </record>
+    <!-- Search View Of Registre d'Admission Information -->
+    <record id="view_student_student_search_2" model="ir.ui.view">
+        <field name="name">student.student.search.2</field>
+        <field name="model">student.student</field>
+        <field name="arch" type="xml">
+            <search string="Registre d'Admission">
+
+                <field name="name" string="Inscription" filter_domain="['|','|','|','|','|',('name','ilike',self),('pid','ilike',self),('student_code','ilike',self),('standard_id','ilike',self),('middle','ilike',self),('last','ilike',self)]"/>
+
+                <filter string="Draft" name="state_student" domain="[('state','=', 'draft')]" help="Admission In Draft State" />
+                <separator orientation="vertical" />
+                <field name="student_name" invisible="1" />
+                <field name="student_code" />
+                <field name="year" />
+                <field name="standard_id" />
+                <field name="gender" />
+                <field name="school_id" />
+                <newline />
+                <group expand="0" string="Group By..." colspan="12" col="10">
+                    <filter name="class" string="Class" domain="[]" help="By Class" context="{'group_by':'standard_id'}" />
+                    <filter name="gender" string="Gender" domain="[]" help="By Gender" context="{'group_by':'gender'}" />
+                    <filter name="name" string="Name" domain="[]" help="By Class" context="{'group_by':'student_name'}" />
+                    <filter name="school" string="School" help="By School" context="{'group_by':'school_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action Of Form, Tree & Kanban View Of Registre d'Admission Information -->
+    <record id="action_student_student_form_2" model="ir.actions.act_window">
+        <field name="name">Registre d'Admission</field>
+        <field name="res_model">student.student</field>
+        <field name="domain">['|',('state','=','draft'),('state','=','cancel')]</field>
+
+        <field name="view_id" ref="view_student_student_form_2" />
+        <field name="search_view_id" ref="view_student_student_search_2" />
+        <field name="view_mode">tree,kanban,form</field>
+    </record>
+
+    <!-- Action View 2 Of Kanban View Of Student Information -->
+    <record id="action_view_student_student_kanban_2" model="ir.actions.act_window.view">
+        <field name="view_mode">kanban</field>
+        <field eval="21" name="sequence" />
+        <field name="view_id" ref="student_student_kanban_view" />
+        <field name="act_window_id" ref="action_student_student_form_2" />
+    </record>
+
+    <!-- Action View 2 Of Tree View Of Student Information -->
+    <record id="action_student_student_tree_2" model="ir.actions.act_window.view">
+        <field name="view_mode">tree</field>
+        <field eval="20" name="sequence" />
+        <field name="view_id" ref="view_student_student_tree_2" />
+        <field name="act_window_id" ref="action_student_student_form_2" />
+    </record>
+
+    <!-- Action Of Form, Tree & Kanban Views Of Student Information ('state', '=', 'done') -->
+    <record id="action_student_student_form_12" model="ir.actions.act_window">
+        <field name="name">Elèves/Etudiant</field>
+        <field name="domain">[]</field>
+        <field name="context">{'search_default_done_student':1}</field>
+        <field name="res_model">student.student</field>
+
+        <field name="view_id" ref="" />
+        <field name="search_view_id" ref="view_student_student_search_1" />
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+    <!-- Action of Alumni state -->
+    <record id="action_student_alumni" model="ir.actions.act_window">
+        <field name="name">Anciens Elèves</field>
+        <field name="domain">[('active','=',False)]</field>
+        <field name="res_model">student.student</field>
+
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+    <!-- Action View 1 Of Kanban View Of Student Information-->
+    <record id="action_view_student_student_kanban_1" model="ir.actions.act_window.view">
+        <field name="view_mode">kanban</field>
+        <field eval="31" name="sequence" />
+        <field name="view_id" ref="student_student_kanban_view" />
+        <field name="act_window_id" ref="action_student_student_form_12" />
+    </record>
+
+
+<!--    LIST ACTION ADMINSION DONE SERVER-->
+    <record id="action_admission_done_from_list" model="ir.actions.server">
+            <field name="name">Valider les Inscriptions</field>
+            <field name="groups_id" eval="[(4, ref('account.group_account_invoice')),(4, ref('school.group_school_administration'))]"/>
+            <field name="model_id" ref="school.model_student_student"/>
+            <field name="binding_model_id" ref="school.model_student_student"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                if records:
+                    action = records.admission_done()
+            </field>
+        </record>
+
+</odoo>

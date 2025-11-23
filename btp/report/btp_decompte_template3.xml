@@ -1,0 +1,790 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_frenchcheck_btp_inv_landscape" model="report.paperformat">
+            <field name="name">French Check btp Invoice landscape</field>
+            <field name="default" eval="True"/>
+            <field name="margin_top">25</field> <!-- definir marge haut entete -->
+             <field name="margin_bottom">20</field> <!-- definir marge bas entete  -->
+             <field name="header_spacing">20</field> <!-- definir hauteur entete  -->
+            <field name="orientation" >Landscape</field>
+        </record>
+
+
+       <record id="btp_decompte_invoice_report3" model="ir.actions.report">
+            <field name="name">Facture décompte btp 3</field>
+            <field name="model">decompte.invoice</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">btp.project_managment_decompte_invoice_template3</field>
+            <field name="report_file">btp.project_managment_decompte_invoice_template3</field>
+            <field name="paperformat_id" ref="btp.paperformat_frenchcheck_btp_inv_landscape"/>
+            <field name="print_report_name">'décompte - %s' % (object.partner_id.name)</field>
+            <field name="binding_model_id" ref="model_decompte_invoice"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="project_managment_decompte_invoice_template3">
+           <t t-foreach="docs" t-as="o">
+            <t t-call="web.basic_layout">
+                <t t-set="o" t-value="o.with_context({'lang':o.partner_id.lang})" />
+                <div class="header o_boxed_header">
+                    <div class="row mb8">
+                        <div class="col-3">
+                           <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:85px;width:100px;" alt="Logo"/>
+                        </div>
+                        <div class="col-3">
+<!--                            <span t-field="res_company.partner_id.name"/><br/>-->
+                            <span t-field="res_company.partner_id.street"/><br/>
+                            <span t-field="res_company.partner_id.city"/> &#160; &#160; <span t-field="res_company.zip" /><br/>
+                            <span t-field="res_company.partner_id.country_id.name"/>
+                        </div>
+                        <div class="col-3">
+                            <span t-field="res_company.partner_id.phone"/><br/>
+                            <span t-field="res_company.partner_id.email"/><br/>
+                            <p t-if="res_company.partner_id.vat"><t t-esc="res_company.country_id.vat_label or 'Tax ID'"/>: <span t-field="res_company.partner_id.vat"/></p>
+
+                        </div>
+                        <div class="col-3">
+                             <img t-if="o.qr_code_url" t-att-src="image_data_uri(o.qr_code_url)" style="max-height:90px;width:75px;color:#597781;" alt="QR"/>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="row" style="font-family:verdana;">
+                        <div class="col-8 mb8" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+<!--                            <div  t-if="o.project_id and o.project_id.name" class="row">-->
+<!--                                <div class="col-4"><strong> DATE DU MARCHE: </strong></div> <div class="col-8"></div><br/>-->
+<!--                            </div>-->
+                            <div  t-if="o.project_id and o.project_id.name" class="row">
+                                <div class="col-4"><strong> N° PROJET: </strong></div> <div class="col-8"><span t-field="o.project_id.project_number"/></div><br/>
+                            </div>
+                            <div  t-if="o.project_id and o.project_id.object" class="row">
+                                <div class="col-4"><strong> OBJET: </strong></div> <div class="col-8"><span t-field="o.project_id.object"/></div>
+                            </div>
+                            <div  t-if="o.project_id and o.origin" class="row">
+                                <div class="col-4"><strong> COMMANDE N°: </strong></div> <div style="color:red;" class="col-8"><span t-field="o.origin"/></div>
+                            </div>
+                        </div>
+                        <div class="col-4 text-center mb4" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+<!--                            <span style="font-weight: bold;" t-field="o.partner_id.name" />-->
+                            <div t-field="o.partner_id"
+                                    t-options='{"widget": "contact", "fields": ["address", "name", "phone","mobile","email"], "no_marker": True}' />
+                                <p t-if="o.partner_id.vat"><t t-esc="o.company_id.country_id.vat_label or 'Tax ID'"/>: <span t-field="o.partner_id.vat"/></p>
+                        </div>
+                    </div>
+
+<!--                    <br/><br/>-->
+                <t t-set="sfontsize" t-value="o.sfont_size" />
+                <div class="page" style="font-size: 0.9em;font-family:verdana;">
+
+                    <h3>
+                        <div align="center">
+                            <strong t-if="not o.is_avenant">
+                                <span>DECOMPTE N° </span>
+                                <span t-field="o.decompte_manual_number" />
+                                <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128',o.decompte_manual_number, 600, 100)" style="width:350px;height:20px;"/>
+                            </strong>
+                            <t t-if="o.is_avenant">
+                                <strong>
+                                <span>AVENANT N° </span>
+                                <span t-field="o.avenant_number" />
+
+                                <span>DECOMPTE N° </span>
+                                <span t-field="o.decompte_manual_number" />
+                                </strong>
+                            </t>
+
+
+
+                        </div>
+                    </h3>
+
+                    <div class="row mt32 mb32">
+                        <div class="col-auto" t-if="o.name" name="description">
+                            <strong>Description:</strong>
+                            <p t-field="o.name"/>
+                        </div>
+                        <div class="col-auto" t-if="o.date_decompte" name="date_decompte">
+                            <strong>Date Décompte:</strong>
+                            <p t-esc="o.date_decompte.strftime('%d-%m-%Y')"/>
+                        </div>
+
+                        <div class="col-auto" t-if="o.origin" name="origin">
+                            <strong>Source:</strong>
+                            <p t-field="o.origin"/>
+                        </div>
+                        <div class="col-auto" t-if="o.partner_id.ref" name="customer_code">
+                            <strong>Code client:</strong>
+                            <p t-field="o.partner_id.ref"/>
+                        </div>
+
+                        <div t-if="o.project_id and o.project_id.user_id"  class="col-auto" >
+                            <strong>Affaire suivie par:</strong>
+                            <p t-field="o.project_id.user_id.name"/>
+                        </div>
+                        <div t-if="o.currency_id" class="col-auto">
+                            <strong>Devise:</strong>
+                            <p t-field="o.currency_id.symbol"/>
+                        </div>
+                    </div>
+
+                    <table class="table table-bordered" name="invoice_line_table">
+                        <thead>
+                            <tr class="th_color" style="border: 1px solid black;">
+                                <th class="text-center" width="5%">N°</th>
+                                <th class="text-center">Désignation</th>
+                                <th class="text-center" colspan="4">Montant Total du Projet</th>
+                                <th class="text-center" colspan="3">Avancement</th>
+                                <th class="text-center" colspan="4">Montant Avancement</th>
+                            </tr>
+                            <tr class="th__color">
+                                <t t-set="colspan" t-value="12"/>
+                                <th class="text-center" ></th>
+                                <th class="text-left"></th>
+                                <th class="text-center" width="5%"><span>Qte</span></th>
+                                <th class="text-center"><span>Unité</span></th>
+                                <th width="8%" t-attf-class="text-end {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"><span>P.V Unit.</span></th>
+                                <th width="5%" t-if="display_discount" t-attf-class="text-center {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+                                    <span>Rem.(%)</span>
+                                    <t t-set="colspan" t-value="colspan+1"/>
+                                </th>
+                                <th width="9.5%" class="text-end">
+                                    <span >Total HT</span>
+                                </th>
+                                <th class="text-center" width="6%">Qté prec</th>
+                                <th width="6%">Qté Actuel</th>
+                                <th width="6%">Qté Cumul</th>
+                                <th width="8%" class="text-center">Prec HT </th>
+                                <th width="8%" class="text-center">Actuel HT </th>
+                                <th width="9%" class="text-center">Cumul HT </th>
+                                <th width="5%" class="text-center">Taux Real </th>
+                            </tr>
+                        </thead>
+
+                        <tbody class="invoice_tbody">
+                            <t t-set="item_activity" t-value="1"/>
+                            <t t-set="total_advance_prec_qty" t-value="0"/>
+                            <t t-set="total_actual_quantity" t-value="0"/>
+                            <t t-set="total_advance_cumul_qty" t-value="0"/>
+
+                            <t t-set="current_subtotal" t-value="0"/>
+                            <t t-set="total_current_subtotal" t-value="0"/>
+<!--                            <t t-set="current_subtotal_rate" t-value="0"/>-->
+                            <t t-set="current_prec_amount" t-value="0"/>
+                            <t t-set="total_current_prec_amount" t-value="0"/>
+                            <t t-set="current_act_amount" t-value="0"/>
+                            <t t-set="total_current_act_amount" t-value="0"/>
+                            <t t-set="current_cumul_amount" t-value="0"/>
+                            <t t-set="total_current_cumul_amount" t-value="0"/>
+
+                            <t t-set="count_section_line" t-value="0"/>
+                            <t t-set="count_single_line" t-value="0"/>
+
+                            <t t-foreach="o.decompte_invoice_line_ids" t-as="line">
+
+                                <t t-set="total_advance_prec_qty" t-value="total_advance_prec_qty + line.advance_prec_qty" />
+                                <t t-set="total_actual_quantity" t-value="total_actual_quantity + line.advance_actual_qty" />
+                                <t t-set="total_advance_cumul_qty" t-value="total_advance_cumul_qty + line.advance_cumul_qty" />
+
+                                <t t-set="current_subtotal" t-value="current_subtotal + line.quantity * line.price_unit" />
+                                <t t-set="current_prec_amount" t-value="current_prec_amount + line.advance_prec_amount" />
+                                <t t-set="current_act_amount" t-value="current_act_amount + line.advance_actual_qty * line.price_unit" />
+                                <t t-set="current_cumul_amount" t-value="current_cumul_amount + line.advance_cumul_amount" />
+
+                                <t t-if="line.advance_actual_amount &gt;= 0">
+                                    <t t-set="total_current_subtotal" t-value="line.quantity * line.price_unit + total_current_subtotal" />
+                                    <t t-set="total_current_prec_amount" t-value="line.advance_prec_amount + total_current_prec_amount" />
+                                    <t t-set="total_current_act_amount" t-value="line.advance_actual_qty * line.price_unit + total_current_act_amount"  />
+                                    <t t-set="total_current_cumul_amount" t-value="line.advance_cumul_amount + total_current_cumul_amount" />
+                                </t>
+
+                                <tr t-att-class="'bg-200 font-weight-bold' if line.display_type == 'line_section' else 'font-italic' if line.display_type == 'line_note' else ''">
+                                    <t t-if="not line.display_type and line.advance_actual_amount &gt;= 0"  name="account_invoice_line_accountable">
+
+                                        <td t-att-style="'background-color:#FEF2E8;color:black;' if line.advance_actual_qty &gt; 0  else '' " style=" border-bottom: 1px solid black;" class="text-center">
+<!--                                            <span t-esc="str(count_section_line)+'.'+str(count_single_line)"/>-->
+                                            <span t-esc="str(count_section_line)+'.'+str(line.item)"/>
+                                            <br/><span style="font-size:0.7em;">[<span t-field="line.id"/>]</span>
+                                        </td>
+                                        <td t-att-style="'background-color:#FEF2E8;color:black;' if line.advance_actual_qty &gt; 0  else '' " style=" border-bottom: 1px solid black;" name="account_invoice_line_name"><span t-field="line.name"/>
+
+                                        </td>
+                                        <td t-att-style="'background-color:#FEF2E8;color:black;' if line.advance_actual_qty &gt; 0  else '' " style=" border-bottom: 1px solid black;" class="text-center">
+<!--                                            <span t-esc=" '{0:,.2f}'.format(line.sale_line_id.product_uom_qty) "/>-->
+                                            <span t-esc=" '{0:,.2f}'.format(line.quantity) "/>
+                                        </td>
+                                        <td t-att-style="'background-color:#FEF2E8;color:black;' if line.advance_actual_qty &gt; 0  else '' " style=" border-bottom: 1px solid black;" class="text-end">
+                                            <span t-field="line.uom_id"  groups="uom.group_uom"/>
+                                        </td>
+                                        <td t-att-style="'background-color:#FEF2E8;color:black;' if line.advance_actual_qty &gt; 0  else '' " style=" border-bottom: 1px solid black;" t-attf-class="text-end {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+<!--                                            <span t-esc="o.separateur_millier(line.sale_line_id.price_unit, ' ')"/>-->
+                                            <span t-esc="o.separateur_millier(line.price_unit, ' ')"/>
+                                        </td>
+                                        <td t-att-style="'background-color:#FEF2E8;color:black;' if line.advance_actual_qty &gt; 0  else '' " style=" border-bottom: 1px solid black;" t-if="display_discount" t-attf-class="text-center {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+<!--                                            <span t-field="line.sale_line_id.discount"/>-->
+                                            <span t-field="line.discount"/>
+                                        </td>
+
+                                        <td t-att-style="'background-color:#FEF2E8;color:black;' if line.advance_actual_qty &gt; 0  else '' " style="border-bottom: 1px solid black;" class="text-end">
+                                            <span t-esc="o.separateur_millier(int(line.quantity * line.price_unit), ' ')" />
+                                        </td>
+                                        <td t-att-style="'background-color:#FEF2E8;color:black;' if line.advance_actual_qty &gt; 0  else '' " style=" border-bottom: 1px solid black;" class="text-center">
+                                            <span t-esc=" '{0:,.2f}'.format(line.advance_prec_qty) " />
+                                        </td>
+                                        <td t-att-style="'background-color:#FEF2E8;color:black;' if line.advance_actual_qty &gt; 0  else '' " style="border-bottom: 1px solid black;" class="text-center" >
+                                            <span t-esc=" '{0:,.2f}'.format(line.advance_actual_qty) "/>
+                                        </td>
+                                        <td t-att-style="'background-color:#FEF2E8;color:black;' if line.advance_actual_qty &gt; 0  else '' " style="border-bottom: 1px solid black;" class="text-center">
+                                            <span t-esc=" '{0:,.2f}'.format(line.advance_cumul_qty) " />
+                                        </td>
+
+<!--                                        block montant avancement-->
+
+                                        <td t-att-style="'background-color:#FEF2E8;color:black;' if line.advance_actual_qty &gt; 0  else '' "  style=" border-bottom: 1px solid black;"  class="text-end" width="8%" >
+                                            <span t-esc="o.separateur_millier(line.advance_prec_amount, ' ')" />
+                                        </td>
+
+                                        <td  t-att-style="'background-color:#FEF2E8;color:black;' if line.advance_actual_qty &gt; 0  else '' " style="border-bottom: 1px solid black;" class="text-end" width="8%" >
+                                            <span t-esc="o.separateur_millier(int(line.advance_actual_amount), ' ')"  />
+                                        </td>
+
+                                        <td  t-att-style="'background-color:#FEF2E8;color:black;' if line.advance_actual_qty &gt; 0  else '' " style=" border-bottom: 1px solid black;" class="text-end" width="9%" >
+                                            <span t-esc="o.separateur_millier(int(line.advance_cumul_amount), ' ')" />
+                                        </td>
+                                        <td  width="5%" t-att-style="'background-color:#FEF2E8;color:black;' if line.advance_actual_qty &gt; 0  else '' "  style=" border-bottom: 1px solid black;" class="text-end">
+                                            <span t-esc="o.separateur_millier(int(line.realisation_rate), ' ')" />%
+                                        </td>
+
+                                    </t>
+                                    <t t-if="line.display_type == 'line_section' and line.name != 'RETENUS' ">
+                                        <t t-if="line.activity_id">
+<!--                                            <t t-set="count_section_line" t-value="item_activity"/>-->
+                                            <t t-set="count_section_line" t-value="line.activity_id.item"/>
+<!--                                            <td class="text-center"><span t-esc="item_activity"/> </td>-->
+                                            <td t-att-colspan="colspan + 1">
+                                                <span t-field="line.name"/>
+                                            </td>
+                                            <t t-set="current_section" t-value="line"/>
+                                            <t t-set="count_single_line" t-value="0"/>
+                                            <t t-set="current_subtotal" t-value="0"/>
+                                            <t t-set="current_prec_amount" t-value="0"/>
+                                            <t t-set="current_act_amount" t-value="0"/>
+                                            <t t-set="current_cumul_amount" t-value="0"/>
+<!--                                            <t t-set="item_activity" t-value="item_activity + 1"/>-->
+                                        </t>
+
+                                        <t t-if="not line.activity_id">
+                                            <t t-set="count_section_line" t-value="item_activity"/>
+<!--                                        <t t-set="count_section_line" t-value="line.item"/>-->
+                                            <td class="text-center"><span t-esc="item_activity"/> </td>
+                                            <td t-att-colspan="colspan+1">
+                                                <span t-field="line.name"/>
+                                            </td>
+                                            <t t-set="current_section" t-value="line"/>
+                                            <t t-set="count_single_line" t-value="0"/>
+                                            <t t-set="current_subtotal" t-value="0"/>
+                                            <t t-set="current_prec_amount" t-value="0"/>
+                                            <t t-set="current_act_amount" t-value="0"/>
+                                            <t t-set="current_cumul_amount" t-value="0"/>
+                                            <t t-set="item_activity" t-value="item_activity + 1"/>
+
+                                        </t>
+
+
+                                    </t>
+
+
+                                    <t t-if="line.display_type == 'line_note'">
+                                        <td t-att-colspan="colspan ">
+                                            <span t-field="line.name"/>
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+
+                                    </t>
+                                     <t t-set="count_single_line" t-value="count_single_line+1"/>
+
+                                </tr>
+
+                                <t t-if="current_section and (line_last or o.decompte_invoice_line_ids[line_index+1].display_type == 'line_section') and current_act_amount &gt;= 0  and current_prec_amount &gt;= 0 and current_cumul_amount &gt;= 0 ">
+                                    <t t-if="current_act_amount &gt;= 0 ">
+                                    <tr class="is-subtotal text-end" style="border-top: 1px solid black;">
+                                        <td style="border-top: 1px solid black;" t-att-colspan="6">
+                                            <strong class="mr16">Sous total</strong>
+                                            <span
+                                                t-esc="o.separateur_millier(int(current_subtotal),' ')"
+                                            />
+                                        </td>
+                                        <td t-att-colspan="3" style="border-top: 1px solid black;">
+
+                                        </td>
+                                        <td width="8%" style="border-top: 1px solid black;">
+                                            <span
+                                                t-esc="o.separateur_millier(int(current_prec_amount),' ')"
+                                            />
+                                        </td>
+                                        <td width="8%" align=""  style="border-top: 1px solid black;">
+                                            <span
+                                                t-esc="o.separateur_millier(int(current_act_amount),' ')"
+                                            />
+                                        </td>
+                                        <td width="9%" style="border-top: 1px solid black;">
+                                            <span
+                                                t-esc="o.separateur_millier(int(current_cumul_amount),' ')"
+                                            />
+                                        </td>
+                                        <td width="5%" style="border-top: 1px solid black;">
+                                            <t t-if="current_subtotal != 0">
+                                                <span t-esc="o.separateur_millier(int( (current_cumul_amount  / current_subtotal ) * 100),' ')" />%
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    </t>
+                                </t>
+
+                            </t>
+
+                            <tr class="tr_s_total" >
+                                <t t-if="total_current_subtotal != 0 ">
+                                    <td style="border-top: 1px solid black;" colspan="5">
+                                        <strong class="mr16">Total des prix</strong>
+
+                                    </td>
+                                    <td class="text-end">
+                                        <span
+                                            t-esc="o.separateur_millier(int(total_current_subtotal),' ')"
+                                        />
+                                    </td>
+                                    <td class="text-center">
+                                         <span
+                                            t-esc="round(total_current_prec_amount/total_current_subtotal * 100,2)"
+                                        />%
+                                    </td>
+                                    <td class="text-center">
+                                         <span
+                                            t-esc="round(total_current_act_amount/total_current_subtotal * 100,2)"
+                                        />%
+                                    </td>
+                                    <td class="text-center">
+                                         <span
+                                            t-esc="round(total_current_cumul_amount/total_current_subtotal * 100,2)"
+                                        />%
+                                    </td>
+                                    <td width="8%"  class="text-end" style="border-top: 1px solid black;">
+                                        <span
+                                            t-esc="o.separateur_millier(int(total_current_prec_amount),' ')"
+                                        />
+                                    </td>
+                                    <td width="8%"  class="text-end" style="border-top: 1px solid black;">
+                                        <span
+                                            t-esc="o.separateur_millier(int(total_current_act_amount),' ')"
+                                        />
+                                    </td>
+                                    <td width="9%" class="text-end" style="border-top: 1px solid black;">
+                                        <span
+                                            t-esc="o.separateur_millier(int(total_current_cumul_amount),' ')"
+                                        />
+                                    </td>
+                                    <td width="5%" class="text-end" style="border-top: 1px solid black;">
+                                        <span
+                                            t-esc="round(total_current_cumul_amount/total_current_subtotal * 100,2)"
+                                        />%
+                                    </td>
+                                </t>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <div id="right-elements" t-attf-class="#{'col-12' if report_type != 'html' else 'col-12 col-md-8'}">
+                        <div align="right" id="total" class="clearfix row ">
+                            <div align="right" class="ms-auto">
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <td align="left">Libelle</td>
+                                        <td align="right">Précedent</td>
+                                        <td align="right">Actuel</td>
+                                        <td align="right">Cumul</td>
+
+                                    </tr>
+                                    <t t-set="total_total_precedent_cumul" t-value="0"/>
+                                    <tr class="border-black" style="border-bottom:1px solid #dddddd;">
+                                        <td>Total Hors Taxe</td>
+                                        <td class="text-end">
+                                            <t t-if="o.last_decompte_id">
+                                                <span t-esc="o.separateur_millier(int(o.last_decompte_id.cumul_ht), ' ')"/> FCFA
+                                                <t t-set="total_total_precedent_cumul" t-value="total_total_precedent_cumul + o.last_decompte_id.cumul_ht"/>
+                                            </t>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-esc="o.separateur_millier(int(o.amount_advance_actual), ' ')"/> FCFA
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-esc="o.separateur_millier(int(o.get_cumul_value_save()[0]), ' ')"/> FCFA
+                                        </td>
+                                    </tr>
+                                    <t t-if="o.discount != 0">
+                                        <tr class="">
+                                            <td class="text-left">
+                                                <t t-if="o.last_decompte_id">
+                                                    Remise (<span t-esc=" '{0:,.2f}'.format(o.last_decompte_id.discount) " />%)
+                                                    <t t-set="total_total_precedent_cumul" t-value="total_total_precedent_cumul + o.last_decompte_id.cumul_discount"/>
+
+                                                </t>
+                                                <t t-if="not o.last_decompte_id">
+                                                        Remise (<span t-esc=" '{0:,.2f}'.format(o.discount) " />%)
+                                                </t>
+                                            </td>
+                                            <td></td>
+
+                                            <td class="text-end">
+                                                 - <span t-esc="o.separateur_millier(int(o.amount_discount), ' ')"/> FCFA
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-esc="o.separateur_millier(int(o.get_cumul_value_save()[1]), ' ')"/> FCFA
+                                            </td>
+                                        </tr>
+                                         <tr class="">
+                                            <td>Montant Total Remisé Hors Taxes</td>
+
+                                            <td class="text-end">
+                                                <t t-if="o.last_decompte_id">
+                                                    <span t-esc="o.separateur_millier(int(o.last_decompte_id.cumul_discount_ht), ' ')"/> FCFA
+                                                    <t t-set="total_total_precedent_cumul" t-value="total_total_precedent_cumul + o.last_decompte_id.cumul_discount_ht"/>
+
+                                                </t>
+                                            </td>
+
+                                            <td class="text-end">
+                                                 <span t-esc="o.separateur_millier(int(o.amount_total_untaxed_discount), ' ')"/> FCFA
+                                            </td>
+                                             <td class="text-end">
+                                                <span t-esc="o.separateur_millier(int(o.get_cumul_value_save()[2]), ' ')"/> FCFA
+                                            </td>
+                                        </tr>
+                                     </t>
+                                    <t t-if="o.amount_tax != 0">
+                                         <tr class="">
+                                            <td>Taxe (TVA 19.25%°)</td>
+                                            <td class="text-end">
+                                                <t t-if="o.last_decompte_id">
+                                                    <span t-esc="o.separateur_millier(int(o.last_decompte_id.cumul_taxe), ' ')"/> FCFA
+                                                    <t t-set="total_total_precedent_cumul" t-value="total_total_precedent_cumul + o.last_decompte_id.cumul_taxe"/>
+
+                                                </t>
+                                            </td>
+                                            <td class="text-end">
+                                               <span t-esc="o.separateur_millier(int(o.amount_tax), ' ')"/> FCFA
+                                            </td>
+                                              <td class="text-end">
+                                                <span t-esc="o.separateur_millier(int(o.get_cumul_value_save()[3]), ' ')"/> FCFA
+                                            </td>
+                                        </tr>
+                                     </t>
+                                    <t t-if="o.guarantee_deposit != 0">
+                                         <tr class="">
+                                            <td>Retenue de Garanti (<span t-esc=" '{0:,.2f}'.format(o.guarantee_deposit_rate) " />%)</td>
+                                             <td class="text-end">
+                                                 <t t-if="o.last_decompte_id">
+                                                    - <span t-esc="o.separateur_millier(int(o.last_decompte_id.cumul_retenu_garanti), ' ')"/> FCFA
+                                                     <t t-set="total_total_precedent_cumul" t-value="total_total_precedent_cumul - o.last_decompte_id.cumul_retenu_garanti"/>
+
+                                                </t>
+                                             </td>
+                                             <td class="text-end">
+                                               - <span t-esc="o.separateur_millier(int(o.guarantee_deposit), ' ')"/> FCFA
+                                             </td>
+                                             <td class="text-end">
+                                               - <span t-esc="o.separateur_millier(int(o.get_cumul_value_save()[4]), ' ')"/> FCFA
+                                            </td>
+                                        </tr>
+                                     </t>
+<!--                                    <t t-if="o.guarantee_deposit != 0">-->
+                                         <tr class="">
+                                            <td> Avance de demarage </td>
+                                             <td class="text-end">
+                                                 <t t-if="o.last_decompte_id">
+                                                     <span t-esc="o.separateur_millier(int(o.last_decompte_id.cumul_advance_demarage ), ' ')"/> FCFA
+                                                     <t t-set="total_total_precedent_cumul" t-value="total_total_precedent_cumul + o.last_decompte_id.cumul_advance_demarage "/>
+
+                                                 </t>
+                                                 <t t-if="not o.last_decompte_id">
+                                                     <span t-esc="o.separateur_millier(int(o.advance_demarage), ' ')"/> FCFA
+                                                     <t t-set="total_total_precedent_cumul" t-value="total_total_precedent_cumul + o.advance_demarage"/>
+
+                                                  </t>
+                                             </td>
+                                             <td class="text-end">
+                                                 <t t-if="not o.last_decompte_id">
+                                                     0 FCFA
+                                                 </t>
+                                                 <t t-if="o.last_decompte_id">
+                                                     <span t-esc="o.separateur_millier(int(o.advance_demarage ), ' ')"/> FCFA
+                                                 </t>
+                                             </td>
+                                             <td class="text-end">
+
+                                                 <t t-if="o.last_decompte_id">
+                                                    <span t-esc="o.separateur_millier(int(o.advance_demarage + o.last_decompte_id.cumul_advance_demarage), ' ')"/> FCFA
+                                                 </t>
+                                                 <t t-if="not o.last_decompte_id">
+                                                     <span t-esc="o.separateur_millier(int(o.advance_demarage), ' ')"/> FCFA
+                                                  </t>
+
+                                            </td>
+                                        </tr>
+<!--                                     </t>-->
+                                    <t t-if="o.amount_total_retained != 0">
+                                        <t t-foreach="o.decompte_retenus_ids" t-as="ret">
+                                            <tr>
+                                                <td><span t-esc="ret['name']" /> (<span t-esc=" '{0:,.2f}'.format(ret['rate']) " />%)</td>
+                                                <td class="text-end" rowspan="o.get_cumul_value_save()[8]">
+                                                    <t t-if="o.last_decompte_id">
+                                                        - <span t-esc="o.separateur_millier(int(o.last_decompte_id.cumul_retenu_other), ' ')"/> FCFA
+                                                        <t t-set="total_total_precedent_cumul" t-value="total_total_precedent_cumul - o.last_decompte_id.cumul_retenu_other"/>
+
+                                                    </t>
+
+                                                </td>
+                                                <td class="text-end">
+                                                   - <span t-esc="o.separateur_millier(int(ret['amount']), ' ')"/> FCFA
+                                                </td>
+                                                <td class="text-end" rowspan="o.get_cumul_value_save()[8]">
+                                                   - <span t-esc="o.separateur_millier(int(o.get_cumul_value_save()[5]), ' ')"/> FCFA
+                                                </td>
+
+                                            </tr>
+                                        </t>
+
+                                     </t>
+                                     <t t-if="o.amount_net_ht != 0">
+                                         <tr class="">
+                                            <td>Net à payer HT</td>
+                                             <td class="text-end">
+                                                 <t t-if="o.last_decompte_id">
+                                                    <span t-esc="o.separateur_millier(int(o.last_decompte_id.cumul_net_payer), ' ')"/> FCFA
+                                                     <t t-set="total_total_precedent_cumul" t-value="total_total_precedent_cumul + o.last_decompte_id.cumul_net_payer"/>
+
+                                                </t>
+
+                                                 <t t-if="not o.last_decompte_id">
+                                                       <span t-esc="o.separateur_millier(int(o.advance_demarage), ' ')"/> FCFA
+                                                       <t t-set="total_total_precedent_cumul" t-value="total_total_precedent_cumul + o.advance_demarage"/>
+                                                 </t>
+                                             </td>
+                                            <td class="text-end">
+                                               <span t-esc="o.separateur_millier(int(o.amount_net_ht), ' ')"/> FCFA
+                                            </td>
+                                              <td class="text-end">
+                                                <span t-esc="o.separateur_millier(int(o.get_cumul_value_save()[6]) + o.advance_demarage, ' ')"/> FCFA
+                                            </td>
+                                        </tr>
+                                     </t>
+                                    <t t-if="o.amount_tax != 0">
+                                        <tr class="td_net_color">
+                                            <td><strong>Total TTC</strong></td>
+                                            <td class="text-end">
+    <!--                                            <span t-esc="o.separateur_millier(int(total_total_precedent_cumul), ' ')"/> FCFA-->
+                                                <t t-if="o.last_decompte_id">
+                                                    <span t-esc="o.separateur_millier(int(o.last_decompte_id.cumul_ttc ), ' ')"/> FCFA
+
+                                                </t>
+                                                <t t-if="not o.last_decompte_id">
+                                                     <span t-esc="o.separateur_millier(int(o.advance_demarage), ' ')"/> FCFA
+
+                                                </t>
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-esc="o.separateur_millier(int(o.amount_advance_actual_total),' ')"/> FCFA
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-esc="o.separateur_millier(int(o.get_cumul_value_save()[7]) + o.advance_demarage, ' ')"/>FCFA
+                                            </td>
+                                        </tr>
+                                    </t>
+
+                                    <tr class="td_net_color">
+                                        <td><strong>Montant Total Des Paiements</strong></td>
+                                        <td class="text-end">
+                                            <t t-if="o.last_decompte_id ">
+<!--                                                <span t-esc="round( total_total_precedent_cumul * 100 / o.sale_order_id.amount_total , 2 )"/>%-->
+                                                <span t-esc="o.separateur_millier( o.last_decompte_id.cumul_net_payer , ' ')"/> FCFA
+                                            </t>
+                                            <t t-if="not o.last_decompte_id ">
+                                                <span t-esc="o.separateur_millier( o.advance_demarage , ' ')"/> FCFA
+                                            </t>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-esc="o.separateur_millier(o.amount_advance_actual_total , ' ')"/> FCFA
+                                        </td>
+                                        <td class="text-end">
+                                            <t t-if="o.last_decompte_id">
+                                                <span t-esc="o.separateur_millier(int(o.get_cumul_value_save()[6] + o.advance_demarage), ' ')"/> FCFA
+                                             </t>
+                                             <t t-if="not o.last_decompte_id">
+                                                 <span t-esc="o.separateur_millier(int(o.get_cumul_value_save()[6] + o.advance_demarage), ' ')"/> FCFA
+                                              </t>
+                                        </td>
+                                    </tr>
+
+                                    <tr class="td_net_color">
+                                        <td><strong>Pourcentage Des Paiements (%)</strong></td>
+                                        <td class="text-end">
+                                            <t t-if="o.last_decompte_id and o.last_decompte_id.sale_order_id ">
+<!--                                                <span t-esc="round( total_total_precedent_cumul * 100 / o.sale_order_id.amount_total , 2 )"/>%-->
+                                                <span t-esc="round( (o.last_decompte_id.cumul_ttc) * 100 / o.sale_order_amount , 2 )"/>%
+                                            </t>
+                                            <t t-if="not o.last_decompte_id and o.sale_order_id">
+                                                <span t-esc="round( o.advance_demarage * 100 / o.sale_order_amount , 2)"/>%
+                                            </t>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-esc="round(o.amount_advance_actual_total * 100 / o.sale_order_amount , 2)"/>%
+                                        </td>
+                                        <td class="text-end">
+                                            <t t-if="o.last_decompte_id and o.last_decompte_id.sale_order_id ">
+                                                    <span t-esc="round((o.get_cumul_value_save()[7] ) * 100 / o.sale_order_amount , 2)"/>%
+                                            </t>
+                                             <t t-if="not o.last_decompte_id and o.sale_order_id">
+                                                <span t-esc="round((o.get_cumul_value_save()[7] + o.advance_demarage) * 100 / o.sale_order_amount , 2)"/>%
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p t-if="o.amount_advance_actual_total">
+                        Arrêté la présente décompte à la somme de : <strong><b><span t-esc="o.get_amount_ttc_letter(o.amount_advance_actual_total)" /></b></strong>
+                    </p>
+
+                    <p t-if="o.comment" name="comment">
+                        <span t-field="o.comment"/>
+                    </p>
+                    <p t-if="o.payment_term_id" name="payment_term">
+                        <span  t-field="o.payment_term_id.name"/>
+                    </p>
+
+                    <t t-if="o.zone_signature_new_page">
+                        <p style="page-break-before:always;">.</p>
+                    </t>
+
+                    <div class="row last-page" >
+                        <t t-set="col_nb" t-value="o.get_number_col()" />
+
+                        <t t-if="o.zone_signature_enterprise">
+                            <div  t-att-class="'col-12' if col_nb == 1 else 'col-6' if col_nb == 2 else 'col-4' if col_nb == 3 else 'col-3' if col_nb == 4 else 'col-2' if col_nb == 6 else 'col-2'" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+                                <div style="text-align:center;">
+                                    <span >
+                                        <strong>Entreprise</strong><br/>(Signature et Cachet)
+                                    </span>
+                                </div>
+
+                                <br/>
+<!--                                <br/><br/><br/>-->
+                                <div style="text-align:left"><br/>&#160;Date:</div>
+
+                            </div>
+                        </t>
+
+                        <t t-if="o.zone_signature_moe">
+                            <div t-att-class="'col-12' if col_nb == 1 else 'col-6' if col_nb == 2 else 'col-4' if col_nb == 3 else 'col-3' if col_nb == 4 else 'col-2' if col_nb == 6 else 'col-2'" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+                                <div style="text-align:center;">
+                                    <span >
+                                        <strong>Maitre d'oeuvre</strong><br/>(Signature et Cachet)
+                                    </span>
+                                </div>
+
+                                <br/>
+<!--                                <br/><br/><br/>-->
+                                <div style="text-align:left"><br/>&#160;Date:</div>
+
+                            </div>
+                        </t>
+
+                        <t t-if="o.zone_signature_mission_control">
+                            <div  t-att-class="'col-12' if col_nb == 1 else 'col-6' if col_nb == 2 else 'col-4' if col_nb == 3 else 'col-3' if col_nb == 4 else 'col-2' if col_nb == 6 else 'col-2'" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+                                <span class="text-center" ><strong>&#160;Mission de Contrôle</strong><br/>&#160;(Signature et Cachet)</span><br/>
+                                <div class="row" >
+                                    <div class="col-5"></div>  <div class="col-7"><span class="case_coche">&#160; &#160;</span>Validé sans remarque</div>
+                                </div><br/>
+                                <div class="row">
+                                    <div class="col-5"></div>  <div class="col-7"><span class="case_coche">&#160; &#160;</span>Validé avec observation</div>
+                                </div><br/>
+                                <div class="row">
+                                    <div class="col-5"></div>  <div class="col-7"><span class="case_coche">&#160; &#160;</span>refusé</div>
+                                </div>
+                                &#160;Date:
+
+                            </div>
+                        </t>
+
+                        <t t-if="o.zone_signature_ing_maket">
+                            <div  t-att-class="'col-12' if col_nb == 1 else 'col-6' if col_nb == 2 else 'col-4' if col_nb == 3 else 'col-3' if col_nb == 4 else 'col-2' if col_nb == 6 else 'col-2'" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+                                <div style="text-align:center;">
+                                    <span >
+                                        <strong>Ingéneiur du marché</strong><br/>(Signature et Cachet)
+                                    </span>
+                                </div>
+
+                                <br/>
+<!--                                <br/><br/><br/>-->
+                                <div style="text-align:left"><br/>&#160;Date:</div>
+
+                            </div>
+                        </t>
+
+                        <t t-if="o.zone_signature_moa_delegue">
+                            <div  t-att-class="'col-12' if col_nb == 1 else 'col-6' if col_nb == 2 else 'col-4' if col_nb == 3 else 'col-3' if col_nb == 4 else 'col-2' if col_nb == 6 else 'col-2'" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+                                <span class="text-center" ><strong>&#160;Maître d'ouvrage délégué</strong><br/>&#160;(Signature et Cachet)</span><br/>
+                                <div class="row">
+                                    <div class="col-6"></div>  <div class="col-6"><span class="case_coche">&#160; &#160;</span><br/>Ok paiement</div>
+                                </div>
+<!--                                <br/>-->
+                                <div class="row">
+                                    <div class="col-6"></div>  <div class="col-6"><span class="case_coche">&#160; &#160;</span><br/>Refus paiement</div>
+                                </div>
+                                &#160;Date:
+
+                            </div>
+                        </t>
+
+                        <t t-if="o.zone_signature_moa">
+                            <div  t-att-class="'col-12' if col_nb == 1 else 'col-6' if col_nb == 2 else 'col-4' if col_nb == 3 else 'col-3' if col_nb == 4 else 'col-2' if col_nb == 6 else 'col-2'" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+                                <span class="text-center" ><strong>&#160;Maître d'ouvrage</strong><br/>&#160;(Signature et Cachet)</span><br/>
+                                <div class="row">
+                                    <div class="col-6"></div>  <div class="col-6"><span class="case_coche">&#160; &#160;</span><br/>Ok paiement</div>
+                                </div>
+<!--                                <br/>-->
+                                <div class="row">
+                                    <div class="col-6"></div>  <div class="col-6"><span class="case_coche">&#160; &#160;</span><br/>Refus paiement</div>
+                                </div>
+                                &#160;Date:
+
+                            </div>
+                        </t>
+                        <br/>
+
+
+                    </div>
+
+                </div>
+
+                <div class="footer">
+                    <hr color="#0f6fab" size='2'/>
+                    <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                          <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                         <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                         <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                    </div>
+		        </div>
+
+            </t>
+            </t>
+       </template>
+   </data>
+</odoo>

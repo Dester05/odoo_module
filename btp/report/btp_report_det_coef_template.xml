@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+        <record id="paperformat_frenchcheck_landscape_sdp2" model="report.paperformat">
+            <field name="name">French Check</field>
+            <field name="default" eval="True"/>
+            <field name="margin_top">25</field> <!-- definir marge haut entete -->
+            <field name="margin_bottom">20</field> <!-- definir marge bas entete  -->
+            <field name="header_spacing">20</field> <!-- definir hauteur entete  -->
+            <field name="orientation" >Portrait</field>
+       </record>
+
+<!--       <report id="project_det_coef_margin"-->
+<!--               model="project.project"-->
+<!--               string="Det ceof maj"-->
+<!--               report_type="qweb-html"-->
+<!--               attachment_use="True"-->
+<!--               name="btp.project_det_coef_margin_action"-->
+<!--               file="btp.project_det_coef_margin_action"-->
+<!--               paperformat="paperformat_frenchcheck_landscape_sdp2"-->
+<!--               print_report_name="'_determination_coef_projet_%s' % (object.name)"-->
+<!--               menu="False"-->
+<!--       />-->
+
+
+<!--       <template id="project_det_coef_margin_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="e">-->
+<!--                    <t t-call="btp.project_det_coef_margin_template" t-lang="user.lang"/> &lt;!&ndash; e.partner_id.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="project_det_coef_margin" model="ir.actions.report">
+            <field name="name">Det ceof maj</field>
+            <field name="model">project.project</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">btp.project_det_coef_margin_template</field>
+            <field name="report_file">btp.project_det_coef_margin_template</field>
+            <field name="paperformat_id" ref="btp.paperformat_frenchcheck_landscape_sdp2"/>
+            <field name="print_report_name">'_determination_coef_projet_%s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_project_project"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="project_det_coef_margin_template">
+            <t t-foreach="docs" t-as="e">
+			 <t t-call="web.basic_layout">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" > first-page -->
+                    <t t-set="e" t-value="e.with_context({'lang':user.lang})" />
+                       <div class="header">
+                           <div class="row" >
+                               <div class="col-2">
+                                   <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:85px;width:100px;" alt="Logo"/>
+                                </div>
+                               <div class="col-8 text-center" >
+                                  <span>
+                                    PROJET N° <strong> <span t-esc="e.name" /> </strong>
+                                    DU <strong><span t-esc="e.date_open.strftime('%d-%m-%Y')"/></strong> <br/>
+                                    MOA: <span t-field="e.partner_id.name"/>
+                                  </span>
+                               </div>
+                               <div class="col-2">
+                                   <img t-if="e.qr_code_url" t-att-src="image_data_uri(e.qr_code_url)" style="max-height:80px;color:#597781;" alt="QR"/>
+                               </div>
+
+                           </div>
+                       </div>
+                       <div class="page" style="font-family:serif;margin:2px;font-size:1.1em;">
+
+                            <div style="border-radius: 25px; border: 1px solid black;padding:5px;" >
+                                <div class="row">
+                                    <div class="col-12 text-center" >
+                                        <strong>
+                                            DETERMINATION DU COEFFICIENT DE MAJORATION DE L'ENTREPRISE
+                                            <br/>(COEFICIENT DE VENTE)
+                                        </strong>
+                                    </div>
+                                </div>
+                                <div  class="row">
+                                    <div class="col-4">
+                                        <strong> OBJET: </strong>
+                                    </div>
+                                    <div class="col-8 text-center"> <t t-if="e.object"><span t-esc="e.object.upper()"/></t> </div>
+                                </div>
+
+                                 <div class="row" >
+                                     <div class="col-4"><strong>Contact: </strong></div>
+                                     <div class="col-8 text-center"><strong> <span t-esc="e.company_id.phone"></span></strong></div> <br/>
+                                </div>
+                            </div><br/>
+
+
+                           <table class="table table-bordered table-condensed">
+                               <thead class="th_color">
+                                   <tr>
+                                       <th class="text-left">Libellé</th>
+                                       <th class="text-center">Taux</th>
+<!--                                       <th width="12%" class="text-right">Montant</th>-->
+                                   </tr>
+                               </thead>
+                               <tbody>
+                                   <t t-set="total_rate" t-value="0"/>
+                                   <t t-foreach="e.btp_sale_sheet_ids" t-as="fee">
+                                        <tr>
+                                            <td class="text-left" style="padding-left: 15px; border-bottom: 1px solid white;"><span t-esc="fee.resource_id.name" /></td>
+                                            <td class="text-center" style=" border-bottom: 1px solid white;" ><span t-esc="fee.rate" />%</td>
+<!--                                            <td class="text-right" style=" border-bottom: 1px solid white;"><span t-esc="e.separateur_millier_with_vide(fee.amount,' ')" /></td>-->
+                                            <t t-set="total_rate" t-value="total_rate + fee.rate"/>
+                                        </tr>
+                                   </t>
+
+                                   <tr class="bg-200 font-weight-bold">
+
+                                        <td class="text-left" style="padding-left: 15px; border-bottom: 1px solid black;">MARGE BRUTE</td>
+                                        <td class="text-center" style=" border-bottom: 1px solid black;" ><span t-esc="total_rate" />%</td>
+<!--                                        <td class="text-center" style=" border-bottom: 1px solid black;"></td>-->
+
+                                    </tr>
+
+                               </tbody>
+                           </table>
+
+                           <div  class="row">
+                                <div class="col-4">
+                                    <strong> COEFICIENT :  K = </strong>
+                                </div>
+                                <div class="col-8 text-center"> 100 / (100 -  <span t-esc="total_rate"/>) </div>
+                           </div>
+                           <div  class="row">
+                                <div class="col-4">
+                                    <strong> </strong>
+                                </div>
+                                <div class="col-8 text-center">K = <span t-esc="'{0:,.8f}'.format(e.coef_margin)"/> </div>
+                           </div>
+
+
+                       </div>
+
+                        <div class="footer">
+                                <hr color="#0f6fab" size='2'/>
+                                <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                                      <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                                     <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                                     <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                                </div>
+                        </div>
+
+                    </t>
+
+                </t>
+       </template>
+
+
+
+
+
+
+   </data>
+</odoo>

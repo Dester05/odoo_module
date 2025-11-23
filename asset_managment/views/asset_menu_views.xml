@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+
+    <menuitem id="menu_asset_managment_root"
+              sequence="12"
+              name="Gestion Patrimoine"
+              web_icon="asset_managment,static/img/asset.png"/>
+    <!-- Gestion Patrimoine  -->
+
+
+    <menuitem id="menu_patrimoine_root"
+              parent="menu_asset_managment_root"
+              sequence="5"
+              name="Patrimoine"/>
+
+
+      <menuitem id="menu_report_root"
+              parent="menu_asset_managment_root"
+              sequence="99"
+              name="Analyse"/>
+
+      <menuitem id="menu_setting_root"
+              parent="menu_asset_managment_root"
+              sequence="100"
+              name="Configuration"/>
+
+
+      <menuitem id="menu_product_product"
+			parent="menu_setting_root"
+			sequence="3"
+			action="product.product_template_action"
+			name="Articles"/>
+
+
+      <menuitem id="menu_account_asset"
+			parent="menu_setting_root"
+			sequence="37"
+			action="account_asset.action_account_asset_form"
+            name="Immobilisation"/>
+
+  </data>
+</odoo>

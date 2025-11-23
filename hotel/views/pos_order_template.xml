@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--Surcharge pos session form-->
+        <record id="hotel_pos_order_views_form" model="ir.ui.view">
+        <field name="name">hotel.pos.order.form</field>
+        <field name="model">pos.order</field>
+        <field name="priority" eval="8"/>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//button[@name='refund']" position="after">
+                    <button name="set_partner_folio_pos"
+                        string="set partner folio pos"
+                        type="object"
+                            invisible="state == 'draft'"
+                    />
+
+                    <button name="set_partner_folio_pos_session_this"
+                        string="set partner folio all pos of this session"
+                        type="object"
+                        invisible="state == 'draft'"/>
+
+                </xpath>
+
+
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="folio_id" options="{'no_create': True}"
+                           domain="['|',('partner_id','=',partner_id),('partner_company_id','=',partner_id),('state','in',['sent','sale','discount','draft'])]"
+                           readonly="state not in ['draft','cancel']"
+                    />
+                </xpath>
+            </field>
+
+        </record>
+
+    </data>
+</odoo>

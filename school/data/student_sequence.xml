@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data noupdate="0">
+
+        <!-- Sequences For student.code (Student Code) -->
+
+        <record id="seq_student_code" model="ir.sequence">
+            <field name="name">Student code</field>
+            <field name="code">student.code</field>
+            <field name="prefix">ST</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Sequences For student.registration (Registration Code) -->
+
+        <record id="seq_student_reg" model="ir.sequence">
+            <field name="name">Student registration code</field>
+            <field name="code">student.registration</field>
+            <field name="prefix">ST.REG</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Sequences For student.student (Personal Identification Number) -->
+
+        <record id="seq_student_student" model="ir.sequence">
+            <field name="name">Student reg</field>
+            <field name="code">student.student</field>
+            <field name="prefix">AD.%(y)s/%(month)s/</field>
+            <field name="padding">6</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_student" model="ir.sequence">
+            <field name="name">Student</field>
+            <field name="code">student.single</field>
+            <field name="prefix">UGa%(y)sA</field>
+            <field name="padding">3</field>
+            <field name="company_id" eval="False"/>
+
+        </record>
+
+
+        <!-- Sequences For student.document (Student Documents) -->
+
+        <record id="seq_student_document" model="ir.sequence">
+            <field name="name">Document</field>
+            <field name="code">student.document</field>
+            <field name="prefix">F</field>
+            <field name="padding">3</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_expense_sheet" model="ir.sequence">
+            <field name="name">Depense number</field>
+            <field name="code">expense.sheet.number</field>
+            <field name="prefix">EXP%(y)s</field>
+            <field name="padding">6</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+
+        <!-- Sequences For document.type (Document Type) -->
+
+        <record id="seq_student_sequence" model="ir.sequence">
+            <field name="name">sequence</field>
+            <field name="code">document.type</field>
+            <field name="prefix">STD</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+
+
+    </data>
+    <data noupdate="1">
+        <record id="ir_cron_generate_solde_caisse_day" model="ir.cron">
+            <field name="name">generate solde caisse day</field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="interval_number">720</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="model_id" ref="model_caisse_solde_init_backup"/>
+            <field name="state">code</field>
+            <field name="code">model.generate_solde_caisse_day()</field>
+            <field eval="True" name="doall" />
+        </record>
+
+        <record id="ir_cron_expense_set" model="ir.cron">
+            <field name="name">expense set state</field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="interval_number">30</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="model_id" ref="model_hr_expense"/>
+            <field name="state">code</field>
+            <field name="code">model.set_state_expense_all()</field>
+            <field eval="True" name="doall" />
+        </record>
+
+    </data>
+</odoo>

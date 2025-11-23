@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="btp_settings_synchronized_form" model="ir.ui.view">
+            <field name="name">btp.settings.synchronized.form</field>
+            <field name="model">btp.settings.synchronized</field>
+            <field name="arch" type="xml">
+                <form string="Synchronisation">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nom de la synchro" required="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="project_id" required="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="infos" string="infos">
+                                <group>
+                                    <group>
+                                        <field name="server_domain" required="1" />
+                                        <field name="server_port" required="1" />
+                                        <field name="server_token" required="1" />
+                                    </group>
+                                    <group>
+                                        <field name="periodic_mode" required="1"/>
+                                        <field name="periodic_orther_days_number" invisible="periodic_mode not in ['other']" required="periodic_mode in ['other']" />
+                                    </group>
+                                    <group>
+                                        <field name="date_synchronized" readonly="1" />
+                                        <field name="date_last_update" readonly="1" />
+                                        <field name="project_token_identify" readonly="1" />
+                                    </group>
+                                    <group>
+                                        <field name="date_last_update_project_periodic" readonly="0"/>
+                                        <field name="date_last_update_activity_periodic" readonly="0"/>
+                                        <field name="report_send_periodic" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                        <footer>
+                            <div class="row">
+                                <div class="col-4">
+                                    <button name="project_monotoring_synchronized" string="synchroniser projet" type="object" class="btn btn-warning" />
+                                    <button name="activity_monotoring_synchronized" string="synchroniser activité" type="object" class="btn btn-warning" />
+                                </div>
+                                <div class="col-4">
+                                    <button name="project_activity_push_data" string="push data last update" type="object" class="btn btn-success" />
+                                    <button name="project_activity_push_data_periodic" string="push data periodic" type="object" class="btn btn-success" />
+                                </div>
+                            </div>
+                        </footer>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez ce projet btp pour suivre automatiquement les événements associés aux tâches et aux problèmes de ce projet." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="btp_settings_synchronized_tree" model="ir.ui.view">
+            <field name="name">btp.settings.synchronized.tree</field>
+            <field name="model">btp.settings.synchronized</field>
+            <field name="arch" type="xml">
+                <tree decoration-success="project_token_identify != False "  decoration-danger="project_token_identify == False ">
+                    <field name="name"/>
+                    <field name="project_id" />
+                    <field name="server_domain" />
+                    <field name="server_port" />
+                    <field name="date_synchronized" />
+                    <field name="project_token_identify" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="btp_settings_synchronized_search" model="ir.ui.view">
+            <field name="name">btp.settings.synchronized.search</field>
+            <field name="model">btp.settings.synchronized</field>
+            <field name="arch" type="xml">
+                <search string="Synchronisation ">
+                    <field name="name" string="synchro" filter_domain="['|','|','|','|',('name','ilike',self),('project_id','ilike',self),('server_domain','ilike',self),('server_port','ilike',self), ('date_synchronized','ilike',self)]"/>
+
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter name="project" string="Projet" domain="[]" context="{'group_by':'project_id'}"/>
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="btp_settings_synchronized_action" model="ir.actions.act_window">
+            <field name="name">Synchronisation serveur </field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">btp.settings.synchronized</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="btp_settings_synchronized_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une nouvelle synchronisation.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_btp_settings_synchronized_form">
+            <field name="act_window_id" ref="btp_settings_synchronized_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="btp_settings_synchronized_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_btp_settings_synchronized_tree">
+            <field name="act_window_id" ref="btp_settings_synchronized_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="btp_settings_synchronized_tree"/>
+        </record>
+
+<!--        <menuitem id="menu_btp_settings_synchronized"-->
+<!--            parent="menu_dao_root_config"-->
+<!--            sequence="75"-->
+<!--            name="Synchronisation monotoring"-->
+<!--            action="btp_settings_synchronized_action"/>-->
+
+    </data>
+</odoo>

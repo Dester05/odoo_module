@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_report_invoice_list" model="report.paperformat">
+            <field name="name">French Check report invoice list</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--        <report id="invoice_list_detail_report"-->
+<!--                model="report.account.accountant.wizard"-->
+<!--                string="facture client"-->
+<!--                report_type="qweb-pdf"-->
+<!--                attachment_use="True"-->
+<!--                name="school.invoice_list_detail_action"-->
+<!--                file="school.invoice_list_detail_action"-->
+<!--                paperformat="paperformat_report_invoice_list"-->
+<!--                print_report_name="'liste_facture_%s_%s' % (object.company_id.name,object.get_standard_name())"-->
+<!--                menu="False"-->
+<!--        />-->
+
+<!--        <template id="invoice_list_detail_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="school.invoice_list_detail_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+        <record id="invoice_list_detail_report" model="ir.actions.report">
+            <field name="name">facture client</field>
+            <field name="model">report.account.accountant.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">school.invoice_list_detail_template</field>
+            <field name="report_file">school.invoice_list_detail_template</field>
+            <field name="paperformat_id" ref="school.paperformat_report_invoice_list"/>
+            <field name="print_report_name">'liste_facture_%s_%s' % (object.company_id.name,object.get_standard_name())</field>
+            <field name="binding_model_id" ref="model_report_account_accountant_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="invoice_list_detail_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col- 3 mb4">
+                                <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+                            <!--                        <div class="col-4 text-right" style="margin-top:22px;" t-field="res_company.report_header" name="moto"/>-->
+                            <div class="col-4 text-left"   name="company_address">
+                                <span t-field="res_company.street"/><br/>
+                                BP. <span t-field="res_company.zip"/>  <span t-field="res_company.city"/> <br/>
+                                <strong>Tel: </strong> <span t-field="res_company.phone" /><br/>
+                            </div>
+                            <div class="col-5 text-right"   name="company_address">
+                                <br/>
+                                <strong>RC: </strong><span t-field="res_company.company_registry"/><br/>
+                                <strong>N.IU: </strong> <span t-field="res_company.vat" /><br/>
+                            </div>
+                        </div>
+                        <div t-if="res_company.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div >
+                        <h2 align="center"><font style="border-bottom: 1px solid black;">
+                            <strong>
+                                TABLEAU D'ECHEANCE <span t-esc="doc.get_standard_name().upper()" />
+                            </strong>
+                        </font>
+                        </h2>
+                    </div>
+                    <div class="page" style="font-family:Georgia, serif;font-size:1em;">
+                        <div class="row">
+                            <div class="col-6">
+                                MOIS ENCOURS: <strong><span t-esc="doc.get_month()"/></strong>
+                            </div>
+                            <div>
+                                INTERVALE: <strong><span t-esc="doc.date_start.strftime('%d-%m-%Y')"/> - <span t-esc="doc.date_end.strftime('%d-%m-%Y')"/></strong>
+                            </div>
+                        </div>
+                        <table class="table table-bordered tab">
+                            <thead class="tr_s_total">
+                                <th width="5%" class="center">N°</th>
+                                <th class="center">Client</th>
+                                <th width="13%" class="right"> Montant </th>
+                                <th width="13%" class="right"> Avance</th>
+                                <th width="13%" class="right"> Reste</th>
+                                <th class="right"> Obs</th>
+                                <th width="7%" class="right"> Taux avance(%)</th>
+                            </thead>
+                            <tbody>
+                                <t t-set="i" t-value="1"/>
+                                <t t-set="total_montant" t-value="0"/>
+                                <t t-set="total_avance" t-value="0"/>
+                                <t t-set="total_reste" t-value="0"/>
+                                <t t-foreach="doc.get_data_line_invoice_to_print()" t-as="l">
+                                    <tr>
+                                        <td align="left"><span t-esc="i" /></td>
+                                        <td align="left"><span t-esc="l['client']" /></td>
+                                        <td align="right"><span t-esc="doc.separateur_millier(l['montant'],' ' )" /></td>
+                                        <td align="right"><span t-esc="doc.separateur_millier(l['avance'],' ' )" /></td>
+                                        <td  align="right"><span t-esc="doc.separateur_millier(l['reste'],' ' )" /></td>
+                                        <td align="center"><span t-esc="l['observation']" /></td>
+                                        <td align="center"><span t-esc="l['taux_avance']" /></td>
+                                        <t t-set="total_montant" t-value="total_montant+l['montant']"/>
+                                        <t t-set="total_avance" t-value="total_avance+l['avance']"/>
+                                        <t t-set="total_reste" t-value="total_reste+l['reste']"/>
+                                        <t t-set="i" t-value="i+1"/>
+
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td colspan="2">Total</td>
+                                    <td style="background-color:yellow;" align="right"><span t-esc="total_montant" /></td>
+                                    <td style="background-color:yellow;" align="right"><span t-esc="total_avance" /></td>
+                                    <td style="background-color:yellow;" align="right"><span t-esc="total_reste" /></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <br/><br/>
+                        <div  class="row">
+                            <div class="col-7">
+                            </div>
+                            <div class="col-5" >
+                                Fait à <strong><span t-field="res_company.city"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer ">
+                        <hr color="black"/>
+                        <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                            <span t-field="res_company.name"/>&#160; &#160;<span t-field="res_company.street"/>&#160; &#160;<span t-field="res_company.phone"/>
+                        </div>
+
+                    </div>
+
+                </t>
+            </t>
+            <!--</t>-->
+        </template>
+    </data>
+</odoo>

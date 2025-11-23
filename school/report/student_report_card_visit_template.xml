@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_report_invitation_list" model="report.paperformat">
+            <field name="name">French Check report invitation</field>
+            <field name="default" eval="True"/>
+            <field name="margin_top">10</field> <!-- definir marge haut entete -->
+            <field name="margin_bottom">5</field> <!-- definir marge bas entete  -->
+            <field name="header_spacing">5</field> <!-- definir hauteur entete  -->
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--        <report id="student_card_visit_report"-->
+<!--                model="student.student.card.visit.wizard"-->
+<!--                string="Carte d'access"-->
+<!--                report_type="qweb-pdf"-->
+<!--                attachment_use="True"-->
+<!--                name="school.student_card_visit_template"-->
+<!--                file="school.student_card_visit_template"-->
+<!--                paperformat="paperformat_report_invitation_list"-->
+<!--                print_report_name="'carte_access_'"-->
+<!--                menu="True"-->
+<!--        />-->
+
+        <record id="student_card_visit_report" model="ir.actions.report">
+            <field name="name">Carte d'access</field>
+            <field name="model">student.student.card.visit.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">school.student_card_visit_template</field>
+            <field name="report_file">school.student_card_visit_template</field>
+            <field name="paperformat_id" ref="school.paperformat_report_invitation_list"/>
+            <field name="print_report_name">'carte_access_'</field>
+            <field name="binding_model_id" ref="model_student_student_card_visit_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="student_card_visit_template">
+            <t t-call="web.basic_layout">
+                <div class="page">
+                    <t t-foreach="docs" t-as="template">
+                        <t t-set="count" t-value="0"/>
+
+                        <t t-foreach="template.get_student_list()" t-as="student">
+                            <t t-call="school.student_card_visit_action_template_single">
+                                <t t-set="student" t-value="student"/>
+                            </t>
+                            <t t-set="count" t-value="count + 1"/>
+
+                            <t t-if="count == 3 ">
+                                <p style="page-break-before:always;">.</p>
+                                <t t-set="count" t-value="0"/>
+                            </t>
+                        </t>
+
+                    </t>
+                </div>
+            </t>
+        </template>
+
+        <template id="student_card_visit_action_template_single">
+            <div class="row" t-attf-style="background-image:url('/school/static/image/logo_filigrane.png'); background-size:230mm 110mm; width:230mm; height:110mm;" style="font-family:'Times New Roman',Times,serif;font-size:0.9em;border-radius: 25px; border: 1px solid blue;padding:10px;background-color:#FDF2E9;">
+                            <table width="80%" style="border: 3px solid #45ad4d;">
+                                <tr>
+                                    <td colspan="3" align="center" style="font-size:1.1em;font-weight:bold;font-family:Times New Roman">
+                                        <span t-esc="student.school_id.name"/><br/>
+                                         <span t-esc="student.school_id.motto" /><br/>
+                                         <span t-esc="student.year.name"/> <br/>
+                                         <strong>
+                                            CARTE D'ACCESS/ACCESS CARD
+                                         </strong>
+                                    </td>
+
+                                </tr>
+                                <tr>
+                                    <td width="35%">
+                                        <strong>
+                                            <div style="text-align:left;" >
+                                                ELEVE/STUDENT: <span t-esc="student.name" /><br/>
+                                                CLASSE/CLASS : <span t-esc="student.standard_id.name" /><br/>
+                                            </div>
+                                        </strong>
+                                    </td>
+
+                                    <td align="center">
+
+                                        <t t-if="student.photo">
+                                            <img t-if="student.photo" t-att-src="image_data_uri(student.photo)" style="max-height:100px;width:150px;" alt="Photo"/>
+                                        </t>
+
+                                         <t t-if="not student.photo">
+                                            <img src='/school/static/image/default_image.png' style="height:140px;width=140px" alt="Logo"/>
+                                         </t>
+
+                                    </td>
+                                    <td align="center" width="25%">
+                                        <img t-if="student.qr_code_url" t-att-src="image_data_uri(student.qr_code_url)" style="height:140px;width=140px" alt="QR"/>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td colspan="2">
+                                        Parents/Tuteurs: <br/>
+                                        <t t-foreach="student.parent_ids" t-as="parent">
+                                             - <span t-esc="parent.name" /> Tel. <span t-esc="parent.phone" /><br/>
+                                        </t>
+                                    </td>
+
+                                    <td align="center" width="35%">
+
+                                        <div align="center" style="border-radius: 25px; border: 1px solid #F1B682;padding:10px;" >
+                                            <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', student.student_code, 500, 500)" style="width:300px;height:25px;color:#189301;"/><br/>
+                                            [<span style="font-size:0.8em;" t-field="student.student_code" />]
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            </table>
+                        </div>
+
+        </template>
+
+    </data>
+</odoo>

@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="school_activity_form" model="ir.ui.view">
+			<field name="name">School Activity</field>
+			<field name="model">school.activity</field>
+			<field name="arch" type="xml">
+				<form name="activity_form" string="Activité Scolaire">
+                    <sheet>
+						<div class="oe_title">
+							<h1>
+								<field name="name"  placeholder="Nom" />
+							</h1>
+						</div>
+                        <group name="school_activity_details" String="club details">
+                            <group>
+                                <field name="responsible_ids" widget="many2many_tags"/>
+                            </group>
+                            <group>
+                                <field name="date"/>
+                                <field name="description"/>
+                                </group>
+                        </group>
+
+                    </sheet>
+					<div class="oe_chatter">
+						<field name="message_follower_ids" widget="mail_followers" />
+						<field name="message_ids" widget="mail_thread" />
+					</div>
+				</form>
+			</field>
+		</record>
+
+		<record id="school_activity_tree" model="ir.ui.view">
+			<field name="name">School activity tree</field>
+			<field name="model">school.activity</field>
+			<field name="arch" type="xml">
+				<tree name="activity_tree" string="Activité">
+					<field name="name"/>
+                    <field name="responsible_ids" widget="many2many_tags"/>
+                    <field name="date" />
+				</tree>
+			</field>
+		</record>
+
+        <record id="school_activity_search" model="ir.ui.view">
+            <field name="name">School activity filter</field>
+            <field name="model">school.activity</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Activités/Events" filter_domain="['|','|','|',('name','ilike',self),('date','ilike',self),('responsible_id','ilike',self),('description','ilike',self)]"/>
+                    <field name="academic_year_id"/>
+                    <field name="school_id"/>
+                    <!--<filter name="current_session_activitys" string="For current school session" domain="[('session','=',current_school_session)]"/>-->
+                </search>
+            </field>
+        </record>
+
+		<record model="ir.actions.act_window" id="act_open_school_activity_view">
+		    <field name="name">Activités/Events</field>
+		    <field name="type">ir.actions.act_window</field>
+		    <field name="res_model">school.activity</field>
+		    <field name="view_mode">tree,form</field>
+		    <field name="domain">[]</field>
+            <field name="context">{}</field>
+		    <!--<field name="context">{'search_default_current_session_activitys':True}</field> ('is_template','=',True) -->
+            <field name="search_view_id" ref="school_activity_search"/>
+		    <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter un nouvel activity/evenement
+                </p>
+		    </field>
+		</record>
+
+		<record model="ir.actions.act_window.view" id="act_open_school_activity_view_tree">
+		    <field name="act_window_id" ref="act_open_school_activity_view"/>
+		    <field name="sequence" eval="10"/>
+		    <field name="view_mode">tree</field>
+		    <field name="view_id" ref="school_activity_tree"/>
+		</record>
+
+		<record model="ir.actions.act_window.view" id="act_open_school_activity_view_form">
+		    <field name="act_window_id" ref="act_open_school_activity_view"/>
+		    <field name="sequence" eval="20"/>
+		    <field name="view_mode">form</field>
+		    <field name="view_id" ref="school_activity_form"/>
+		</record>
+
+
+<!--		<menuitem id="menu_school_activity"-->
+<!--            parent="school.menu_ems"-->
+<!--            sequence="9"-->
+<!--            name="Activités/Events"-->
+<!--            groups="school.group_school_administration,school.group_is_admission"-->
+<!--            action="act_open_school_activity_view"/>-->
+
+
+
+	</data>
+</odoo>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_attachment_wizard_form" model="ir.ui.view">
+            <field name="name">Object Files Attahc</field>
+            <field name="model">ir.attachment.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Files Object Attach">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="res_model"  context="{'default_transit_folder_id':active_model}" />
+                                <field name="res_id"   context="{'default_res_id':active_id}" />
+                            </group>
+                            <group>
+                                <field name="res_model_name" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Liste Fichiers">
+                                <field name="attachment_ids">
+                                      <tree>
+                                          <field name="name" />
+                                          <field name="res_name" />
+                                          <field name="res_model" />
+                                      </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+
+                    <footer>
+                        <button name="attache_files" string="Attacher" type="object" class="btn-primary" />
+                        <button string="Fermer" class="btn-danger" special="cancel" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!--context="{'search_default_partner_id':partner_id,'default_partner_id':active_id}"-->
+
+        <record id="action_view_attachment_wizard" model="ir.actions.act_window">
+            <field name="name">Files Object Attach</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">ir.attachment.wizard</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="context">{'default_res_model':active_model,'default_res_id':active_id}
+            </field>
+            <field name="view_id" ref="view_attachment_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!--LIEN VERS PROJECT-->
+        <act_window id="action_project_view_attachment_wizard"
+		    name="Attacher Fichier Existant"
+		    src_model="project.project"
+            res_model="ir.attachment.wizard"
+		    view_mode="form" target="new" multi="False"
+        />
+
+        <record model="ir.actions.act_window.view" id="action_windows_view_project_attachment_wizard">
+		    <field name="act_window_id" ref="action_project_view_attachment_wizard"/>
+		    <field name="sequence" eval="20"/>
+		    <field name="view_mode">form</field>
+		    <field name="view_id" ref="view_attachment_wizard_form"/>
+		</record>
+
+        <!--LIEN VERS PARTNER-->
+        <act_window id="action_partner_view_attachment_wizard"
+		    name="Attacher Fichier Existant"
+		    src_model="res.partner"
+            res_model="ir.attachment.wizard"
+		    view_mode="form" target="new" multi="False"
+        />
+
+        <record model="ir.actions.act_window.view" id="action_windows_view_partner_attachment_wizard">
+		    <field name="act_window_id" ref="action_partner_view_attachment_wizard"/>
+		    <field name="sequence" eval="20"/>
+		    <field name="view_mode">form</field>
+		    <field name="view_id" ref="view_attachment_wizard_form"/>
+		</record>
+
+
+    </data>
+</odoo>
+

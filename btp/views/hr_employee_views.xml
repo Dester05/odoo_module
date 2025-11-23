@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+         <record id="hr_employee_btp_inherit" model="ir.ui.view">
+            <field name="name">hr.employee.project</field>
+            <field name="model">hr.employee</field>
+            <field name="priority">20</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='work_phone']" position="after">
+                    <field name="is_synchronized" />
+                </xpath>
+
+            </field>
+         </record>
+    </data>
+</odoo>

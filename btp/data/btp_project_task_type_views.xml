@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="project_stage_data_draft" model="project.task.type">
+            <field name="sequence">1</field>
+            <field name="name">Brouillon</field>
+        </record>
+
+        <record id="project_stage_data_activity" model="project.task.type">
+            <field name="sequence">4</field>
+            <field name="name">En Attente</field>
+        </record>
+
+        <record id="project_stage_data_run" model="project.task.type">
+            <field name="sequence">5</field>
+            <field name="name">Encours</field>
+        </record>
+
+        <record id="project_stage_data_suspend" model="project.task.type">
+            <field name="sequence">6</field>
+            <field name="name">Suspendus</field>
+        </record>
+
+        <record id="project_stage_data_terminated" model="project.task.type">
+            <field name="sequence">7</field>
+            <field name="name">Terminés</field>
+        </record>
+
+        <record id="project_stage_data_closed" model="project.task.type">
+            <field name="sequence">8</field>
+            <field name="name">Fermés</field>
+        </record>
+
+    </data>
+</odoo>

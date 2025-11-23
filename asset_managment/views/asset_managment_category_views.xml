@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="asset_managment_category_form" model="ir.ui.view">
+            <field name="name">asset.managment.category.form</field>
+            <field name="model">asset.managment.category</field>
+            <field name="arch" type="xml">
+                <form string="Catégorie Immobilisation">
+                    <header>
+
+                        <button name="update_code_categ"
+                            string="mise à jour refenrence categorie article"
+                            type="object" class="btn"
+                            groups="asset_managment.group_manager"/>
+
+                        <button name="set_compute_child_all"
+                            string="actualiser calcul famille mère"
+                            type="object" class="btn btn-warning"
+                            groups="asset_managment.group_user"/>
+
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" groups="base.group_user">
+                            <button  class="oe_stat_button"
+                                     name="action_get_child_count_tree_view"
+                                     type="object" icon="fa-files-o">
+                                <field string="Sous Famille" name="child_count" widget="statinfo"/>
+                            </button>
+                                </div>
+                        <group >
+                            <field name="name" required="1"/>
+                            <field name="code" required="1"/>
+                        </group>
+                        <group >
+                            <field name="parent_id"/>
+                            <field name="categ_id" groups="base.group_erp_manager"/>
+                        </group>
+                        <notebook>
+                            <page string="infos" name="Valeur d'immobilisation par défaut">
+                                <group>
+                                    <group string="Méthode d'amortissement">
+                                        <field name="method"/>
+                                        <field name="method_progress_factor" invisible="method == 'linear' " required="method in ['degressive', 'degressive_then_linear']" />
+                                        <label for="method_number" string="Durée"/>
+                                        <div class="o_row">
+                                            <field name="method_number" required="1"/>
+                                            <field name="method_period" required="1" nolabel="1"/>
+                                        </div>
+                                        <label for="prorata" invisible="prorata == False"/>
+                                        <div class="o_row" invisible="prorata == False">
+                                            <field name="prorata"/>
+                                        </div>
+
+                                    </group>
+                                    <group string="Comptabilité">
+                                        <field name="account_asset_id"  options="{'no_open': False,'no_quick_create': True, 'no_create_edit' : True}" required="1"/>
+                                        <field name="account_depreciation_id"  options="{'no_open': False,'no_quick_create': True, 'no_create_edit' : True}"  required="1"/>
+                                        <field name="account_depreciation_expense_id"  options="{'no_open': False,'no_quick_create': True, 'no_create_edit' : True}" required="1"/>
+                                        <field name="journal_id"  required="1"/>
+                                        <field name="code_account_asset"  readonly="1"/>
+                                        <field name="company_id" invisible="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+
+                </form>
+            </field>
+
+
+        </record>
+        <record id="asset_managment_category_tree" model="ir.ui.view">
+            <field name="name">asset.managment.category.tree</field>
+            <field name="model">asset.managment.category</field>
+            <field name="arch" type="xml">
+                <tree string="Famille Immobilisation" >
+                    <field name="name"/>
+                    <field name="complete_name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="asset_managment_category_search" model="ir.ui.view">
+            <field name="model">asset.managment.category</field>
+            <field name="arch" type="xml">
+                <search string="Catégorie Matériel">
+                    <field name="name" filter_domain="['|',('name','ilike',self),('code_account_asset','ilike',self)]" string="Catégorie Matériel"/>
+                    <separator/>
+                    <field name="create_uid"/>
+                    <group expand="0" string="Group By">
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="month_created" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="asset_managment_category_action" model="ir.actions.act_window">
+            <field name="name">Catégorie Immobilisation</field>
+            <field name="res_model">asset.managment.category</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+<!--            <field name="view_id" eval="False"/>  search_view_id-->
+            <field name="search_view_id" ref="asset_managment_category_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Clic pour ajouter un Catégorie Matériel
+                </p><p>
+            </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_managment_category_form">
+            <field name="act_window_id" ref="asset_managment_category_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="asset_managment_category_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_managment_category_tree">
+            <field name="act_window_id" ref="asset_managment_category_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="asset_managment_category_tree"/>
+        </record>
+
+
+        <menuitem id="menu_asset_managment_category"
+                  parent="asset_managment.menu_setting_root"
+                  sequence="5"
+                  name="Famille d'Immobilisation"
+                  action="asset_managment_category_action"/>
+
+    </data>
+</odoo>

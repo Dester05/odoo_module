@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+       <record id="paperformat_frenchcheck_school_inv_pay_mat" model="report.paperformat">
+            <field name="name">French Check school payment mat</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report id="school_payment_mat_report"-->
+<!--               model="account.payment"-->
+<!--               string="réçu paiement facture"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="school.school_payment_mat_action"-->
+<!--               file="school.school_payment_mat_action"-->
+<!--               paperformat="paperformat_frenchcheck_school_inv_pay_mat"-->
+<!--               print_report_name="'_reçu_paiement_%s' % (object.partner_id.name)"-->
+<!--       />-->
+
+<!--        <template id="school_payment_mat_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="o">-->
+<!--                    <t t-call="school.school_payment_mat_template" t-lang="o.partner_id.lang"/> &lt;!&ndash; o.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="school_payment_mat_report" model="ir.actions.report">
+            <field name="name">réçu paiement facture</field>
+            <field name="model">account.payment</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">school.school_payment_mat_template</field>
+            <field name="report_file">school.school_payment_mat_template</field>
+            <field name="paperformat_id" ref="school.paperformat_frenchcheck_school_inv_pay_mat"/>
+            <field name="print_report_name">'_reçu_paiement_%s' % (object.partner_id.name)</field>
+            <field name="binding_model_id" ref="model_account_payment"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="school_payment_mat_template" >
+           <t t-foreach="docs" t-as="o">
+               <t t-call="web.basic_layout">
+                    <div class="header o_boxed_header">
+                        <div class="row">
+                               <div class="col-6" style="font-family:verdana;">
+                                   <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:120px;" alt="Logo"/>
+
+                               <h5 style="text-align:left;font-size:16px;">
+                              <br/>
+
+                               </h5>
+                               </div>
+
+                               <div style="text-align:right;font-size:16px;"  class="col-6">
+                                    <div class="row">
+                                        <strong><font style="font-family:verdana;" ></font><br/>
+                                            <span style="text-transform:uppercase;" t-field="res_company.name" />
+                                        </strong>
+                                    </div>
+                                    <div class="row">
+                                        <strong>B.P: <span t-field="res_company.zip" />  <span t-field="res_company.city" /> &#160; &#160; &#160; &#160; &#160; Téléphone: <span t-field="res_company.phone" /><br/> </strong>
+                                    </div>
+                               </div>
+
+                        </div>
+
+                    </div>
+
+                   <div class="page" style="font-family:verdana;">
+                        <div class="oe_structure"/>
+                        <h3><strong>Récu de paiement: <span t-field="o.name"/></strong></h3>
+                        <div class="row mt64">
+                            <div class="col-6" t-if="o.payment_date">
+                                <strong>Date Paiement: </strong> <span t-field="o.payment_date"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6" t-if="o.partner_type">
+                                <t t-if="o.partner_type == 'customer'">
+                                    <strong>Client: </strong>
+                                </t>
+                                <t t-if="o.partner_type == 'supplier'">
+                                    <strong>Fournisseur: </strong>
+                                </t><span t-field="o.partner_id"/>
+                            </div>
+                            <div class="col-6" t-if="o.payment_method_id">
+                                <strong>Méthode de Paiement: </strong><span t-field="o.payment_method_id.name"/>
+                            </div>
+                            <div t-if="o.student_student_id" class="col-6">
+                                Nom Elève : <strong><span t-field="o.student_student_id.student_id.full_name"/> </strong><br/>
+                                Classe : <span t-field="o.student_student_id.standard_id.name"/><br/>
+                            </div>
+                           <div t-if="o.student_student_id" class="col-6 text-right">
+                                Matricule : <strong><span t-field="o.student_student_id.pid"/></strong><br/>
+                                <span t-field="o.student_student_id.year.name"/><br/>
+                            </div>
+                        </div>
+                        <div class="row mb64">
+                            <div class="col-6" t-if="o.amount">
+                                <strong>Montant Paiement: </strong><span t-field="o.amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                             </div>
+                            <div class="col-6" t-if="o.communication">
+                                <strong>Memo: </strong><span t-field="o.communication"/>
+                             </div>
+                        </div>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th><span>Date Facture</span></th>
+                                    <th><span>N° Facture</span></th>
+                                    <th><span>Reference</span></th>
+                                    <th class="text-right"><span>Montant Initial</span></th>
+                                    <th class="text-right"><span>Montant Payé</span></th>
+                                    <th class="text-right"><span>Reste</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.reconciled_invoice_ids" t-as="inv">
+                                    <td><span t-field="inv.invoice_date"/></td>
+                                    <td><span t-field="inv.name"/></td>
+                                    <td><span t-field="inv.ref"/></td>
+                                    <td class="text-right"><span t-field="inv.amount_total"/></td>
+                                    <td class="text-right"><span t-esc="o._get_invoice_payment_amount(inv)" t-options="{'widget': 'monetary', 'display_currency': inv.currency_id}"/></td>
+                                    <td class="text-right"><span t-field="inv.amount_residual"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                   </div>
+
+               </t>
+           </t>
+       </template>
+
+
+
+   </data>
+</odoo>

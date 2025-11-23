@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--    Groupe de visibilité des bulletins de paie-->
+
+    <record id="btp_access_group_category" model="ir.module.category">
+            <field name="name">GROUP-BTP-ACCES</field>
+            <field name="description">Btp acces group</field>
+            <field name="sequence">23</field>
+        </record>
+
+    <record id="res_group_single_employee" model="res.groups">
+        <field name="name">BTP Simple</field>
+        <field name="category_id" ref="btp.btp_access_group_category" />
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="res_group_executive_employee" model="res.groups">
+        <field name="name">BTP Cadre</field>
+        <field name="category_id" ref="btp.btp_access_group_category" />
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+
+    <record id="group_visibly_cadre" model="group.category.visibly">
+            <field name="name">BTP Cadres</field>
+            <field name="module_category_id" eval="btp_access_group_category" />
+            <field name="group_doc_ids" eval="[(6,0,
+            [ref('res_group_executive_employee')] ) ]"/>
+     </record>
+
+    <record id="group_visibly_single" model="group.category.visibly">
+            <field name="name">BTP Simple</field>
+            <field name="module_category_id" eval="btp_access_group_category" />
+            <field name="group_doc_ids" eval="[(6,0,
+            [ref('res_group_single_employee')
+                ] ) ]"/>
+     </record>
+
+    </data>
+</odoo>

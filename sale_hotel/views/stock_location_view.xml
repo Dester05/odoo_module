@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--Surcharge pos config form-->
+
+        <record id="sale_hotel_stock_location_form" model="ir.ui.view">
+	    <field name="name">stock.location.sale_hotel.form</field>
+	    <field name="model">stock.location</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="stock.view_location_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form" position="attributes">
+                    <attribute name="duplicate">0</attribute>
+                    <attribute name="delete">false</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='return_location']" position="after">
+                    <field name="agence_id" groups="base.group_system" />
+                    <field name="work_place_id" groups="base.group_no_one" />
+                    <field name="responsible_ids" groups="base.group_erp_manager" widget="many2many_tags" options="{'no_create': True}" />
+                </xpath>
+
+                <xpath expr="//form/sheet" position="before">
+                    <header>
+
+                        <button name="print_get_stock_location"
+                            string="Imprimer Stock"
+                            type="object" icon="fa-print"
+                            class="oe_highlight"/>
+
+                        <button name="get_get_stock_location_excel"
+                            string="Export Stock Emplacement Excel"
+                            type="object" icon="fa-print"
+                            class="oe_highlight"/>
+
+                        <button name="print_get_stock_empty_location"
+                            string="Imprimer Stock vide"
+                            type="object" icon="fa-print"
+                            class="oe_highlight"/>
+
+                        <button name="create_type_operation_location"
+                            string="Créer type d'opération"
+                            type="object" icon="fa-print"
+                                groups="base.group_erp_manager"
+                            class="oe_highlight"/>
+
+                        <button name="%(sale_hotel.hotel_stock_wizard_action)d"
+                                type="action" string="Imrpimer stock catégorie"
+                                class="oe_highlight o_expense_sheet_pay btn-warning"
+                                context="{'default_stock_location_id': active_id}"/>
+                        
+                        <button name="%(sale_hotel.sale_hotel_stock_moveline_wizard_action)d"
+                                type="action" string="Imrpimer mouvement stock"
+                                class="oe_highlight o_expense_sheet_pay btn-warning"
+                                context="{'default_stock_location_id': active_id}"/>
+
+                    </header>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="sale_hotel_stock_location_tree" model="ir.ui.view">
+	    <field name="name">stock.location.sale_hotel.tree</field>
+	    <field name="model">stock.location</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="stock.view_location_tree2"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="duplicate">0</attribute>
+                    <attribute name="delete">false</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="sale_hotel_stock_location_views_kanban" model="ir.ui.view">
+	    <field name="name">sale_hotel.stock.location.kanban</field>
+	    <field name="model">stock.location</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <field name="name"/>
+                    <field name="location_id"/>
+                    <field name="usage"/>
+                    <field name="scrap_location"/>
+                    <field name="removal_strategy_id"/>
+                    <field name="comment"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_record_top mb8">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title"><span><t t-esc="record.name.value"/></span></strong>
+                                    </div>
+
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <t t-esc="record.location_id.value"/>
+                                        <field name="location_id" />
+                                    </div>
+
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_sale_hotel_stock_location_kanban">
+            <field name="act_window_id" ref="stock.action_location_form"/>
+            <field name="sequence" eval="10"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="sale_hotel_stock_location_views_kanban"/>
+        </record>
+
+<!--        STOCK PICKING TYPE-->
+
+        <record id="sale_hotel_picking_type_form" model="ir.ui.view">
+	    <field name="name">stock.picking.type.sale_hotel.form</field>
+	    <field name="model">stock.picking.type</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="stock.view_picking_type_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='default_location_dest_id']" position="after">
+                <field name="work_place_id" groups="base.group_no_one" />
+                <field name="agence_id" groups="base.group_system" />
+            </xpath>
+            </field>
+        </record>
+
+        <record id="sale_hotel_picking_form" model="ir.ui.view">
+	    <field name="name">stock.picking.sale_hotel.form</field>
+	    <field name="model">stock.picking</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_uom_qty']" position="after">
+                    <field name="actual_qty"/>
+                </xpath>
+
+                <xpath expr="//field[@name='origin']" position="after">
+                    <field name="work_place_id" groups="base.group_no_one" />
+                    <field name="agence_id" groups="base.group_system" />
+                </xpath>
+
+
+            </field>
+        </record>
+
+        <record id="sale_hotel_picking_tree" model="ir.ui.view">
+	    <field name="name">stock.picking.sale_hotel.tree</field>
+	    <field name="model">stock.picking</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="stock.vpicktree"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="duplicate">0</attribute>
+                    <attribute name="delete">false</attribute>
+                </xpath>
+
+                <field name="user_id" position="replace">
+                    <field name="user_id"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="sale_hotel_stock_move_form" model="ir.ui.view">
+	    <field name="name">stock.move.sale_hotel.form</field>
+	    <field name="model">stock.move</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="stock.view_move_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form" position="attributes">
+                    <attribute name="duplicate">0</attribute>
+                    <attribute name="delete">false</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='date']" position="after">
+                <field name="work_place_id" groups="base.group_no_one" />
+                <field name="agence_id" groups="base.group_system" />
+            </xpath>
+            </field>
+        </record>
+
+        <record id="sale_hotel_stock_move_line_form" model="ir.ui.view">
+	    <field name="name">stock.move.line.sale_hotel.form</field>
+	    <field name="model">stock.move.line</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="stock.view_move_line_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form" position="attributes">
+                    <attribute name="duplicate">0</attribute>
+                    <attribute name="delete">false</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='location_dest_id']" position="after">
+                <field name="work_place_id" groups="base.group_no_one" />
+                 <field name="agence_id" groups="base.group_system" />
+                 <field name="actual_qty_src" groups="base.group_wh_manager" />
+                <field name="actual_qty_dest" groups="base.group_wh_manager" />
+            </xpath>
+            </field>
+        </record>
+
+        <record id="sale_hotel_stock_move_line_tree" model="ir.ui.view">
+	    <field name="name">stock.move.line.sale_hotel.tree</field>
+	    <field name="model">stock.move.line</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="stock.view_move_line_tree"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="duplicate">0</attribute>
+                    <attribute name="delete">false</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='state']" position="after">
+                    <field name="actual_qty_src" groups="sale_hotel.group_wh_manager"/>
+                    <field name="actual_qty_dest" groups="sale_hotel.group_wh_manager"/>
+                </xpath>
+            </field>
+        </record>
+
+
+
+
+    </data>
+</odoo>

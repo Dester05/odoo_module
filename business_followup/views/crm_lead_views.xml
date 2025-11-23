@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="crm_business_lead_view_form" model="ir.ui.view">
+            <field name="name">crm.lead.business.form</field>
+            <field name="model">crm.lead</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form/sheet/div[@name='button_box']" position="inside">
+                    <button class="oe_stat_button" type="object" string="Affaire(s)"
+                            invisible="probability != 100"
+                                name="crm_business_action"  icon="fa-th">
+                            </button>
+                </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

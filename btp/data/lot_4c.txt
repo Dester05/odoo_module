@@ -1,0 +1,151 @@
+;;;;;;;;;;;;;;;;id_lot;id_activity
+GC.215;Panneaux d'information public;8;U;142606;1140848;1;;0;142606;142606;85000;;1;680000;4;86;1097
+GC.210;Balisage du chantier;1;Ens,;868662;868662;1;;0;868662;868662;450000;;1;450000;32;86;1097
+GC.220;Installation et repli chantier;1;Ens,;538491;538491;1;;0;538491;538491;100000;;1;100000;40;86;1097
+;;;;;;1;;0;0;0;;;1;0;;86;
+;Sous total Installation, balisage et repli de chantier;;;;2548001;1;;0;0;0;;;1;0;;86;
+;;;;;;1;;0;0;0;;;1;0;;86;
+Réseau BT;Extension de réseau BT au PL 004 123 000;;;;;1;;0;0;0;;;1;0;;86;
+;;;;;;1;;0;0;0;;;1;0;;86;1098
+SUPPORT.40;Fourniture de support métallique de 10-1040 daN;1;u;831273;831273;1;;0;831273;831273;724150;;0,97;702425,5;;86;1098
+BTA.41;Implantation de support métallique de 10-1040 daN;1;u;136095;136095;1;;0;136095;136095;115000;;1;115000;;86;1098
+SUPPORT.30;Fourniture de support métallique 10-650;2;u;568225;1136450;1;;0;568225;568225;495000;;0,97;960300;;86;1098
+BTA.21;Implantation de supports métalliques 10-650 daN;2;u;115976;231952;1;;0;115976;115976;98000;;1;196000;;86;1098
+BTA.50;Fourniture et montage d'armements BT EADS 54-14;2;u;25456;50912;1;;0;25456;25456;21510;;1;43020;;86;1098
+BTA.50;Fourniture et montage d'armements BT EAS 54-14;2;u;12426;24852;1;;0;12426;12426;10500;;1;21000;;86;1098
+CABLE BTA .10;Fourniture de câble aérien torsadé BT de 3x70²+54,6²+2x16²;150;ml;6853;1027950;1;;0;6853;6853;5970;;0,97;868635;;86;1098
+BTA.80;Déroulage, tirage et réglage de câble aérien torsadé BT de 3x70²+54,6²+2x16²;150;ml;525;78750;1;;0;525;525;;;1;0;0,05;86;1098
+MALT.60;Fourniture et confection de la RAS du Neutre du réseau BT;1;u;335806;335806;1;;0;335806;335806;195000;;1;195000;10;86;1098
+BTA.100;F&P d'embouts thermorétractables (extr.);1;u;23077;23077;1;;0;23077;23077;19500;;1;19500;;86;1098
+BTA.92;Fourniture accessoires et réalisation de manchonnage entre deux T70², type MJPT;1;u;4142;4142;1;;0;4142;4142;3500;;1;3500;;86;1098
+BTA.120;Numérotation de supports BT réseau du poste en création;3;u;11628;PM;1;;0;11628;11628;4500;;1;13500;0,6;86;1098
+BRT.130;Reprise branchement existant aérien monophasé;8;u;31658;253264;1;;0;31658;31658;9000;;1;72000;2;86;1098
+;;;;;;1;;0;0;0;;;1;0;;86;1098
+;Sous total Réseau BT au PL 004 123 000;;;;4134523;1;;0;0;0;;;1;0;;86;1098
+;;;;;;1;;0;0;0;;;1;0;;86;
+Réseau BT;Extension de réseau BT au PL 0013 108 ;;;;;1;;0;0;0;;;1;0;;86;
+;;;;;;1;;0;0;0;;;1;0;;86;1099
+SUPPORT.40;Fourniture de support métallique de 10-1040 daN;1;u;831273;831273;1;;0;831273;831273;724150;;0,97;702425,5;;86;1099
+BTA.41;Implantation de support métallique de 10-1040 daN;1;u;136095;136095;1;;0;136095;136095;115000;;1;115000;;86;1099
+BTA.50;Fourniture et montage d'armements BT EAS 54-14;2;u;12426;24852;1;;0;12426;12426;10500;;1;21000;;86;1099
+CABLE BTA .10;Fourniture de câble aérien torsadé BT de 3x70²+54,6²+2x16²;50;ml;6853;342650;1;;0;6853;6853;5970;;0,97;289545;;86;1099
+BTA.80;Déroulage, tirage et réglage de câble aérien torsadé BT de 3x70²+54,6²+2x16²;50;ml;525;26250;1;;0;525;525;;;1;0;0,05;86;1099
+MALT.60;Fourniture et confection de la RAS du Neutre du réseau BT;1;u;335806;335806;1;;0;335806;335806;195000;;1;195000;10;86;1099
+BTA.100;F&P d'embouts thermorétractables (extr.);1;u;23077;23077;1;;0;23077;23077;19500;;1;19500;;86;1099
+BTA.92;Fourniture accessoires et réalisation de manchonnage entre deux T70², type MJPT;1;u;4142;4142;1;;0;4142;4142;3500;;1;3500;;86;1099
+BTA.120;Numérotation de supports BT réseau du poste en création;1;u;11628;PM;1;;0;11628;11628;4500;;1;4500;0,6;86;1099
+BRT.130;Reprise branchement existant aérien monophasé;5;u;31658;158290;1;;0;31658;31658;9000;;1;45000;2;86;1099
+;;;;;;1;;0;0;0;;;1;0;;86;1099
+;Sous total Réseau BT au PL 0013 108;;;;1882435;1;;0;0;0;;;1;0;;86;
+;;;;;;1;;0;0;0;;;1;0;;86;
+Réseau BT;Extension de réseau BT au PL 0013 105;;;;;1;;0;0;0;;;1;0;;86;
+;;;;;;1;;0;0;0;;;1;0;;86;
+SUPPORT.40;Fourniture de support métallique de 10-1040 daN;1;u;831273;831273;1;;0;831273;831273;724150;;0,97;702425,5;;86;1100
+BTA.41;Implantation de support métallique de 10-1040 daN;1;u;136095;136095;1;;0;136095;136095;115000;;1;115000;;86;1100
+SUPPORT.30;Fourniture de support métallique 10-650;1;u;568225;568225;1;;0;568225;568225;495000;;0,97;480150;;86;1100
+BTA.21;Implantation de supports métalliques 10-650 daN;1;u;115976;115976;1;;0;115976;115976;98000;;1;98000;;86;1100
+BTA.50;Fourniture et montage d'armements BT EADS 54-14;1;u;25456;25456;1;;0;25456;25456;21510;;1;21510;;86;1100
+BTA.50;Fourniture et montage d'armements BT EAS 54-14;2;u;12426;24852;1;;0;12426;12426;10500;;1;21000;;86;1100
+CABLE BTA .10;Fourniture de câble aérien torsadé BT de 3x70²+54,6²+2x16²;100;ml;6853;685300;1;;0;6853;6853;5970;;0,97;579090;;86;1100
+BTA.80;Déroulage, tirage et réglage de câble aérien torsadé BT de 3x70²+54,6²+2x16²;100;ml;525;52500;1;;0;525;525;;;1;0;0,05;86;1100
+MALT.60;Fourniture et confection de la RAS du Neutre du réseau BT;1;u;335806;335806;1;;0;335806;335806;195000;;1;195000;10;86;1100
+BTA.100;F&P d'embouts thermorétractables (extr.);1;u;23077;23077;1;;0;23077;23077;19500;;1;19500;;86;1100
+BTA.92;Fourniture accessoires et réalisation de manchonnage entre deux T70², type MJPT;1;u;4142;4142;1;;0;4142;4142;3500;;1;3500;;86;1100
+BTA.120;Numérotation de supports BT réseau du poste en création;;u;11628;PM;1;;0;11628;11628;4500;;1;0;0,6;86;1100
+BRT.130;Reprise branchement existant aérien monophasé;5;u;31658;158290;1;;0;31658;31658;9000;;1;45000;2;86;1100
+;;;;;;1;;0;0;0;;;1;0;;86;1100
+;Sous total Réseau BT au PL 0013 105;;;;2960992;1;;0;0;0;;;1;0;;86;
+;;;;;;1;;0;0;0;;;1;0;;86;
+Réseau BT;Extension de réseau BT au PL 0013 101 A05;;;;;1;;0;0;0;;;1;0;;86;
+;;;;;;1;;0;0;0;;;1;0;;86;1101
+SUPPORT.40;Fourniture de support métallique de 10-1040 daN;2;u;831273;1662546;1;;0;831273;831273;724150;;0,97;1404851;;86;1101
+BTA.41;Implantation de support métallique de 10-1040 daN;2;u;136095;272190;1;;0;136095;136095;115000;;1;230000;;86;1101
+SUPPORT.30;Fourniture de support métallique 10-650;2;u;568225;1136450;1;;0;568225;568225;495000;;0,97;960300;;86;1101
+BTA.21;Implantation de supports métalliques 10-650 daN;2;u;115976;231952;1;;0;115976;115976;98000;;1;196000;;86;1101
+BTA.50;Fourniture et montage d'armements BT EADS 54-14;3;u;25456;76368;1;;0;25456;25456;21510;;1;64530;;86;1101
+BTA.50;Fourniture et montage d'armements BT EAS 54-14;2;u;12426;24852;1;;0;12426;12426;10500;;1;21000;;86;1101
+CABLE BTA .10;Fourniture de câble aérien torsadé BT de 3x70²+54,6²+2x16²;200;ml;6853;1370600;1;;0;6853;6853;5970;;0,97;1158180;;86;1101
+BTA.80;Déroulage, tirage et réglage de câble aérien torsadé BT de 3x70²+54,6²+2x16²;200;ml;525;105000;1;;0;525;525;;;1;0;0,05;86;1101
+MALT.60;Fourniture et confection de la RAS du Neutre du réseau BT;1;u;335806;335806;1;;0;335806;335806;195000;;1;195000;10;86;1101
+BTA.100;F&P d'embouts thermorétractables (extr.);1;u;23077;23077;1;;0;23077;23077;19500;;1;19500;;86;1101
+BTA.92;Fourniture accessoires et réalisation de manchonnage entre deux T70², type MJPT;1;u;4142;4142;1;;0;4142;4142;3500;;1;3500;;86;1101
+BTA.120;Numérotation de supports BT réseau du poste en création;;u;11628;PM;1;;0;11628;11628;4500;;1;0;0,6;86;1101
+BRT.130;Reprise branchement existant aérien monophasé;9;u;31658;284922;1;;0;31658;31658;9000;;1;81000;2;86;1101
+;;;;;;1;;0;0;0;;;1;0;;86;1101
+;Sous total Réseau BT au PL 0013 101 A05;;;;5527905;1;;0;0;0;;;1;0;;86;
+;;;;;;1;;0;0;0;;;1;0;;86;
+Réseau BT;Extension de réseau BT au PL 002 209 U02;;;;;1;;0;0;0;;;1;0;;86;
+;;;;;;1;;0;0;0;;;1;0;;86;
+SUPPORT.40;Fourniture de support métallique de 10-1040 daN;1;u;831273;831273;1;;0;831273;831273;724150;;0,97;702425,5;;86;1102
+BTA.41;Implantation de support métallique de 10-1040 daN;1;u;136095;136095;1;;0;136095;136095;115000;;1;115000;;86;1102
+SUPPORT.30;Fourniture de support métallique 10-650;2;u;568225;1136450;1;;0;568225;568225;495000;;0,97;960300;;86;1102
+BTA.21;Implantation de supports métalliques 10-650 daN;2;u;115976;231952;1;;0;115976;115976;98000;;1;196000;;86;1102
+BTA.50;Fourniture et montage d'armements BT EADS 54-14;2;u;25456;50912;1;;0;25456;25456;21510;;1;43020;;86;1102
+BTA.50;Fourniture et montage d'armements BT EAS 54-14;2;u;12426;24852;1;;0;12426;12426;10500;;1;21000;;86;1102
+CABLE BTA .10;Fourniture de câble aérien torsadé BT de 3x70²+54,6²+2x16²;150;ml;6853;1027950;1;;0;6853;6853;5970;;0,97;868635;;86;1102
+BTA.80;Déroulage, tirage et réglage de câble aérien torsadé BT de 3x70²+54,6²+2x16²;150;ml;525;78750;1;;0;525;525;;;1;0;0,05;86;1102
+MALT.60;Fourniture et confection de la RAS du Neutre du réseau BT;1;u;335806;335806;1;;0;335806;335806;195000;;1;195000;10;86;1102
+BTA.100;F&P d'embouts thermorétractables (extr.);1;u;23077;23077;1;;0;23077;23077;19500;;1;19500;;86;1102
+BTA.92;Fourniture accessoires et réalisation de manchonnage entre deux T70², type MJPT;1;u;4142;4142;1;;0;4142;4142;3500;;1;3500;;86;1102
+BTA.120;Numérotation de supports BT réseau du poste en création;;u;11628;PM;1;;0;11628;11628;4500;;1;0;0,6;86;1102
+BRT.130;Reprise branchement existant aérien monophasé;4;u;31658;126632;1;;0;31658;31658;9000;;1;36000;2;86;1102
+;;;;;;1;;0;0;0;;;1;0;;86;1102
+;Sous total Réseau BT au PL 002 209 U02;;;;4007891;1;;0;0;0;;;1;0;;86;
+;;;;;;1;;0;0;0;;;1;0;;86;
+Réseau BT;Extension de réseau BT au PL 002 209 S03;;;;;1;;0;0;0;;;1;0;;86;1103
+;;;;;;1;;0;0;0;;;1;0;;86;1103
+SUPPORT.40;Fourniture de support métallique de 10-1040 daN;1;u;831273;831273;1;;0;831273;831273;724150;;0,97;702425,5;;86;1103
+BTA.41;Implantation de support métallique de 10-1040 daN;1;u;136095;136095;1;;0;136095;136095;115000;;1;115000;;86;1103
+SUPPORT.30;Fourniture de support métallique 10-650;1;u;568225;568225;1;;0;568225;568225;495000;;0,97;480150;;86;1103
+BTA.21;Implantation de supports métalliques 10-650 daN;1;u;115976;115976;1;;0;115976;115976;98000;;1;98000;;86;1103
+BTA.50;Fourniture et montage d'armements BT EADS 54-14;1;u;25456;25456;1;;0;25456;25456;21510;;1;21510;;86;1103
+BTA.50;Fourniture et montage d'armements BT EAS 54-14;2;u;12426;24852;1;;0;12426;12426;10500;;1;21000;;86;1103
+CABLE BTA .10;Fourniture de câble aérien torsadé BT de 3x70²+54,6²+2x16²;100;ml;6853;685300;1;;0;6853;6853;5970;;0,97;579090;;86;1103
+BTA.80;Déroulage, tirage et réglage de câble aérien torsadé BT de 3x70²+54,6²+2x16²;100;ml;525;52500;1;;0;525;525;;;1;0;0,05;86;1103
+MALT.60;Fourniture et confection de la RAS du Neutre du réseau BT;1;u;335806;335806;1;;0;335806;335806;195000;;1;195000;10;86;1103
+BTA.100;F&P d'embouts thermorétractables (extr.);1;u;23077;23077;1;;0;23077;23077;19500;;1;19500;;86;1103
+BTA.92;Fourniture accessoires et réalisation de manchonnage entre deux T70², type MJPT;1;u;4142;4142;1;;0;4142;4142;3500;;1;3500;;86;1103
+BTA.120;Numérotation de supports BT réseau du poste en création;;u;11628;PM;1;;0;11628;11628;4500;;1;0;0,6;86;1103
+BRT.130;Reprise branchement existant aérien monophasé;4;u;31658;126632;1;;0;31658;31658;9000;;1;36000;2;86;1103
+;;;;;;1;;0;0;0;;;1;0;;86;
+;Sous total Réseau BT au PL 002 209 S03;;;;2929334;1;;0;0;0;;;1;0;;86;
+;;;;;;1;;0;0;0;;;1;0;;86;
+Réseau BT;Extension de réseau BT au PL 08 211;;;;;1;;0;0;0;;;1;0;;86;
+;;;;;;1;;0;0;0;;;1;0;;86;
+SUPPORT.40;Fourniture de support métallique de 10-1040 daN;2;u;831273;1662546;1;;0;831273;831273;724150;;0,97;1404851;;86;1104
+BTA.41;Implantation de support métallique de 10-1040 daN;2;u;136095;272190;1;;0;136095;136095;115000;;1;230000;;86;1104
+SUPPORT.30;Fourniture de support métallique 10-650;6;u;568225;3409350;1;;0;568225;568225;495000;;0,97;2880900;;86;1104
+BTA.21;Implantation de supports métalliques 10-650 daN;6;u;115976;695856;1;;0;115976;115976;98000;;1;588000;;86;1104
+BTA.50;Fourniture et montage d'armements BT EADS 54-14;7;u;25456;178192;1;;0;25456;25456;21510;;1;150570;;86;1104
+BTA.50;Fourniture et montage d'armements BT EAS 54-14;2;u;12426;24852;1;;0;12426;12426;10500;;1;21000;;86;1104
+BTA.70;Fourniture et montage d'armements BT ES 54-14;2;u;10059;20118;1;;0;10059;10059;8500;;1;17000;;86;1104
+CABLE BTA .10;Fourniture de câble aérien torsadé BT de 3x70²+54,6²+2x16²;400;ml;6853;2741200;1;;0;6853;6853;5970;;0,97;2316360;;86;1104
+BTA.80;Déroulage, tirage et réglage de câble aérien torsadé BT de 3x70²+54,6²+2x16²;400;ml;525;210000;1;;0;525;525;;;1;0;0,05;86;1104
+MALT.60;Fourniture et confection de la RAS du Neutre du réseau BT;1;u;335806;335806;1;;0;335806;335806;195000;;1;195000;10;86;1104
+BTA.100;F&P d'embouts thermorétractables (extr.);1;u;23077;23077;1;;0;23077;23077;19500;;1;19500;;86;1104
+BTA.92;Fourniture accessoires et réalisation de manchonnage entre deux T70², type MJPT;1;u;4142;4142;1;;0;4142;4142;3500;;1;3500;;86;1104
+BTA.120;Numérotation de supports BT réseau du poste en création;;u;11628;PM;1;;0;11628;11628;4500;;1;0;0,6;86;1104
+BRT.130;Reprise branchement existant aérien monophasé;6;u;31658;189948;1;;0;31658;31658;9000;;1;54000;2;86;1104
+;;;;;;1;;0;0;0;;;1;0;;86;1104
+;Sous total Réseau BT au PL 08 211;;;;9767277;1;;0;0;0;;;1;0;;86;
+;;;;;;1;;0;0;0;;;1;0;;86;
+Réseau BT;Extension de réseau BT au PL 001 105 00;;;;;1;;0;0;0;;;1;0;;86;
+;;;;;;1;;0;0;0;;;1;0;;86;
+SUPPORT.40;Fourniture de support métallique de 10-1040 daN;2;u;831273;1662546;1;;0;831273;831273;724150;;0,97;1404851;;86;1105
+BTA.41;Implantation de support métallique de 10-1040 daN;2;u;136095;272190;1;;0;136095;136095;115000;;1;230000;;86;1105
+SUPPORT.30;Fourniture de support métallique 10-650;6;u;568225;3409350;1;;0;568225;568225;495000;;0,97;2880900;;86;1105
+BTA.21;Implantation de supports métalliques 10-650 daN;3;u;115976;347928;1;;0;115976;115976;98000;;1;294000;;86;1105
+BTA.50;Fourniture et montage d'armements BT EADS 54-14;3;u;25456;76368;1;;0;25456;25456;21510;;1;64530;;86;1105
+BTA.50;Fourniture et montage d'armements BT EAS 54-14;5;u;12426;62130;1;;0;12426;12426;10500;;1;52500;;86;1105
+CABLE BTA .10;Fourniture de câble aérien torsadé BT de 3x70²+54,6²+2x16²;350;ml;6853;2398550;1;;0;6853;6853;5970;;0,97;2026815;;86;1105
+BTA.80;Déroulage, tirage et réglage de câble aérien torsadé BT de 3x70²+54,6²+2x16²;350;ml;525;183750;1;;0;525;525;;;1;0;0,05;86;1105
+;Séparation de réseau;1;u;26333;26333;1;;0;26333;26333;4500;;1;4500;2;86;1105
+MALT.60;Fourniture et confection de la RAS du Neutre du réseau BT;1;u;335806;335806;1;;0;335806;335806;195000;;1;195000;10;86;1105
+BTA.100;F&P d'embouts thermorétractables (extr.);1;u;23077;23077;1;;0;23077;23077;19500;;1;19500;;86;1105
+BTA.92;Fourniture accessoires et réalisation de manchonnage entre deux T70², type MJPT;2;u;4142;8284;1;;0;4142;4142;3500;;1;7000;;86;1105
+BTA.120;Numérotation de supports BT réseau du poste en création;;u;11628;PM;1;;0;11628;11628;4500;;1;0;0,6;86;1105
+BRT.130;Reprise branchement existant aérien monophasé;4;u;31658;126632;1;;0;31658;31658;9000;;1;36000;2;86;1105
+;;;;;;;;;;;;;;;;86;
+;;;;;;;;;;;;;;;;86;
+;;;;;;;;;;;;;;;;86;
+;;;;;;;;;;;;;;;;86;

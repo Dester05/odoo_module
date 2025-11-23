@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_hotel_room_followup" model="report.paperformat">
+            <field name="name">French Check hotel_room_followup</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+       <record id="hotel_room_followup_report" model="ir.actions.report">
+            <field name="name">Suivi de chambre</field>
+            <field name="model">hotel.room.followup</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">hotel.hotel_room_followup_action_template</field>
+            <field name="report_file">hotel.hotel_room_followup_action_template</field>
+            <field name="paperformat_id" ref="hotel.paperformat_report_hotel_room_followup"/>
+            <field name="print_report_name">'_suivi_chambre_ %s' % (object.get_date_report().strftime('%d-%m-%Y'))</field>
+            <field name="binding_model_id" ref="model_hotel_room_followup"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="hotel_room_followup_action_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col- 3 mb4">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+                            <div class="col-4 text-left"   name="company_address">
+                            </div>
+                            <div class="col-5 text-right"   name="company_address">
+                            </div>
+                        </div>
+                        <div t-if="doc.company_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+                    </div>
+                     <div >
+                        <h3 align="center"><font style="border-bottom: 1px solid black;"><strong>RAPPORT SUIVI DES CHAMBRES DU <span t-esc="doc.get_date_report().strftime('%d-%m-%Y')" /></strong></font></h3>
+                    </div>
+                   <div class="page" style="font-family:Verdana, Arial, Helvetica, sans-serif;font-size:0.7em;">
+                   <br/>
+                       <div class="row">
+                           <div class="col-3">Utilisateur:</div><div class="col-3"><strong><span t-esc="doc.user_id.partner_id.name"></span></strong></div>
+                           <div class="col-3">DATE DU JOUR:</div><div class="col-3"><strong><span t-esc="doc.date.strftime('%d-%m-%Y')"/></strong></div>
+                       </div>
+                     <br/>
+
+                       <caption><strong><div class="text-center">ROOM - SUIVI - STATUS</div></strong></caption>
+                        <table class="table table-bordered tab">
+                            <thead class="th_color">
+
+                                <th style="color:white;">Chambre</th>
+                                <th style="color:white;">Etat Suivi</th>
+                                <th align="center" style="color:white;">Status Chambre</th>
+                                <th align="center" style="color:white;">Observation</th>
+                                <th align="center" style="color:white;">Motif si HS</th>
+
+                            </thead>
+                            <tbody>
+
+                               <t t-foreach="doc.get_data_list()" t-as="dd">
+                                        <tr class="tr_s_total">
+                                            <td colspan="4" align="center">.</td>
+                                        </tr>
+                                        <tr class="tr_s_total">
+                                            <td colspan="4" align="center"><span t-esc="dd['place']" /></td>
+                                        </tr>
+
+                                       <t t-foreach="dd['ligne']" t-as="l">
+                                            <tr>
+                                                <td align="left"><span t-esc="l['room'].upper()" /></td>
+                                                <td align="left"><span t-esc="l['state'].upper()" /></td>
+                                                <t t-if="l['status'] == 'occupied' ">
+                                                    <td style="background-color:#F1948A;" align="center"><span t-esc="l['room_status']" /></td>
+                                                </t>
+                                                <t t-if="l['status'] == 'reserved'">
+                                                    <td style="background-color:#F9E79F ;" align="center"><span t-esc="l['room_status']" /></td>
+                                                </t>
+                                                <t t-if="l['status'] == 'available' ">
+                                                    <td style="background-color:#ABEBC6;" align="center"><span t-esc="l['room_status']" /></td>
+                                                </t>
+                                                <t t-if="l['status'] == 'hs' ">
+                                                    <td  align="center"><span t-esc="l['room_status']" /></td>
+                                                </t>
+
+                                                <td align="center"><span t-esc="l['observation']" /></td>
+                                                <td align="center"><span t-esc="l['motif_hs']" /></td>
+                                            </tr>
+                                        </t>
+
+                                   </t>
+
+
+                            </tbody>
+                        </table>
+
+
+
+
+
+                       <div  class="row">
+                           <div class="col-7"></div>
+                            <div class="col-5" >
+                                    Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong>
+                                </div>
+                        </div>
+
+                       <div class="row">
+                            <div class="col-6">Signature: </div>
+
+                            <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+
+                       </div>
+
+                   </div>
+
+                </t>
+            </t>
+       </template>
+   </data>
+</odoo>

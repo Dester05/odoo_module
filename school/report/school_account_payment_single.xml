@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+       <record id="paperformat_frenchcheck_school_pay_single" model="report.paperformat">
+            <field name="name">French Check school payment</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report id="school_payment_single_report"-->
+<!--               model="account.payment"-->
+<!--               string="réçu paiement"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="school.school_payment_single_action"-->
+<!--               file="school.school_payment_single_action"-->
+<!--               paperformat="paperformat_frenchcheck_school_pay_single"-->
+<!--               print_report_name="'reçu paiement - %s' % (object.partner_id.name)"-->
+<!--       />-->
+<!--        <template id="school_payment_single_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="school.school_payment_single_template" t-lang="doc.partner_id.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="school_payment_single_report" model="ir.actions.report">
+            <field name="name">réçu paiement</field>
+            <field name="model">account.payment</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">school.school_payment_single_template</field>
+            <field name="report_file">school.school_payment_single_template</field>
+            <field name="paperformat_id" ref="school.paperformat_frenchcheck_school_pay_single"/>
+            <field name="print_report_name">'reçu paiement - %s' % (object.partner_id.name)</field>
+            <field name="binding_model_id" ref="model_account_payment"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="school_payment_single_template" >
+           <t t-foreach="docs" t-as="doc">
+               <t t-call="web.basic_layout">
+                    <div class="header o_boxed_header">
+                        <div class="row">
+                               <div class="col-6" style="font-family:verdana;">
+                               <font style="text-align:left;font-size:18px;">
+
+                               </font>
+                               <h5 style="text-align:left;font-size:16px;">
+
+                               </h5>
+                               </div>
+
+                               <div style="text-align:right;font-size:16px;"  class="col-6">
+                                    <div class="row">
+                                        <strong><font style="font-family:verdana;" ></font><br/>
+                                            <span style="text-transform:uppercase;" t-field="res_company.name" />
+                                        </strong>
+                                    </div>
+                                    <div class="row">
+                                        <strong>B.P: <span t-field="res_company.zip" />  <span t-field="res_company.city" /> &#160; &#160; &#160; &#160; &#160; Téléphone: <span t-field="res_company.phone" /><br/> </strong>
+                                    </div>
+                               </div>
+
+                        </div>
+
+                    </div>
+
+                   <div class="page" style="font-family:verdana;">
+                        <div class="oe_structure"/>
+
+                       <h2>
+                           <div align="center">
+                               <strong>&amp;nbsp;RECU&amp;nbsp;N°&amp;nbsp;<span t-field="doc.name"/></strong>
+                               <img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', doc.name, 600, 100)" style="width:270px;height:20px;"/>
+                           </div>
+
+                       </h2>
+
+                       <div class="row mt32 mb32" id="informations">
+
+                            <div t-if="doc.student_student_id" class="col-6">
+                                <span t-field="doc.company_id.city"/> le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/><br/>
+                                Nom Elève : <strong><span t-field="doc.student_student_id.student_id.full_name"/></strong><br/>
+                                Classe : <span t-field="doc.student_student_id.standard_id.name"/><br/>
+                            </div>
+                           <div t-if="doc.student_student_id" class="col-6 text-right">
+                                Matricule : <strong><span t-field="doc.student_student_id.pid"/></strong><br/>
+                                Année Scolaire : <span t-field="doc.student_student_id.year.name"/><br/>
+                            </div>
+
+                        </div>
+
+                        <table class="table table-condensed">
+
+                            <tr class="t_boody" style="font-size:18px;">
+                                    <td align="left">Code</td>
+                                    <td align="center">Designation</td>
+                                    <td class="text-right">Montant</td>
+                            </tr>
+                            <tbody>
+                                <tr>
+                                    <td align="left"><span t-field="doc.id"/></td>
+                                    <td align="center">Avance - Droits de scolarité</td>
+                                    <td align="center" class="text-right"><span t-field="doc.amount"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+
+                       <div class="row" name="total">
+                            <div class="col-6 pull-right">
+                                <table class="table table-condensed">
+
+                                    <tr class="border-black active">
+                                        <td><strong>Total Net HT</strong></td>
+                                        <td class="text-right">
+                                            <span t-field="doc.amount" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: doc.currency_id}"/>
+                                        </td>
+                                    </tr>
+
+                                </table>
+                            </div>
+                        </div>
+                       <div class="row">
+                           <div class="col-4">
+                               <font><u>Signature et Cachet</u></font>
+                           </div>
+                           <div class="col-1">
+
+                           </div>
+                           <div class="col-7">
+                                Montant réglé :<span t-field="doc.amount" t-field-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: &quot;doc.currency_id&quot;}"/>  <span t-field="doc.communication"/>
+                           </div>
+
+                       </div>
+                        <div class="oe_structure"/>
+                   </div>
+
+                   <!--__________________________________________________________________________________________ -->
+                    <br/><br/><br/><br/>
+
+                   <div align="center">_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ </div>
+                    <br/><br/>
+
+                   <div class="o_boxed_header">
+                        <div class="row">
+                               <div class="col-6" style="font-family:verdana;">
+                               <font style="text-align:left;font-size:18px;">
+
+                               </font>
+                               <h5 style="text-align:left;font-size:16px;">
+
+                               </h5>
+                               </div>
+
+                               <div style="text-align:right;font-size:16px;"  class="col-6">
+                                    <div class="row">
+                                        <strong><font style="font-family:verdana;" ></font><br/>
+                                            <span style="text-transform:uppercase;" t-field="res_company.name" />
+                                        </strong>
+                                    </div>
+                                    <div class="row">
+                                        <strong>B.P: <span t-field="res_company.zip" />  <span t-field="res_company.city" /> &#160; &#160; &#160; &#160; &#160; Téléphone: <span t-field="res_company.phone" /><br/> </strong>
+                                    </div>
+                               </div>
+
+                        </div>
+
+                    </div>
+
+                   <div class="page" style="font-family:verdana;">
+                        <div class="oe_structure"/>
+
+                       <h2>
+                           <div align="center">
+                               <strong>&amp;nbsp;RECU&amp;nbsp;N°&amp;nbsp;<span t-field="doc.name"/></strong>
+                               <img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', doc.name, 600, 100)" style="width:270px;height:20px;"/>
+                           </div>
+
+                       </h2>
+
+                       <div class="row mt32 mb32" id="informations">
+
+                            <div t-if="doc.student_student_id" class="col-6">
+                                <span t-field="doc.company_id.city"/> le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/><br/>
+                                Nom Elève : <strong><span t-field="doc.student_student_id.student_id.full_name"/></strong><br/>
+                                Classe : <span t-field="doc.student_student_id.standard_id.name"/><br/>
+                            </div>
+                           <div t-if="doc.student_student_id" class="col-6 text-right">
+                                Matricule : <strong><span t-field="doc.student_student_id.pid"/></strong><br/>
+                                Année Scolaire : <span t-field="doc.student_student_id.year.name"/><br/>
+                            </div>
+
+                        </div>
+
+                        <table class="table table-condensed">
+
+                            <tr class="t_boody" style="font-size:18px;">
+                                    <td align="left">Code</td>
+                                    <td align="center">Designation</td>
+                                    <td class="text-right">Montant</td>
+                            </tr>
+                            <tbody>
+                                <tr>
+                                    <td align="left"><span t-field="doc.id"/></td>
+                                    <td align="center">Avance - Droits de scolarité</td>
+                                    <td align="center" class="text-right"><span t-field="doc.amount"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+
+                       <div class="row" name="total">
+                            <div class="col-6 pull-right">
+                                <table class="table table-condensed">
+
+                                    <tr class="border-black active">
+                                        <td><strong>Total Net HT</strong></td>
+                                        <td class="text-right">
+                                            <span t-field="doc.amount" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: doc.currency_id}"/>
+                                        </td>
+                                    </tr>
+
+                                </table>
+                            </div>
+                        </div>
+                       <div class="row">
+                           <div class="col-4">
+                               <font><u>Signature et Cachet</u></font>
+                           </div>
+                           <div class="col-1">
+
+                           </div>
+                           <div class="col-7">
+                                Montant réglé :<span t-field="doc.amount" t-field-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: &quot;doc.currency_id&quot;}"/>  <span t-field="doc.communication"/>
+                           </div>
+
+                       </div>
+                        <div class="oe_structure"/>
+                   </div>
+
+               </t>
+           </t>
+       </template>
+
+
+
+   </data>
+</odoo>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+    <data noupdate="0">
+
+<!--        <template id="footer_custom1" inherit_id="website.layout"-->
+<!--            name="Hotel Footer">-->
+<!--            <xpath expr="//div[@id='footer']" position="replace">-->
+<!--                <div class="oe_structure oe_structure_solo" id="footer">-->
+<!--                    <section class="footer-section">-->
+<!--                        <div class="container">-->
+
+<!--                            <div class="row">-->
+<!--                                <div class="col-lg-4">-->
+
+<!--                                    <h5><span t-field="res_company.name"/></h5>-->
+<!--                                    <ul class="list-unstyled">-->
+<!--                                        <li><a href="/hotel_reservation">Réservation</a></li>-->
+
+<!--                                    </ul>-->
+<!--                                    <br/>-->
+
+<!--                                    <h5>Nos Agences</h5><br/>-->
+<!--                                    <ul class="list-unstyled">-->
+<!--                                        <li><a href="/contactus"><i class="fa fa-2x fa fa-map-marker"></i><span t-field="res_company.city"/></a></li>-->
+<!--                                    </ul>-->
+
+
+
+<!--                                </div>-->
+<!--                                <div class="col-lg-4" id="connect">-->
+<!--                                    <h5>Nos Types de Chambres</h5>-->
+<!--                                    <ul class="list-unstyled">-->
+<!--                                        <li><a href="#">Classiques.</a></li>-->
+<!--                                        <li><a href="#">VIP.</a></li>-->
+<!--                                        <li><a href="#">Prestige.</a></li>-->
+<!--                                        <li><a href="#">Twin.</a></li>-->
+<!--                                        <li><a href="#">Suite.</a></li>-->
+<!--                                    </ul>-->
+<!--                                    <br/>-->
+<!--                                    <h5>Rejoignez-nous</h5>-->
+<!--                                    <ul class="list-unstyled">-->
+<!--                                        <li><a href="/contactus">Nous Contacter</a></li>-->
+<!--                                        <li><i class="fa fa-phone"/> <span t-field="res_company.phone"/></li>-->
+<!--                                        <li><i class="fa fa-envelope"/>  <span t-field="res_company.email"/></li>-->
+<!--                                    </ul>-->
+<!--&lt;!&ndash;                                    <p>&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <a t-if="website.social_facebook" t-att-href="website.social_facebook" class="btn btn-sm btn-link"><i class="fa fa-2x fa-facebook-square"/></a>&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <a t-if="website.social_twitter" t-att-href="website.social_twitter" class="btn btn-sm btn-link"><i class="fa fa-2x fa-twitter"/></a>&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <a t-if="website.social_linkedin" t-att-href="website.social_linkedin" class="btn btn-sm btn-link"><i class="fa fa-2x fa-linkedin"/></a>&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <a t-if="website.social_youtube" t-att-href="website.social_youtube" class="btn btn-sm btn-link"><i class="fa fa-2x fa-youtube-play"/></a>&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <a t-if="website.social_googleplus" t-att-href="website.social_googleplus" class="btn btn-sm btn-link" rel="publisher"><i class="fa fa-2x fa-google-plus-square"/></a>&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <a t-if="website.social_github" t-att-href="website.social_github" class="btn btn-sm btn-link"><i class="fa fa-2x fa-github"/></a>&ndash;&gt;-->
+<!--&lt;!&ndash;                                        <a t-if="website.social_instagram" t-att-href="website.social_instagram" class="btn btn-sm btn-link"><i class="fa fa-2x fa-instagram"/></a>&ndash;&gt;-->
+<!--&lt;!&ndash;                                    </p>&ndash;&gt;-->
+<!--                                </div>-->
+<!--                                <div class="col-lg-4">-->
+<!--                                    <h5>-->
+<!--                                        <span t-field="res_company.name"/>-->
+<!--                                        <small> - <a  class="list-unstyled" href="/aboutus">A propos de nous</a></small>-->
+<!--                                    </h5>-->
+<!--                                    <p>-->
+<!--                                       L'essentiel pour un bon séjour-->
+<!--                                    </p>-->
+
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                        </div>-->
+<!--                    </section>-->
+<!--                </div>-->
+<!--            </xpath>-->
+<!--        </template>-->
+
+
+    </data>
+
+<!--    <data noupdate="0">-->
+<!--        <template id="brand_promotion_1" inherit_id="website.brand_promotion"-->
+<!--            name="Brand Promotion">-->
+<!--            <xpath expr="//div[@class='o_brand_promotion']" position="replace">-->
+<!--                <div class="o_brand_promotion">-->
+<!--                    Create yours <a target="_blank" href="#">Odoo integration</a> with-->
+<!--                    <a target="_blank" class="badge badge-danger" href="">ALPHACAPITAL</a>-->
+<!--                </div>-->
+
+<!--            </xpath>-->
+
+<!--        </template>-->
+<!--    </data>-->
+</odoo>

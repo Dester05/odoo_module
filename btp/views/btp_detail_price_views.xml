@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="project_price_detail_form" model="ir.ui.view">
+            <field name="name">project.price.detail.form</field>
+            <field name="model">project.price.detail</field>
+            <field name="arch" type="xml">
+                <form delete="false" string="Détail de prix">
+                    <header>
+                        <field name="state" widget="statusbar" />
+                        <button string="re-computing" name="button_confirm" icon="fa-rotate-left"  type="object" class="btn-success"  invisible="state not in ['draft','run']"/>
+                        <button string="Validé et fermé" name="button_close"  type="object" class="btn-danger" invisible="state not in ['draft','run']"/>
+                        <button string="Annulé"
+                                name="button_cancel"
+                                type="object"
+                                class="btn-default"
+                                groups="btp.group_manager"
+                                invisible="state not in ['done']"
+                                />
+
+                        <button class="btn btn-primary"
+                                type="object"
+                                string="charger frais "
+                                name="loading_default_fee"
+                                invisible="state not in ['draft','run']">
+                         </button>
+
+                        <button class="btn btn-warning"
+                                type="object"
+                                string="imprimer detail prix"
+                                name="button_print_detail" />
+
+                        <button class="btn btn-warning"
+                                type="object"
+                                string="imprimer bordereau prix unitaire"
+                                name="button_print_bordero_unitaire" />
+
+                        <button class="btn btn-warning"
+                                type="object"
+                                string="imprimer liste detail prix"
+                                name="print_list_detail" />
+
+                        <button class="btn btn-warning"
+                                type="object"
+                                string="imprimer liste remise detail prix"
+                                name="button_print_remise_detail" />
+
+                        <button string="actualiser les calculs"
+                                name="update_actual_all"
+                                icon="fa-rotate-left"
+                                type="object"
+                                class="btn-success"
+                                invisible="state not in ['done','run']"
+                                />
+
+
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" >
+                        </div>
+                        <field name="image_medium" widget="image" class="oe_avatar"/>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <field name="company_currency_id" invisible="1"/>
+                         <group >
+                             <group>
+                                 <field name="project_id" required="1"  readonly="state in ['done']"/>
+                                <field name="activity_id" readonly="0" domain="[('project_id','=',project_id)]" />
+                                <field name="task_id" required="1" domain="[('project_id','=',project_id)]" readonly="state in ['done']" />
+                             </group>
+
+                             <group>
+                                 <field name="product_id" required="1" readonly="state in ['done']" />
+                                 <field name="item" readonly="state in ['done']" />
+                                 <field name="other_item" readonly="state in ['done']" />
+                                 <field name="item_child" readonly="state in ['done']" />
+                             </group>
+
+                         </group>
+
+                        <group readonly="state in ['done']">
+                            <group>
+                                <field name="total_quantity" readonly="state in ['done']"/>
+                                <field name="total_duration" readonly="state in ['done']"/>
+                            </group>
+                            <group>
+                                <field name="daily_yield"/>
+                                <field name="uom_id" readonly="state in ['done']"/>
+                            </group>
+
+                        </group>
+                        <notebook>
+                            <page name="infos" string="infos">
+                                <div class="row" >
+                                    <group string="MAIN D'OEUVRE" >
+                                         <field name="hand_line_ids" context="{'default_quantity':total_quantity}" domain="[('type','=','main_o')]" readonly="state in ['done']">
+                                             <tree>
+                                                <field name="name"/>
+                                                <field name="price_unit" string="Salaire Journalier"/>
+                                                <field name="quantity" string="Jours Facturés"/>
+                                                <field name="amount_total" sum="total" string="Montant"/>
+                                                <field name="type" invisible="1" />
+                                                <field name="project_price_detail_id" invisible="1" />
+                                            </tree>
+                                         </field>
+
+                                    </group>
+                                </div>
+                                <div class="row" >
+                                    <group string="MATERIELS ET ENGINS" >
+                                        <field name="mat_engin_line_ids" context="{'default_quantity':total_quantity}" domain="[('type','=','mat_eng')]" readonly="state in ['done']">
+                                            <tree>
+                                                <field name="name"/>
+                                                <field name="price_unit" string="Taux Journalier"/>
+                                                <field name="quantity" string="Jours Facturés"/>
+                                                <field name="amount_total" sum="total" string="Montant"/>
+                                                <field name="type" invisible="1" />
+                                                <field name="project_price_detail_id" invisible="1" />
+                                            </tree>
+                                        </field>
+                                    </group>
+                                </div>
+                                <div class="row" >
+                                    <group string="DIVERS MATERIAUX" >
+                                        <field name="divers_mat_line_ids" context="{'default_quantity':total_quantity}" domain="[('type','=','divers_mat')]" readonly="state in ['done']">
+                                            <tree>
+                                                <field name="name"/>
+                                                <field name="price_unit" string="Prix Unitaire"/>
+                                                <field name="quantity" string="Consommation"/>
+                                                <field name="amount_total" sum="total" string="Montant"/>
+                                                <field name="type" invisible="1" />
+                                                <field name="project_price_detail_id" invisible="1" />
+                                            </tree>
+                                        </field>
+                                    </group>
+                                </div>
+                                <div class="row">
+                                    <div class="col-2"><span>Item</span></div>
+                                    <div class="col-2"><field name="item_total_cost_line" /> </div>
+                                    <div class="col-4"><span>Total Coûts Directs</span></div>
+                                    <div class="col-4">
+
+                                        <field name="total_cost_line" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <group string="FRAIS GENERAUX" >
+                                        <field name="general_fee_ids" readonly="state in ['done']"/>
+                                    </group>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-2"><span>Item</span></div>
+                                    <div class="col-2"><field name="item_cost_price" /> </div>
+                                    <div class="col-4"><span>Coûts De Revient</span></div>
+                                    <div class="col-4">
+                                        <field name="cost_price" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <group string="RISQUE + BENEFICE" >
+                                        <field name="margin_fee_ids" readonly="state in ['done']"/>
+                                    </group>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-2"><span>Item</span></div>
+                                    <div class="col-2"><field name="item_amount_sale_tax_exclude" /> </div>
+                                    <div class="col-4"><span>Prix de Vente Total HT</span></div>
+                                    <div class="col-4">
+                                        <field name="amount_sale_tax_exclude" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                                        <field name="amount_sale_tax_exclude_letter"/>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-2"></div>
+                                    <div class="col-2"> </div>
+                                    <div class="col-4"><span>Remise</span></div>
+                                    <div class="col-4">
+                                        <field name="discount" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-2"><span>Item</span></div>
+                                    <div class="col-2"><field name="item_amount_sale_unit_tax_exclude" /> </div>
+                                    <div class="col-4"><span>Prix de Vente Unitaire HT</span></div>
+                                    <div class="col-4">
+                                        <field name="amount_sale_unit_tax_exclude" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                                        <field name="amount_sale_unit_tax_exclude_letter"/>
+                                    </div>
+                                </div>
+
+                            </page>
+                            <page string="description">
+                                <field name="description" />
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez ce projet btp pour suivre automatiquement les événements associés aux tâches et aux problèmes de ce projet." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="project_price_detail_tree" model="ir.ui.view">
+            <field name="model">project.price.detail</field>
+            <field name="arch" type="xml">
+                <tree delete="false" string="Détail de prix">
+                    <field name="name" />
+                    <field name="product_id"/>
+                    <field name="project_id"/>
+                    <field name="total_quantity"/>
+                    <field name="amount_sale_tax_exclude"/>
+                    <field name="amount_sale_unit_tax_exclude"/>
+                    <field name="state" invisible="1"/>
+                    <field name="item"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="project_price_detail_kanban" model="ir.ui.view">
+            <field name="name">project.price.detail.kanban</field>
+            <field name="model">project.price.detail</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="id"/>
+                    <field name="image_medium"/>
+                    <field name="project_id"/>
+                    <field name="company_currency_id"/>
+                    <field name="total_quantity"/>
+                    <field name="cost_price"/>
+                    <field name="amount_sale_tax_exclude"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_image">
+                               <img alt="Detail image" t-att-src="kanban_image('project.price.detail', 'image_medium', record.id.raw_value)"/>
+                            </div>
+                            <div class="oe_kanban_vignette">
+                                <strong>Détail:</strong> <field name="name"/><br/>
+
+                                <div class="oe_kanban_details">
+                                    Quantité <field name="total_quantity"/><br/>
+                                    Coût de revient: <field name="cost_price" widget="monetary" /><br/>
+                                    Prix Vente Total HT: <field name="amount_sale_tax_exclude" widget="monetary" /><br/>
+                                    Prix Vente Unitaire HT: <strong> <field name="amount_sale_unit_tax_exclude" widget="monetary"  /></strong><br/>
+                                </div>
+                                <div class="oe_kanban_bottom_rigth">
+                                    Projet: <field name="project_id"/><br/>
+                                 </div>
+                            </div>
+                        </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="project_price_detail_search" model="ir.ui.view">
+            <field name="model">project.price.detail</field>
+            <field name="arch" type="xml">
+                <search string="Détail de prix">
+                    <field name="name" filter_domain="['|','|','|','|',('name','ilike',self),('product_id','ilike',self), ('partner_id','ilike',self),('amount_sale_tax_exclude','ilike',self),('amount_sale_unit_tax_exclude','ilike',self)]" string="Detail prix"/>
+                    <filter string="Projet" name="project_id" />
+                    <separator/>
+                   <field name="create_uid"/>
+                    <group expand="0" string="Group By">
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="project" string="Project" domain="[]" context="{'group_by':'project_id'}" />
+                        <filter name="month_created" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="project_price_detail_action" model="ir.actions.act_window">
+            <field name="name">Détail prix</field>
+            <field name="res_model">project.price.detail</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="project_price_detail_search"/>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Clic pour initier un détail de prix
+              </p><p>
+
+              </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_price_detail_form">
+            <field name="act_window_id" ref="project_price_detail_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="project_price_detail_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_project_price_detail_tree">
+            <field name="act_window_id" ref="project_price_detail_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="project_price_detail_tree"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_price_detail_kanban">
+            <field name="act_window_id" ref="project_price_detail_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="project_price_detail_kanban"/>
+        </record>
+
+        <menuitem id="menu_project_price_detail"
+            parent="btp.menu_btp_configuration_root"
+            sequence="106"
+            name="Détail des prix"
+            action="project_price_detail_action"/>
+
+
+<!--        LIGNE DETAIL-->
+
+        <record id="project_detail_price_line_form" model="ir.ui.view">
+            <field name="name">project.price.detail.line.form</field>
+            <field name="model">project.price.detail.line</field>
+            <field name="arch" type="xml">
+                <form string="Ligne détail prix">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="project_price_detail_id" readonly="1"/>
+                            </group>
+                            <group>
+
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="infos">
+                                <group>
+                                    <group>
+                                        <field name="quantity"/>
+                                        <field name="price_unit"/>
+                                        <field name="uom_id"/>
+                                    </group>
+                                    <group>
+                                        <field name="amount_total"/>
+                                        <field name="type" required="1"/>
+                                        <field name="company_id" invisible="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez ce projet btp pour suivre automatiquement les événements associés aux tâches et aux problèmes de ce projet." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+
+            </field>
+        </record>
+
+        <record id="project_price_detail_line_tree" model="ir.ui.view">
+            <field name="name">project.price.detail.line.tree</field>
+            <field name="model">project.price.detail.line</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="quantity"/>
+                    <field name="price_unit"/>
+                    <field name="amount_total" sum="total"/>
+                    <field name="uom_id"/>
+                    <field name="type" invisible="1" />
+                    <field name="project_price_detail_id" invisible="1" />
+                </tree>
+            </field>
+        </record>
+
+<!--        DETAIL PRICE LINE TEMPLATE-->
+
+        <record id="project_detail_price_line_template_form" model="ir.ui.view">
+            <field name="name">project.price.detail.line.template.form</field>
+            <field name="model">project.price.detail.line.template</field>
+            <field name="arch" type="xml">
+                <form string="ligne detail template">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1>
+                                <field name="name"/>
+                            </h1>
+                        </div>
+                        <notebook>
+                            <page string="infos">
+                                <group>
+                                    <group>
+                                        <field name="price_unit"/>
+                                        <field name="type"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="project_price_detail_line_template_tree" model="ir.ui.view">
+            <field name="name">project.price.detail.line.template.tree</field>
+            <field name="model">project.price.detail.line.template</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="price_unit" />
+                    <field name="type" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="project_price_detail_line_template_search" model="ir.ui.view">
+            <field name="model">project.price.detail.line.template</field>
+            <field name="arch" type="xml">
+                <search string="Ligne template">
+                    <field name="name" filter_domain="['|',('name','ilike',self), ('partner_id','ilike',self)]" string="Detail prix"/>
+                    <separator/>
+                   <field name="create_uid"/>
+                    <group expand="0" string="Group By">
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="month_created" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="project_price_detail_line_template_action" model="ir.actions.act_window">
+            <field name="name">Détail ligne template</field>
+            <field name="res_model">project.price.detail.line.template</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="project_price_detail_line_template_search"/>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Clic pour ajouter une ligne de détail de prix
+              </p><p>
+
+              </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_detail_price_line_template_form">
+            <field name="act_window_id" ref="project_price_detail_line_template_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="project_detail_price_line_template_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_project_price_detail_line_template_tree">
+            <field name="act_window_id" ref="project_price_detail_line_template_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="project_price_detail_line_template_tree"/>
+        </record>
+
+        <menuitem id="menu_project_price_detail_line_template"
+                  name="Ligne détail prix template"
+                  parent="btp.menu_btp_configuration_root"
+                  sequence="107"
+                  action="project_price_detail_line_template_action"/>
+
+    </data>
+</odoo>

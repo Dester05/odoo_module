@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        
+        <record id="caisse_approv_views_form" model="ir.ui.view">
+            <field name="name">caisse.approv.form</field>
+            <field name="model">caisse.approv</field>
+            <field name="arch" type="xml">
+                <form delete="false" duplicate="false" string="Caisse Approv">
+                    <header>
+
+                        <button name="sent_to_approve"
+                                invisible="state in ['done','to_approv','approved']"
+                                string="Envoyer pour approbation"
+                                type="object" class="oe_highlight o_expense_submit"
+                                groups="sale_hotel.group_officer"/>
+
+                        <button name="approved"
+                                invisible="state in ['done','draft','cancel']"
+                                string="Approuver"
+                                type="object" class="oe_highlight o_expense_submit"
+                                groups="account.group_account_manager"/>
+
+                        <button name="set_draft"
+                                string="Set Draft"
+                                type="object" class="btn btn-danger"
+                                groups="base.group_no_one"/>
+
+                        <button name="set_draft"
+                                invisible="state not in ['cancel']"
+                                string="Remettre en Brouillon"
+                                type="object" class="btn btn-default"
+                                groups="sale_hotel.group_dg"/>
+
+
+                        <button name="set_done"
+                                string="Set Done"
+                                type="object" class="btn btn-success"
+                                groups="base.group_no_one"/>
+
+                        <button name="set_cancel"
+                                invisible="state in ['cancel']"
+                                string="Annuler"
+                                type="object" class="btn btn-danger"
+                                groups="account.group_account_manager"/>
+                        
+                        <field name="state" readonly="1" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nom approv" required="1"  readonly="state in ['done']"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="id" invisible="1" />
+                                <field name="date" required="1" readonly="state in ['done']" />
+                                <field name="amount" widget="monetary" required="1" readonly="state in ['done']" />
+                                <field name="user_id"
+                                        options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True, 'always_reload': True}"
+                                        required="1"
+                                        readonly="state in ['done']"  />
+                            </group>
+                            <group>
+                                 <field name="journal_id"
+                                        options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True, 'always_reload': True}"
+                                        required="1" domain="[('type','in',['bank','cash'])]"
+                                        readonly="state in ['done']"  />
+                                <field name="journal_dest_id"
+                                        options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True, 'always_reload': True}"
+                                        required="1" domain="[('type','in',['bank','cash'])]"
+                                        readonly="state in ['done']"  />
+                                <field name="responsible_id"
+                                        options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True, 'always_reload': True}"
+                                        required="1"
+                                       readonly="state in ['done','to_approv']"
+                                />
+
+                                <field name="payment_id" readonly="1" />
+                                <field name="paired_internal_transfer_payment_id" readonly="1" />
+
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Ligne Approvissionnement" name="line_ids">
+                                <field name="line_ids"  readonly="state in ['done']">
+                                    <tree editable="bottom" >
+                                        <field name="categ_stat_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True, 'always_reload': True}" />
+                                        <field name="description" />
+                                        <field name="amount" sum="total" />
+                                    </tree>
+                                    <form>
+                                        <sheet>
+                                            <group>
+                                                <field name="categ_stat_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True, 'always_reload': True}" />
+                                                <field name="description" />
+                                                <field name="amount" widget="monetary"/>
+                                            </group>
+                                        </sheet>
+                                    </form>
+                                </field>
+                            </page>
+                            <page string="Infos" name="infos">
+                                <group>
+                                    <group>
+                                        <field name="description"  readonly="state in ['done']"/>
+                                    </group>
+                                    <group>
+
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez cette activité " />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <record id="caisse_approv_views_tree" model="ir.ui.view">
+            <field name="model">caisse.approv</field>
+            <field name="arch" type="xml">
+                <tree delete="false" string="approve caisse"  decoration-warning="state == 'to_approv' " decoration-info="state == 'draft' " decoration-success="state == 'done' " decoration-muted="state == 'cancel'" >
+                    <field name="name" />
+                    <field name="journal_id" />
+                    <field name="journal_dest_id" />
+                    <field name="amount" sum="total" />
+                    <field name="user_id" optional="show"/>
+                    <field name="responsible_id" optional="hide" />
+                    <field name="date" optional="show"/>
+                    <field name="state" optional="show" />
+                </tree>
+            </field>
+        </record>
+        
+        <record id="caisse_approv_views_search" model="ir.ui.view">
+            <field name="model">caisse.approv</field>
+            <field name="arch" type="xml">
+                <search string="Approv Caisse">
+                    <field name="name" filter_domain="['|','|','|',('name','ilike',self),('user_id','ilike',self),('journal_id','ilike',self),('journal_dest_id','ilike',self)]" string="Caisse approv"/>
+                    <separator/>
+                   <field name="create_uid"/>
+                    <group expand="0" string="Group By">
+                        <filter name="journal" string="Banque/Caisse origine" domain="[]" context="{'group_by':'journal_id'}"/>
+                        <filter name="journal_dest" string="Caisse destination" domain="[]" context="{'group_by':'journal_dest_id'}"/>
+                        <filter name="state" string="Etat" domain="[]" context="{'group_by':'state'}"/>
+                        <filter name="date" string="Date" domain="[]" context="{'group_by':'date'}"/>
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="created_month" string="Creation Date" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <record id="caisse_approv_action" model="ir.actions.act_window">
+            <field name="name">Approv caisse</field>
+            <field name="res_model">caisse.approv</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="caisse_approv_views_search"/>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Clic pour ajouter une nouvelle approvisionnement de caisse
+              </p><p>
+
+              </p>
+            </field>
+        </record>
+        
+        <record model="ir.actions.act_window.view" id="action_caisse_approv_views_form">
+            <field name="act_window_id" ref="caisse_approv_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="caisse_approv_views_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_caisse_approv_views_tree">
+            <field name="act_window_id" ref="caisse_approv_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="caisse_approv_views_tree"/>
+         </record>
+
+        <menuitem id="menu_caisse_approv"
+            parent="menu_financial"
+            sequence="27"
+            name="Approvisionement de caisse "
+            action="caisse_approv_action"
+            />
+
+        <menuitem id="menu_caisse_approv_proj"
+            parent="menu_sale_hotel_finance"
+            sequence="87"
+            name="Approvisionement de caisse "
+            action="caisse_approv_action"
+            />
+
+
+        <record id="caisse_approv_line_views_tree" model="ir.ui.view">
+            <field name="name">caisse.approv.line.tree</field>
+            <field name="model">caisse.approv.line</field>
+            <field name="arch" type="xml">
+                <tree create="false" delete="false" decoration-warning="state == 'to_approv' " decoration-info="state == 'draft' " decoration-success="state == 'done' " decoration-muted="state == 'cancel'">
+                    <field name="categ_stat_id" />
+                    <field name="date" />
+                    <field name="description" />
+                    <field name="amount" sum="total" />
+                    <field name="state" optional="hide" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="caisse_approv_line_views_form" model="ir.ui.view">
+            <field name="name">caisse.approv.line.form</field>
+            <field name="model">caisse.approv.line</field>
+            <field name="arch" type="xml">
+                <form create="false" delete="false" duplicate="false" update="false">
+                    <sheet>
+                        <group>
+                            <field name="categ_stat_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True, 'always_reload': True}" />
+                            <field name="date" />
+                            <field name="description" />
+                            <field name="amount" widget="monetary"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="caisse_approv_line_views_search" model="ir.ui.view">
+            <field name="model">caisse.approv.line</field>
+            <field name="arch" type="xml">
+                <search string="Approv Caisse Line">
+                    <field name="categ_stat_id" filter_domain="['|',('categ_stat_id','ilike',self),('description','ilike',self)]" string="Caisse approv"/>
+                    <separator/>
+                   <field name="categ_stat_id"/>
+                    <group expand="0" string="Group By">
+                        <filter name="categ_stat_id" string="Categorie" domain="[]" context="{'group_by':'categ_stat_id'}"/>
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="date" string="Date approv" domain="[]" context="{'group_by':'date'}"/>
+                        <filter name="state" string="Etat" domain="[]" context="{'group_by':'state'}"/>
+                        <filter name="created_month" string="Creation Date" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="caisse_approv_line_action" model="ir.actions.act_window">
+            <field name="name">Approv Caisse Line</field>
+            <field name="res_model">caisse.approv.line</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="caisse_approv_line_views_search"/>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Clic pour ajouter une nouvelle line approvisionnement de caisse
+              </p><p>
+
+              </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_caisse_approv_line"
+            parent="menu_financial"
+            sequence="28"
+            name="Ligne Approvisionement de caisse "
+            action="caisse_approv_line_action"
+            />
+
+        <menuitem id="menu_caisse_approv_line_proj"
+            parent="menu_sale_hotel_finance"
+            sequence="88"
+            name="Ligne Approvisionement de caisse "
+            action="caisse_approv_line_action"
+            />
+
+
+
+    </data>
+</odoo>

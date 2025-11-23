@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="seq_business_followup_num" model="ir.sequence">
+            <field name="name">business followup number</field>
+            <field name="code">business.followup.number</field>
+            <field name="prefix">%(y)s-AFF</field>
+            <field name="padding">4</field>
+            <field name="use_date_range" eval="True"/>
+        </record>
+
+        <record id="seq_business_followup_analytic_account" model="ir.sequence">
+            <field name="name">business followup analytic account</field>
+            <field name="code">business.followup.analytic.account</field>
+            <field name="prefix">%(y)s-</field>
+            <field name="padding">4</field>
+            <field name="use_date_range" eval="True"/>
+        </record>
+
+
+    </data>
+</odoo>

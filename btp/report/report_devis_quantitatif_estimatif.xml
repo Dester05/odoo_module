@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+       <record id="paperformat_frenchcheck_landscape_dqe" model="report.paperformat">
+            <field name="name">French Check</field>
+            <field name="default" eval="True"/>
+       </record>
+
+<!--       <report id="dao_simulation_devis_qtt_estimatif"-->
+<!--               model="dao.simulationcost"-->
+<!--               string="devis qtt estimatif "-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="btp.dao_simulation_devis_qtt_estimatif_action"-->
+<!--               file="btp.dao_simulation_devis_qtt_estimatif_action"-->
+<!--                paperformat="paperformat_frenchcheck_landscape_dqe"-->
+<!--               print_report_name="'devis qtt estimatif - %s' % (object.project_id.name)"-->
+<!--       />-->
+
+
+<!--       <template id="dao_simulation_devis_qtt_estimatif_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="e">-->
+<!--                    <t t-call="btp.simulation_qtt_estimatif_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="dao_simulation_devis_qtt_estimatif" model="ir.actions.report">
+            <field name="name">devis qtt estimatif</field>
+            <field name="model">dao.simulationcost</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">btp.simulation_qtt_estimatif_template</field>
+            <field name="report_file">btp.simulation_qtt_estimatif_template</field>
+            <field name="paperformat_id" ref="btp.paperformat_frenchcheck_landscape_dqe"/>
+            <field name="print_report_name">'devis qtt estimatif - %s' % (object.project_id.name)</field>
+            <field name="binding_model_id" ref="model_dao_simulationcost"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="simulation_qtt_estimatif_template">
+            <t t-foreach="docs" t-as="e">
+			<t t-call="web.basic_layout">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" >-->
+                    <t t-set="e" t-value="e.with_context({'lang':user.lang})" />
+                       <div class="header o_boxed_header">
+                           <div class="row">
+                               <div class="col-5" style="font-family:serif;border:1px solid black;font-size:1.2em; ">
+                                  <p>
+                                    <span t-esc="e.to_Lower(e.project_id.project_number)" /><br/>
+                                      <strong>N°<span t-field="e.project_id.name"/></strong>
+                                    du <strong><span t-esc="e.project_id.date_open.strftime('%d-%m-%Y')"/></strong> <br/>
+                                      <span t-esc="e.to_Lower(e.project_id.description)" />
+                                  </p>
+                               </div>
+                               <div class="col-1"></div>
+                               <div class="col-6">
+                                <p>
+                                    <h3 style="text-decoration:underline;">BORDEREAU DES PRIX UNITAIRES</h3>
+                                </p>
+                               </div>
+
+                           </div>
+                       </div>
+                       <div class="page" style="font-family:serif;margin:2px;font-size:1.4em;">
+                           <br/>
+
+                           <table class="table table-bordered table-condensed">
+                               <thead>
+                                   <tr bgcolor="pink">
+                                       <th>N°</th>
+                                       <th>Désignation</th>
+                                       <th>Qté</th>
+                                       <th>Prix Unitaire</th>
+                                       <th>Prix Total HT</th>
+                                   </tr>
+                               </thead>
+                               <tbody>
+                                   <t t-foreach="e.project_id.simulationcost_ids" t-as="l">
+                                        <tr>
+                                            <td align="center"><span t-field="l.item_count" /></td>
+                                            <td><span t-esc="e.to_Upper(l.product_id.name)" /></td>
+                                            <td align="center"><span t-esc="e.floatToInt(l.product_quantity)" /></td>
+                                            <td align="right"><span t-esc="e.separateur_millier(l._compute_price_unit(),' ')" /></td>
+                                            <td align="right"><span t-esc="e.separateur_millier(e.floatToInt(l._compute_total_ht_qtt()),' ')"  /></td>
+                                        </tr>
+                                   </t>
+                               </tbody>
+                           </table>
+                           <div  class="row">
+                               <div class="col-6"></div>
+                               <div class="col-6">
+                               <table width="50%" class="table table-bordered">
+                                   <tr>
+                                       <td>TOTAL HORS TAXE</td><td align="right"><span t-esc="e.separateur_millier(e._cumul_total_simulation_dao(),' ')"  /></td>
+                                   </tr>
+                                   <tr>
+                                       <td> <span t-field="e.project_id.config_dao_id.taxe_tva_id.name" /></td><!-- TVA -->
+                                       <td align="right">
+                                           <t t-if="e.project_id.config_dao_id.tva_enable == True">
+                                                <span t-esc="e.separateur_millier(e._compute_tva(),' ')"  />
+                                           </t>
+                                           <t t-if="e.project_id.config_dao_id.tva_enable == False">
+                                               <div>EXONERE</div>
+                                           </t>
+                                       </td>
+                                   </tr>
+                                   <tr>
+                                       <td> <span t-field="e.project_id.config_dao_id.taxe_ais_id.name" /></td><!-- A.I.S -->
+                                       <td align="right">
+                                           <span t-esc="e.separateur_millier(e._compute_ais(),' ')" />
+                                       </td>
+                                   </tr>
+                                   <tr>
+                                       <td>NET A PAYER</td>
+                                       <td align="right">
+                                           <span t-esc="e.separateur_millier(e._compute_net_a_payer(),' ')" />
+                                       </td>
+                                   </tr>
+                                   <tr>
+                                       <td>TOTAL TTC</td>
+                                       <td align="right">
+                                           <span t-esc="e.separateur_millier(e._compute_ttc(),' ')" />
+                                       </td>
+                                   </tr>
+
+                               </table>
+                            </div>
+                           </div>
+                           <div class="row col-12">
+                               Arrété à la somme de: <span t-esc="e._compute_net_a_payer_letter()" /> francs CFA
+                           </div>
+                           <div class="row">
+                               <div class="col-4"></div><div class="col-4"></div>
+                                    <div class="col-4"><br/><br/>
+                                        <span t-field="res_company.city"/>, Le <span t-esc="e.getNameDate(time.strftime('%Y-%m-%d'))"/>. <br/><br/><br/><br></br>
+                                        <strong><span t-field="res_company.x_company_dg.name"/><br/></strong>
+                                        Le Gérant
+                                    </div>
+
+                           </div>
+
+                           </div>
+
+                        <div class="footer">
+                            <hr color="#0f6fab" size='2'/>
+                            <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                                  <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                                 <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                                 <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                            </div>
+                        </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+   </data>
+ </odoo>

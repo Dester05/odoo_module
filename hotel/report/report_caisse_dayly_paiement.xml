@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_caisse_pay" model="report.paperformat">
+            <field name="name">French Check report caisse dayly</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Landscape</field>
+        </record>
+
+
+       <record id="caisse_dayly_by_payment_report" model="ir.actions.report">
+            <field name="name">caisse par paiment</field>
+            <field name="model">caisse.dayly</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">hotel.caisse_dayly_by_payment_template</field>
+            <field name="report_file">hotel.caisse_dayly_by_payment_template</field>
+            <field name="paperformat_id" ref="hotel.paperformat_report_caisse_pay"/>
+            <field name="print_report_name">'caisse_par_paiement_%s-du-%s' % (object.user_id.partner_id.name,object.date.strftime('%d-%m-%Y'))</field>
+            <field name="binding_model_id" ref="model_caisse_dayly"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="caisse_dayly_by_payment_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col- 3 mb4">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+    <!--                        <div class="col-4 text-right" style="margin-top:22px;" t-field="res_company.report_header" name="moto"/>-->
+                            <div class="col-4 text-left"   name="company_address">
+<!--                                <span t-field="doc.company_id.street"/><br/>-->
+<!--                                BP. <span t-field="doc.company_id.zip"/>  <span t-field="doc.company_id.city"/> <br/>-->
+<!--                                <strong>Tel: </strong> <span t-field="doc.company_id.phone" /><br/>-->
+                            </div>
+                            <div class="col-5 text-right"   name="company_address">
+<!--                                <br/>-->
+<!--                                <strong>RC: </strong><span t-field="doc.company_id.company_registry"/><br/>-->
+<!--                                <strong>NIU: </strong> <span t-field="doc.company_id.vat" /><br/>-->
+<!--                                <strong>CBC BANK: </strong> 10008 00050 37150246101-13-->
+                            </div>
+                        </div>
+                        <div t-if="doc.company_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div >
+                        <h3 align="center"><font style="border-bottom: 1px solid black;"><strong>CAISSE JOURNALIERE PAR METHODE DE PAIEMENT</strong></font></h3>
+                    </div>
+
+                    <div class="page o_report_layout_background" style="font-family:Georgia, Verdana, Arial, Helvetica, sans-serif;font-size:0.85em;">
+                        Utilisateur: <strong><span t-esc="doc.user_id.partner_id.name"></span></strong><br/>
+                        DATE DU JOUR: <strong><span t-esc="doc.date.strftime('%d-%m-%Y')"/></strong><br/>
+                        AGENCE: <strong><span t-esc="doc.agence_id.name"/></strong><br/>
+                        INTERVALE: <span t-esc="doc.date_debut.strftime('%d/%m/%Y %H:%M:%S')"/> - <span t-esc="doc.date_fin.strftime('%d/%m/%Y %H:%M:%S')"/>
+                        <br/>
+                        <table class="table table-bordered tab">
+                            <thead class="th_color">
+                                <th class="left">Méthode</th>
+                                <th class="text-center"> Transfer</th>
+                                <th class="text-center"> Sortie.Achat</th>
+                                <th class="text-center"> Sortie ou(perte)</th>
+                                <th class="text-center"> Entrée.Vente</th>
+                                <th class="text-center"> Entrée.Pos</th>
+                                <th width="13%" class="right"> Solde</th>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.get_caisse_dayly_by_payment_detail()" t-as="data">
+                                    <t t-if=" data['check_line'] == True ">
+
+                                        <t t-if=" 'list' in data ">
+                                            <t t-foreach="data['list']" t-as="l">
+                                                <tr>
+                                                    <td align="left"><span t-esc="l['method'].upper()" /></td>
+                                                    <td align="right"><span t-esc="doc.separateur_millier(l['transfer'],' ' )" /></td>
+                                                    <td align="right"><span t-esc="doc.separateur_millier(l['decaissement_achat'],' ' )" /></td>
+                                                    <td align="right"><span t-esc="doc.separateur_millier(l['decaissement_depense'],' ' )" /></td>
+                                                    <td align="right"><span t-esc="doc.separateur_millier(l['encaissement_sale'],' ' )" /></td>
+                                                    <td align="right"><span t-esc="doc.separateur_millier(l['encaissement_pos'],' ' )" /></td>
+                                                    <td align="right"><span t-esc="doc.separateur_millier(l['caisse'],' ' )" /></td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                        <t t-if=" 'total' in data ">
+                                            <t t-foreach="data['total']" t-as="l">
+                                                <tr>
+                                                    <td colspan="6" align="left">TOTAL</td>
+                                                    <td style="background-color:yellow;" align="right"><span t-esc="doc.separateur_millier(l['total_caisse'],' ' )" /></td>
+                                                </tr>
+                                            </t>
+                                        </t>
+
+                                    </t>
+
+                                </t>
+
+                            </tbody>
+                        </table>
+
+
+                        <div>
+                            <h3 align="center"><font style="border-bottom: 1px solid black;"><strong>VENTE ET STOCK JOURNALIER </strong></font></h3>
+                        </div>
+
+
+                        <table class="table table-bordered tab" style="font-size:0.8em;">
+                            <thead>
+                                <tr class="th_color">
+                                    <th rowspan="2" class="text-center">Produits</th>
+                                    <th rowspan="2" class="text-center"> S.I</th>
+                                    <th rowspan="2" class="text-center"> APP</th>
+<!--                                    <th rowspan="2" class="text-center"> Out</th>-->
+                                    <th colspan="4" class="text-center"> Ventes</th>
+                                    <th rowspan="2" class="text-center"> S.F</th>
+                                    <th rowspan="2" class="text-center"> Observation</th>
+                                </tr>
+                                <tr class="th_color">
+                                    <th class="text-center"> Qté</th>
+                                    <th width="9%" class="text-center"> PU</th>
+                                    <th class="text-center"> Rem</th>
+                                    <th width="9%" class="text-right"> S.Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                                <t t-foreach="doc.get_stat_sale_user_dayly_by_categ_stat()" t-as="data">
+                                    <t t-if=" 'list' in data ">
+                                        <t t-foreach="data['list']" t-as="dd">
+                                            <tr style="background-color:#A0F1A0;color:black;">
+                                                <td colspan="9" align="center"><span t-esc="dd['categ'].upper()" /></td>
+                                            </tr>
+                                            <t t-if=" 'ligne' in dd ">
+                                                <t t-foreach="dd['ligne']" t-as="l">
+                                                    <tr t-att-style="'background-color:#F4F5ED;color:black;' if l['qty'] != 0 else ''">
+                                                        <td align="left">[<span t-esc="l['code']" />] - <span t-esc="l['product'].lower()" /></td>
+                                                        <td align="right"><span t-esc="l['old_qty']" /></td>
+                                                        <td align="right"><span t-esc="l['qty_moved_in']" /></td>
+                                                        <td align="right"><span t-esc="l['qty']" /></td>
+                                                        <td width="9%" align="right"><span t-esc="doc.separateur_millier(l['pu'],' ' )" /></td>
+                                                        <td align="right"><span t-esc="doc.separateur_millier(l['discount'],' ' )" /></td>
+                                                        <td width="9%" align="right"><span t-esc="doc.separateur_millier(l['sous_total'],' ' )" /></td>
+                                                        <td align="right"><span t-esc="l['actual_qty']" /></td>
+                                                        <td align="right">.</td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                        </t>
+                                    </t>
+                                    <t t-if=" 'total' in data ">
+                                        <tr>
+                                            <td colspan="5" align="left">TOTAL</td>
+                                            <td style="background-color:yellow;" align="right"><span t-esc="doc.separateur_millier(data['discount'],' ' )" /></td>
+                                            <td style="background-color:yellow;" align="right"><span t-esc="doc.separateur_millier(data['total'],' ' )" /></td>
+                                            <td>.</td>
+                                            <td>.</td>
+                                        </tr>
+                                    </t>
+
+                                </t>
+
+                            </tbody>
+                        </table>
+
+
+                        <div class="row">
+                            <div class="col-6">
+
+                            </div>
+                            <div class="col-6" >
+                                Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong><br/>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">Signature: </div>
+
+                            <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+
+
+                       </div>
+
+
+
+                    </div>
+                </t>
+            </t>
+       </template>
+
+   </data>
+</odoo>

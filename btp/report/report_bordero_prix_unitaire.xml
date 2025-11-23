@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_frenchcheck_landscape" model="report.paperformat">
+            <field name="name">French Check</field>
+            <field name="default" eval="True"/>
+            <field name="orientation" >Portrait</field>
+       </record>
+
+<!--       <report id="btp_bordereau_prix_unitaire"-->
+<!--               model="project.price.detail"-->
+<!--               string="bordereau prix unitaire"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="btp.simulation_prix_detail_action"-->
+<!--               file="btp.simulation_prix_detail_action"-->
+<!--               paperformat="paperformat_frenchcheck_landscape"-->
+<!--               print_report_name="'bordereau prix unitaire - %s' % (object.project_id.name)"-->
+
+<!--       />-->
+
+
+<!--       <template id="simulation_prix_detail_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="e">-->
+<!--                    <t t-call="btp.simulation_prix_detail_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="btp_bordereau_prix_unitaire" model="ir.actions.report">
+            <field name="name">bordereau prix unitaire</field>
+            <field name="model">project.price.detail</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">btp.simulation_prix_detail_template</field>
+            <field name="report_file">btp.simulation_prix_detail_template</field>
+            <field name="paperformat_id" ref="btp.paperformat_frenchcheck_landscape"/>
+            <field name="print_report_name">'bordereau prix unitaire - %s' % (object.project_id.name)</field>
+            <field name="binding_model_id" ref="model_project_price_detail"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="simulation_prix_detail_template">
+            <t t-foreach="docs" t-as="e">
+			<t t-call="web.basic_layout">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" >-->
+                    <t t-set="e" t-value="e.with_context({'lang':user.lang})" />
+
+                        <div class="header o_boxed_header first-page">
+                           <div class="row" >
+                               <div class="col-4">
+                                    <img t-if="res_company.logo" t-att-src="'data:image/png;base64,%s' % to_text(res_company.logo) " style="max-height:55px;" />
+                                </div>
+                               <div class="col-3" >
+                                  <p>
+                                    <span t-esc="e.project_id.name" /> <br/>
+                                      <strong>N° <span t-field="e.project_id.project_number"/></strong><br/>
+                                    du <strong><span t-esc="e.project_id.date_open.strftime('%d-%m-%Y')"/></strong> <br/>
+
+                                  </p>
+                               </div>
+                               <div class="col-4">
+                                <p>
+                                    <strong>BORDEREAU DES PRIX UNITAIRES</strong> <br/>
+                                    Objet: <strong><span t-esc="e.project_id.object" /></strong>
+                                </p>
+                               </div>
+
+                           </div>
+                       </div>
+
+
+                       <div class="page" style="font-family:serif;margin:2px;font-size:0.9em;">
+                           <br/>
+
+                           <table class="table table-bordered table-condensed">
+                               <thead>
+                                   <tr bgcolor="pink">
+                                       <th width="10%">N°</th>
+                                       <th>DESIGNATION DES OUVRAGES</th>
+                                       <th align="center" width="8%">UNITE</th>
+<!--                                       <th>P.U.HT (En chiffre)</th>-->
+                                       <th width="20%">MONTANT</th>
+                                   </tr>
+                               </thead>
+                               <tbody>
+                                   <t t-foreach="e.project_id.detail_price_ids" t-as="l">
+                                        <tr>
+                                            <td>Prix n° <span t-field="l.item" /></td>
+                                            <td>
+
+                                                <strong><span t-esc="l.product_id.name.upper()" /></strong><br/>
+                                                <span t-esc="l.description" /><br/>
+
+                                            </td>
+                                            <td align="center">
+                                                <span t-esc="l.uom_id.name" />
+                                            </td>
+                                            <td><span t-esc="l.amount_sale_unit_tax_exclude_letter" /></td>
+                                        </tr>
+                                   </t>
+                               </tbody>
+                           </table>
+                           <br/>
+                           <div class="row" >
+                               <div class="col-4">
+
+                               </div>
+                               <div class="col-8">
+<!--                                   <table width="50%" border="0">-->
+<!--                                       <tr>-->
+<!--                                           <td><div style="text-decoration:;">Nom du Soumissionaire</div></td><td><span t-field="res_company.name"/></td>-->
+<!--                                       </tr>-->
+<!--                                       <tr>-->
+<!--                                           <td><br/>Signature </td><td></td>-->
+<!--                                       </tr>-->
+<!--                                       <tr>-->
+<!--                                           <td><br/>Date </td><td></td>-->
+<!--                                       </tr>-->
+<!--                                   </table>-->
+                               </div>
+                           </div>
+
+                       </div>
+
+                        <div class="footer">
+                            <hr color="#0f6fab" size='2'/>
+                            <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                                  <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                                 <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                                 <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                            </div>
+                        </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+   </data>
+ </odoo>

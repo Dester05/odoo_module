@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--HOTEL FOLIO  -->
+        <record id="email_template_hotel_folio_discount" model="mail.template">
+            <field name="name">email_template_hotel_folio_discount</field>
+            <field name="email_from">{{object.company_id.email}}</field> <!-- employee qui envoie  -->
+            <field name="subject">{{object.company_id.name}} - DEMANDE DE REMISE A APPROUVER</field>
+            <field name="partner_to">{{object.get_list_mail_partner_dex()}}</field> <!-- employee responsable qui reçois  -->
+            <field name="model_id" ref="hotel.model_hotel_folio"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="lang">{{object.user_id.partner_id.lang}}</field>
+            <field name="body_html" type="html">
+                <!--<![CDATA[ content here ]]>-->
+                <div>
+                    <p>
+                        <h2>Bonjour/Bonsoir,</h2>
+                        Juste vous informer qu'une demande de remise sur l'hebergement suivant <br/>
+                        <h3>  <t t-out="object.name or ''" /> </h3> <br/>
+                        a été soumise à votre attention pour approbation,<br/>
+
+                        Merci
+                    </p>
+                </div>
+            </field>
+        </record>
+
+
+        <record id="email_template_hotel_room_hs" model="mail.template">
+            <field name="name">email_template_hotel_room_hs</field>
+            <field name="email_from">{{object.company_id.email}}</field> <!-- employee qui envoie  -->
+            <field name="subject">{{object.company_id.name}} - CHAMBRE HORS SERVICE</field>
+            <field name="partner_to">{{object.get_list_mail_partner()}}</field> <!-- employee responsable qui reçois  -->
+            <field name="model_id" ref="hotel.model_hotel_room"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="lang">{{object.company_id.partner_id.lang}}</field>
+            <field name="body_html" type="html">
+                <!--<![CDATA[ content here ]]>-->
+                <div>
+                    <p>
+                        <h2>Bonjour/Bonsoir,</h2>
+                        Juste vous informer que la chambre  <br/>
+                        <h3> <t t-out="object.name or ''" /> </h3> <br/>
+                        est désormais hors service, pour raison <t t-out="object.reason or ''"/> <br/>
+
+                        Merci
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <!--HEBERGEMENT CHIFFRE AFFAIRE + PLANNING REPORT MAIL SENDING-->
+        <record id="email_template_ca_planning_room_submit" model="mail.template">
+            <field name="name">email_template_ca_planning_room_submit</field>
+            <field name="email_from">{{object.company_id.email}}</field> <!-- employee qui envoie  -->
+            <field name="subject">{{object.company_id.name}}-[{{object.date}}] - CA AND PLANNING ROOM </field>
+            <field name="partner_to">{{object.get_list_mail_partner()}}</field> <!-- employee responsable qui reçois  -->
+            <field name="model_id" ref="hotel.model_folio_report_wizard"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="report_template_ids" eval="[(4, ref('hotel.room_planing_report'))]"/>
+            <field name="lang">{{object.company_id.partner_id.lang}}</field>
+            <field name="body_html" type="html">
+                <!--<![CDATA[ content here ]]>-->
+                <div>
+                    <p>
+                        <h2>Cher Monsieur/Madame,</h2>
+                        En fichier joint le rapport planning des chambres et estimation du chiffre d'affaire des hébergements <br/>
+                         <br/>
+                        Merci,<br/>
+
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <!--HEBERGEMENT CHIFFRE AFFAIRE + PLANNING REPORT MAIL SENDING-->
+        <record id="email_template_bilan_encaissement_submit" model="mail.template">
+            <field name="name">email_template_bilan_encaissement_submit</field>
+            <field name="email_from">{{object.company_id.email}}</field> <!-- employee qui envoie  -->
+            <field name="subject">{{object.company_id.name}}-[{{object.date}}] - BILAN OPERATION </field>
+            <field name="partner_to">{{object.get_list_mail_partner()}}</field> <!-- employee responsable qui reçois  -->
+            <field name="model_id" ref="hotel.model_folio_report_wizard"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="report_template_ids" eval="[(4, ref('hotel.bilan_caisse_dayly_by_payment_detail_report'))]"/>
+            <field name="lang">{{object.company_id.partner_id.lang}}</field>
+            <field name="body_html" type="html">
+                <!--<![CDATA[ content here ]]>-->
+                <div>
+                    <p>
+                        <h2>Cher Monsieur/Madame,</h2>
+                        En fichier joint le bilan des ventes des opérations d'encaissement et décaissement <br/>
+                         <br/>
+                        Merci,<br/>
+
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <!--HEBERGEMENT CHIFFRE AFFAIRE + PLANNING REPORT MAIL SENDING-->
+        <record id="email_template_bilan_sale_cat_stat" model="mail.template">
+            <field name="name">email_template_bilan_sale_cat_stat</field>
+            <field name="email_from">{{object.company_id.email}}</field> <!-- employee qui envoie  -->
+            <field name="subject">{{object.company_id.name}}-[{{object.date}}] - VENTE PAR CATEGORIE </field>
+            <field name="partner_to">{{object.get_list_mail_partner()}}</field> <!-- employee responsable qui reçois  -->
+            <field name="model_id" ref="hotel.model_folio_report_wizard"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="report_template_ids" eval="[(4, ref('hotel.hotel_bilan_sale_cat_stat_report'))]"/>
+            <field name="lang">{{object.company_id.partner_id.lang}}</field>
+            <field name="body_html" type="html">
+                <!--<![CDATA[ content here ]]>-->
+                <div>
+                    <p>
+                        <h2>Cher Monsieur/Madame,</h2>
+                        En fichier joint le bilan des ventes par catégorie <br/>
+                         <br/>
+                        Merci,<br/>
+
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <!--HEBERGEMENT CHIFFRE AFFAIRE + STAT REPORT MAIL SENDING-->
+        <record id="email_template_bilan_global_ca" model="mail.template">
+            <field name="name">email_template_bilan_global_ca</field>
+            <field name="email_from">{{object.company_id.email}}</field> <!-- employee qui envoie  -->
+            <field name="subject">{{ object.company_id.name }} -[{{object.date}}] - BILAN CA</field>
+            <field name="partner_to">{{ object.get_list_mail_partner() }}</field> <!-- employee responsable qui reçois  -->
+            <field name="model_id" ref="hotel.model_folio_report_wizard"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="report_template_ids" eval="[(4, ref('hotel.bilan_ca_global_report'))]"/>
+            <field name="lang">{{object.company_id.partner_id.lang}}</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>
+                        <h2>Cher Monsieur/Madame,</h2>
+                        En fichier joint le bilan global des opérations <br/>
+                         <br/>
+                        Merci,<br/>
+
+                    </p>
+                </div>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_business_followup_user,business.followup.user,model_crm_business_followup,business_followup.group_user,1,0,0,0
+access_project_finance_repartition_user,project.finance.repartition.user,model_project_finance_repartition,business_followup.group_user,1,0,0,0
+access_project_finance_repartition_line_user,project.finance.repartition.line.user,model_project_finance_repartition_line,business_followup.group_user,1,0,0,0
+
+access_business_followup_officer,business.followup.officer,model_crm_business_followup,business_followup.group_officer,1,1,1,0
+access_project_finance_repartition_officer,project.finance.repartition.officer,model_project_finance_repartition,business_followup.group_officer,1,0,1,0
+access_project_finance_repartition_line_officer,project.finance.repartition.line.officer,model_project_finance_repartition_line,business_followup.group_officer,1,0,1,0
+
+access_business_followup_manager,business.followup.manager,model_crm_business_followup,business_followup.group_manager,1,1,1,1
+access_project_finance_repartition_manager,project.finance.repartition.manager,model_project_finance_repartition,business_followup.group_manager,1,1,1,1
+access_project_finance_repartition_line_manager,project.finance.repartition.line.manager,model_project_finance_repartition_line,business_followup.group_manager,1,1,1,1

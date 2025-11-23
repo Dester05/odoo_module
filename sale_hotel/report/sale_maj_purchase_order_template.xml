@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_frenchcheck_sale_maj_pur" model="report.paperformat">
+            <field name="name">French Check sale_maj purchase</field>
+            <field name="default" eval="True"/>
+            <field name="margin_top">25</field> <!-- definir marge haut entete -->
+            <field name="margin_bottom">5</field> <!-- definir marge bas entete  -->
+            <field name="header_spacing">20</field> <!-- definir hauteur entete  -->
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report-->
+<!--            id="sale_maj_purchase_report"-->
+<!--            string="Devis/Commande Achat sale_maj"-->
+<!--            model="purchase.order"-->
+<!--            report_type="qweb-pdf"-->
+<!--            name="sale_hotel.sale_maj_purchaseorder_action"-->
+<!--            file="sale_hotel.sale_maj_purchaseorder_action"-->
+<!--            paperformat="paperformat_frenchcheck_sale_maj_pur"-->
+<!--            print_report_name="-->
+<!--                (object.state in ('draft', 'sent') and 'Demande de prix- %s' % (object.name) or-->
+<!--                'Commande achat - %s' % (object.name))"-->
+<!--        />-->
+
+<!--       <template id="sale_maj_purchaseorder_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="o">-->
+<!--                    <t t-call="sale_hotel.sale_maj_purchaseorder_template" t-lang="o.partner_id.lang"/>-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="sale_maj_purchase_report" model="ir.actions.report">
+            <field name="name">Devis/Commande Achat sale_maj</field>
+            <field name="model">purchase.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sale_hotel.sale_maj_purchaseorder_template</field>
+            <field name="report_file">sale_hotel.sale_maj_purchaseorder_template</field>
+            <field name="paperformat_id" ref="sale_hotel.paperformat_frenchcheck_sale_maj_pur"/>
+            <field name="print_report_name">(object.state in ('draft', 'sent') and 'Demande de prix- %s' % (object.name) or
+                'Commande achat - %s' % (object.name))</field>
+            <field name="binding_model_id" ref="model_purchase_order"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="sale_maj_purchaseorder_template">
+           <t t-foreach="docs" t-as="o">
+            <t t-call="web.basic_layout">
+                <div class="header">
+                    <div class="row">
+                        <div class="col-3 mb4">
+                            <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:55px;" alt="Logo"/>
+                        </div>
+<!--                        <div class="col-4 text-end" style="margin-top:22px;" t-field="res_company.report_header" name="moto"/>-->
+                        <div class="col-4 text-left"   name="company_address">
+                            <span t-field="o.branch_id.street"/><br/>
+                            BP. <span t-field="o.branch_id.zip"/>  <span t-field="o.branch_id.city"/> <br/>
+                            <strong>Tel: </strong> <span t-field="o.branch_id.phone" /><br/>
+                        </div>
+                        <div class="col-5 text-end"   name="company_address">
+                            <br/>
+                            <strong></strong><span t-field="res_company.company_registry"/><br/>
+                            <strong>NIU: </strong> <span t-field="res_company.vat" /><br/>
+                        </div>
+                    </div>
+                    <div t-if="res_company.logo" class="row zero_min_height">
+                        <div class="col-12">
+                            <div style="border-bottom: 1px solid black;"/>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="row" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+                    <div class="col-6 mb6">
+                        <div  name="company_address">
+                            <div t-field="res_company.partner_id"
+                                 t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: true}"/>
+
+                        </div>
+                    </div>
+                    <div class="col-6 text-end mb6">
+                        <strong>Fournisseur:</strong><br/>
+                        <span style="font-weight: bold;" t-field="o.partner_id.name" />
+                            <div t-field="o.partner_id"
+                                    t-options='{"widget": "contact", "fields": ["address", "phone","mobile"], "no_marker": True}' />
+                                <p t-if="o.partner_id.vat"><t t-esc="o.company_id.country_id.vat_label or 'Tax ID'"/>: <span t-field="o.partner_id.vat"/></p>
+
+                    </div>
+                </div>
+                <br/><br/>
+
+                <div class="page">
+                    <div class="oe_structure"/>
+
+                    <h2>
+                        <div align="center">
+                            <span t-if="o.state == 'draft'">DEMANDE DE DEVIS N° <span t-field="o.name"/></span>
+                            <span t-if="o.state in ['sent', 'to approve']">BON DE COMMANDE N° <span t-field="o.name"/></span>
+                            <span t-if="o.state in ['purchase', 'done']">CONFIRMATION BON DE COMMANDE N°<span t-field="o.name"/></span>
+                            <span t-if="o.state == 'cancel'">ANNULATION BON DE COMMANDE N°<span t-field="o.name"/></span>
+                            <img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', o.name, 600, 100)" style="width:320px;height:30px;"/>
+                        </div>
+                    </h2>
+
+
+                    <div class="row mt32 mb32">
+                        <div t-if="o.name" class="col-3">
+                            <strong>Notre référence:</strong>
+                            <p t-field="o.name"/>
+                        </div>
+                        <div t-if="o.partner_ref" class="col-3">
+                            <strong>Référence Fournisseur:</strong>
+                            <p t-field="o.partner_ref"/>
+                        </div>
+                        <div t-if="o.date_order" class="col-3">
+                            <strong>Date Commande:</strong>
+                            <p t-field="o.date_order"/>
+                        </div>
+                        <div t-if="o.user_id" class="mr32">
+                            <strong>Affaire suivie par:</strong>
+                            <p t-field="o.user_id.name"/>
+                        </div>
+                    </div>
+
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr class="th_color">
+                                <th width="5%" class="text-center">N°</th>
+                                <th ><strong>Description</strong></th>
+                                <th width="8%"><strong>Taxes</strong></th>
+                                <th width="10%" class="text-center"><strong>Date Req.</strong></th>
+                                <th width="8%" class="text-center"><strong>Qty</strong></th>
+                                <th width="10%" class="text-center"><strong>Unité</strong></th>
+                                <th width="10%" class="text-center"><strong>Prix Unitaire</strong></th>
+                                <th width="15%" class="text-end"><strong>Total</strong></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="i" t-value="1"/>
+                            <tr t-foreach="o.order_line" t-as="line">
+                                <td class="text-center"><span t-esc="i"/> </td>
+                                <td>
+                                    <span t-field="line.name"/>
+                                </td>
+                                <td class="text-center">
+                                    <span t-esc="', '.join(map(lambda x: x.name, line.taxes_id))"/>
+                                </td>
+                                <td class="text-center">
+                                    <span t-field="line.date_planned"/>
+                                </td>
+                                <td class="text-center">
+                                    <span t-field="line.product_qty"/>
+                                </td>
+                                <td class="text-center">
+                                    <span t-field="line.product_uom.name" groups="uom.group_uom"/>
+                                </td>
+                                <td class="text-center">
+                                    <span t-field="line.price_unit"/>
+                                </td>
+                                <td class="text-end">
+                                    <span t-field="line.price_subtotal"
+                                        t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                </td>
+                                <t t-set="i" t-value="i+1"/>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="row justify-content-end">
+                        <div class="col-4">
+                            <table class="table table-bordered">
+                                <tr class="">
+                                    <td><strong>Total Hors Taxe</strong></td>
+                                    <td class="text-end">
+                                        <span t-field="o.amount_untaxed"
+                                            t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Taxes</td>
+                                    <td class="text-end">
+                                        <span t-field="o.amount_tax"
+                                            t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr class="td_net_color">
+                                    <td><strong>Total</strong></td>
+                                    <td class="text-end">
+                                        <span t-field="o.amount_total"
+                                            t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <p t-field="o.notes"/>
+                    <div class="oe_structure"/>
+                </div>
+
+<!--                <div class="footer">-->
+<!--                    <hr color="#4682B4" size='1'/>-->
+<!--                    <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">-->
+<!--                          <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>-->
+<!--                         <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>-->
+<!--                         <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>-->
+<!--                    </div>-->
+<!--		        </div>-->
+
+
+            </t>
+            </t>
+        </template>
+
+
+
+   </data>
+</odoo>

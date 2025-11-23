@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_solde_student" model="report.paperformat">
+            <field name="name">French Check report solde_student</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report id="solde_student_report"-->
+<!--               model="student.student"-->
+<!--               string="Solde Student"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="school.solde_student_report_action"-->
+<!--               file="school.solde_student_report_action"-->
+<!--               paperformat="paperformat_report_solde_student"-->
+<!--               print_report_name="'solde_student_%s' % (object.name)"-->
+<!--               menu="False"-->
+<!--               />-->
+
+<!--       <template id="solde_student_report_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="school.solde_student_report_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="solde_student_report" model="ir.actions.report">
+            <field name="name">Solde Student</field>
+            <field name="model">student.student</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">school.solde_student_report_template</field>
+            <field name="report_file">school.solde_student_report_template</field>
+            <field name="paperformat_id" ref="school.paperformat_report_solde_student"/>
+            <field name="print_report_name">'solde_student_%s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_student_student"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="solde_student_report_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                        <div class="header">
+                            <div class="row">
+                                <div class="col- 3 mb4">
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:55px;" alt="Logo"/>
+                                </div>
+                                <div class="col-4 text-left"   name="company_address">
+                                    <span t-field="res_company.street"/><br/>
+                                    BP. <span t-field="res_company.zip"/>  <span t-field="res_company.city"/> <br/>
+                                    <strong>Tel: </strong> <span t-field="res_company.phone" /><br/>
+                                </div>
+                                <div class="col-5 text-right"   name="company_address">
+                                    <br/>
+
+                                </div>
+                            </div>
+                            <div t-if="res_company.logo" class="row zero_min_height">
+                                <div class="col-12">
+                                    <div style="border-bottom: 1px solid black;"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div >
+
+                            <h2 align="center"><font style="border-bottom: 1px solid black;"><strong>SITUATION SOLDE ELEVE </strong></font></h2>
+
+                        </div>
+                       <div class="page" style="font-family:Georgia, serif;font-size:0.9em;">
+                           <br/>
+                                <div class="row">
+                                    <div class="col-6">
+                                        ELEVE: <t t-if="doc.name"><strong><span t-esc="doc.name"></span></strong></t> <br/>
+                                        CLASSE: <t t-if="doc.standard_id"><strong><span t-esc="doc.standard_id.name"></span></strong></t> <br/>
+
+                                    </div>
+                                    <div>
+                                        ANNEE ACEDEMIQUE: <strong><span t-esc="doc.Acadamic_year"/></strong>
+                                    </div>
+                                </div>
+                                <span class="text-right" style="font-size:0.8em;">
+
+                               </span>
+                                <br/>
+                               <table class="table table-bordered tab">
+                                <thead class="tr_s_total">
+
+                                    <th width="10%" class="left"> N° </th>
+                                    <th width="10%" class="left"> FACTURE </th>
+                                    <th class="center">DESCRIPTION</th>
+                                    <th width="13%" class="text-right">TOTAL</th>
+                                    <th width="13%" class="text-right">AVANCE </th>
+                                    <th width="13%" class="text-right"> RESTE</th>
+
+                                </thead>
+                                <tbody>
+                                    <t t-set="i" t-value="1"/>
+                                    <t t-set="total_montant" t-value="0"/>
+                                    <t t-set="total_avance" t-value="0"/>
+                                    <t t-set="total_reste" t-value="0"/>
+                                    <t t-foreach="doc.get_situation_student_student()" t-as="l">
+                                        <tr >
+                                            <td align="left"><span t-esc="i" /></td>
+                                            <td align="left"><span t-esc="l['facture']" /></td>
+                                            <td align="center"><span t-esc="l['description']" /></td>
+                                            <td align="right"><span t-esc="doc.separateur_millier(l['total'],' ' )" /></td>
+                                            <td align="right"><span t-esc="doc.separateur_millier(l['avance'],' ' )" /></td>
+                                            <td width="13%" align="right"><span t-esc="doc.separateur_millier(l['reste'],' ' )" /></td>
+                                            <t t-set="total_montant" t-value="total_montant+l['total']"/>
+                                            <t t-set="total_avance" t-value="total_avance+l['avance']"/>
+                                            <t t-set="total_reste" t-value="total_reste+l['reste']"/>
+                                            <t t-set="i" t-value="i+1"/>
+
+                                        </tr>
+
+                                    </t>
+                                    <tr class="tr_s_total tr_total ">
+                                        <td colspan="3" align="left"> TOTAL...</td>
+                                        <td width="13%" align="right"><span t-esc="doc.separateur_millier(total_montant,' ' )" /></td>
+                                        <td width="13%" align="right"><span t-esc="doc.separateur_millier(total_avance,' ' )" /></td>
+                                        <td style="background-color:yellow;color:black;" width="13%" align="right"><span t-esc="doc.separateur_millier(total_montant - total_avance,' ' )" /></td>
+                                    </tr>
+
+                                </tbody>
+                               </table>
+
+                            <br/><br/>
+                            <div class="row">
+                                <div class="col-6">
+
+                                </div>
+                                <div class="col-6" >
+                                    Fait à <strong><span t-field="res_company.city"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong><br/>
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">Signature: </div>
+
+                                <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+                             </div>
+
+                       </div>
+                       <div class="footer ">
+                            <hr color="black"/>
+                            <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                                <span t-field="res_company.name"/>&#160; &#160;<span t-field="res_company.street"/>&#160; &#160;<span t-field="res_company.phone"/>
+                                <div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                            </div>
+
+                       </div>
+
+                    </t>
+                </t>
+       </template>
+   </data>
+ </odoo>

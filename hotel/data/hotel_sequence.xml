@@ -1,0 +1,139 @@
+<odoo noupdate="1">
+
+    <!-- Sequences for hotel folio -->
+    <record id="seq_hotel_folio" model="ir.sequence">
+        <field name="name">Hotel Folio</field>
+        <field name="code">hotel.folio</field>
+        <field name="prefix">FOLIO/%(y)s</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="padding">6</field>
+    </record>
+
+    <record id="seq_hotel_account_move_aggregate" model="ir.sequence">
+        <field name="name">Hotel Account Move Aggregate</field>
+        <field name="code">hotel.account.move.aggregat</field>
+        <field name="prefix">OD.AGR/%(y)s</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="padding">6</field>
+    </record>
+
+    <record id="seq_hotel_sale_order_aggregate" model="ir.sequence">
+        <field name="name">Hotel Sale Order Aggregate</field>
+        <field name="code">hotel.sale.order.aggregat</field>
+        <field name="prefix">SO.AGR/%(y)s</field>
+        <field name="use_date_range" eval="True"/>
+        <field name="padding">6</field>
+    </record>
+
+    <record forcecreate="True" id="decimal_shopping" model="decimal.precision">
+        <field name="name">Hotel</field>
+        <field name="digits">15</field>
+    </record>
+
+
+        <record id="ir_cron_check_folio_date_out_today" model="ir.cron">
+            <field name="name">folio end Date Today </field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="interval_number">120</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="model_id" ref="model_hotel_folio"/>
+            <field name="state">code</field>
+            <field name="code">model.check_folio_date_out_today()</field>
+            <field eval="True" name="doall" />
+        </record>
+
+        <record id="ir_cron_check_folio_date_out_today_message" model="ir.cron">
+            <field name="name">folio end Date Today Message </field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="interval_number">60</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="model_id" ref="model_hotel_folio"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_get_partner_folio_come_out_today()</field>
+            <field eval="True" name="doall" />
+        </record>
+
+        <record id="ir_cron_available_room" model="ir.cron">
+            <field name="name">folio available room </field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="interval_number">300</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="model_id" ref="model_hotel_room"/>
+            <field name="state">code</field>
+            <field name="code">model.set_room_available_from_folio()</field>
+            <field eval="True" name="doall" />
+        </record>
+
+        <record id="ir_cron_color_folio_room" model="ir.cron">
+            <field name="name">folio room color </field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="interval_number">300</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="model_id" ref="model_hotel_room"/>
+            <field name="state">code</field>
+            <field name="code">model.set_folio_room_color()</field>
+            <field eval="True" name="doall" />
+        </record>
+
+
+        <record id="ir_cron_ca_planning_room" model="ir.cron">
+            <field name="name">folio ca and planning room </field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="interval_number">30</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="model_id" ref="model_folio_report_wizard"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_bilan_report()</field>
+            <field eval="True" name="doall" />
+        </record>
+
+        <record id="ir_cron_create_backup_room" model="ir.cron">
+            <field name="name">folio create backup room </field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="interval_number">60</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="model_id" ref="model_folio_report_wizard"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_create_val_folio_room_back()</field>
+            <field eval="True" name="doall" />
+        </record>
+
+        <record id="ir_cron_set_folio_day_next" model="ir.cron">
+            <field name="name">folio set folio day next </field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="interval_number">45</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="model_id" ref="model_hotel_folio"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_set_folio_day_next()</field>
+            <field eval="True" name="doall" />
+        </record>
+
+    <record id="ir_cron_set_partner_folio_pos_order" model="ir.cron">
+        <field name="name">Set partner folio pos order </field>
+        <field eval="True" name="active"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="interval_number">60</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="model_id" ref="point_of_sale.model_pos_order"/>
+        <field name="state">code</field>
+        <field name="code">model.set_partner_folio_pos_session_open()</field>
+        <field eval="True" name="doall" />
+    </record>
+
+</odoo>

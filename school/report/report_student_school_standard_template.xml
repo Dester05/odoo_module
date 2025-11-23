@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+       <record id="paperformat_frenchcheck_student_school_standard" model="report.paperformat">
+            <field name="name">French Check school invoice</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report id="student_school_standard_report"-->
+<!--               model="school.standard"-->
+<!--               string="liste elève de la classe"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="school.student_school_standard_action"-->
+<!--               file="school.student_school_standard_action"-->
+<!--               paperformat="paperformat_frenchcheck_student_school_standard"-->
+<!--               print_report_name="'liste_eleve_classe_ %s' % (object.name)"-->
+<!--       />-->
+
+<!--        <template id="student_school_standard_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="school.student_school_standard_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="student_school_standard_report" model="ir.actions.report">
+            <field name="name">liste elève de la classe</field>
+            <field name="model">school.standard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">school.student_school_standard_template</field>
+            <field name="report_file">school.student_school_standard_template</field>
+            <field name="paperformat_id" ref="school.paperformat_frenchcheck_student_school_standard"/>
+            <field name="print_report_name">'liste_eleve_classe_ %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_school_standard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="student_school_standard_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col-4" style="text-align:center;" >
+                                <font style="font-size:0.8em;text-align:center;">
+                                    REPUBLIQUE DU CAMEROUN <br/>
+                                    *******<br/>
+                                    REGION<t t-if="doc.school_id.x_region" > <span t-esc="doc.school_id.x_region.upper()"/> </t><br/>
+                                    *******<br/>
+                                    DEPARTEMENT<t t-if="doc.school_id.x_region" > <span t-esc="doc.school_id.x_departement.upper()"/></t><br/>
+                                </font>
+                            </div>
+                            <div class="col-4" align="center" >
+                                <img t-if="doc.school_id.logo" t-att-src="image_data_uri(doc.school_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+                            <div class="col-4" style="text-align:center;" >
+                                <font style="font-size:0.8em;text-align:center;">
+                                    ETABLISSEMENT <br/>
+                                    <span t-esc="doc.school_id.name"/><br/>
+                                    ANNEE SCOLAIRE <br/>
+                                    <span t-esc="doc.academic_year_id.name"/> <br/>
+                                    CLASSE <span t-esc="doc.name"/>
+                                </font>
+                            </div>
+
+                        </div>
+                        <div t-if="doc.school_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div >
+                        <h4 align="center"><font style="border-bottom: 1px solid black;"><strong> LISTE DES ELEVES CLASSE DE <span t-esc="doc.name.upper()" /></strong></font></h4>
+                    </div><br/>
+
+                    <div class="page" style="font-family:Georgia, serif;font-size:0.9em;">
+                        <table class="table table-bordered table-striped tab">
+                            <thead>
+                                <tr class="th_color">
+                                    <th  class="text-center">N°</th>
+                                    <th  class="text-left"> Nom &amp; Prénom</th>
+                                    <th  class="text-center"> Sexe</th>
+                                    <th  class="text-center"> Age</th>
+                                    <th  class="text-center"> Adresse</th>
+                                    <th  class="text-center"> Obs</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="i" t-value="1"/>
+                                <t t-foreach="doc.student_ids" t-as="l">
+                                    <t t-if="l.state in ['done'] ">
+                                        <tr>
+                                            <td align="center"><span t-esc="i" /></td>
+                                            <td align="left"><span t-esc="l.name" /> </td>
+                                            <td align="center"><span t-esc="l.gender" /></td>
+                                            <td align="center"><span t-esc="l.age" /></td>
+                                            <td align="left"><span t-esc="l.street" /></td>
+                                            <td align="left"> </td>
+                                            <t t-set="i" t-value="i+1"/>
+                                        </tr>
+                                    </t>
+                                </t>
+                            </tbody>
+                        </table>
+                        <div class="row">
+                            <div class="col-6">
+
+                            </div>
+                            <div class="col-6" >
+                                Fait à <strong><span t-field="res_company.city"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong><br/>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                   <div class="footer">
+                        <hr color="#4682B4" size='1'/>
+                        <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                              <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                             <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                             <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                        </div>
+                   </div>
+                </t>
+            </t>
+       </template>
+
+
+   </data>
+</odoo>

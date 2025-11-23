@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+         <!--Surcharge sale form-->
+        <record id="btp_sale_order_views_form" model="ir.ui.view">
+	    <field name="name">btp.sale.order.form</field>
+	    <field name="model">sale.order</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='partner_id']" position="after">
+				    <field name="business_followup_id" readonly="state in ['sale','cancel']" options="{'no_create': True,'no_open': True}" />
+                 </xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

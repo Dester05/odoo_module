@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="btp_crm_business_followup_view_form" model="ir.ui.view">
+            <field name="name">crm.business.followup.form</field>
+            <field name="model">crm.business.followup</field>
+            <field name="inherit_id" ref="business_followup.crm_business_followup_view_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form/header" position="inside">
+                    <button name="action_create_project"
+                            string="Générer un projet associé" type="object"
+                            groups="business_followup.group_manager"
+                            invisible="state not in ['draft','open'] or project_id != False"
+                            class="btn btn-success"/>
+                </xpath>
+
+                <xpath expr="//page[@name='locate']" position="after">
+
+                    <page name="dashboard" string="Tableau de bord">
+
+                        <notebook>
+                                    <page name="fiche_vente" string="Fiche de vente">
+                                        <field name="btp_sale_sheet_ids">
+
+                                            <form string="Frais Généraux">
+                                            <sheet>
+                                                <group>
+                                                    <group>
+                                                        <field name="resource_id" />
+                                                        <field name="project_id" invisible="1" />
+                                                    </group>
+                                                    <group>
+                                                        <field name="rate"/>
+                                                        <field name="amount"/>
+                                                    </group>
+                                                </group>
+                                            </sheet>
+                                        </form>
+                                        <tree string="Fais Généraux" editable="bottom">
+                                            <field name="resource_id" />
+                                            <field name="rate" sum="total" />
+                                            <field name="amount" sum="total"/>
+                                            <field name="project_id" optional="hide" />
+                                        </tree>
+
+
+                                        </field>
+                                    </page>
+                                    <page name="finance" string="Finance">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <button name="print_project_sale_order_bm"
+                                                    string="imprimer devis" type="object"
+                                                    groups="business_followup.group_officer"
+                                                    class="btn btn-info"/><br/><br/>
+
+                                                <button name="print_project_budget_bm"
+                                                    string="imprimer budget" type="object"
+                                                    groups="business_followup.group_officer"
+                                                    class="btn btn-info"/><br/><br/>
+
+                                            </div>
+                                            <div class="col-6">
+                                                <button name="print_project_sale_sheet"
+                                                    string="imprimer fiche de vente" type="object"
+                                                    groups="business_followup.group_officer"
+                                                    class="btn btn-info"/><br/><br/>
+
+                                            </div>
+                                        </div>
+                                        <group>
+                                            <group>
+                                                <field name="fix_cost" string="Charge commune" widget="monetary"/>
+                                                <field name="cumul_res_sale_amount" widget="monetary"/>
+
+                                            </group>
+                                            <group>
+                                                <field name="cumul_res_prev_amount" string="Déboursé Sec" widget="monetary"/>
+                                                <field name="gross_margin" widget="monetary"/>
+                                            </group>
+                                        </group>
+                                    </page>
+                                    <page name="avancement" string="Avancement">
+                                        <group>
+                                            <group>
+                                                <field name="effective_hours_percent" widget="progressbar" />
+                                            </group>
+                                        </group>
+                                    </page>
+                                </notebook>
+                    </page>
+
+                    <xpath expr="//field[@name='project_id']" position="after">
+                        <field name="is_btp" invisible="1"/>
+                    </xpath>
+
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

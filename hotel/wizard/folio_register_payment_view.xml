@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="hotel_folio_register_payment_wizard_view_form" model="ir.ui.view">
+            <field name="name">hotel.folio.register.payment.wizard.form</field>
+            <field name="model">hotel.folio.register.payment.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Enregistrement Paiement">
+                    <sheet>
+                        <field name="id" invisible="1"/>
+                        <div class="oe_title">
+                            <h1>Draft Payment</h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id" required="1" context="{'default_is_company': True, 'default_supplier': True}"/>
+                                <field name="journal_id" domain="[('work_place_id','=',work_place_id)]"/>
+
+                                <field name="available_payment_method_line_ids" invisible="1"/>
+                                <field name="payment_method_id"/>
+                                <field name="payment_method_line_id"
+                                   required="1"  options="{'no_create': True, 'no_open': True}"/>
+                                <label for="amount"/>
+                                <div name="amount_div" class="o_row">
+                                    <field name="amount"/>
+                                    <field name="currency_id" options="{'no_create': True, 'no_open': True}" groups="base.group_multi_currency"/>
+                                </div>
+                            </group>
+                            <group>
+                                <field name="payment_date"/>
+                                <field name="communication"/>
+                                <field name="account_move_id" readonly="1"/>
+                                <field name="folio_id"/>
+                                <field name="agence_id" readonly="1"/>
+                                <field name="work_place_id" readonly="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button string='Valider' name="hotel_folio_post_payment" type="object" class="btn btn-info"/>
+                        <button string="Annuler" class="btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Expenses -->
+        <record id="hotel_folio_register_payment_wizard_action" model="ir.actions.act_window">
+            <field name="name">Enregistrement Paiement</field>
+            <field name="res_model">hotel.folio.register.payment.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="hotel_folio_register_payment_wizard_view_form"/>
+            <field name="target">new</field>
+            <field name="context">{'default_payment_type': 'inbound'}</field>
+            <field name="domain">[('partner_type', '=', 'customer')]</field>
+        </record>
+
+</odoo>

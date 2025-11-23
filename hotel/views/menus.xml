@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <menuitem id="hotel_management_menu"
+		sequence="2"
+		name="Hotel Management"
+		web_icon="hotel,static/description/icon_.png"/>
+
+    <menuitem id="menu_all_folios"
+          name="Folios"
+          parent="hotel.hotel_management_menu"
+          sequence="4"/>
+
+    <menuitem id="menu_open_hotel_folio1_form_tree_reservation"
+        name="Réservations"
+        parent="hotel.menu_all_folios"
+        sequence="5"
+        action="hotel_folio_reserved_action"
+    />
+
+    <menuitem id="menu_open_hotel_folio1_form_tree_all"
+        name="Herbegments"
+        parent="hotel.menu_all_folios"
+        sequence="4"
+        action="hotel_folio_action"
+    />
+
+    <menuitem id="menu_contact"
+              action="contacts.action_contacts"
+              sequence="10"
+              parent="menu_all_folios"
+              name="Clients"
+            />
+
+     <menuitem
+        id="hotel_caisse_menu"
+        name="Caisse"
+        sequence="18"
+        groups="sale_hotel.group_financial"
+        parent="hotel_management_menu"
+    />
+
+    <menuitem
+        id="hotel_suivi_menu"
+        name="Suivi"
+        sequence="19"
+        parent="hotel_management_menu"
+    />
+
+
+    <menuitem
+        id="hotel_configuration_menu"
+        name="Configuration"
+        sequence="20"
+        parent="hotel_management_menu"
+    />
+
+
+    <menuitem
+        id="hotel_synchro_menu"
+        name="SYNCHO"
+        sequence="21"
+        parent="hotel_management_menu"
+    />
+
+
+    <menuitem
+        id="hotel_report_menu"
+        name="Pdf Reports"
+        sequence="6"
+        parent="hotel_management_menu"
+    />
+
+
+
+    <menuitem id="menu_open_hotel_batiment_form_tree"
+              name="Bâtiment"
+              action="open_hotel_batiment_form_tree"
+              sequence="1"
+              parent="hotel_configuration_menu"/>
+
+
+    <menuitem
+        id="menu_open_hotel_floor_form_tree"
+        name="Etages"
+        action="open_hotel_floor_form_tree"
+        sequence="2"
+        parent="hotel_configuration_menu"
+    />
+
+    <menuitem
+        id="menu_hotel_room"
+        name="Chambres"
+        parent="hotel.hotel_configuration_menu"
+        sequence="5"
+    />
+
+    <menuitem
+        id="menu_open_hotel_room_type_form_tree"
+        name="Catégorie Chambres"
+        action="open_hotel_room_type_form_tree"
+        sequence="1"
+        parent="hotel.menu_hotel_room"
+    />
+
+    <menuitem
+        id="menu_open_hotel_room_form"
+        name="Chambres"
+        action="action_hotel_room_form"
+        sequence="2"
+        parent="hotel.menu_hotel_room"
+    />
+
+
+    <menuitem
+        id="menu_amenity"
+        name="Services de chambre"
+        parent="hotel.hotel_configuration_menu"
+        sequence="10"
+    />
+    <menuitem
+        name="Catégorie Services de chambre"
+        id="menu_action_hotel_room_amenities_type_view_form"
+        action="action_hotel_room_amenities_type_view_form"
+        sequence="1"
+        parent="hotel.menu_amenity"
+    />
+
+    <menuitem
+        id="menu_action_hotel_room_amenities_view_form"
+        name="Services de chambre"
+        action="action_hotel_room_amenities_view_form"
+        sequence="2"
+        parent="hotel.menu_amenity"
+    />
+
+
+    <menuitem
+        id="menu_hotel_service"
+        name="Services"
+        parent="hotel.hotel_configuration_menu"
+        sequence="15"
+    />
+    <menuitem
+        name="Catégorie Service"
+        id="menu_open_hotel_service_type_form_tree"
+        action="open_hotel_service_type_form_tree"
+        sequence="1"
+        parent="hotel.menu_hotel_service"
+    />
+    <menuitem
+        id="menu_open_hotel_services_form"
+        name="Services"
+        action="action_hotel_services_form"
+        sequence="2"
+        parent="hotel.menu_hotel_service"
+    />
+
+
+
+
+</odoo>

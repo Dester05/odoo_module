@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+    	 <record id="view_res_partner_form_inherit" model="ir.ui.view">
+            <field name="name">res.partner.form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+
+<!--                <xpath expr="//form" position="inside">-->
+                <xpath expr="/form/*" position="before">
+                    <header>
+                        <button name="add_room_to_partner"
+                                    type="object" string="Affecter un hebergement"
+                                    class="oe_highlight"
+                                    />
+                    </header>
+                </xpath>
+
+                 <xpath expr="//field[@name='name']" position="before">
+                    <field name="loyal" widget="priority" class="mr-3"/>
+            	</xpath>
+
+            	<xpath expr="//field[@name='function']" position="before">
+
+                    <field name="maiden_name" invisible="company_type in ['company']" />
+
+            	</xpath>
+
+
+                <xpath expr="//field[@name='type']" position="after">
+                    <field name="alias" placeholder="Saisir Alias client"/>
+                </xpath>
+
+                <xpath expr="//field[@name='vat']" position="before">
+
+                    <field name="birthday"  invisible="company_type in ['company']" required="company_type in ['person']" />
+                    <field name="place_birthday"  invisible="company_type in ['company']" required="company_type in ['person']" />
+                    <field name="country_resident_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"  invisible="company_type in ['company']" required="company_type in ['person']" />
+                    <field name="identification" invisible="company_type in ['company']" required="company_type in ['person']"  />
+                    <field name="date_deliver" invisible="company_type in ['company']" required="company_type in ['person']"/>
+                    <field name="identification_place_deliver" invisible="company_type in ['company']" required="company_type in ['person']" />
+
+            	</xpath>
+
+                <xpath expr="//field[@name='vat']" position="after">
+                    <field name="partner_ref" />
+                </xpath>
+
+            </field>
+          </record>
+
+<!--         <record id="res_partner_search_view" model="ir.ui.view">-->
+<!--            <field name="name">res.partner.hotel.search</field>-->
+<!--            <field name="model">res.partner</field>-->
+<!--            <field name="priority" eval="8"/>-->
+<!--            <field name="inherit_id" ref="base.view_res_partner_filter"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <field name="name" position="replace">-->
+
+<!--                    <field name="name"-->
+<!--                        filter_domain="['|', '|','|','|', ('display_name', 'ilike', self), ('ref', '=', self), ('email', 'ilike', self),('identification', 'ilike', self),('alias', 'ilike', self)]"/>-->
+
+<!--                </field>-->
+<!--            </field>-->
+<!--         </record>-->
+
+    </data>
+
+</odoo>

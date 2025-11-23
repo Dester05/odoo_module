@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_employee_formation_form" model="ir.ui.view">
+            <field name="name">hr.employee.formation.form.grh</field>
+            <field name="model">hr.employee.formation</field>
+            <field name="arch" type="xml">
+                <form string="Conjoints ">
+                    <sheet>
+                        <group name="employee_formation">
+                            <group>
+                                <field name="name"/>
+                                <field name="date_formation" />
+
+                            </group>
+                            <group>
+                                <field name="domaine_formation" />
+                                <field name="formateur" />
+
+                            </group>
+                        </group>
+
+                    </sheet>
+                </form>
+           </field>
+        </record>
+         <record id="view_hr_employee_formation_tree" model="ir.ui.view">
+            <field name="name">hr.employee.formation.tree.grh</field>
+            <field name="model">hr.employee.formation</field>
+            <field name="arch" type="xml">
+                <tree string="Liste des Formations ">
+
+                                <field name="name"/>
+                                <field name="date_formation" />
+
+                                <!--<field name="domaine_formation" />-->
+                                <field name="formateur" />
+
+
+                </tree>
+           </field>
+        </record>
+    </data>
+</odoo>

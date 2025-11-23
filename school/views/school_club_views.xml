@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="school_club_form" model="ir.ui.view">
+			<field name="name">School club</field>
+			<field name="model">school.club</field>
+			<field name="arch" type="xml">
+				<form name="school_club_form" string="Activité Scolaire">
+                    <sheet>
+                        <group name="school_club_details" String="club details">
+                            <group>
+                                <field name="name"/>
+                                <field name="teacher_responsible_id" />
+                                <field name="student_responsible_id" />
+                            </group>
+                            <group>
+                                <field name="academic_year_id"/>
+                                <field name="description"/>
+                                </group>
+                        </group>
+
+                    </sheet>
+					<div class="oe_chatter">
+						<field name="message_follower_ids" widget="mail_followers" />
+						<field name="message_ids" widget="mail_thread" />
+					</div>
+				</form>
+			</field>
+		</record>
+
+		<record id="school_club_tree" model="ir.ui.view">
+			<field name="name">School club tree</field>
+			<field name="model">school.club</field>
+			<field name="arch" type="xml">
+				<tree name="school_club_tree" string="Frais Scolaire">
+					<field name="name"/>
+                    <field name="teacher_responsible_id" />
+                    <field name="student_responsible_id" />
+                    <field name="academic_year_id"/>
+				</tree>
+			</field>
+		</record>
+
+        <record id="school_club_search" model="ir.ui.view">
+            <field name="name">School club filter</field>
+            <field name="model">school.club</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Frais scolaire" filter_domain="['|','|','|',('name','ilike',self),('teacher_responsible_id','ilike',self),('student_responsible_id','ilike',self),('description','ilike',self)]"/>
+                    <field name="academic_year_id"/>
+                    <!--<filter name="current_session_clubs" string="For current school session" domain="[('session','=',current_school_session)]"/>-->
+                </search>
+            </field>
+        </record>
+
+		<record model="ir.actions.act_window" id="act_open_school_club_view">
+		    <field name="name">Club/Activités Scolaire</field>
+		    <field name="type">ir.actions.act_window</field>
+		    <field name="res_model">school.club</field>
+		    <field name="view_mode">tree,form</field>
+		    <field name="domain">[]</field>
+            <field name="context">{}</field>
+		    <!--<field name="context">{'search_default_current_session_clubs':True}</field> ('is_template','=',True) -->
+            <field name="search_view_id" ref="school_club_search"/>
+		    <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter un nouveau club/activité
+                </p>
+		    </field>
+		</record>
+
+		<record model="ir.actions.act_window.view" id="act_open_school_club_view_tree">
+		    <field name="act_window_id" ref="act_open_school_club_view"/>
+		    <field name="sequence" eval="10"/>
+		    <field name="view_mode">tree</field>
+		    <field name="view_id" ref="school_club_tree"/>
+		</record>
+
+		<record model="ir.actions.act_window.view" id="act_open_school_club_view_form">
+		    <field name="act_window_id" ref="act_open_school_club_view"/>
+		    <field name="sequence" eval="20"/>
+		    <field name="view_mode">form</field>
+		    <field name="view_id" ref="school_club_form"/>
+		</record>
+
+		<menuitem id="menu_school_club"
+		    sequence="3"
+            parent="menu_configuration"
+		    action="act_open_school_club_view"
+		    name="Club/Activités"/>
+
+
+
+	</data>
+</odoo>

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="btp_resource_stock_consumed_form" model="ir.ui.view">
+            <field name="name">btp.resource.stock.consumed.form</field>
+            <field name="model">btp.resource.stock.consumed</field>
+            <field name="arch" type="xml">
+                <form string="Stock Ressource">
+                    <header>
+                        <button name="consumed_stock_run"
+                                string="Envoi pour validation" type="object"
+                                groups="btp.group_user"
+                                invisible="state not in ['draft']"
+                                class="btn btn-primary"/>
+
+                        <button name="consumed_stock_validated"
+                                string="Valider" type="object"
+                                groups="btp.group_officer"
+                                invisible="state not in ['run']"
+                                class="btn btn-warning"/>
+
+                        <button name="button_print_suivi"
+                                string="imprimer" type="object"
+                                class="btn btn-default"/>
+
+                        <field name="state" widget="statusbar" />
+<!--                        options="{'clickable': '1'}" -->
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Mouvement Stock" readonly="1"/><br/>
+
+                            </h1>
+                        </div>
+                        <field name="id" invisible="1" />
+                        <group >
+                            <group>
+                                <field name="task_id"  readonly="state in ['done']" />
+                                <field name="btp_resource_id" domain="[('task_id','=',task_id)]" readonly="state in ['done']" />
+                                <field name="product_id"  context="{'default_name':btp_resource_id,'default_type':'product'}" readonly="state in ['done']" />
+                            </group>
+                            <group>
+                                <field name="project_id" readonly="0"/>
+                                <field name="activity_id" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="infos" string="infos">
+                                <group >
+                                    <group >
+                                        <field name="quantity_init" readonly="state in ['done']" />
+                                        <field name="quantity_deliver" readonly="state in ['done']" />
+                                        <field name="quantity_consumed" readonly="state in ['done']" />
+                                        <field name="quantity_transferer" readonly="state in ['done']" />
+                                        <field name="quantity_lost" readonly="state in ['done']" />
+                                        <field name="quantity_rest" readonly="0" />
+                                        <field name="motif_qty_lost" invisible="quantity_lost != 0" />
+                                        <field name="quantity_rest" />
+                                        <field name="quantity_rest_project" />
+                                    </group>
+                                    <group>
+                                        <field name="location_source_id" readonly="state in ['done']"/>
+                                        <field name="location_dest_id" readonly="state in ['done']"/>
+                                    </group>
+                                    <group>
+                                        <field name="date" readonly="state in ['done']" />
+                                    </group>
+                                    <group>
+                                        <field name="quantity_actual_global" readonly="state in ['open','done']" />
+                                        <field name="quantity_actual" readonly="state in ['open','done']" />
+                                        <field name="stock_picking_id" readonly="1" />
+                                    </group>
+                                </group>
+                            </page>
+                            <page name="setting" string="Configuration">
+
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="btp_resource_stock_consumed_tree" model="ir.ui.view">
+            <field name="name">btp.resource.stock.consumed.tree</field>
+            <field name="model">btp.resource.stock.consumed</field>
+            <field name="arch" type="xml">
+                <tree string="Ressources" decoration-danger="quantity_rest == 0">
+                    <field name="name" />
+                    <field name="btp_resource_id"/>
+                    <field name="date"/>
+                    <field name="quantity_init" sum="total"/>
+                    <field name="quantity_deliver" sum="total"/>
+                    <field name="quantity_consumed" sum="total"/>
+                    <field name="quantity_rest"/>
+                    <field name="quantity_rest_project"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="btp_resource_stock_consumed_search" model="ir.ui.view">
+            <field name="name">btp.resource.stock.consumed.search</field>
+            <field name="model">btp.resource.stock.consumed</field>
+            <field name="arch" type="xml">
+                <search string="Stock Ressource">
+
+                   <field name="name" string="Stock Resource" filter_domain="['|','|','|','|','|',('name','ilike',self),('btp_resource_id','ilike',self),('task_id','ilike',self),('product_id','ilike',self), ('activity_id','ilike',self),('quantity_consumed','ilike',self)]"/>
+                   <field name="btp_resource_id"/>
+                   <field name="task_id"/>
+                   <field name="activity_id"/>
+                   <field name="project_id"/>
+                   <field name="company_id" groups="base.group_multi_company"/>
+
+                   <group expand="0" string="Group By">
+                        <filter string="Company" name="company" domain="[]" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                        <filter name="task" string="Tâches" domain="[]" context="{'group_by':'task_id'}"/>
+                        <filter name="project" string="Projet" domain="[]" context="{'group_by':'project_id'}"/>
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+               </search>
+            </field>
+        </record>
+
+        <record id="btp_resource_stock_consumed_action" model="ir.actions.act_window">
+            <field name="name">Mouvement Stock Ressources</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">btp.resource.stock.consumed</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="btp_resource_stock_consumed_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter un mouvement de stock de la ressource sur une tâche.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_btp_resource_stock_consumed_form">
+            <field name="act_window_id" ref="btp_resource_stock_consumed_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="btp_resource_stock_consumed_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_btp_resource_stock_consumed_tree">
+            <field name="act_window_id" ref="btp_resource_stock_consumed_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="btp_resource_stock_consumed_tree"/>
+        </record>
+
+        <menuitem id="menu_btp_resource_stock_consumed"
+            parent="menu_btp_ressource_root"
+            sequence="20"
+            name="Consommation stock ressource"
+            action="btp_resource_stock_consumed_action"/>
+
+
+    </data>
+</odoo>

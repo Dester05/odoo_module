@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_bilan_cat_stat" model="report.paperformat">
+            <field name="name">French Check report cat_stat</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report id="hotel_bilan_sale_cat_stat_user_report"-->
+<!--               model="caisse.dayly"-->
+<!--               string="bilan vente categorie statistique"-->
+<!--               report_type="qweb-html"-->
+<!--               attachment_use="True"-->
+<!--               name="hotel.hotel_bilan_sale_cat_stat_user_action"-->
+<!--               file="hotel.hotel_bilan_sale_cat_stat_user_action"-->
+<!--               paperformat="paperformat_report_bilan_cat_stat"-->
+<!--               print_report_name="'vente_par_category_ %s_du_%s' % (object.user_id.partner_id.name,object.date.strftime('%d-%m-%Y'))"-->
+<!--               menu="True"-->
+<!--               />-->
+
+<!--       <template id="hotel_bilan_sale_cat_stat_user_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="hotel.hotel_bilan_sale_cat_stat_user_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="hotel_bilan_sale_cat_stat_user_report" model="ir.actions.report">
+            <field name="name">bilan vente categorie statistique</field>
+            <field name="model">caisse.dayly</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">hotel.hotel_bilan_sale_cat_stat_user_template</field>
+            <field name="report_file">hotel.hotel_bilan_sale_cat_stat_user_template</field>
+            <field name="paperformat_id" ref="hotel.paperformat_report_bilan_cat_stat"/>
+            <field name="print_report_name">'vente_par_category_ %s_du_%s' % (object.user_id.partner_id.name,object.date.strftime('%d-%m-%Y'))</field>
+            <field name="binding_model_id" ref="model_caisse_dayly"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="hotel_bilan_sale_cat_stat_user_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col- 3 mb4">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+    <!--                        <div class="col-4 text-right" style="margin-top:22px;" t-field="res_company.report_header" name="moto"/>-->
+                            <div class="col-4 text-left"   name="company_address">
+<!--                                <span t-field="doc.company_id.street"/><br/>-->
+<!--                                BP. <span t-field="doc.company_id.zip"/>  <span t-field="doc.company_id.city"/> <br/>-->
+<!--                                <strong>Tel: </strong> <span t-field="doc.company_id.phone" /><br/>-->
+                            </div>
+                            <div class="col-5 text-right"   name="company_address">
+<!--                                <br/>-->
+<!--                                <strong>RC: </strong><span t-field="doc.company_id.company_registry"/><br/>-->
+<!--                                <strong>NIU: </strong> <span t-field="doc.company_id.vat" /><br/>-->
+<!--                                <strong>CBC BANK: </strong> 10008 00050 37150246101-13-->
+                            </div>
+                        </div>
+                        <div t-if="doc.company_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+
+                    </div>
+                     <div >
+                        <h3 align="center"><font style="border-bottom: 1px solid black;"><strong>BILAN DES VENTES PAR CATEGORIE DU <span t-esc="doc.get_report_data_json_to_list()[0].get('last_j')"/></strong></font></h3>
+                    </div>
+                   <div class="page" style="font-family:Verdana, Arial, Helvetica, sans-serif;font-size:0.9em;">
+                   <br/>
+                       <div class="row">
+                            <div class="col-6">
+                                Utilisateur: <strong><span t-esc="doc.user_id.partner_id.name"></span></strong><br/>
+                                DATE DU JOUR: <strong><span t-esc="doc.date.strftime('%d-%m-%Y')"/></strong><br/>
+                            </div>
+                            <div class="col-6">
+                                AGENCE: <strong><span t-esc="doc.agence_id.name"/></strong><br/>
+                                INTERVALE: <strong><span t-esc="doc.get_report_data_json_to_list()[0].get('date_deb')"/> - <span t-esc="doc.get_report_data_json_to_list()[0].get('date_fin')"/></strong>
+                            </div>
+                        </div>
+<!--                    Utilisateur: <strong><span t-esc="doc.user_id.partner_id.name"></span></strong><br/>-->
+<!--                    DATE DU JOUR: <strong><span t-esc="doc.date.strftime('%d-%m-%Y')"/></strong><br/>-->
+<!--                       AGENCE: <strong><span t-esc="doc.agence_id.name"/></strong><br/>-->
+<!--                    INTERVALE: <strong><span t-esc="doc.get_report_data_json_to_list()[0].get('date_deb')"/> - <span t-esc="doc.get_report_data_json_to_list()[0].get('date_fin')"/></strong>-->
+
+                        <table class="table table-bordered tab">
+                            <thead class="th">
+                                <th>Catégorie</th>
+                                <th>Montant</th>
+                            </thead>
+                            <t t-foreach="doc.get_report_data_json_to_list()" t-as="data">
+                                <t t-foreach="data['ligne']" t-as="l">
+                                   <tr>
+                                       <td align="left"><span t-esc="l['cat']" /></td>
+                                       <td align="center"><span t-esc="doc.separateur_millier(l['total'],' ' )" /></td>
+                                   </tr>
+                                </t>
+
+                            </t>
+                            <tr class="tr_total">
+                               <td align="left">TOTAL</td>
+                               <td align="center"><span t-esc="doc.separateur_millier(doc.get_report_data_json_to_list()[0]['total'],' ' )" /></td>
+                           </tr>
+                        </table>
+
+                       <div  class="row">
+                           <div class="col-7"></div>
+                            <div class="col-5" >
+                                    Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong>
+                                </div>
+                        </div>
+
+                       <div class="row">
+                            <div class="col-6">Signature: </div>
+
+                            <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+
+                       </div>
+
+                   </div>
+
+                </t>
+            </t>
+       </template>
+   </data>
+</odoo>

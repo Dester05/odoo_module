@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_employee_certification_form" model="ir.ui.view">
+            <field name="name">hr.employee.certification.form.grh</field>
+            <field name="model">hr.employee.certification</field>
+            <field name="arch" type="xml">
+                <form string="Certifications ">
+                    <sheet>
+                        <group name="employee_certification">
+                            <group>
+                                <field name="name"/>
+                                <field name="date_certification" />
+
+                            </group>
+                            <group>
+                                <field name="domaine_certification" />
+                                <field name="certificateur" />
+
+                            </group>
+                        </group>
+
+                    </sheet>
+                </form>
+           </field>
+        </record>
+        <record id="view_hr_employee_certification_tree" model="ir.ui.view">
+            <field name="name">hr.employee.certification.tree.grh</field>
+            <field name="model">hr.employee.certification</field>
+            <field name="arch" type="xml">
+                <tree string="Liste des Certifications ">
+                    <field name="name"/>
+                    <field name="date_certification" />
+
+                    <!--<field name="domaine_certification" />-->
+                    <field name="certificateur" />
+
+                </tree>
+           </field>
+        </record>
+    </data>
+</odoo>

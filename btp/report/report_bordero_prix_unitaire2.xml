@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_frenchcheck_landscape_bpu2" model="report.paperformat">
+            <field name="name">French Check</field>
+            <field name="default" eval="True"/>
+            <field name="margin_top">30</field> <!-- definir marge haut entete -->
+            <field name="margin_bottom">25</field> <!-- definir marge bas entete  -->
+            <field name="header_spacing">25</field> <!-- definir hauteur entete  -->
+            <field name="orientation" >Portrait</field>
+        </record>
+
+<!--        <report id="project_bordereau_prix_unitaire"-->
+<!--                model="project.project"-->
+<!--                string="bordereau des prix unitaires"-->
+<!--                report_type="qweb-pdf"-->
+<!--                attachment_use="True"-->
+<!--                name="btp.project_bordereau_prix_unitaire_action"-->
+<!--                file="btp.project_bordereau_prix_unitaire_action"-->
+<!--                paperformat="paperformat_frenchcheck_landscape_bpu2"-->
+<!--                print_report_name="'bordereau_des_prix_unitaires - %s' % (object.name)"-->
+<!--                menu="False"-->
+<!--        />-->
+
+
+<!--        <template id="project_bordereau_prix_unitaire_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="e">-->
+<!--                    <t t-call="btp.project_bordereau_prix_unitaire_template" t-lang="user.lang"/> &lt;!&ndash; e.partner_id.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+        <record id="project_bordereau_prix_unitaire" model="ir.actions.report">
+            <field name="name">bordereau des prix unitaires 2</field>
+            <field name="model">project.project</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">btp.project_bordereau_prix_unitaire_template</field>
+            <field name="report_file">btp.project_bordereau_prix_unitaire_template</field>
+            <field name="paperformat_id" ref="btp.paperformat_frenchcheck_landscape"/>
+            <field name="print_report_name">'bordereau_des_prix_unitaires - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_project_project"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="project_bordereau_prix_unitaire_template">
+            <t t-foreach="docs" t-as="e">
+                <t t-call="web.basic_layout">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" > first-page -->
+                    <t t-set="e" t-value="e.with_context({'lang':user.lang})" />
+                    <div class="header">
+                        <div class="row" >
+                            <div class="col-2">
+                                <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:85px;width:100px;" alt="Logo"/>
+
+                            </div>
+                            <div class="col-7" >
+                                <span>
+                                    PROJET N° <strong> <span t-esc="e.name" /> </strong>
+                                    DU <strong><span t-esc="e.date_open.strftime('%d-%m-%Y')"/></strong> <br/>
+                                    MOA: <span t-field="e.partner_id.name"/>
+                                </span>
+                            </div>
+                            <div class="col-2">
+                                <img t-if="e.qr_code_url" t-att-src="image_data_uri(e.qr_code_url)" style="max-height:80px;color:#597781;" alt="QR"/>
+                            </div>
+
+                            <span class="col-1 text-end"><span class="page"/>/<span class="topage"/></span>
+                        </div>
+                    </div>
+                    <div class="page" style="font-family:serif;margin:2px;font-size:0.8em;">
+                        <div>
+                            <p>
+                                <strong>BORDEREAU DES PRIX UNITAIRES</strong> <br/><br/>
+                                Objet: <strong><span t-esc="e.object" /></strong>
+                            </p>
+                        </div>
+
+                        <table class="table table-bordered table-condensed" width="100%">
+                        <thead>
+                            <tr bgcolor="pink">
+<!--                                <th width="15%">N°</th>-->
+                                <th align="center" width="10%">Code</th>
+                                <th width="62%">DESIGNATION DES OUVRAGES</th>
+                                <th align="center" width="8%">UNITE</th>
+                                <th width="20%">&#160; &#160; &#160; &#160; &#160;MONTANT&#160; &#160; &#160; &#160; &#160;&#160; &#160; &#160; &#160; &#160;&#160; &#160; &#160; &#160;</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="i" t-value="1"/>
+                            <t t-foreach="e.get_tasks_unique_for_sdpu()" t-as="l">
+                                <tr >
+                                    <td rowspan="2" width="8%" class="text-center">
+
+<!--                                        <t t-if="l.activity_id"><span t-esc="l.activity_id.sequence" />.<span t-esc="l.sequence" /></t>-->
+<!--                                        <t t-if="l.activity_id"><span t-esc="l.activity_id.item_chn" /></t>-->
+<!--                                        <t t-else=""><span t-esc="l.sequence" /></t>-->
+<!--                                        <t t-else=""><span t-esc="l.item_chn" /></t>-->
+                                        
+                                        <span t-esc="l.item_chn" />
+
+                                    </td>
+                                    <td width="62%">
+                                        <strong><span t-esc="l.name.upper()" /></strong><br/>
+                                        <span t-raw="l.description" /><br/>
+                                    </td>
+                                    <td width="8%" align="center">
+
+                                    </td>
+                                    <td width="20%" class="text-end">
+<!--                                        <strong><span t-esc="e.separateur_millier_with_vide(l.sale_amount, ' ')" /></strong><br/>-->
+                                    </td>
+                                    <t t-set="i" t-value="i+1"/>
+                                </tr>
+                                <tr>
+                                    <td width="72%" style="border-top:solid 1px white;">
+                                        <strong> Un(e) <span t-esc="l.uom_id.name.upper()" />: <span t-esc="e.get_amount_ttc_letter(l.sale_amount_unit)" /></strong>
+                                    </td>
+
+                                    <td width="8%" style="border-top:solid 1px white;" align="center">
+                                        <span t-esc="l.uom_id.name" />
+                                    </td>
+
+                                    <td class="text-end" style="background:gray;color:white;border-top:solid 1px white;" width="20%" >
+                                        <strong><span t-esc="e.separateur_millier_with_vide(l.sale_amount_unit, ' ')" /></strong><br/>
+                                    </td>
+                                </tr>
+
+                            </t>
+                        </tbody>
+                        </table>
+                    </div>
+
+                    <table style="border: 1px solid white;" width="100%">
+                       <tr>
+                            <td width="30%"></td>
+                            <td width="30%"></td>
+                            <td>
+
+                                    <span style="text-decoration:none;font-size:16px; font-weight:bold;">La Direction</span><br/>
+                                        <div t-if="e.signature_auto">
+                                            <img src="/btp/static/images/signature_auto.jpg" style="max-height:130px;display:block;margin:auto;" alt="QR"/>
+                                        </div>
+                                    <br/>
+
+                            </td>
+                       </tr>
+                   </table>
+
+                    <div class="footer">
+                        <hr color="#0f6fab" size='2'/>
+                        <div align="center" style="font-family:verdana;text-align:center;font-size:0.8em;">
+                            <div class="row">
+                                <div class="col-2">
+                                </div>
+                                <div class="col-7">
+                                    <strong>
+                                          <h5 style="font-weight: bold;font-size:0.8em;">
+                                                <span t-field="res_company.x_footer_commercial_informations_l1" />
+                                          </h5>
+                                      </strong>
+                                </div>
+                                <div class="col-3">
+                                    <div t-if="e.paraphe_auto">
+                                        <img src="/btp/static/images/paraphe_auto.jpg" style="max-height:35px;display:block;margin:auto;" alt="QR"/>
+                                 </div>
+                                </div>
+
+                            </div>
+                            <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                            <span t-field="res_company.x_footer_commercial_informations_l3" />
+                        </div>
+                    </div>
+
+                </t>
+            </t>
+            <!--</t>-->
+        </template>
+
+
+
+
+
+
+    </data>
+</odoo>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_report_room_token" model="report.paperformat">
+            <field name="name">French Check report room token</field>
+            <field name="default" eval="True"/>
+            <field name="margin_top">10</field> <!-- definir marge haut entete -->
+            <field name="margin_bottom">5</field> <!-- definir marge bas entete  -->
+            <field name="header_spacing">5</field> <!-- definir hauteur entete  -->
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--        <report id="room_token_report"-->
+<!--                model="hotel.room"-->
+<!--                string="room token"-->
+<!--                report_type="qweb-pdf"-->
+<!--                attachment_use="True"-->
+<!--                name="hotel.room_token_report_action"-->
+<!--                file="hotel.room_token_report_action"-->
+<!--                paperformat="paperformat_report_room_token"-->
+<!--                print_report_name="'room_token_%s' % (object.name)"-->
+<!--                menu="True"-->
+<!--        />-->
+<!--        <template id="room_token_report_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="hotel.room_token_report_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+        <record id="room_token_report" model="ir.actions.report">
+            <field name="name">fiche identification</field>
+            <field name="model">hotel.room</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hotel.room_token_report_template</field>
+            <field name="report_file">hotel.room_token_report_template</field>
+            <field name="paperformat_id" ref="hotel.paperformat_report_room_token"/>
+            <field name="print_report_name">'room_token_%s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_hotel_room"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="room_token_report_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+<!--                            <div class="col- 3 mb4">-->
+<!--                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-height:55px;" alt="Logo"/>-->
+<!--                            </div>-->
+<!--                            &lt;!&ndash;                        <div class="col-4 text-right" style="margin-top:22px;" t-field="res_company.report_header" name="moto"/>&ndash;&gt;-->
+<!--                            <div class="col-4 text-left"   name="company_address">-->
+<!--                                <span t-field="doc.user_id.branch_id.street"/><br/>-->
+<!--                                BP. <span t-field="doc.user_id.branch_id.zip"/>  <span t-field="doc.user_id.branch_id.city"/> <br/>-->
+<!--                                <strong>Tel: </strong> <span t-field="doc.user_id.branch_id.phone" /><br/>-->
+<!--                            </div>-->
+<!--                            <div class="col-5 text-right"   name="company_address">-->
+<!--                                <br/>-->
+<!--                                <strong>RC: </strong><span t-field="doc.company_id.company_registry"/><br/>-->
+<!--                                <strong>NIU: </strong> <span t-field="doc.company_id.vat" /><br/>-->
+<!--                            </div>-->
+                        </div>
+
+
+                    </div>
+
+                    <div class="page" style="height: 1px;">
+                        <div class="oe_structure"/>
+                        <t t-foreach="doc" t-as="room">
+                            <table width="30%" height="50px" style="border: 3px solid black;">
+                                <tr>
+                                    <td width="100%" align="center" height="30">
+                                        <strong>
+                                            [<span t-field="room.product_token_id.default_code" />]
+<!--                                            <span t-field="room.product_token_id.name" /><br/>-->
+<!--                                            <span t-field="room.agence_id.name" /><br/>-->
+                                            <t t-if="room.get_folio()">
+                                                <span t-esc="room.get_folio().name" /><br/>
+                                                <span t-esc="room.get_folio().partner_id.name" /><br/>
+                                            </t>
+
+                                        </strong>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center">
+                                        <img t-if="room.qr_code_token_product_url" t-att-src="'data:image/png;base64,%s' % to_text(room.qr_code_token_product_url)"
+                                             style="height:120px;width=120px" /><br/>
+
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td height="10px"></td>
+                                </tr>
+                                <tr>
+                                    <td align="center">
+                                        <img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', room.product_token_id.barcode, 600, 100)" style="width:200px;height:30px;color:#189301;"/>
+                                    </td>
+                                    <br/>
+                                </tr>
+                                <tr>
+                                    <td align="center" style="font-size:0.9em;">
+                                        <br/>
+                                       <span t-esc="res_company.name" /><br/>
+                                        Ce ticket vous permet de consommer au Bar-Restaurant dans la limite du solde de votre compte
+<!--                                        - Tel: <span t-esc="res_company.phone" /> - Email<span t-esc="res_company.email" />-->
+                                    </td>
+                                    <br/>
+                                </tr>
+<!--                                <tr>-->
+<!--                                    <td align="center" height="30px">-->
+<!--                                        <strong>-->
+<!--                                            <span t-field="student.name" />-->
+<!--                                        </strong>-->
+<!--                                        <strong>-->
+<!--                                            <span t-field="student.middle" />-->
+<!--                                        </strong>-->
+<!--                                        <strong>-->
+<!--                                            <span t-field="student.last" />-->
+<!--                                        </strong>-->
+<!--                                    </td>-->
+<!--                                </tr>-->
+
+                            </table>
+                        </t>
+                    </div>
+
+
+
+                </t>
+            </t>
+        </template>
+
+
+    </data>
+</odoo>

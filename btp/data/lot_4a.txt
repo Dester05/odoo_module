@@ -1,0 +1,95 @@
+;;;;;;;;;;;;;;;;id_lot;id_activity
+;INSTALLATION, BALISAGE ET REPLI DE CHANTIER;;;0;0;1;;0;0;0;;;1;0;;85;1106
+GC.215;Panneaux d'information public;2;U;142606;285212;1;;0;142606;142606;85000;;1;170000;4;85;1106
+GC.210;Balisage du chantier;1;Ens,;3158467;3158467;1;;0;3158467;3158467;450000;;1;450000;250;85;1106
+GC.220;Installation et repli chantier;1;Ens,;6900997;6900997;1;;0;6900997;6900997;4500000;;1;4500000;150;85;1106
+;;;;0;0;1;;0;0;0;;;1;0;;85;
+;Sous total Installation, balisage et repli de chantier;;;;10344676;1;;0;0;0;;;1;0;;85;
+;;;;;;1;;0;0;0;;;1;0;;85;
+Poste 13;Déplacement et augmentation de puissance du poste n°13;;;;;1;;0;0;0;;;1;0;;85;
+;;;;;;1;;0;0;0;;;1;0;;85;
+SUPPORT.240;Fourniture de support type PBA de 12-1250;1;U;955919;955919;1;;0;955919;955919;790000;;1;790000;2;85;1107
+HTAA.350;Implantation de support  type PBA de 12-1250daN ;1;U;172544;172544;1;;0;172544;172544;145800;;1;145800;;85;1107
+SUPPORT.220;Fourniture de support type  PBA de 12-800 daN;1;U;790238;790238;1;;0;790238;790238;650000;;1;650000;2;85;1107
+HTAA.330;Implantation de support  type PBA de 12-800daN ;1;U;153373;153373;1;;0;153373;153373;129600;;1;129600;;85;1107
+DEP. HTAA.60;Dépose complète du poste H61 y compris DHP.;1;u;74262;74262;1;45000;45000;74262;74262;;;1;0;2;85;1107
+;Fourniture et pose et raccordement d'un transfo H61 de 160 kVA;1;ens;6097783;6097783;1;;0;6097783;6097783;5126000;;1;5126000;3;85;1107
+HTAA.575;Fourniture et Pose ensemble IACM de 50 A et accessoires de commande avec confection de la plateforme de manœuvres;1;u;2095751;2095751;1;;0;2095751;2095751;1628900;;1;1628900;16;85;1107
+MALT.40;Mise à la terre d'IACM;1;u;315688;315688;1;;0;315688;315688;178000;;1;178000;10;85;1107
+ARMOIRE.10;Fourniture pose et raccordement d'un coffret électrique BT de type TRAFFIX-SP2 de 250 A avec Fusible taille-2/115 à 250 A;1;ens;1249707;1249707;1;;0;1249707;1249707;1020500;;1;1020500;4;85;1107
+;Reprise du réseau BT existant y compris manchonnage et fourniture du câble T70²;1;ens;403556;403556;1;;0;403556;403556;270000;;1;270000;8;85;1107
+;;;;0;0;1;;0;0;0;;;1;0;;85;1107
+;Sous total Poste 13;;;;12308821;1;;0;0;0;;;1;0;;85;1107
+;;;;;;1;;0;0;0;;;1;0;;85;
+;Poste HTA/BT: Création d'un nouveau poste HTA/BT de PUM-DP équipé en technique PBS de 250 kVA  ;;;;;1;;0;0;0;;;1;0;;85;
+;;;;;;1;;0;0;0;;;1;0;;85;
+POSTE.10;GC PUM  DP   suivant Plan SEEG, confection de la plate-forme et du poste avec 2 portes d'accès et grilles de ventilation normées et confection ceinture équipotentielle de conducteur  en Cu de section mini de 25 mm² dans fond de fouille, Voir détail sur les grille de ventilation dans le CCTP;1;Ens;12254467;12254467;1;2500000;2500000;12254467;12254467;7500000;;1;7500000;40;85;1108
+MALT.10;Mise à la terre du poste cabine par raccordement à la borne des masses du conducteur Cu nu 25² posé en fond de fouille de plateforme formant ceinture équipotentielle;1;U;123819;123819;1;;0;123819;123819;78000;;1;78000;3;85;1108
+MALT.50;Confection neutre BT de poste HTA/BT cabine;1;U;179299;179299;1;;0;179299;179299;45000;;1;45000;12;85;1108
+TRANSFO.10;F. transfo H59 250  kVA BE-20/0,41 kV;1;U;7968789;7968789;1;;0;7968789;7968789;6707000;;1;6707000;3;85;1108
+POSTE.57;Pose transfo H59 250 kVA;1;U;336118;336118;1;;0;336118;336118;;;1;0;32;85;1108
+HTAS.230;F&P jeu de PME 250 A pour raccordement câble 95² sur transformateur;1;U;360182;360182;1;;0;360182;360182;251100;;1;251100;6;85;1108
+POSTE.71;Liaison BT transformateur - tableau TUR  par câble unipolaire U 1000 AR0 2V (1x240²/Phase et 1x240² au Neutre);1;ENS;464154;464154;1;;0;464154;464154;250200;;1;250200;16;85;1108
+TUR.30;Fourniture Tableau TUR 8 équipé de fusible 1200A ;1;u;2691604;2691604;1;;0;2691604;2691604;2265530;;1;2265530;1;85;1108
+POSTE.65;Pose Tableau TUR 8 équipé de fusible 1200A ( 8 départs équipés);1;u;378133;378133;1;;0;378133;378133;;;1;0;36;85;1108
+POSTE.76;F&P Eclairage et prise de courant poste;1;u;263126;263126;1;;0;263126;263126;62580;;1;62580;18;85;1108
+POSTE.75;F&P kit de secourisme et de danger poste PUM DP (Affiches et panneaux de secourisme contre électrisés et de danger );1;u;374617;374617;1;;0;374617;374617;298800;;1;298800;2;85;1108
+POSTE.77;F&P kit de sécurité normalisés (gants isolants, perche, tapis isolant et extincteur);1;u;190297;190297;1;;0;190297;190297;143050;;1;143050;2;85;1108
+POSTE.185;Numérotation de poste cabine;1;u;10577;10577;1;;0;10577;10577;4500;;1;4500;0,5;85;1108
+;;;;0;0;1;;0;0;0;;;1;0;;85;1108
+;Sous total Création d'un poste HTA/BT 400 A;;;;25595182;1;;0;0;0;;;1;0;;85;1108
+;;;;;;1;;0;0;0;;;1;0;;85;1108
+Réseau HTA ;Extension de réseau HTA et raccordment du nouveau poste ;;;;;1;;0;0;0;;;1;0;;85;
+;;;;;;1;;0;0;0;;;1;0;;85;
+GC.10;Tranchée C=0,8m 1 canalisation en terrain ordinaire (argileux ou sablonneux);10;ml;11554;115540;1;;0;11554;11554;;;1;0;1,1;85;1109
+CABLE BTS .10;Fourniture de câble BT souterrain type HN33 S33 de  3x95²+50² alu;60;ml;13678;820680;1;;0;13678;13678;11915;;0,97;693453;;85;1109
+CABLE HTAS .20;F. câbles 3x95² souterrains HTA ;25;ml;36539;913475;1;;0;36539;36539;22000;;1;550000;1;85;1109
+HTAS.97;Pose 1 câbles   HTA 150² en tranchée ouverte préparée;25;ml;9589;239725;1;;0;9589;9589;3665;;1;91625;0,5;85;1109
+HTAS.210;Fourniture accessoires et réalisation d'une RAS HTA avec câble de 3x150², avec confection d'un jeu d'extrémités de type E3UP-20 kV-400 A;1;Ens;156288;156288;1;;0;156288;156288;122300;;1;122300;1,1;85;1109
+HTAS.230;F&P PME pour raccordement câble 95² sur transfo PBS;1;U;302412;302412;1;;0;302412;302412;251100;;1;251100;0,5;85;1109
+SUPPORT.240;Fourniture de support type PBA de 12-1250;2;U;955919;1911838;1;;0;955919;955919;790000;;1;1580000;2;85;1109
+HTAA.350;Implantation de support  type PBA de 12-1250daN ;2;U;172544;345088;1;;0;172544;172544;145800;;1;291600;;85;1109
+SUPPORT.220;Fourniture de support type  PBA de 12-800 daN;1;U;790238;790238;1;;0;790238;790238;650000;;1;650000;2;85;1109
+HTAA.330;Implantation de support  type PBA de 12-800daN ;1;U;153373;153373;1;;0;153373;153373;129600;;1;129600;;85;1109
+SUPPORT.210;Fourniture de support type  PBA de 12-650 daN;2;U;742901;1485802;1;;0;742901;742901;610000;;1;1220000;2;85;1109
+HTAA.320;Implantation de support  type PBA de 12-650daN ;2;U;134201;268402;1;;0;134201;134201;113400;;1;226800;;85;1109
+SUPPORT.200;Fourniture de support type  PBA de 12-400 daN;3;U;589055;1767165;1;;0;589055;589055;480000;;1;1440000;2;85;1109
+HTAA.310;Implantation de support  type PBA 12- 400 daN;3;U;115030;345090;1;;0;115030;115030;97200;;1;291600;;85;1109
+MTA.550;Fourniture et montage d'armement complet HTA, type NVR1 avec 3 isolateurs VHT-20 Fixrapp-54,6²;2;Ens;366915;733830;1;;0;366915;366915;310043;;1;620086;;85;1109
+MTA.520;Fourniture et montage d'armement complet HTA, Herse Simple type 2 (e=1,20m), avec 3 chaînes d'isolateurs AN3+RL+Ponts+Pince et CBO;2;Ens;287497;574994;1;;0;287497;287497;242935;;1;485870;;85;1109
+MTA.480;Fourniture et montage d'armement complet HTA, Herse Double, type 3 (e=1,20m), avec 6 chaînes d'isolateurs AN3+1 AL2+ Ponts+Pinces et CBO;4;Ens;363024;1452096;1;;0;363024;363024;306755;;1;1227020;;85;1109
+CABLE MTA .10;Fourniture de conducteur aérien nu HTA type Almélec 54,6mm²;750;ml;1107;830250;1;;0;1107;1107;964;;0,97;701310;;85;1109
+MTA.590;Déroulage, tirage et réglage de conducteurs aérien 54,6²;750;ml;840;630000;1;;0;840;840;;;1;0;0,08;85;1109
+MTA.610;Fourniture et montage sur support ETALU, de jeu de parafoudres 24 kV / 10 kA;1;Ens ;296467;296467;1;;0;296467;296467;250515;;1;250515;;85;1109
+MALT.30;Fourniture et confection de Mise à la terre de jeu de parafoudres ;1;u;341129;341129;1;;0;341129;341129;235000;;1;235000;6;85;1109
+MTA.630;Fourniture et Pose de pont gainé Almelec 54,6² avec CBO;1;u;100592;100592;1;;0;100592;100592;85000;;1;85000;;85;1109
+HTAA.575;Fourniture et Pose ensemble IACM de 50 A et accessoires de commande avec confection de la plateforme de manœuvres (Au nouveau poste créé et au poste 6);1;u;2095751;2095751;1;;0;2095751;2095751;1628900;;1;1628900;16;85;1109
+MALT.40;Mise à la terre d'IACM;1;u;315688;315688;1;;0;315688;315688;178000;;1;178000;10;85;1109
+;;;;0;0;1;;0;0;0;;;1;0;;85;1109
+;Sous total ;;;;16985913;1;;0;0;0;;;1;0;;85;1109
+;;;;;;1;;0;0;0;;;1;0;;85;
+Réseau BT;Création du Réseau BT du nouveau Poste ;;;;;1;;0;0;0;;;1;0;;85;
+;;;;;;1;;0;0;0;;;1;0;;85;
+GC.31;Ouverture de tranchée  pour 4 câbles BT sur terrain en latérite;5;ml;11554;57770;1;;0;11554;11554;;;1;0;1,1;85;1110
+CABLE BTS .10;Fourniture de câble BT souterrain type HN33 S33 de  3x95²+50² alu;60;ml;13678;820680;1;;0;13678;13678;11915;;0,97;693453;;85;1110
+BTS.101;Pose de 4 câbles BT 3x95²+50² en tranchée ouverte et préparée;5;ml;10444;52220;1;;0;10444;10444;3500;;1;17500;0,6;85;1110
+BTS.150;Confection de RAS-BT en câble de 3x95²+50mm² (sur support métallique 10-1040);4;u;926343;3705372;1;;0;926343;926343;640750;;1;2563000;16;85;1110
+POSTE.170;Raccordement de câble BT au TUR, avec sertissage de cosses bimétals;4;u;265990;1063960;1;;0;265990;265990;65000;;1;260000;18;85;1110
+SUPPORT.40;Fourniture de support métallique de 10-1040 daN;20;u;831273;16625460;1;;0;831273;831273;724150;;0,97;14048510;;85;1110
+BTA.41;Implantation de support métallique de 10-1040 daN;20;u;136095;2721900;1;;0;136095;136095;115000;;1;2300000;;85;1110
+SUPPORT.30;Fourniture de support métallique 10-650;7;u;568225;3977575;1;;0;568225;568225;495000;;0,97;3361050;;85;1110
+BTA.21;Implantation de supports métalliques 10-650 daN;7;u;115976;811832;1;;0;115976;115976;98000;;1;686000;;85;1110
+SUPPORT.20;Fourniture de support métallique de 10-420 daN;24;u;378817;9091608;1;;0;378817;378817;330000;;0,97;7682400;;85;1110
+BTA.11;Implantation de support métallique de 10-420 daN;24;u;97633;2343192;1;;0;97633;97633;82500;;1;1980000;;85;1110
+BTA.50;Fourniture et montage d'armements BT EADS 54-14;19;u;25456;483664;1;;0;25456;25456;21510;;1;408690;;85;1110
+BTA.50;Fourniture et montage d'armements BT EAS 54-14;15;u;12426;186390;1;;0;12426;12426;10500;;1;157500;;85;1110
+BTA.70;Fourniture et montage d'armements BT ES 54-14;34;u;10059;342006;1;;0;10059;10059;8500;;1;289000;;85;1110
+CABLE BTA .10;Fourniture de câble aérien torsadé BT de 3x70²+54,6²+2x16²;400;ml;6853;2741200;1;;0;6853;6853;5970;;0,97;2316360;;85;1110
+BTA.80;Déroulage, tirage et réglage de câble aérien torsadé BT de 3x70²+54,6²+2x16²;4000;ml;525;2100000;1;;0;525;525;;;1;0;0,05;85;1110
+MALT.60;Fourniture et confection de la RAS du Neutre du réseau BT;14;u;335806;4701284;1;;0;335806;335806;195000;;1;2730000;10;85;1110
+BTA.100;F&P d'embouts thermorétractables (extr.);8;u;23077;184616;1;;0;23077;23077;19500;;1;156000;;85;1110
+BTA.92;Fourniture accessoires et réalisation de manchonnage entre deux T70², type MJPT;4;u;4142;16568;1;;0;4142;4142;3500;;1;14000;;85;1110
+BTA.90;Fourniture accessoires et réalisation de raccordement en dérivation entre deux T70², type DPH3 ;5;u;25992;129960;1;;0;25992;25992;12200;;1;61000;1,1;85;1110
+BTA.120;Numérotation de supports BT réseau du poste en création;57;u;11628;662796;1;;0;11628;11628;4500;;1;256500;0,6;85;1110
+BRT.130;Déplacement et Reprise branchement existant aérien monophasé;50;u;134617;6730850;1;;0;134617;134617;96000;;1;4800000;2;85;1110
+;;;;0;0;1;;0;0;0;;;1;0;;85;1110

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_partner_en_cours" model="report.paperformat">
+            <field name="name">French Check report room planing</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Landscape</field>
+        </record>
+
+<!--       <report id="partner_en_cours_report"-->
+<!--               model="folio.report.wizard"-->
+<!--               string="Client encours"-->
+<!--               report_type="qweb-html"-->
+<!--               attachment_use="True"-->
+<!--               name="hotel.partner_en_cours_action"-->
+<!--               file="hotel.partner_en_cours_action"-->
+<!--               paperformat="paperformat_report_partner_en_cours"-->
+<!--               print_report_name="'client_en_cours_%s' % (object.date.strftime('%d-%m-%Y'))"-->
+<!--               menu="True"-->
+<!--               />-->
+<!--        <template id="partner_en_cours_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="hotel.partner_en_cours_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="partner_en_cours_report" model="ir.actions.report">
+            <field name="name">Client encours</field>
+            <field name="model">folio.report.wizard</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">hotel.partner_en_cours_template</field>
+            <field name="report_file">hotel.partner_en_cours_template</field>
+            <field name="paperformat_id" ref="hotel.paperformat_report_partner_en_cours"/>
+            <field name="print_report_name">'client_en_cours_%s' % (object.date.strftime('%d-%m-%Y'))</field>
+            <field name="binding_model_id" ref="model_folio_report_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="partner_en_cours_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col- 3 mb4">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+    <!--                        <div class="col-4 text-right" style="margin-top:22px;" t-field="res_company.report_header" name="moto"/>-->
+                            <div class="col-4 text-left"   name="company_address">
+                                <span t-field="doc.user_id.branch_id.street"/><br/>
+                                BP. <span t-field="doc.user_id.branch_id.zip"/>  <span t-field="doc.user_id.branch_id.city"/> <br/>
+                                <strong>Tel: </strong> <span t-field="doc.user_id.branch_id.phone" /><br/>
+                            </div>
+                            <div class="col-5 text-right"   name="company_address">
+                                <br/>
+                                <strong>RC: </strong><span t-field="doc.company_id.company_registry"/><br/>
+                                <strong>NIU: </strong> <span t-field="doc.company_id.vat" /><br/>
+                            </div>
+                        </div>
+                        <div t-if="doc.company_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div >
+                        <h3 align="center"><font style="border-bottom: 1px solid black;"><strong>LISTE DES CHAMBRES OCCUPEES</strong></font></h3>
+                    </div>
+
+                    <div class="page o_report_layout_background" style="font-family:verdana, serif;font-size:0.8em;">
+                        <div class="row" >
+                            <div class="col-6">
+                                Utilisateur: <strong><span t-esc="doc.user_id.partner_id.name"></span></strong><br/>
+                                DATE DU JOUR: <strong><span t-esc="doc.date.strftime('%d-%m-%Y')"/></strong>
+                            </div>
+                            <div class="col-6">
+                                <strong>NB:</strong><br/>
+                                <span style="background-color:green;color:white;font-weight:bold;">Fond Case En Vert: </span> Petit Déjeuner Offert<br/>
+                                <span style="background-color:red;color:white;font-weight:bold;">Fond Case En Rouge: </span> Plafond Ordre d'achat à vérifier
+
+                            </div>
+                        </div>
+
+                        <br/>
+                        <table class="table table-bordered tab">
+                            <thead class="tr_s_total">
+<!--                                <th class="left">Batiment</th>-->
+<!--                                <th class="text-center"> Etage</th>-->
+                                <th class="text-center"> Chbr.</th>
+                                <th class="text-center"> Type</th>
+<!--                                <th class="text-center"> Status</th>-->
+                                <th class="text-center"> Client</th>
+                                <th class="text-center"> Société</th>
+                                <th class="text-center"> D.Entrée</th>
+                                <th class="text-center"> D.Sortie prob.</th>
+                                <th width="6%" class="text-center"> duré</th>
+<!--                                <th class="text-center"> d.Total</th>-->
+<!--                                <th width="6%" class="text-center"> Hgmt.</th>-->
+                                <th width="6%" class="text-center"> T.Hgmt</th>
+                                <th width="6%" class="text-center"> Cons</th>
+                                <th width="6%" class="text-center"> Total</th>
+                                <th width="6%" class="text-center"> Deposit</th>
+                                <th width="6%" class="text-center"> Solde</th>
+                                <th width="6%" class="text-center"> OA</th>
+                                <th width="10%" class="text-center"> Obs</th>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.get_partner_encours()" t-as="data">
+                                    <t t-if=" 'ligne' in data ">
+                                        <t t-foreach="data['ligne']" t-as="l">
+                                            <tr>
+<!--                                                <td align="left"><span t-esc="l['batiment'].upper()" /></td>-->
+<!--                                                <td align="center"><span t-esc="l['etage'].upper()" /></td>-->
+                                                <t t-if="l['pdj_offer']">
+                                                    <td style="background-color:#5CF19D;color:white;" align="center"><span t-esc="l['chambre'].upper()" /></td>
+                                                </t>
+                                                <t t-if="not l['pdj_offer']">
+                                                    <td align="center"><span t-esc="l['chambre'].upper()" /></td>
+                                                </t>
+                                                <td align="center"><span t-esc="l['type'].upper()" /></td>
+
+<!--                                                <t t-if="l['etat'] == 'occupée' ">-->
+<!--                                                    <td style="background-color:#F1948A;" align="center"><span t-esc="l['etat']" /></td>-->
+<!--                                                </t>-->
+<!--                                                <t t-if="l['etat'] == 'reservée' ">-->
+<!--                                                    <td style="background-color:#F9E79F ;" align="center"><span t-esc="l['etat']" /></td>-->
+<!--                                                </t>-->
+<!--                                                <t t-if="l['etat'] == 'disponible' ">-->
+<!--                                                    <td style="background-color:#ABEBC6;" align="center"><span t-esc="l['etat']" /></td>-->
+<!--                                                </t>-->
+<!--                                                <t t-if="l['etat'] == 'hors service' ">-->
+<!--                                                    <td  align="center"><span t-esc="l['etat']" /></td>-->
+<!--                                                </t>-->
+
+                                                <td align="center"><span t-esc="l['client']" /></td>
+                                                <td align="center"><span t-esc="l['societe']" /></td>
+                                                <td align="center"><span t-esc="l['checkin_date']" /></td>
+                                                <td align="center"><span t-esc="l['folio_checkout_date']" /></td>
+                                                <td align="center"><span t-esc="l['qty_total']" /></td>
+<!--                                                <td align="center"><span t-esc="l['qty_total']" /></td>-->
+<!--                                                <td align="right"><span t-esc="doc.separateur_millier_with_vide(l['total_cons'],' ')" /></td>-->
+                                                <td align="right"><span t-esc="doc.separateur_millier_with_vide(l['t_hgmnt'],' ')" /></td>
+<!--                                                <td align="right"><span t-esc="doc.separateur_millier_with_vide(l['total_all'],' ')" /></td>-->
+                                                <td align="right"><span t-esc="doc.separateur_millier_with_vide(max((l['global_cons'] - l['total_cons']),0),' ')" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier_with_vide(l['global'],' ')" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier_with_vide(l['deposit'],' ')" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier_with_vide(l['solde'],' ')" /></td>
+
+                                                <t t-if="l['solde'] &gt; l['amount_purchase_order'] and len(l['societe']) != 0 ">
+                                                    <td style="background-color:#E74C3C;color:white;" align="right"><span t-esc="doc.separateur_millier_with_vide(l['amount_purchase_order'],' ')" /></td>
+                                                </t>
+                                                <t t-else="">
+                                                    <td align="right"><span t-esc="doc.separateur_millier_with_vide(l['amount_purchase_order'],' ')" /></td>
+                                                </t>
+
+                                                <td style="" ><span t-esc="l['obs']" /></td>
+
+
+                                            </tr>
+                                        </t>
+                                    </t>
+
+                                </t>
+
+
+                            </tbody>
+                        </table>
+
+                        <table class="table table-bordered tab">
+                            <thead class="tr_s_total">
+                                <th class="text-center">TOTAL CHAMBRE OCCUPEE</th>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="" align="center"><span t-esc="doc.get_partner_encours()[0]['total']" /></td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        <br/>
+                        <br/>
+
+
+                        <div class="row">
+                            <div class="col-6">
+
+                            </div>
+                            <div class="col-6" >
+                                Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong><br/>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">Signature: </div>
+
+                            <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+
+
+                       </div>
+
+                    </div>
+
+
+
+                </t>
+            </t>
+       </template>
+
+
+   </data>
+</odoo>

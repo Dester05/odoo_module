@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+        <record id="paperformat_frenchcheck_landscape_sdp2" model="report.paperformat">
+            <field name="name">French Check</field>
+            <field name="default" eval="True"/>
+            <field name="margin_top">30</field> <!-- definir marge haut entete -->
+            <field name="margin_bottom">25</field> <!-- definir marge bas entete  -->
+            <field name="header_spacing">25</field> <!-- definir hauteur entete  -->
+            <field name="orientation" >Portrait</field>
+       </record>
+
+<!--       <report id="project_sous_prix_detail"-->
+<!--               model="project.project"-->
+<!--               string="sous detail prix unitaire"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="btp.project_sous_prix_detail_action"-->
+<!--               file="btp.project_sous_prix_detail_action"-->
+<!--               paperformat="paperformat_frenchcheck_landscape_sdp2"-->
+<!--               print_report_name="'sous detail prix unitaire - %s' % (object.name)"-->
+<!--               menu="False"-->
+<!--       />-->
+
+
+<!--       <template id="project_sous_prix_detail_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="e">-->
+<!--                    <t t-call="btp.project_sous_prix_detail_template" t-lang="user.lang"/> &lt;!&ndash; e.partner_id.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="project_sous_prix_detail" model="ir.actions.report">
+            <field name="name">sous detail prix unitaire</field>
+            <field name="model">project.project</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">btp.project_sous_prix_detail_template</field>
+            <field name="report_file">btp.project_sous_prix_detail_template</field>
+            <field name="paperformat_id" ref="btp.paperformat_frenchcheck_landscape_sdp2"/>
+            <field name="print_report_name">'sous detail prix unitaire - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_project_project"/>
+            <field name="binding_type">report</field>
+        </record>
+       
+       <template id="project_sous_prix_detail_template">
+            <t t-foreach="docs" t-as="e">
+			<t t-call="web.basic_layout">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" > first-page -->
+                    <t t-set="e" t-value="e.with_context({'lang':user.lang})" />
+                       <div class="header">
+                           <div class="row" >
+                               <div class="col-2">
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:85px;width:100px;" alt="Logo"/>
+
+                               </div>
+                               <div class="col-7 text-center" >
+                                  <span>
+                                    PROJET N° <strong> <span t-esc="e.name" /> </strong>
+                                    DU <strong><span t-esc="e.date_open.strftime('%d-%m-%Y')"/></strong> <br/>
+                                    MOA: <span t-field="e.partner_id.name"/>
+                                  </span>
+                               </div>
+                               <div class="col-2">
+                                   <img t-if="e.qr_code_url" t-att-src="image_data_uri(e.qr_code_url)" style="max-height:80px;color:#597781;" alt="QR"/>
+                               </div>
+
+                               <span class="col-1 text-end"><span class="page"/>/<span class="topage"/></span>
+
+                           </div>
+                       </div>
+                       <div class="page" style="font-family:serif;margin:2px;font-size:0.8em;">
+
+                           <div style="border-radius: 25px; border: 1px solid black;padding:5px;" >
+                                <div class="row">
+                                    <div class="col-12 text-center" >
+                                        <strong>
+                                            DETERMINATION DU COEFFICIENT DE MAJORATION DE L'ENTREPRISE
+                                            <br/>(COEFICIENT DE VENTE)
+                                        </strong>
+                                    </div>
+                                </div>
+                                <div  class="row">
+                                    <div class="col-4">
+                                        <strong> OBJET: </strong>
+                                    </div>
+                                    <div class="col-8 text-center"> <t t-if="e.object"><span t-esc="e.object.upper()"/></t> </div>
+                                </div>
+
+                                 <div class="row" >
+                                     <div class="col-4"><strong>Contact: </strong></div>
+                                     <div class="col-8 text-center"><strong> <span t-esc="e.company_id.phone"></span></strong></div> <br/>
+                                </div>
+                            </div><br/>
+
+
+                           <table class="table table-bordered table-condensed">
+                               <thead class="th_color">
+                                   <tr>
+                                       <th class="text-left">Libellé</th>
+                                       <th class="text-center">Taux</th>
+<!--                                       <th width="12%" class="text-end">Montant</th>-->
+                                   </tr>
+                               </thead>
+                               <tbody>
+                                   <t t-set="total_rate" t-value="0"/>
+                                   <t t-foreach="e.btp_sale_sheet_ids" t-as="fee">
+                                        <tr>
+                                            <td class="text-left" style="padding-left: 15px; border-bottom: 1px solid white;"><span t-esc="fee.resource_id.name" /></td>
+                                            <td class="text-center" style=" border-bottom: 1px solid white;" ><span t-esc="fee.rate" />%</td>
+<!--                                            <td class="text-end" style=" border-bottom: 1px solid white;"><span t-esc="e.separateur_millier_with_vide(fee.amount,' ')" /></td>-->
+                                            <t t-set="total_rate" t-value="total_rate + fee.rate"/>
+                                        </tr>
+                                   </t>
+
+                                   <tr class="bg-200 font-weight-bold">
+
+                                        <td class="text-left" style="padding-left: 15px; border-bottom: 1px solid black;">MARGE BRUTE</td>
+                                        <td class="text-center" style=" border-bottom: 1px solid black;" ><span t-esc="total_rate" />%</td>
+<!--                                        <td class="text-center" style=" border-bottom: 1px solid black;"></td>-->
+
+                                    </tr>
+
+                               </tbody>
+                           </table>
+
+                           <div  class="row">
+                                <div class="col-4">
+                                    <strong> COEFICIENT :  K = </strong>
+                                </div>
+                                <div class="col-8 text-center"> 100 / (100 -  <span t-esc="total_rate"/>) </div>
+                           </div>
+                           <div  class="row">
+                                <div class="col-4">
+                                    <strong> </strong>
+                                </div>
+                                <div class="col-8 text-center">K = <span t-esc="'{0:,.8f}'.format(e.coef_margin)"/> </div>
+                           </div>
+
+
+                           <t t-foreach="e.get_tasks_unique_for_sdpu()" t-as="t">
+                               <p style="">
+                                        <div align="center">
+                                            <span ><strong>SOUS DETAIL DES PRIX UNITAIRES</strong></span>
+                                        </div>
+                               <t t-foreach="e.get_data_sous_detail_prix(t.id)" t-as="task">
+                                    <div style="border-radius: 25px; border: 1px solid black;padding:5px;" >
+                                        <div align="center" class="row col-12">
+                                        </div>
+                                        <div  class="row">
+                                            <div class="col-4">
+                                                <strong> NOM DE LA TACHE: </strong>
+                                            </div>
+                                            <div class="col-8 text-end"> <span t-esc="task.get('name')"></span></div>
+                                        </div>
+
+                                         <div class="row" t-if="e.name" >
+                                             <div class="col-4"><strong>Quantité: </strong></div> <div class="col-2 text-end"><strong> <span t-esc="task.get('quantity')"></span></strong></div><div class="col-6"></div> <br/>
+                                        </div>
+                                        <div class="row" t-if="e.name" >
+                                             <div class="col-4"><strong>Udm: </strong></div> <div class="col-2 text-end"><strong> <span t-esc="task.get('uom')"></span></strong></div><div class="col-6"></div> <br/>
+                                        </div>
+                                        <div class="row" t-if="e.name" >
+                                             <div class="col-4"><strong>Code: </strong></div> <div class="col-2 text-end"><strong> <span t-esc="task.get('item_chn')"></span></strong></div><div class="col-6"></div> <br/>
+                                        </div>
+                                    </div><br/>
+
+                                   <table class="table table-bordered table-condensed">
+                                       <thead class="th_color">
+                                           <tr>
+                                               <th class="text-left">Ressource</th>
+                                               <th class="text-center">Quantité</th>
+                                               <th class="text-center">Qté/BQ unitaire</th>
+                                               <th class="text-center">Coef</th>
+                                               <th class="text-center">Tps Unit prévu</th>
+                                               <th class="text-center">Udm</th>
+                                               <th width="13%" class="text-end">P.U Prévu</th>
+<!--                                               <th class="text-center">Tps Prévu Total</th>-->
+                                               <th width="14%" class="text-end">Total Prévu</th>
+                                           </tr>
+                                       </thead>
+                                       <tbody>
+                                           <t t-if=" 'bloc_human' in task and task['bloc_human'][0].get('total') != 0 ">
+                                                <tr t-if="task['bloc_human'][0].get('total') != 0" class="bg-200 font-weight-bold">
+                                                    <td colspan="7">RESSOURCE HUMAINE</td>
+                                                </tr>
+                                               <t t-foreach="task['bloc_human']" t-as="bloc">
+                                                   <t t-foreach="bloc['ligne']" t-as="res">
+                                                       <tr>
+                                                           <td style="border-bottom: 1px solid white;"><span t-esc="res.get('ressource')" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="res.get('quantity')" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"> <span t-esc="res.get('quantity_unit')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="round(res.get('coefficient'),3)" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"> <span t-esc="res.get('resource_time_prev')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="res.get('uom')" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-end"><span t-esc="res.get('price_unit_prev')" /> </td>
+<!--                                                           <td class="text-end"><span t-esc="res.get('total_resource_time_prev')" /> </td>-->
+                                                           <td style="border-bottom: 1px solid white;" class="text-end"><span t-esc="res.get('total_amount_prev')" /> </td>
+                                                       </tr>
+                                                   </t>
+                                               </t>
+                                               <tr class="is-subtotal">
+                                                   <td class="text-center" colspan="7"><strong>TOTAL RESSOURCE HUMAINE</strong></td>
+                                                    <td class="text-end" ><strong><span t-esc="e.separateur_millier_with_vide(task['bloc_human'][0].get('total'),' ')" /></strong></td>
+                                                </tr>
+
+                                           </t>
+
+                                           <t t-if=" 'bloc_mat_four' in task and task['bloc_mat_four'][0].get('total') != 0 ">
+                                                <tr t-if="task['bloc_mat_four'][0].get('total') != 0" class="bg-200 font-weight-bold">
+                                                    <td colspan="7">FOURNITURES</td>
+                                                </tr>
+                                               <t t-foreach="task['bloc_mat_four']" t-as="bloc">
+                                                   <t t-foreach="bloc['ligne']" t-as="res">
+                                                       <tr>
+                                                           <td style="border-bottom: 1px solid white;"><span t-esc="res.get('ressource')" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="round(res.get('quantity'),2)" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"> <span t-esc="res.get('quantity_unit')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="res.get('coefficient')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"> <span t-esc="res.get('resource_time_prev')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="res.get('uom')" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-end"><span t-esc="res.get('price_unit_prev')" /> </td>
+<!--                                                           <td class="text-end"><span t-esc="res.get('total_resource_time_prev')" /> </td>-->
+                                                           <td style="border-bottom: 1px solid white;" class="text-end"><span t-esc="res.get('total_amount_prev')" /> </td>
+                                                       </tr>
+                                                   </t>
+                                               </t>
+                                               <tr class="is-subtotal">
+                                                   <td class="text-center" colspan="7"><strong>TOTAL FOURNITURES</strong></td>
+                                                    <td class="text-end" ><strong> <span t-esc="e.separateur_millier_with_vide(task['bloc_mat_four'][0].get('total'),' ')" /></strong></td>
+                                                </tr>
+
+                                           </t>
+
+                                           <t t-if=" 'bloc_mat_mat' in task and task['bloc_mat_mat'][0].get('total') != 0 ">
+                                               <tr t-if="task['bloc_mat_mat'][0].get('total') != 0" class="bg-200 font-weight-bold">
+                                                   <td colspan="7">MATERIELS</td>
+                                               </tr>
+                                               <t t-foreach="task['bloc_mat_mat']" t-as="bloc">
+                                                   <t t-foreach="bloc['ligne']" t-as="res">
+                                                       <tr>
+                                                           <td style="border-bottom: 1px solid white;"><span t-esc="res.get('ressource')" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="round(res.get('quantity'),2)" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"> <span t-esc="res.get('quantity_unit')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="res.get('coefficient')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"> <span t-esc="res.get('resource_time_prev')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="res.get('uom')" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-end"><span t-esc="res.get('price_unit_prev')" /> </td>
+                                                           <!--                                                           <td class="text-end"><span t-esc="res.get('total_resource_time_prev')" /> </td>-->
+                                                           <td style="border-bottom: 1px solid white;" class="text-end"><span t-esc="res.get('total_amount_prev')" /> </td>
+                                                       </tr>
+                                                   </t>
+                                               </t>
+                                               <tr class="is-subtotal">
+                                                   <td class="text-center" colspan="7"><strong>TOTAL MATERIELS</strong></td>
+                                                   <td class="text-end" ><strong> <span t-esc="e.separateur_millier_with_vide(task['bloc_mat_mat'][0].get('total'),' ')" /></strong></td>
+                                               </tr>
+
+                                           </t>
+
+                                           <t t-if=" 'bloc_mat_other' in task and task['bloc_mat_other'][0].get('total') != 0 ">
+                                               <tr t-if="task['bloc_mat_other'][0].get('total') != 0" class="bg-200 font-weight-bold">
+                                                   <td colspan="7">AUTRES MATERIELS</td>
+                                               </tr>
+                                               <t t-foreach="task['bloc_mat_other']" t-as="bloc">
+                                                   <t t-foreach="bloc['ligne']" t-as="res">
+                                                       <tr>
+                                                           <td style="border-bottom: 1px solid white;"><span t-esc="res.get('ressource')" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="round(res.get('quantity'),2)" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"> <span t-esc="res.get('quantity_unit')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="res.get('coefficient')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"> <span t-esc="res.get('resource_time_prev')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="res.get('uom')" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-end"><span t-esc="res.get('price_unit_prev')" /> </td>
+                                                           <!--                                                           <td class="text-end"><span t-esc="res.get('total_resource_time_prev')" /> </td>-->
+                                                           <td style="border-bottom: 1px solid white;" class="text-end"><span t-esc="res.get('total_amount_prev')" /> </td>
+                                                       </tr>
+                                                   </t>
+                                               </t>
+                                               <tr class="is-subtotal">
+                                                   <td class="text-center" colspan="7"><strong>TOTAL AUTRES MATERIELS</strong></td>
+                                                   <td class="text-end" ><strong> <span t-esc="e.separateur_millier_with_vide(task['bloc_mat_other'][0].get('total'),' ')" /></strong></td>
+                                               </tr>
+
+                                           </t>
+
+                                           <t t-if=" 'bloc_financial' in task and task['bloc_financial'][0].get('total') != 0 ">
+                                                <tr t-if="task['bloc_financial'][0].get('total') != 0" class="bg-200 font-weight-bold">
+                                                    <td colspan="7">SOUS-TRAITANCE</td>
+                                                </tr>
+                                               <t t-foreach="task['bloc_financial']" t-as="bloc">
+                                                   <t t-foreach="bloc['ligne']" t-as="res">
+                                                       <tr>
+                                                           <td style="border-bottom: 1px solid white;"><span t-esc="res.get('ressource')" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="round(res.get('quantity'),2)" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"> <span t-esc="res.get('quantity_unit')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="res.get('coefficient')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"> <span t-esc="res.get('resource_time_prev')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="res.get('uom')" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-end"><span t-esc="res.get('price_unit_prev')" /> </td>
+<!--                                                           <td class="text-end"><span t-esc="res.get('total_resource_time_prev')" /> </td>-->
+                                                           <td style="border-bottom: 1px solid white;" class="text-end"><span t-esc="res.get('total_amount_prev')" /> </td>
+                                                       </tr>
+                                                   </t>
+                                               </t>
+                                               <tr class="is-subtotal">
+                                                   <td class="text-center" colspan="7"><strong>TOTAL SOUS-TRAITANCE</strong></td>
+                                                    <td class="text-end" ><strong><span t-esc="e.separateur_millier_with_vide(task['bloc_financial'][0].get('total'),' ')" /></strong></td>
+                                                </tr>
+
+                                           </t>
+
+                                           <t t-if=" 'bloc_charge_com' in task and task['bloc_charge_com'][0].get('total') != 0 ">
+                                                <tr t-if="task['bloc_charge_com'][0].get('total') != 0" class="bg-200 font-weight-bold">
+                                                    <td colspan="7">CHARGES COMMUNES</td>
+                                                </tr>
+                                               <t t-foreach="task['bloc_charge_com']" t-as="bloc">
+                                                   <t t-foreach="bloc['ligne']" t-as="res">
+                                                       <tr>
+                                                           <td style="border-bottom: 1px solid white;"><span t-esc="res.get('ressource')" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="res.get('quantity')" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"> <span t-esc="res.get('quantity_unit')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="res.get('coefficient')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"> <span t-esc="res.get('resource_time_prev')" /></td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-center"><span t-esc="res.get('uom')" /> </td>
+                                                           <td style="border-bottom: 1px solid white;" class="text-end"><span t-esc="res.get('price_unit_prev')" /> </td>
+<!--                                                           <td class="text-end"><span t-esc="res.get('total_resource_time_prev')" /> </td>-->
+                                                           <td style="border-bottom: 1px solid white;" class="text-end"><span t-esc="res.get('total_amount_prev')" /> </td>
+                                                       </tr>
+                                                   </t>
+                                               </t>
+                                               <tr class="is-subtotal">
+                                                   <td class="text-center" colspan="7"><strong>TOTAL CHARGES COMMUNES</strong></td>
+                                                    <td class="text-end" ><strong><span t-esc="e.separateur_millier_with_vide(task['bloc_charge_com'][0].get('total'),' ')" /></strong></td>
+                                                </tr>
+
+                                           </t>
+
+                                       </tbody>
+                                   </table>
+
+                                   <t t-if="e.config_project_id.enabled_description_sdp">
+                                       <table class="table table-bordered table-condensed">
+                                           <tr>
+                                               <td>
+
+                                                   <div  class="row">
+                                                       <div class="col-12 text-left">
+                                                           <strong> DESCRIPTION DE LA TACHE: </strong><br/>
+                                                           <span t-raw="task.get('description')"></span></div>
+                                                   </div>
+
+                                               </td>
+                                           </tr>
+                                       </table>
+                                   </t>
+
+
+                                    <div class="row">
+                                       <div class="col-4">
+                                           <div t-if="e.signature_auto">
+                                                <img src="/btp/static/images/signature_auto.jpg" style="max-height:130px;display:block;margin:auto;" alt="QR"/>
+                                            </div>
+<!--                                           <img t-if="e.qr_code_url" t-att-src="image_data_uri(e.qr_code_url)" style="max-height:100px;color:#597781;" alt="QR"/>-->
+                                       </div>
+                                        <div class="col-8">
+                                        <table class="table table-bordered table-condensed">
+                                            <tr t-if="task.get('quantity') != 0 ">
+                                                <td width="40%"><strong>Déboursés Sec HT (Total):</strong></td><td width="75%" class="text-end"><strong> <span t-esc="e.separateur_millier_with_vide(round(task.get('debourser_sec_total')),' ')" /> </strong><br/></td>
+                                            </tr>
+                                            <tr t-if="task.get('quantity') != 0 ">
+                                                <td width="40%"><strong>Déboursés Sec HT(unité):</strong></td><td width="75%" class="text-end"><strong> <span t-esc="e.separateur_millier_with_vide(round(task.get('debourser_sec')),' ')" /> </strong><br/></td>
+                                            </tr>
+                                            <tr>
+                                                <td width="40%"><strong>Coef de Marge (K):</strong></td><td width="75%" class="text-end"><strong> <span t-esc="'{0:,.4f}'.format(task.get('coef_margin'))" /> </strong><br/></td>
+                                            </tr>
+                                            <tr t-if="task.get('quantity') != 0" >
+                                                <td width="40%"><strong>Prix de vente HT(unité):</strong></td><td width="75%" class="text-end"><strong> <span t-esc="e.separateur_millier_with_vide(round(task.get('sale_amount_unit')),' ')" /> </strong><br/></td>
+                                            </tr>
+                                            <tr t-if="task.get('quantity') != 0" >
+                                                <td width="40%">Prix de vente HT:</td><td width="75%" class="text-left"> <p t-esc="e.get_amount_ttc_letter(round(task.get('sale_amount_unit')))" /> </td>
+                                            </tr>
+                                        </table>
+                                       </div>
+                                   </div>
+                                   <br/>
+                                   <br/>
+                               </t>
+                               </p>
+                               <p style="page-break-before:always;">.</p>
+
+                           </t>
+
+
+                       </div>
+
+                        <div class="footer">
+                                <hr color="#0f6fab" size='2'/>
+                                <div align="center" style="font-family:verdana;text-align:center;font-size:0.8em;">
+                                    <div class="row">
+                                        <div class="col-2">
+                                        </div>
+                                        <div class="col-7">
+                                            <strong>
+                                                  <h5 style="font-weight: bold;font-size:0.8em;">
+                                                        <span t-field="res_company.x_footer_commercial_informations_l1" />
+                                                  </h5>
+                                              </strong>
+                                        </div>
+                                        <div class="col-3">
+                                            <div t-if="e.paraphe_auto">
+                                                <img src="/btp/static/images/paraphe_auto.jpg" style="max-height:35px;display:block;margin:auto;" alt="QR"/>
+                                         </div>
+                                        </div>
+
+
+
+                                    </div>
+                                    <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                                     <span t-field="res_company.x_footer_commercial_informations_l3" />
+                                </div>
+                            </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+
+
+
+
+
+
+   </data>
+</odoo>

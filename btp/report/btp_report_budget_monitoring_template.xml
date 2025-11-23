@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+       <record id="paperformat_frenchcheck_list_budget" model="report.paperformat">
+            <field name="name">French Check</field>
+            <field name="default" eval="True"/>
+            <field name="orientation" >Portrait</field>
+       </record>
+
+<!--       <report id="project_budget_report"-->
+<!--               model="project.project"-->
+<!--               string="liste des tâches details"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="btp.project_budget_report_action"-->
+<!--               file="btp.project_budget_report_action"-->
+<!--               paperformat="paperformat_frenchcheck_list_budget"-->
+<!--               print_report_name="'list_- %s' % (object.name)"-->
+<!--               menu="True"-->
+<!--       />-->
+
+<!--       <template id="project_budget_report_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="e">-->
+<!--                    <t t-call="btp.project_budget_report_template" t-lang="user.lang"/> &lt;!&ndash; e.partner_id.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="project_budget_report" model="ir.actions.report">
+            <field name="name">liste budget</field>
+            <field name="model">project.project</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">btp.project_budget_report_template</field>
+            <field name="report_file">btp.project_budget_report_template</field>
+            <field name="paperformat_id" ref="btp.paperformat_frenchcheck_list_budget"/>
+            <field name="print_report_name">'budget_- %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_project_project"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="project_budget_report_template">
+           <t t-foreach="docs" t-as="e">
+			<t t-call="web.basic_layout">
+                    <t t-set="e" t-value="e.with_context({'lang':user.lang})" />
+                       <div class="header first-page">
+                           <div class="row" >
+                               <div class="col-4">
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:85px;width:100px;" alt="Logo"/>
+
+                               </div>
+                               <div class="col-3" >
+                                  <p>
+                                    <span t-esc="e.name" /> <br/>
+                                      <strong>N° <span t-field="e.btp_site_construction_number"/></strong><br/>
+                                    du <strong><span t-esc="e.date_open.strftime('%d-%m-%Y')"/></strong> <br/>
+
+                                  </p>
+                               </div>
+                               <div class="col-4">
+                               </div>
+
+                           </div>
+                       </div>
+                       <div class="page" style="font-family:serif;margin:2px;font-size:0.9em;">
+                           <div class="row" style="border-radius: 25px; border: 1px solid black;padding:5px;">
+
+                                <div class="col-8 mb8" >
+                                    <div  t-if="e.name" class="row">
+                                        <div class="col-4"><strong> NOM PROJET: </strong></div> <div class="col-8"><span t-field="e.name"/></div> <br/>
+                                    </div>
+                                    <div>
+                                        <strong>BUDGET PROJET</strong><br/>
+                                    </div>
+                                    <div  t-if="e.object" class="row">
+                                        <div class="col-4">
+                                            <strong> OBJET: </strong>
+                                        </div>
+                                        <div class="col-8"><span t-field="e.object"/></div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-4 text-right mb4" >
+                                    <span style="font-weight: bold;" t-field="e.partner_id.name" />
+                                    <div t-field="e.partner_id"
+                                            t-options='{"widget": "contact", "fields": ["address", "name", "phone","mobile","email"], "no_marker": True}' />
+                                        <p t-if="e.partner_id.vat"><t t-esc="e.company_id.country_id.vat_label or 'Tax ID'"/>: <span t-field="e.partner_id.vat"/></p>
+                                </div>
+
+                            </div>
+                           <div class="row" style="1px solid black;padding:5px;">
+
+                           </div>
+                           <br/>
+                            <table class="table table-bordered table-condensed">
+                               <thead class="th_color">
+                                   <tr>
+                                       <th class="text-left">Poste Budgetaire</th>
+                                       <th class="text-center">Dotation initiale</th>
+                                       <th class="text-center">Montant réel</th>
+                                       <th class="text-center">Réalisation (%)</th>
+                                   </tr>
+                               </thead>
+                                <tboby>
+                                    <t t-foreach="e.budget_line_ids" t-as="line">
+                                       <tr>
+                                           <td><span t-esc="line.general_budget_id.name" /> </td>
+                                           <td class="text-center"><span t-esc="e.separateur_millier_with_vide(line.initial_dotation)" /> </td>
+                                           <td class="text-center"><span t-esc="e.separateur_millier_with_vide(line.m_prac_amount)" /> </td>
+                                           <td class="text-right"><span t-esc="line.percentage" /> </td>
+                                       </tr>
+                                   </t>
+                                </tboby>
+
+                            </table>
+
+
+                       </div>
+
+                    <div class="footer">
+                        <hr color="#0f6fab" size='2'/>
+                        <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                              <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                             <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                             <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                        </div>
+                    </div>
+                </t>
+           </t>
+       </template>
+   </data>
+</odoo>

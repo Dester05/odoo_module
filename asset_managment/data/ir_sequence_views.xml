@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="seq_asset_managment_number" model="ir.sequence">
+            <field name="name">asset managment number</field>
+            <field name="code">asset.managment.number</field>
+            <field name="prefix">AST.%(y)s</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="padding">6</field>
+        </record>
+
+        <record id="seq_assert_assert" model="ir.sequence">
+            <field name="name">Imo Assert Number</field>
+            <field name="code">assert.assert.number</field>
+            <field name="prefix">%(y)s</field>
+            <field name="padding">6</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_assert_attribution" model="ir.sequence">
+            <field name="name">Assert Attribution Number</field>
+            <field name="code">assert.attribution.number</field>
+            <field name="prefix">SIC.ATTRIB</field>
+            <field name="padding">6</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_stock_supply_order" model="ir.sequence">
+            <field name="name">Stock Supply order number</field>
+            <field name="code">stock.supply.order.number</field>
+            <field name="prefix">SP.OD/%(y)s</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_stock_picking_defaut" model="ir.sequence">
+            <field name="name">Stock picking defauly number</field>
+            <field name="code">stock.picking.default.number</field>
+            <field name="prefix">B%(y)s%(month)s</field>
+            <field name="padding">3</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_stock_picking_defaut_ou" model="ir.sequence">
+            <field name="name">Stock picking defauly number</field>
+            <field name="code">stock.picking.default.out.number</field>
+            <field name="prefix">BL%(y)s%(month)s</field>
+            <field name="padding">3</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_stock_picking_defaut_in" model="ir.sequence">
+            <field name="name">Stock picking defauly number</field>
+            <field name="code">stock.picking.default.in.number</field>
+            <field name="prefix">BR%(y)s%(month)s</field>
+            <field name="padding">3</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_stock_picking_defaut_in-tr" model="ir.sequence">
+            <field name="name">Stock picking defauly number</field>
+            <field name="code">stock.picking.default.tr.number</field>
+            <field name="prefix">BT%(y)s%(month)s</field>
+            <field name="padding">3</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+
+        <record forcecreate="True" id="decimal_asset" model="decimal.precision">
+            <field name="name">asset_managment</field>
+            <field name="digits">6</field>
+        </record>
+
+    </data>
+</odoo>

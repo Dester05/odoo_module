@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="btp_decompte_invoice_wizard_form" model="ir.ui.view">
+            <field name="name">btp.decompte.invoice.wizard.form</field>
+            <field name="model">btp.decompte.invoice.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Générer Décompte">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nom Projet"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="type_decompte" widget="radio" options="{'horizontal': true}"  />
+                                <field name="type_invoice" widget="radio" options="{'horizontal': true}" invisible="type_decompte in ['decompte_qty']" />
+                                <field name="rate_advance"  invisible="type_decompte in ['decompte_qty']" required="type_decompte not in ['decompte_qty']"/>
+                                <field name="rate_decompte_advance" invisible="1" readonly="1" />
+                                <field name="rate_decompte_rest" invisible="1" readonly="1" />
+                            </group>
+                            <group>
+
+                            </group>
+                            <group>
+                                <field name="sale_order_id" domain="[('project_id','=',project_id)]" />
+                            </group>
+                        </group>
+
+                        <notebook>
+
+                            <page class="active" string="Activités" invisible="type_invoice not in ['activity_invoice']"  >
+                                <field name="activity_ids" domain="[('project_id','=',project_id) ]" />
+
+                            </page>
+                            <page string="Tâche" invisible="type_invoice not in ['task_invoice']" >
+                                <group>
+                                    <field name="task_id" domain="[('project_id','=',project_id) ]" />
+                                </group>
+                            </page>
+                            <page class="active" string="Infos">
+                                <group>
+                                    <field name="project_id" required="1" readonly="1" />
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+
+                    <footer>
+                        <button name="generate_decompte" string="Générer décompte" type="object" class="btn-primary" />
+                        <button string="Fermer" class="btn-danger" special="cancel" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="action_btp_decompte_invoice_wizard" model="ir.actions.act_window">
+            <field name="name">Générer Décompte Projet</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">btp.decompte.invoice.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="context">{}
+            </field>
+            <field name="view_id" ref="btp_decompte_invoice_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+
+
+    </data>
+</odoo>

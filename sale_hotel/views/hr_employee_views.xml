@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+
+         <record id="hr_employee_branch_inherit" model="ir.ui.view">
+            <field name="name">hr.employee.branch</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='user_id']" position="after">
+
+                        <field name="agence_id" groups="base.group_erp_manager" />
+                        <field name="work_place_id" groups="base.group_erp_manager" />
+
+                </xpath>
+
+                <xpath expr="//form/header/button[@name='%(hr.plan_wizard_action)d']" position="after">
+
+                    <button name="set_employee_partner_payable"
+                                class="btn btn-default"
+                                type="object"
+                                groups="base.group_no_one"
+                                string="set_employee_partner_payable"
+                        />
+
+                </xpath>
+
+
+
+            </field>
+         </record>
+
+    </data>
+</odoo>

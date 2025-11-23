@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record id="btp_expense_views_form" model="ir.ui.view">
+            <field name="name">hr.expense.hotel.form</field>
+            <field name="model">hr.expense</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form" position="attributes">
+                    <attribute name="delete">false</attribute>
+                    <attribute name="duplicate">false</attribute>
+                </xpath>
+
+                <button  name="action_submit_expenses" position="after">
+                    <button name="validte_direct_all"
+                            string="Validation directe"
+                            class="oe_stat_button"
+                            invisible="state not in ['draft']"
+                            type="object">
+                    </button>
+
+                    <button name="cancel_expense"
+                            string="Annuler la depense"
+                            class="oe_stat_button"
+                            invisible="state in ['cancel']"
+                            groups="hr_expense.group_hr_expense_manager"
+                            confirm="Attention cette opération va annuler les écritures comptables et le paiement liées, Voulez vous continuer?"
+                            type="object">
+                    </button>
+
+<!--                    <button name="%(sale_hotel.sale_invoice_picking_date_update_wizard_action)d"-->
+<!--                            context="{-->
+<!--                            'default_hr_expense_ids':[(4,id)],-->
+<!--                            'default_type':'expense'}"-->
+<!--                            string="Operation Update" type="action"-->
+<!--                            groups="sale_hotel.group_financial"-->
+<!--                            invisible="state != 'done'"-->
+<!--                            class="btn btn-default"/>-->
+
+                </button>
+
+
+
+                <xpath expr="//field[@name='employee_id']" position="before">
+                    <field name="bank_journal_id" required="1"/>
+                    <field name="beneficiary" />
+                    <field name="expense_type_id" />
+                    <field name="is_cancel" invisible="1" />
+                </xpath>
+
+                <xpath expr="//field[@name='date']" position="before">
+                    <field name="ref_expense" />
+                </xpath>
+
+
+
+            </field>
+        </record>
+
+        <record id="btp_expense_views_tree" model="ir.ui.view">
+            <field name="name">hr.expense.btp.tree</field>
+            <field name="model">hr.expense</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="hr_expense.view_expenses_tree"/>
+            <field name="arch" type="xml">
+                    <xpath expr="//field[@name='payment_mode']" position="after">
+                        <field name="beneficiary" />
+                        <field name="expense_type_id" />
+                        <field name="ref_expense" />
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="transit_hr_expense_sheet_views_form" model="ir.ui.view">
+            <field name="name">hr.expense.sheet.transit.form</field>
+            <field name="model">hr.expense.sheet</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="hr_expense.view_hr_expense_sheet_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form" position="attributes">
+                    <attribute name="duplicate">false</attribute>
+                    <attribute name="delete">false</attribute>
+                </xpath>
+
+                <xpath expr="//form/header" position="inside">
+
+                     <button name="print_account_payment"
+                            string="Imprimer reçu" type="object"
+                             invisible="state not in ['post','done']"
+                            class=""/>
+
+                    <button name="set_submit"
+                            string="set submit" type="object"
+                            invisible="state not in ['post','done']"
+                            groups="base.group_no_one"
+                            class="btn btn-default"/>
+                </xpath>
+
+                <button name="action_register_payment" position="replace">
+
+                    <button name="action_register_payment"
+                            string="Register Payment"
+                            type="object"
+                            data-hotkey="w"
+                            class="oe_highlight o_expense_sheet_pay"
+                            context="{'dont_redirect_to_payments': True}"
+                            invisible="state not in ['approve','post']"
+                            groups="sale_hotel.group_financial"/>
+                </button>
+
+                <xpath expr="//form/sheet/group/group" position="after">
+                        <group>
+                            <field name="dg_justificatory" groups="project_managment.group_dg" />
+                            <field name="code" readonly="1" />
+                            <field name="date_expense" readonly="state in ['done']" />
+                            <field name="bank_journal_id" string="Caisse/Journal Dépense" required="1" />
+                            <field name="selectable_payment_method_line_ids" invisible="1"/>
+                            <field name="payment_method_line_id"
+                                   context="{'show_payment_journal_id': 1}"
+                                   options="{'no_open': True, 'no_create': True}"
+                                   invisible="payment_mode != 'company_account'"
+                                   required="payment_mode == 'company_account'"
+                                   />
+                            <field name="beneficiary" required="1" />
+                            <field name="expense_type_id" required="1" />
+                            <field name="is_cancel" readonly="1" />
+                        </group>
+                </xpath>
+
+
+                <button name="action_approve_expense_sheets" position="replace">
+
+                    <button name="action_approve_expense_sheets"
+                            string="Approuver"
+                            type="object"
+                            data-hotkey="q"
+                             groups="sale_hotel.group_financial"
+                            context="{'validate_analytic': True}"
+                            invisible="not can_approve or state != 'submit'"
+                            class="oe_highlight o_expense_sheet_approve"/>
+
+                </button>
+
+                <button name="action_reset_expense_sheets" position="replace">
+                    <button name="action_reset_expense_sheets"
+                            string="Remettre en brouillon"
+                            type="object"
+                            invisible="is_cancel == True or can_reset == False or state not in ['submit', 'cancel']"/>
+                </button>
+
+
+
+                <xpath expr="//form" position="attributes">
+                    <attribute name="duplicate">false</attribute>
+                </xpath>
+
+                <xpath expr="//page[@name='expenses']" position="after">
+                    <page name="moves" string="Pieces" groups="base.group_erp_manager">
+                            <field name="account_move_ids" readonly="1"/>
+                    </page>
+                </xpath>
+
+
+            </field>
+         </record>
+
+        <record id="hr_expense_sheet_views_tree" model="ir.ui.view">
+            <field name="name">hr.expense.sheet.inherit.tree</field>
+            <field name="model">hr.expense.sheet</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="hr_expense.view_hr_expense_sheet_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='employee_id']" position="after">
+                    <field name="beneficiary" />
+                    <field name="code" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="btp_expense_views_tree" model="ir.ui.view">
+            <field name="name">hr.expense.inherit.tree</field>
+            <field name="model">hr.expense</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="hr_expense.view_expenses_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='payment_mode']" position="after">
+                    <field name="beneficiary" />
+                    <field name="code" />
+                    <field name="ref_expense" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="hr_expense_sheet_views_search" model="ir.ui.view">
+            <field name="name">hr.expense.sheet.search</field>
+            <field name="model">hr.expense.sheet</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="hr_expense.hr_expense_sheet_view_search"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='name']" position="replace">
+                    <field name="name"  string="Note de frais" filter_domain="['|','|','|','|',('name','ilike',self),('code','ilike',self),('user_id','ilike',self),('journal_id','ilike',self),('state','ilike',self)]" />
+                </xpath>
+
+                <xpath expr="//field[@name='employee_id']" position="after">
+                    <field name="code"/>
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

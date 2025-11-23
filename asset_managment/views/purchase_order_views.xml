@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--Surcharge sale form-->
+        <record id="asset_purchase_order_views_form" model="ir.ui.view">
+	    <field name="name">asset.order.transit.form</field>
+	    <field name="model">purchase.order</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form" position="attributes">
+                    <attribute name="delete">false</attribute>
+                </xpath>
+
+                <xpath expr="//button[@name='print_quotation']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <xpath expr="/form/header[1]" position="inside">
+                    <button name="button_print_quotation_mercurial" string="Imprimer bon commande" type="object" invisible="state not in ['draft','purchase','done']" class="btn btn-success"/>
+
+                    <button name="generate_move_line_acquisition" string="Ecriture Acquisition" type="object" invisible="state not in ['purchase','done']" class="btn btn-success"/>
+                </xpath>
+
+                <xpath expr="//button[@name='action_view_invoice']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+
+
+                <xpath expr="//field[@name='partner_id']" position="replace">
+
+                    <field name="partner_id" widget="res_partner_many2one" context="{'res_partner_search_mode': 'supplier', 'show_vat': True}"
+                                placeholder="Name, TIN, Email, or Reference"
+                           options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True, 'always_reload': True}"
+                            />
+
+                </xpath>
+
+
+                <xpath expr="//field[@name='date_order']" position="before">
+                    <field name="department_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True,}"/>
+                    <field name="service_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True,}"/>
+                    <field name="request_need_ids" widget="many2many_tags" readonly="state not in ['draft']"/>
+                    <field name="acquisition_acte" readonly="state not in ['draft']"/>
+                    <field name="reference_acte" readonly="state not in ['draft']"/>
+                    <field name="tax_ir_ids" widget="many2many_tags" domain="[('type_tax_use','=','purchase'),('id','in',[5,6])]" context="{'default_type_tax_use': 'purchase', 'search_view_ref': 'account.account_tax_view_search'}" options="{'no_create': True}" optional="show"/>
+                </xpath>
+
+                <xpath expr="//field[@name='tax_totals']" position="after">
+                    <field name="amount_tax_ir" optional="show"/>
+                </xpath>
+
+                <xpath expr="//field[@name='tax_totals']" position="replace">
+                    <field string="Taxe TVA" name="amount_tax" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                </xpath>
+
+
+                <xpath expr="//field[@name='order_line']/form/group/group/field[@name='product_id']" position="before">
+                    <field name="ref_mercurial" />
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/tree/field[@name='product_id']" position="after">
+				    <field name="ref_mercurial" />
+                </xpath>
+
+                <xpath expr="//field[@name='date_order']" position="after">
+                    <field name="picking_type_id" />
+                    <field name="regime_id" />
+                </xpath>
+
+
+
+
+            </field>
+        </record>
+
+
+
+    </data>
+</odoo>

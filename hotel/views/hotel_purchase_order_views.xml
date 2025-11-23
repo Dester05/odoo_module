@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_hotel_purchase_order_form" model="ir.ui.view">
+        <field name="name">hotel.purchase.order.form</field>
+        <field name="model">hotel.purchase.order</field>
+        <field name="arch" type="xml">
+            <form string=" Hotel Ordre Achat">
+                <header>
+                </header>
+                <sheet>
+                    <label for="name" />
+                    <h1>
+                        <field name="name" colspan="4" />
+                    </h1>
+                    <group>
+                        <group>
+                            <field name="folio_id" />
+                            <field name="partner_id" />
+                            <field name="partner_company_id" />
+                        </group>
+                        <group>
+                            <field name="checkin_date"/>
+                            <field name="checkout_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lignes" name="line_ids">
+                            <field name="line_ids">
+                                <form string="Ligne Ordre d'achat">
+                                    <group>
+                                        <field name="name"/>
+                                        <field name="product_id"/>
+
+                                    </group>
+                                    <group>
+                                        <field name="price_unit"/>
+                                        <field name="quantity"/>
+                                        <field name="subtotal"/>
+                                    </group>
+                                </form>
+                                <tree editable="bottom" string="Ligne Ordre Achat">
+                                    <field name="product_id"/>
+                                    <field name="name"/>
+                                    <field name="price_unit"/>
+                                    <field name="quantity"/>
+                                    <field name="subtotal"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group>
+                        <group>
+                        </group>
+                        <group>
+                            <field name="amount_total"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" help="Suivez ce projet btp pour suivre automatiquement les événements associés aux tâches et aux problèmes de ce projet." />
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree view of hotel batiment -->
+    <record id="view_hotel_purchase_order_tree" model="ir.ui.view">
+        <field name="name">hotel.purchase.order.tree</field>
+        <field name="model">hotel.purchase.order</field>
+        <field name="arch" type="xml">
+            <tree  string="Ordre Achat Client">
+                <field name="folio_id"/>
+                <field name="partner_id"/>
+                <field name="partner_company_id"/>
+                <field name="checkin_date"/>
+                <field name="checkout_date"/>
+                <field name="amount_total" sum="total"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_hotel_purchase_order_search" model="ir.ui.view">
+            <field name="name">hotel.purchase.order.search</field>
+            <field name="model">hotel.purchase.order</field>
+            <field name="arch" type="xml">
+                <search string="Stat">
+                    <field name="name"  string="Stat" filter_domain="['|','|','|',('name','ilike',self),('partner_company_id','ilike',self),('partner_id','ilike',self),('folio_id','ilike',self)]" />
+                    <group expand="0" string="Group By">
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+      </record>
+
+    <!-- Action of hotel batiment -->
+
+    <record id="open_hotel_purchase_order_action" model="ir.actions.act_window">
+            <field name="name">Ordre Achat Client</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hotel.purchase.order</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_hotel_purchase_order_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter un nouveau ordre d'achat
+                </p>
+            </field>
+        </record>
+
+    <record id="action_hotel_purchase_order_views_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="15"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_hotel_purchase_order_tree"/>
+            <field name="act_window_id" ref="open_hotel_purchase_order_action"/>
+        </record>
+
+      <record id="action_hotel_purchase_order_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="20"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_hotel_purchase_order_form"/>
+            <field name="act_window_id" ref="open_hotel_purchase_order_action"/>
+        </record>
+
+
+    <menuitem id="menu_contact_hotel_purchase_order"
+              action="open_hotel_purchase_order_action"
+              sequence="15"
+              parent="menu_all_folios"
+              name="Ordre Achat Client"
+            />
+
+
+
+</odoo>

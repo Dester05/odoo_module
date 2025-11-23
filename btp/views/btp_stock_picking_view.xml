@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--Surcharge stock  form-->
+        <record id="btp_stock_location_views_kanban" model="ir.ui.view">
+	    <field name="name">btp.stock.location.kanban</field>
+	    <field name="model">stock.location</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <field name="name"/>
+                    <field name="location_id"/>
+                    <field name="usage"/>
+                    <field name="scrap_location"/>
+                    <field name="removal_strategy_id"/>
+                    <field name="comment"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_record_top mb8">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title"><span><t t-esc="record.name.value"/></span></strong>
+                                    </div>
+
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <t t-esc="record.location_id.value"/>
+                                        <field name="location_id" />
+                                    </div>
+
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_btp_stock_location_kanban">
+            <field name="act_window_id" ref="stock.action_prod_inv_location_form"/>
+<!--            action_prod_inv_location_form-->
+            <field name="sequence" eval="11"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="btp_stock_location_views_kanban"/>
+        </record>
+
+        <record id="btp_view_picking_views_form" model="ir.ui.view">
+            <field name="name">stock.picking.btp.form</field>
+            <field name="model">stock.picking</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <field name="picking_type_id" position="replace">
+                    <field name="picking_type_id" readonly="state in ['done']"/>
+                </field>
+
+                <field name="location_id" position="replace">
+                    <field name="location_id" options="{'no_create': True}"  invisible="picking_type_code == 'incoming' " readonly="state in ['done']"/>
+                </field>
+
+                <field name="location_dest_id" position="replace">
+                    <field name="location_dest_id" options="{'no_create': True}"  invisible="picking_type_code == 'outgoing' " readonly="state in ['done']"/>
+                </field>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

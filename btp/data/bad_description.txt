@@ -1,0 +1,1022 @@
+0000;#REF!;;
+0100;INSTALLATION DE CHANTIER;;
+;Pour l'installation de chantier - Bureaux et locaux, les locaux prévus pour le sous-lot 4-1 seront également utilisés pour ce sous-lot 4-2.;;
+;"Les opérations suivantes sont notamment incluses, sachant que les travaux se dérouleront en site occupé :
+* Les études d'organisation des travaux en vue de leur accomplissement dans les meilleures conditions.
+* La sécurisation et la protection du site en termes de sécurité des usagers et des visiteurs, protection du périmètre d’intervention et préservation  de la circulation, de l’accessibilité et de la fonctionnalité  vers et dans les bâtiments et aménagements qui restent en fonctionnement.
+* Toutes sujétions découlant de la nécessité de protéger les bâtiments et aménagements existants à conserver.
+* Toutes les sujétions relatives aux mesures de lutte contre toutes les formes de pollution, déchets, eaux usées, bruit, etc.";;
+;* tous les essais sur  matériaux et équipements nécessaires;;
+;"* La recherche, la détection et le relevé de tous les réseaux existants passant dans l'emprise des bâtiments et des ouvrages projetés, y compris les travaux de transformation et déviation éventuels permettant à ces réseaux la continuité de fonctionnement.
+* Tous les travaux topographiques nécessaires,  y compris les frais d'implantation et de piquetage et tous les dispositifs de repérage, etc.
+• La vérification des plans d'appel d'offres, la réalisation des sondages et des essais nécessaires,";;
+;* Elaboration d'un état des lieux contradictoire initial et diagnostic des ouvrages à réhabiliter, ;;
+;"* Elaboration des plans de recollement et des plans d'exécution ainsi que les procédures d'exécution
+ainsi que les notes de calcul des différents corps d'état.";;
+;* Elaboration d'un avant métré pour les ouvrages à exécuter et qui cadrent avec le budget, et le soumettre à l'approbation du Maître d'Ouvrage, avant le commencement des travaux, ;;
+;* Les plans de recollement finaux (après les travaux). ;;
+;* La signalisation et le balisage du chantier;;
+;* L'ensemble des dispositions pour assurer l'hygiène et la sécurité du chantier, conformément aux règlements en vigueur et aux consignes du Maître d'Ouvrage ou son Représentant, y compris la protection des zones adjacentes, la biodiversité, la lutte contre l’érosion et la gestion des effluents. ;;
+;* L'installation des aires de stockage après validation de celles-ci par le Maître d'Ouvrage ,;;
+;*La construction d'une clôture provisoire pour le chantier et les zones d'interventions pour séparer la zone du chantier du public et/ou des usagers,;;
+;* Les charges de gestion, d'exploitation et d'entretien;;
+;"* Les frais relatifs aux diverses assurances conformément aux pièces administratives du marché;";;
+; *  Toutes autres dispositions pour le bon fonctionnement du chantier,;;
+; * La fourniture et la pose ainsi que la dépose en fin de chantier de deux panneaux de chantier conformes au modèle spécifié par le Maître d’Ouvrage . Ces panneaux devront être posés avant le démarrage des travaux.;;
+;*  Le repliement des installations,;;
+;*  La remise en état du site.;;
+;"Rémunération  :
+ *  70 % lors de l'installation (au prorata de l'avancement)
+ *  30 % au repliement";;
+;"Le Forfait: ………………………………………………
+……………………………………………………………";Ft; -   
+;;;
+0200;ENVIRONNEMENT SANTE SOCIAL SECURITE (ESSS), Plan d'assurance qualité (PAQ) Plan de Gestion Environnementale et Sociale des travaux (PGES-Travaux) ;;
+0210;Elaboration et mise en application du Plan de Gestion Environnementale et Social conformément au CPTP;;
+0211;Installations de sécurité de chantier conformément au CPTP;;
+0212;fourniture des équipements de protection individuelle conformément au CPTP;;
+0213;Signalisation de sécurité de chantier;;
+0214;Prévention de la pollution de l'air(arrosage des pistes, entretien des engins etc…) conformément au CPTP;;
+0215;Nettoyage, ordre et propreté du chantier conformément au CPTP;;
+0216;Gestion des eaux usées et des déchets solides conformément au CPTP;;
+0217;moyens de premiers secours conformément au CPTP;;
+0218;Elaboration et mise en application d'un plan Assurance Qualité (PAQ);;
+0219;Elaboration et suivi des Rapports mensuels  d'activités ESSS résumant toutes les actions ESSS mises en œuvre pour la conduite des travaux durant la période précédente conformément au CPTP;;
+;;;
+;Rémunération  :;;
+;*  50 % à la remise et approbation du rapport PGES, du PAQ et la mise en place des moyens d'hygiène et de sécurité nécessaires au démarrage des travaux;;
+;*  50 % au prorata suite à la remise du rapport mensuel d'activité ESSS, l'application du PGES-Travaux, l'application du PAQ et éventuellement la mise à jour du plan d'installation de chantier et du PGES-Travaux;;
+;Le Forfait: …………………………………………………………………………………………;Ft; -   
+;;;
+1000;GENIE CIVIL - GROS ŒUVRES ;;
+1600;REHABILITATION – REPARATION – RENFORCEMENT;;
+1610;Traitement préventif de l'ossature en bois contre les termites;;
+1611;1 - Logement Type 1 : Villas 1-1, 1-2 et 1-3;;
+;"Le Forfait: ………………………………………
+……………………………………………………………";Ft; -   
+1612;2 - Logement Type 2 : Villa 1-4 (Logement Chef des Travaux);;
+;"Le Forfait: ………………………………………
+……………………………………………………………";Ft; -   
+1613;3 - Logement Type 3 : Villa 1-5 (Célibaterium) ;;
+;"Le Forfait: ………………………………………
+……………………………………………………………";Ft; -   
+1614;4 - Logement Type 4 :  Villa 1-6 Villa du Proviseur;;
+;"Le Forfait: ………………………………………
+……………………………………………………………";Ft; -   
+1615;6 - Atelier2-2 : Atelier Menuiserie;;
+;"Le Forfait: ………………………………………
+……………………………………………………………";Ft; -   
+1620;Réhabilitation des éléments en béton dans les bâtiments;;
+ -   ;Traitement du dallage au sol du bâtiment Atelier2-2 : Atelier Menuiserie;;
+;ce prix comprend les travaux suivants:;;
+;-Dégagement du béton non adhérant, repiquage à vif jusqu'au béton sain, dépassement des armatures de 2cm de manière à les mettre à nue, y compris brossage, décapage  mettant en relief les granulats du béton, dépoussiérage et lavage du support.;;
+;-Passivation des armatures faiblement corrodées conformément à la notice technique du produit de protection , y compris nettoyage, brossage ou sablage, fourniture et application.;;
+;-Ferraillage et bétonnage par un béton de type C25/30 dosé à 350 kg de ciment CEM I42,5 N. Le support doit être saturé en eau et avant application du produit aucun film ou flaque d'eau n'est toléré en surface. Le mortier s'applique par couches de 1cm, Le nombre de couches varie selon la profondeur du béton dégagé.;;
+;NB: Le produit à utiliser pour la protection des aciers ou le mortier prédosé pour la reprise de bétonnage doivent avoir un avis technique, en conformité avec la réglementation en vigueur et approuvés par le Maitre d'Ouvrage ou son représentant.;;
+;"Le mètre carré : ………………………………………
+……………………………………………………………";m²; -   
+2000;GENIE CIVIL - SECOND ŒUVRES;;
+2010;DEPOSE SOIGNEE DES PORTES ET FENETRES;;
+;"Dépose soignée des portes et des fenêtres, y compris dépose des cadres et des pré-cadres. Les éléments déposés seront restitués et mis à la disposition du Maitre d'Ouvrage dans un lieu désigné par celui-ci dans les environs du chantier.
+Ce prix comporte aussi la remise en état des cloisons et des enduit suite aux travaux de dépose.";;
+;Le mètre carré : ……………………………………………………..;m²; -   
+;;;
+2020;DECAPAGE DU REVETEMENT AU SOL;;
+;"Dépose soignée du revêtement au sol, Les éléments déposés seront restitués et mis à la disposition du Maître d'Ouvrage dans un lieu désigné par celui-ci dans les environs du chantier.
+Ce prix comporte aussi la remise en état du support de revêtement endommagé suite aux travaux de décapage de revêtement.";;
+;Le mètre carré : ……………………………………………………..;m²; -   
+;;;
+2030;DEMOLITION SOIGNEE DES CLOISONS DE REPARTITION;;
+;"Démolition soignée des cloisons de répartition à l'intérieur des sanitaires et des bâtiments à réaménager.
+";;
+;Le mètre carré ………………………...............................................;m²; -   
+;;;
+2100;MAÇONNERIE  (Nouvelle);;
+;"Tous les travaux du présent chapitre devront être conformes aux  dispositions prévues au C.P.T.P. 
+Les prix de tous les ouvrages en maçonnerie comprennent : la fourniture, le transport des matériaux à pied d'œuvre, le déchargement, le montage, la mise en oeuvre avec accès à l'œuvre à toutes profondeurs et toutes hauteurs, les feuillures et entailles.
+Les prix des cloisonnements intérieures de tous types comprennent en outre les fournitures et scellements de cadre  ou pré-cadres en bois rouge de 30 mm d'épaisseur et de largeur variable pour menuiserie de toutes dimensions au mortier de ciment dosé à 35";;
+;"NOTA : Les quantités qui seront décomptés à l'entrepreneur seront réellement exécutées. Les surfaces d'applications resulteront du mesurage des ouvrages nus d'enduits.
+Réduction sera faite des ouvrages de structure et des ouvertures.
+Les champs et les retours de tableaux ne feront pas l'objet de mesurage. 
+Les prix des travaux d'habillage en aggloméré creux sur structures en béton-armé et acrotères, et des poses de cadres ou de pré-cadres de garde-corps, grilles anti-effractions, grill";;
+2101;Cloisons parpaing de 15 cm;;
+;Cloison composée d’agglomérés de 10x40x20 cm (destinée à recevoir un enduit de 2,50 cm) d'épaisseur hourdées au mortier de ciment dosé à 350 kg par m3, y compris pré-cadres et cadres en bois, mise en œuvre, fournitures et toutes sujétions.;;
+;Le mètre carré : ……………………………………………………..;m²; 2 789   
+;;;
+2102;Cloisons parpaing de 20 cm;;
+;Cloison composée d’agglomérés de 15x40x20 cm (destinée à recevoir un enduit de 2,50 cm) d'épaisseur hourdées au mortier de ciment dosé à 350 kg par m3, y compris pré-cadres et cadres en bois, mise en œuvre, fournitures et toutes sujétions.;;
+;Le mètre carré : ……………………………………………………..;m²; 5 578   
+;;;
+2103;Cloisons parpaing de 25 cm;;
+;Cloison composée d’agglomérés de 20x40x20 cm (destinée à recevoir un enduit de 2,50 cm) d'épaisseur hourdées au mortier de ciment dosé à 350 kg par m3, y compris pré-cadres et cadres en bois, mise en œuvre, fournitures et toutes sujétions.;;
+;Le mètre carré : ……………………………………………………..;m²;
+;;;
+2200;ENDUIT;;
+;"Tous les travaux du présent chapitre devront être conformes aux  dispositions prévues au C.P.T.P. 
+Les prix des enduits au m² ci-après s'appliquent à toutes les surfaces droites ou courbes sur moellons, briques et B.A sans plus value d'aucune espèce pour tableaux, feuillures, ébrasements, arêtes droites, courbes ou arrondies, chanfrein, angles, rentran
+La seconde, et la troisième couche ne sera passée que lorsque la précédente commencera à sécher. Chaque couche sera parfaitement dressée, comprimée et unie, la dernière à la taloche, frotassée ou lissée soigneusement.
+Tous les enduits seronts dressés à la règle en aluminium ou métallique sur les repères continus de ligne architectonique.
+Les vides, plinthes, revêtements et autres seront déduites, et les tableaux comptés à leurs surfaces réelles apparentes, y compris toutes sujétions.";;
+;"NOTA :
+Les prix de tous les ouvrages du présent chapitre comprennent outre la conformité des dispositions prévues aux descriptifs , sans tenir compte des prévalues :
+°  de la préparations des supports
+° des sujéstions impliquées par la juxtaposition de supports de nature différentes, fourniture et pose des enduits grillagés et de grillages.
+° de l'accès à l'ouvrage à toutes hauteurs et toutes profondeurs.
+° de l'exécution de tous les angles sortants en mortier de ciment dosé à 350Kg/m3.
+° des précautions à prendre par la complémentarité des dispositions prévues au descriptif si corrélation existe. 
+° de l'épaisseur des enduits tels qu'ils sont définis dans les dispositon prévues dans les articles des descriptifs, ainsi que les différents plans et détails des documents dessinés y compris motifs, quadrillage (enduit quadrillé), joints creux etc…
+° des rebouchage des saignées après passage du fourreautage des canalisations, des fluides, d'électricités, de téléphones et informatiques etc... 
+Les quantités qui seront décomptées à l'entrepreneur seront les quantités réellement exécutées et mesurées selon les surfaces vues.";;
+2201;Enduit extérieur;;
+;Enduits extérieurs pour toutes surfaces planes ou courbes en trois couches de 0,025m d'épais. totale sans plus-value pour l'exécution de joints creux et motif en enduits, quelque soit la forme, aux emplacements indiqués par l'Architecte, ou le MDO y compris;;
+;La premiere couche d'accrochage : au mortier de  ciment dosé à 500 kg par m3 de sable, la deuxième couche au mortier bâtard dosé à 250 kg de ciment et 125 kg de chaux hydraulique pour 1 m3 de sable. La troisième couche de finition au mortier bâtard dosé à 200 kg de ciment et 250 kg de chaux hydraulique (pour 1m3 de sable fin) finement frotassée , y compris grillage sous enduit placé aux liaisons de matériaux en corps différents. ;;
+;Le mètre carré : ……………………………………………………..;m²;
+;;;
+2202;Enduit intérieur;;
+;Enduits intérieurs exécutés en trois couches d'une épaisseur 25 mm, sur murs cloisons. La premiere couche d'accrochage : au mortier de  ciment dosé à 500 kg par m3 de sable, la deuxième couche au mortier bâtard dosé à 250 kg de ciment et 125 kg de chaux hydraulique pour 1 m3 de sable. La troisième couche de finition au mortier bâtard dosé à 200 kg de ciment et 250 kg de chaux hydraulique (pour 1m3 de sable fin) finement frotassée , y compris grillage sous enduit placé aux liaisons de matériaux en corps différents. ;;
+;Le mètre carré : ……………………………………………………..;m²; 16 369   
+;;;
+2300;REVETEMENT AU SOL;;
+;"Tous les travaux du présent chapitre devront être conformes aux dispositions prévues dans le CPTP et aux DTU N° 14, N°25, N°52, N°55 et N°58.
+Les prix de tous les ouvrages faisant partie de ce chapitre devront tenir compte des recommandations et obligations suivantes :
+* la préparation des supports.
+* le mortier de pose des revêtements et des joints tout en sachant que tous les revêtements au sol ou muraux de faïence ou de grés cérame seront posés avec un mortier de ciment colle ou ciment blanc.
+* tous les matériaux entrant dans la composition des ouvrages finis et tels que décrits dans le descriptif et les plans.
+* les coupes effectuées mécaniquement et les chutes.
+* la pose de tout type de revêtement aux sols et aux murs conformément au calepinage conçu et décidé par le Maître de l'Ouvrage  ou son représentant.
+* la protection en cours des travaux par un mortier approprié de toutes sortes de fourreaux et canalisations passant sous les revêtements. Les quantités qui seront décomptés à l'Entrepreneur seront celles réellement exécutées et mesurées suivant les surfaces vues après achèvement de tous les corps d'état.";;
+;"NOTA : 
+* Du recouvrement par l'Entrepreneur des canalisations électriques, de plomberie ou autres avec du mortier dosé à 250 kgs de ciment pour 1m3 de sable avant toute pose de revêtement au sol.
+Pour les Revêtements aux sols et aux murs,  le prix comprend en outre le ponçage en couches suffisantes ainsi que le lustrage s'il est jugé nécessaire par  le Maître de l'Ouvrage ou son représentant. 
+L'épaisseur du mortier de pose ne sera pas inférieure à 0,015m. 
+Les plinthes seront posées à même le nu du mur et des cloisons pour former le moins de saillie possible.
+Touts les prix des travaux de revêtement comprennent les prix des chapes de ragréage, de reprofilage et de ravoirage. ";;
+2301;Revêtement au sol en carreaux de Grès 40*40 avec Plinthes;;
+;"Fourniture et pose de revêtement de sols en carreaux de grès ép. 12mm avec plinthe de même nature, 
+couleurs et tons au choix du maitre de l'ouvrage, 
+les carreaux seront de premier choix,  la pose sera en ciment colle y compris joints de fractionnement, l'adhérence des carreaux se fera sur la totalité de leur surface. Les joints seront ensuite coulés et frottés au chiffon sec, 
+coupe, coulage et remplissage des joints par un coulis de ciment super blanc, nettoyage et toutes sujétions.
+Sujétion particulière :  L’entreprise devra veiller au bon raccordement des niveaux pour tous les espaces en contact les uns avec les autres quel que soit la nature des revêtements. ";;
+;Le mètre carré : ……………………………………………………..;m²; -   
+;;;
+2302;Revêtement au sol en carreaux de Grès antidérapant;;
+;Fourniture et pose de revêtement de sols en carreaux de grès antidérapant pour locaux humides, ép. 12mm, couleurs et tons au choix du maitre de l'ouvrage, les carreaux seront de premier choix,  la pose sera en ciment colle y compris joints de fractionnement, l'adhérence des carreaux se fera sur la totalité de leur surface. Les joints seront ensuite coulés et frottés au chiffon sec, y compris calepinages en différentes couleurs, coupe, coulage et remplissage des joints par un coulis de ciment super blanc, nettoyage et toutes sujétions.;;
+;Le mètre carré : ……………………………………………………..;m²; 8 345   
+;;;
+2303;Revêtement murs en carreaux de Faience (2,20m hauteur);;
+;Revêtement en faïence de couleur de 1er choix selon spécifications techniques et sur présentation d'échantillons posé au mortier de ciment parfaitement dressée, les joints coulés au ciment blanc, y compris sous enduit support bien dressé et joigné des niveaux finis, compris fourniture, transport, pose, coupes, chutes, rejointement au ciment super blanc pur ou teinté à la couleur de la faïence, baguette de protection en inox ou céramique, nettoyage et toutes sujétions.;;
+;Le mètre carré : ……………………………………………………..;m²; -   
+;;;
+2304;Seuil en marbre pour porte extérieure;;
+;Fourniture et pose de seuil en marbre de 3 cm d'épaisseur y compris mortier et pose, jointage en ciment blanc ou couleur du revêtement, coupe, et toutes sujétions. Nature, finition et teinte au choix de maitre de l'ouvrage ;;
+;Le mètre carré : ……………………………………………………..;ml;
+;;;
+2305;Revêtement de marches et palier en marbre pour Escalier ;;
+;Fourniture et pose de marches,et palier   pour escalier, en marbre de premier choix de 3 cm d'épaisseur, posé sur un mortier en ciment, traitement antidérapant, y compris toutes sujétions.;;
+;Le mètre carré : ……………………………………………………..;m²;
+;;;
+2306;Appuis de fenétre en marbre;;
+;Fourniture et pose d’appuis de fenêtres en marbre d’épaisseur 3 cm, posé à joints vides au mortier bâtard de ciment dosé à 350kgs y compris coupe, chutes, coulage des joints au lait de ciment, ponçage, lustrage, protection des ouvrages jusqu'à la réception provisoire et  toutes sujétions.;;
+;Le mètre carré : ……………………………………………………..;ml;
+;;;
+2307;Revêtement au sol  anti-poussière en résine époxy;;
+;Peinture anti-poussière en époxy type Sikafloor 161 et Sikafloor 264 ou similaire appliquée sur le sol en 2 couches croisées (ton et couleur au choix du MDO) y compris préparation du support au disque diament, traitement des fissurations, aspiration, fourniture, main d'oeuvre et toutes sujétions.;;
+;Le mètre carré : ……………………………………………………..;m²; -   
+;;;
+2308;Revêtement paillasse en carreaux de Faience blanc ;;
+;"Fourniture et pose de revêtement en faïence blanc pour paillasse des laboratoires et ateliers,
+Le calepinage posé en ciment colle, à joints vides y compris le sous enduit, support bien dressé et peigné, joint droit ou incliné, coupe, mise en place d'angle rentrant et sortant, bord arrondi, nettoyage, raccord d'enduit, rejointoiement au ciment super blanc  et toutes sujétions.";;
+;Le mètre carré : ……………………………………………………..;m²;
+;;;
+2309;Revêtement de contre marche en marbre pour Escalier avec Plinthes;;
+;Fourniture et pose de contre-marches,et plinthes   pour escalier, en marbre de premier choix de 2 cm d'épaisseur, posé sur un mortier en ciment, traitement antidérapant, y compris toutes sujétions.;;
+;Le mètre carré : ……………………………………………………..;m²;
+;;;
+2400;FAUX PLAFOND;;
+2401;Faux plafond en contreplaqué  ;;
+;"Exécution de faux plafond suspendu en panneaux de contreplaqué  épaisseur 6 mm,y compris la fourniture et pose d'une ossature primaire et secondaire en bois rouge y compris toutes découpes, soffites, décaissés etc. Les couvre-joints seront des lattes de 4 cm x 2 cm ht. aux bords arrondis.
+- Dimensions des solives: 0.05 x 0.15 m.";;
+;Le faux-plafond ne doit présenter aucune flèche et sera parfaitement rectiligne. L'ossature porteuse du faux-plafond  et les panneaux de contreplaqué du faux plafond recevront trois couches de fongicide. y compris ponçage, nettoyage, tous travaux préparatoires et accessoires. ;;
+;Le mètre carré : ……………………………………………………..;m²;
+;;;
+2402;Réparation ou reprise de la lisse en bois et bande de rive au niveau de la toiture;;
+;Démontage des lisses existantes, Reprise avec des lisses en bois et bande de rive traitées avec trois couches de fongicide,y compris ponçage, nettoyage, tous travaux préparatoires et accessoires. ;;
+;Le mètre carré : ……………………………………………………..;m²; 20 952   
+;;;
+2500;MENUISERIE EN BOIS;;
+;"Tous les travaux du présent chapitre devront être conformes aux plans et détails d'exécution, ainsi qu'aux prescriptions du CPTP et aux DTU N°30, 31 et 36.
+Les prix de tous les ouvrages faisant partie de ce chapitre devront tenir compte des recommandations et obligations suivantes:
+1) la confection, le transport sur place et le stockage des précadres.
+2) la confection, le transport sur place et la pose des ouvrages à toutes hauteurs, y compris bâtis dormants, chambranles, socles, calfeutrements, parcloses, etc…
+3) l'impression avant pose par une couche d'huile de lin légèrement teintée, après le brûlage des nœuds.
+4) les moulures, les assemblages à onglets ou contre profils, les nervures à briquetage pour fixation cadre cloison, les chambranles de 70/30 à moulure, les parcloses,etc... (les cadres des portes  posés sur des précadres en  bois scellés à l'avance dans la maçonnerie).
+5) La fourniture et la pose de toutes les ferrures, telles qu’équerres de raidisseurs,  paumelles crochets et compas d’arrêt mise au point des pattes à scellements.
+6) La quincaillerie et tous les accessoires nécessaires à la mise en œuvre.
+La pose de pré-cadre est à la charge du lot génie civil.
+Le choix de la quaincaillerie est à soumettre à l'approbation du maitre de l'ouvrage délégué ou son représentant.";;
+;"Peinture glycérophtalique sur menuiserie en bois :
+- Enduit au mastic
+- Brossage, ponçage.
+- Impression : 2 couches à l’huile de lin.
+- Ponçage et rebouchage
+- Finition : deux couches de peinture glycérophtalique de la meilleure qualité, aspect satiné.";;
+;"NOTA : 
+les portes et fenetres en bois seront décomptées en m².
+-Pour les nouveaux bâtiments, les dimensions de la menuiserie bois seront conforme aux plans architecture et les cahiers de menuiseries
+-Pour les batiments existants, les dimensions des menuiseries en bois seront données à titre indicatif, les dimensions finales seront ajustées avec  mesurées sur site";;
+2501;Porte intérieure en bois;;
+;Le mètre carré : ……………………………………………………..;m²; -   
+;;;
+2502;Porte extérieure en bois;;
+;Le mètre carré : ……………………………………………………..;m²; 20 952   
+;;;
+2600;MENUISERIE EN ALUMINIUM;;
+;"Tous les travaux du présent article devront être conformes aux plans et détails d'exécution, ainsi qu'aux prescriptions du C.P.T.P.
+Les prix du présent article devront en outre tenir compte: 
+1. De la pose à toute hauteur de la menuiserie et de toute dimension  par tout moyen approprié.
+2. De la coupe soignée des éléments ainsi que les déchets et les pertes
+3. De la pose d'une colle à base de résine acrylique transparente  sur toutes les surfaces en aluminium en contact avec la maçonnerie (ou autre).
+4. De toutes les pièces spéciales et nécessaires au bon fonctionnement de l'ensemble comme : freins à bain d'huile à encastrer dans le  revêtement du sol (avec garantie d'au moins 2 ans), serrures, paumelles, joints en PVC etc...)
+5. Des plans d'exécution de la menuiserie Aluminium .
+6. De tous types d'ouverture pour les parties de châssis ouvrants : ouverture à la française, basculante, coulissante…
+7. De la fourniture et de la pose de vitrage de toute couleur de 6mm d'épaisseur.
+8. De tout type de ventilation et d'appel d'air
+9. Tout ouvrage en aluminium (fenêtres, portes) doit être muni de pré-cadre en tôle galvanisée tubulaire ou en aluminium ";;
+;"NOTA : 
+les portes et fenetres en Aluminium seront décomptées en m².
+-Pour les nouveaux bâtiments, les dimensions de la menuiserie aluminium seront conforme aux plans architecture et les cahiers de menuiseries
+-Pour les batiments existants, les dimensions des menuiseries en aluminium seront données à titre indicatif, les dimensions finales seront ajustées avec  mesurées sur site";;
+2601;Fenétre en aluminium avec protection métallique;;
+;Le mètre carré : ……………………………………………………..;m²; 91 106   
+;;;
+2602;Fenétre en aluminium ;;
+;Le mètre carré : ……………………………………………………..;m²; 91 106   
+;;;
+2700;MENUISERIE MÉTALLIQUE;;
+;Les prix incluent la fourniture et la pose de l’ensemble des équipements, compris toutes les interventions et raccords nécessaires à ces interventions en génie civil ou autres lots et tous accessoires ou ferrures,serrures,serrures éléctriques, vantouses, paumelles, poignées,  citées et non citées explicitement, nécessaires à la stabilité, la fixation de l’ensemble des éléments et à leur fonctionnalité à leur bonne finition y compris assemblage, ferrage et toutes sujétions.;;
+;"NOTA : 
+les portes et fenetres métalliques seront décomptées en m².
+-Pour les nouveaux bâtiments, les dimensions de la menuiserie métallique seront conforme aux plans architecture et les cahiers de menuiseries
+-Pour les batiments existants, les dimensions des menuiseries métallique seront données à titre indicatif, les dimensions finales seront ajustées avec  mesurées sur site";;
+2701;Porte métallique;;
+;Fourniture et pose des portes métalliques pleines à 1 ou 2 vantaux constituées par un cadre dormant de cornière jumelées et soudées, cadre ouvrant de la porte en fer U à angles vifs assemblé et soudé, traverses en fer plat tous les 80cm soudées au cadre ouvrant en tôle d’acier noir 15/10 mm sur 2 faces, rivetée ou soudée, les sections des cornières seront en fonction des dimensions des portes, y compris fourniture, façon, pose, soudure, rivetage, limage, brossage, rails de guidage, peinture antirouille en 2 couches croisées, soin de finition, fourniture et pose du cadre et de la quincaillerie et toutes sujétions;;
+;Le mètre carré : ……………………………………………………..;m²; 227 206   
+;;;
+2702;Fenétre en grillages métalliques;;
+;Fenétre Type  FG ;;
+;Le mètre carré : ……………………………………………………..;m²; -   
+;;;
+2800;PEINTURE;;
+;"Les prix de tous les ouvrages faisant partie de ce chapitre devront  tenir compte des recommandations et obligations suivantes:
+* l'accès à l'œuvre à toutes hauteurs.
+* l'exécution des échantillons
+* le nettoyage des locaux après les travaux.
+* Tous les mélanges de produits ou dilution à l'eau seront soumis à un accord au préalable et par écrit. 
+Il est à noter que les quantités qui seront décomptées à l'Entrepreneur seront : 
+- pour les supports courants, le métrage se fera selon les surfaces développées réellement exécutées.
+";;
+;"Y compris préparation du support et réparation des fissures conformément au CCTP
+Le prix de la peinture extérieure comprend l'application d'un produit hydrofuge d'imperméabilisation à appliquer sur les cloisons sur la hauteur d'un mètre à partir du solpour remédier à la remontée capillaire des eaux.";;
+2801;Peinture intérieure ;;
+;"Peinture intérieure sur cloisons finition vinylique très soignée, trois couches au minimum, couleur au choix du maitre de l'Ouvrage. 
+Sur subjectiles à base de liants hydrauliques (murs en agglo)";;
+;Le mètre carré : ……………………………………………………..;m²; -   
+;;;
+2802;Peinture extérieure;;
+;Fourniture et pose de peinture extérieure à base de résine acrylique,  appliquée sur murs extérieurs en  2 couches (minimum) comprenant les brossages soignés, égrenage et préparation des fonds et toutes sujétions. Couleur au choix du maitre de l'Ouvrage.;;
+;Le mètre carré : ……………………………………………………..;m²; 227 206   
+;;;
+2803;Peinture sur menuiserie métallique et ferronnerie;;
+;"Peinture glycérophtalique  brillante appliquée sur ouvrages en métaux ferreux, y compris peinture antirouille en couches suffisantes et toutes sujétions.
+* Brossage métallique soigné de toutes les faces apparentes ou cachées.
+* 1 couche d'antirouille équivalent appliquée en atelier.
+* 1 couche intermédiaire   appliquée en atelier.
+* 1 couche de finition  appliquée après la mise en place de la ferronnerie à toutes hauteurs y compris toutes  fournitures, main d'œuvre et toutes sujétions.";;
+;Le mètre carré : ……………………………………………………..;m²;
+;;;
+2900;ETANCHEITÉ;;
+2901;FORME DE PENTE;;
+;"Forme de pente en béton cellulaire de poids volumique ne dépassant pas 0,500 t/m3 d’épaisseur minimale 0,04 m et de pente minimale de 1%  suivant les plans des terrasses et conformement au CCTP. 
+Ce prix comprend la fourniture, la confection et mise en œuvre sur repères de pentes et dos d’âne tirée à la règle, accès à l’oeuvre à toutes hauteurs ainsi que la préparatiobn de la surface devant récevoir la forme de pente, rébouchage des réservations des descentes des eaux pluviales existantes à condanner ainsi que toutes sujétions de bonne exécution.";;
+;Le mètre carré : ……………………………………………………..;m²;
+;;;
+2902;ENDUIT DE RAVOIRAGE;;
+;Enduit extérieur  sur la forme de pente en terrasses, exécuté en une seule couche de 2 cm d'épaisseur, au mortier dosé à 350 kgs/m3 de ciment CEM I 32,5, fouetté à la truelle, dressé à la règle sur repères continus et toutes sujétions de bonne exécution.;;
+;Le mètre carré : ……………………………………………………..;m²;
+;;;
+2903;REVETEMENT D'ETANCHEITE MONOCOUCHE EPAISSEUR 4mm POUR TERRASSES;;
+;Fourniture et mise en place d'une membrane monocouche préfabriquée à base de bitume, composée d'une double armature en voile de verre et polyester non tissé, posée en adhérence par soudure à la flamme sur une couche d'émulsion avec un recouvrement minimal de 10 cm entre panneaux,  y compris relevé sur les parois verticales sur une hauteur de 0,10m au dessus du niveau de sol fini, renforcement des angles, y compris équerres de renfort.;;
+;Ce prix comprend également la fourniture et la mise en oeuvre de relevé d'étanchèité: l’étanchéité des parties courantes sera prolongée sur les relevés sur une hauteur minimale de 10 cm. Il sera soudé à la flamme sur une équerre de renfort, l’aile en appui sur les parties courantes aura 10 cm. L’aile en relevé aura  la hauteur nécessaire suivant les normes et les dimensions des acrotères y compris imprégnation par une emulson bitumineuse, solin en aliminium en haut du relevé et toutes sujétions de fixation.;;
+;Ce prix comprend le nettoyage du support, application à la brosse d'une couche d'imprégnation par une émulsion bitumineuse dosé à 300g/m3;;
+;"Ce prix comprend aussi la fourniture et l'application d'une couche de protection contre les rayons UV par application d’un vernis aluminium .
+La surface décompté sera la surface projetée des terrasse";;
+;Le mètre carré : ……………………………………………………..;m²;
+;;;
+2904;ENTREES D'EAUX PLUVIALES;;
+;Fourniture et pose d'entrée d'eau pluviale en plomb de 3mm , bavette de 40cm pour raccordement à l'étanchéité  y compris soudures, mise en place, scellement, fourniture et pose de la  crapaudine en fil de fer galvanisé à charnière, y compris gargouilles en plomb, coudes d'évacuation situés à l'extérieur ou à l'intérieur de l'ouvrage, y compris toutes fournitures, pose d'une platine de 20 cm de largeur et un moignon assemblés tous les deux par soudure, y compris raccordement à l'étanchéité et  toutes sujétions.;;
+;L'unité : …………..…………………………………………..…..;U;
+;;;
+2905;ETANCHEITE SOUS CARRELAGE;;
+;Fourniture et pose d'une étanchéité sous revêtements de sols intérieurs Locaux Humides y compris émulsion bitumeuse à raison de 300g/m², soudée à chaud et relevés contre les murs et cloisons jusqu'à + 0.10 au-dessus du niveau fini ;;
+;Le mètre carré : ……………………………………………………..;m²; 6 801   
+;;;
+2910;OUVRAGE DIVERS;;
+2911;Couvre joint extérieur;;
+;Couvre joint de dilatation en aluminium anodisé de 2 cm de largeur, les joints de dilatation étant préalablement calfeutrés par un cordon coupe-feu deux heures (mastic polyuréthane pour système de joint coupe-feu) ou de qualité similaire agrée, la forme du joint doit correspondre à l'ouvrage auquel il est destiné et devra comprendre un couvre-joint. ;;
+;Le mètre linéaire : ……………………………………………….;ml;
+;;;
+2912;Couvre joint intérieur sur mur et plafond;;
+;"Couvre joint de dilatation intérieur en bois rouge de 1er choix mouluré de 80 x 15mm de section, placé au droit du joint et fixé d’un seul côté, sur mur et plafond, par vis et chevilles espacés tous les 40 cm. Compris pose, raccords, coupe, chutes, façon des angles rentrants et saillants, parties droites ou courbes, 3 couches de peinture en finition et toutes sujétions.
+₋ Système de joint coupe feu 1 heure constitué de cordon en fibres minérales incombustibles, imputrescibles, insérées dans une résille de fils de verre, ils sont insensibles à l'eau et à l'humidité à la plupart des produits chimiques agressifs et aux micro-organismes. Le système coupe feu doit être muni d'un procès verbal de classement pour les joints horizontaux et verticaux.
+Diamètre ≥ 50 mm
+Coupe feu (EI) ≥60 minutes";;
+;Le mètre linéaire : ……………………………………………….;ml;
+;;;
+2913;Couvre joint horizontaux au niveau du carrelage;;
+;"Sous carrelage le  joint de dilatation constitué par une feuille de plomb de 3mm d'épaisseur avec soufflet,ou par une tôle de cuivre plombé de 1mm  d'épaisseur, faconné de sorte qu'il y ait débordement de 10 cm de chaque coté du joint et un relevé de 20 cm aux endroits des cloisons, garni au gravier de liège, le tout noyé au bain de mastic pur traités au mastic élastomère, y compris fourniture, pose, coupe, chute, façon, soudure et toutes sujétions.
+₋ Système de joint coupe feu 1 heure constitué de cordon en fibres minérales incombustibles, imputrescibles, insérées dans une résille de fils de verre, ils sont insensibles à l'eau et à l'humidité à la plupart des produits chimiques agressifs et aux micro-organismes. Le système coupe feu doit être muni d'un procès verbal de classement pour les joints horizontaux et verticaux.
+Diamètre ≥ 50 mm
+Coupe feu (EI) ≥60 minutes";;
+;Le mètre linéaire : ……………………………………………….;ml;
+;;;
+2914;Garde-corps pour Escalier;;
+;Les travaux concernent la fabrication et la pose des garde corps métallique tubulaire galvanisé, exécutés suivant détails y compris coupes, chutes, fixation, finition antirouille, les travaux de scellements ou pré scellements nécessaires, les boulonneries, goussets, raidisseurs, platines etc.…et toutes sujétions.;;
+;Le mètre linéaire : ……………………………………………….;ml;
+;;;
+2915;Main courante en tube acier ;;
+;Les travaux concernent la fabrication et la pose de main courante métallique tubulaire galvanisé, exécutés suivant détails y compris coupes, chutes, fixation, finition antirouille, les travaux de scellements ou pré scellements nécessaires, les boulonneries, goussets, raidisseurs, platines etc.…et toutes sujétions.;;
+;Le mètre linéaire : ……………………………………………….;ml;
+;;;
+3000;ELECTRICITE;;
+3100;DEPOSE DES INSTALLATIONS ELECTRIQUES;;
+;Dépose et  des installations électriques existantes des bâtiments suivants et la remise des équipements qui sont encore en bon état au MDO,;;
+3101;Logement Type 1 : Villas 1-1, 1-2 et 1-3;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3102;Logement Type 2 : Villa 1-4 (Logement Chef des Travaux);;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3103;Logement Type 3 : Villa 1-5 (Célibaterium) ;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3104;Logement Type 4 :  Villa 1-6 Villa du Proviseur;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3105;Atelier2-2 : Atelier Menuiserie;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3106;Atelier2-3 : Atelier-Installations Sanitaires;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3107;Bâtiment 03 : Salles de classe Pavillon B;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3200;ELECTRICITE COURANTS FORTS ;;
+3210;RESEAU DE MISE A LA TERRE;;
+3211;Prise de terre;;
+;Exécution d'une prise de terre et d'un circuit de terre  y compris regard, piquets, mise à la terre  du tableau électrique ;;
+;L'Ensemble………………………...........................................;Ens; 185 936   
+;;;
+3220;TABLEAUX  ELECTRIQUES;;
+;Fourniture, pose et raccordement conformément aux plans et aux prescriptions du CPTP d'un tableau élecrique  y compris l'enveloppe en tôle d'acier jeux de barres en cuivre, le disjoncteur général, les disjoncteurs divisionnaires, les contacteurs, les jeux de barres principaux et divisionnaires, les appreils de mesure , les voyants de signalisation, les parafoudres de protection contre les surtensions atmosphériques, le câblage, filerie, peinture, serrurerie, mise à la terre, plastron et toutes sujétions;;
+3221;Tableau Logement Type 1 : Villas 1-1, 1-2 et 1-3;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3222;Tableau Logement Type 2 : Villa 1-4 (Logement Chef des Travaux);;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3223;Tableau Logement Type 3 : Villa 1-5 (Célibaterium) ;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3224;Tableau Logement Type 4 :  Villa 1-6 Villa du Proviseur;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3225;Tableau Atelier2-2 : Atelier Menuiserie;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3226;Tableau Atelier2-3 : Atelier-Installations Sanitaires;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3227;Tableau Bâtiment 03 : Salles de classe Pavillon B;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3230;INSTALLATIONS ELECTRIQUES;;
+3231;Exécution d'un point lumineux ;;
+;Exécution d'un point lumineux y compris conduits de protection type ICD6 gris , ligne d'alimentation depuis l'armoire correspendante par conducteurs U500 V oû câble U500 VGV de section telque indiquée sur les plans ,boites de raccordement et  de dérivation et toutes sujétions ;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3232;Appareils de commande d'éclairage;;
+;Fourniture, pose et raccordement des appareils de commande d'éclairage suivants y compris conduits de protection et conducteurs depuis la boite de raccordement et de répartitions et toutes sujétions ;;
+3232-1;interrupteur simple allumage ;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3232-2;interrupteur double allumage ;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3232-3;interrupteur Va et Vient ;;
+;L'Ensemble………………………...........................................;Ens; 31 716   
+;;;
+3232-4;bouton poussoir;;
+;L'Ensemble………………………...........................................;Ens;
+;;;
+3232-5;interrupteur simple allumage étanche;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3232-6;interrupteur double allumage étanche;;
+;L'Ensemble………………………...........................................;Ens; 31 716   
+;;;
+3232-7;interrupteur Va et Vient étanche ;;
+;L'Ensemble………………………...........................................;Ens;
+;;;
+3233;Prises de courant;;
+;Installation des prises de courant suivantes y compris prises complètes, conduits de protection de diamètre tel que indiqué sur plans, conducteurs, boites d'encastrement, boites de raccordement, lignes d'alimentation à partir des armoires de commande et de protection correspondantes et toutes sujétions :;;
+3233-1;Prise de courant monophasée 2P + T, 10/16 A, 250 V encastrée dans les parois latérales;;
+;L'Ensemble………………………...........................................;Ens; 7 677   
+;;;
+3233-2;Prise de courant monophasée 2P + T, 10/16 A, 250 V étanche encastrée dans les parois latérales;;
+;L'Ensemble………………………...........................................;Ens; 12 927   
+;;;
+3233-3;Socle de deux prises monophasées 2P + T, 10/16 A, 250 V  encastrées dans les parois latérales ;;
+;L'Ensemble………………………...........................................;Ens; 14 054   
+;;;
+3233-4;Prise de courant triphasée 3P+N, 32A, 250 V encastrée dans les parois latérales;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3234;Alimentation électrique d'un split système;;
+;Fourniture et exécution d'une alimentation électrique d'un split système par câble ou conducteurs 3 x 2,5 mm²  y compris , prise,  conduit ø 13   et toutes sujétions ;;
+;L'Ensemble………………………...........................................;Ens; 12 013   
+;;;
+3235;Alimentation électrique  de chauffe eau électrique;;
+;Fourniture et exécution d'une alimentation électrique  de chauffe eau électrique par câble ou conducteurs 3 x 2,5 mm²  y compris prise  liaisons aux boitiers de commandes,  conduit ø 13   et toutes sujétions ;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3236;chemins de câbles 200mmx100mm;;
+;Fourniture et pose de chemins de câbles 200mmx100mm pour les réseaux courants forts et faibles y compris toutes sujétions;;
+;Le Mètre linéaire………………………...............................;ml; 10 894   
+;;;
+3240;LUSTRERIE;;
+;Fourniture, pose et raccordemnt de toute  la lustrerie fonctionnelle conformément aux prescription du CPTP  y compris toutes sujétions;;
+3241;Luminaires LED 4x14W de forme carrée de type encastré ;;
+;L'Unité………………………....................................................;U; 12 005   
+;;;
+3242;Spot LED 5 W ;;
+;L'Unité………………………....................................................;U; 4 790   
+;;;
+3243;Hublot étanche avec lampe économique 18W ;;
+;L'Unité………………………....................................................;U; -   
+;;;
+3244;Luminaire fluorescent étanche 2X36W;;
+;L'Unité………………………....................................................;U; -   
+;;;
+3245;Crosses murales 100W;;
+;L'Unité………………………....................................................;U; 72 915   
+;;;
+3250;ECLAIRAGE DE SECURITE;;
+;Fourniture, pose et raccordement conformément aux plans et aux prescriptions du devis descriptif des blocs autonomes  autonomie 1 h  y compris boites de raccordement, câbles, installation de mise au repos, conduits, étiquettes et toutes sujétions;;
+3251;Bloc autonome 60 lm;;
+;L'Ensemble………………………...........................................;Ens; 36 457   
+;;;
+3252;Bloc autonome 300 lm;;
+;L'Ensemble………………………...........................................;Ens; 25 346   
+;;;
+3300;ELECTRICITE COURANTS FAIBLES;;
+3310;INSTALLATIONT TELEPHONIQUE;;
+;Fourniture, pose et raccordement conformément aux plans et aux prescriptions du CCTP des articles suivants :;;
+3311;Poste téléphonique analogique ;;
+;L'Unité………………………....................................................;U; 211 889   
+;;;
+3320;INSTALLATION INFORMATIQUE;;
+;Fourniture, pose et raccordement conformément aux plans et aux prescriptions du CCTP des articles suivants :;;
+3221;Sous- Répartiteur informatique ;;
+;Sous- Répartiteur informatique  composé chacun d'un tableau de 12U comprenant les  panneaux de brassage informatique,  le module d'alimentation et c… ;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3222;Prises RJ 45;;
+;Prises RJ 45 y compris conduit de protection et câble UTP 4 paires;;
+;L'Ensemble………………………...........................................;Ens; 111 576   
+;;;
+3330;INSTALLATIONS DIVERSES;;
+;Fourniture, pose et raccordement conformément aux plans et aux prescriptions du CCTP des articles suivants :;;
+3331;Prise Téléphonique RJ11 pour logement y compris conduit de protection et câble 2 paires;;
+;L'Ensemble………………………...........................................;Ens; 20 778   
+;;;
+3332;Prises TV pour logement y compris conduit de protection, câble coaxiale et antenne parabolique;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+3400;DETECTION INCENDIE;;
+3401;Bloc autonome d'alarme sonore type Pr;;
+;Fourniture et pose d'un bloc autonome d'alarme sonore type Pr de capacité 8 boucles, y compris alimentation électrique, télécommande de mise à l'arrêt,  câblage et toute sujétion;;
+;L'Unité………………………....................................................;U;
+;;;
+3402;Bloc autonome d'alarme sonore type Sa;;
+;Fourniture et pose d'un bloc autonome d'alarme sonore type Sa, y compris alimentation électrique câblage et toute sujétion;;
+;L'Unité………………………....................................................;U;
+;;;
+3403;Bloc d'alarme type 4;;
+;Fourniture et pose d'un bloc d'alarme de type 4  y compris alimentation électrique, télécommande de mise à l'arrêt câblage et toute sujétion;;
+;L'Unité………………………....................................................;U; 891 808   
+;;;
+3404;Déclencheur manuel;;
+;Fourniture et pose d'un déclencheur manuel du type étanche y compris câblage et toute sujétion.;;
+;L'Unité………………………....................................................;U; 13 321   
+;;;
+4000;FLUIDES;;
+4010;Dépose des installations de Plomberie Sanitaire;;
+;Dépose soignée des appareils sanitaires existants (WCs, Lavabos, Chauffe-eau...), installations, réseaux de plomberie sanitaire et leurs accessoires, hors usage et leur mise à la disposition du maitre d'ouvrage en un lieu désigné par celui-ci dans les environs du chantier.;;
+4010-1;Logement Type 1;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4010-2;Logement Type 2 (Logement Chef des Travaux);;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4010-3;Logement Type 3;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4010-4;Logement Type 4 (Villa du Proviseur);;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4010-5;Atelier Mécanique Auto;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4010-6;Atelier Menuiserie;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4010-7;Atelier Installations Sanitaires;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4010-8;Salles de classe Pavillion A;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4010-9;Administration;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4010-10;Infirmerie & Salle de Dessin;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4010-11;Salle Technologie;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4010-12;Laboratoire;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4010-13;Foyer;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4010-14;Réfectoire;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4010-15;Dortoir;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4020;Dépose et repose d'équipement de Plomberie Sanitaire;;
+;Dépose soignée et répose d'équipement existant de Plomberie sanitaire (Exp : Lavabo, Evier, WC, Douche, Chauffe-eau...) selon les instructions du Maitre d'ouvrage ou de son représentant et selon les règles de l'art, y compris la fourniture et pose éventuelle des accessoires de raccordement.;;
+;L'Unité………………………....................................................;U; -   
+;;;
+4100;Plomberie Sanitaire - Alimentation;;
+4110;Tuyauterie en polyéthylène enterrée;;
+;Fourniture, pose et raccordement de tuyauterie enterrée  d'eau potable en polyéthylène de haute densité PEHD (bandes bleues) PN10 - PE80 et PE100.;;
+;Le prix comprend la fourniture pose et raccordement des conduites y compris les pièces spéciales de raccordement électrosoudables (tés, coudes cônes de réduction, joints raccords : polyéthylène - multicouche ou cuivre ou acier, attentes bouchonnées, collier de prise en charge, etc...); ;
+;Le prix comprend également l’ouverture de tranchée, la mise en place d’une couche d’enrobage de sable (Epaisseur min. : 10 cm) autour des conduites, le grillage avertisseur, le remblaiement de la tranchée et le compactage et toutes sujétions de pose et de raccordement, ainsi que tous les accessoires pour la mise en œuvre selon le marché, les règles de l'art et la règlementation en vigueur.;;
+4111;DN 25;;
+;Le Mètre linéaire………………………...............................;ml; 557 807   
+4112;DN 32;;
+;Le Mètre linéaire………………………...............................;ml; -   
+4113;DN 40;;
+;Le Mètre linéaire………………………...............................;ml; -   
+4114;DN 50;;
+;Le Mètre linéaire………………………...............................;ml; -   
+4115;DN 63;;
+;Le Mètre linéaire………………………...............................;ml; -   
+4116;DN 75;;
+;Le Mètre linéaire………………………...............................;ml; 557 807   
+;;;
+4120;Tuyauterie en Multicouche (PEX/ALU/PEX);;
+;Fourniture, pose et raccordement de tuyauterie en multicouche PN10 mini et résistant à des températures de 95 °C (fiche technique à présenter), de type en barres (droit) et/ou en rouleaux (mou) abréviation: (PEX/ALU/PEX) ou (PERT/AL/PERT) conforme aux normes de fabrication en vigueur, de type alimentaire, fourni et posé avec notamment les raccords spéciaux pour mulicouche, supports, colliers de fixation, fourreaux de protection en tube gorge (tube PVC mou en accordéant) pour parties encastrées sous carelage ou dans mur et toutes sujétions de pose et de raccordement.;;
+4121;Ø 16x2;;
+;Le Mètre linéaire………………………...............................;ml; -   
+4122;Ø 20x2.5;;
+;Le Mètre linéaire………………………...............................;ml; 1 546   
+4123;Ø 26x3;;
+;Le Mètre linéaire………………………...............................;ml; 1 546   
+4124;Ø 32x3;;
+;Le Mètre linéaire………………………...............................;ml; 2 052   
+4125;Ø 40x3.5;;
+;Le Mètre linéaire………………………...............................;ml; -   
+4126;Ø 50x3.5;;
+;Le Mètre linéaire………………………...............................;ml; 3 082   
+;;;
+4130;Vannes;;
+;Fourniture et pose de vannes d'arrêt en bronze taraudé à boisseau sphérique 1/4 de tour jusqu'à 40/49 et à papillon à bride à partir de 50/60.;;
+4131;DN 15;;
+;L'Unité………………………....................................................;U; 33 653   
+4132;DN 20;;
+;L'Unité………………………....................................................;U; 3 082   
+4133;DN 25;;
+;L'Unité………………………....................................................;U; 59 579   
+4134;DN 32;;
+;L'Unité………………………....................................................;U; 92 912   
+4135;DN 40;;
+;L'Unité………………………....................................................;U; 4 328   
+4136;DN 50;;
+;L'Unité………………………....................................................;U; -   
+4137;DN 65;;
+;L'Unité………………………....................................................;U; 4 328   
+;;;
+4140;Anti-bélier;;
+;Fourniture et pose d'anti-bélier à installer en haut des colonnes, y compris vanne d'isolement et toutes sujétions.;;
+;L'Unité………………………....................................................;U; -   
+;;;
+4150;Collecteurs de distribution d'eau;;
+;Fourniture pose et raccordement d'un collecteur en bronze chromé de distribution d'eau froide (ou chaude) pour réseaux encastrés , munis d'une vanne (robinet d'arret-réglage) sur chaque départ (pour tube multicouches ou cuivre encastré) y compris accessoires et toutes sujétions de pose et raccordements.;;
+4151;1 entrée et 2 départs avec vannes;;
+;L'Ensemble………………………...........................................;Ens; 15 963   
+4152;1 entrée et 3 départs avec vannes;;
+;L'Ensemble………………………...........................................;Ens; 15 963   
+4153;1 entrée et 4 départs avec vannes;;
+;L'Ensemble………………………...........................................;Ens; 15 963   
+4154;1 entrée et 6 départs avec vannes;;
+;L'Ensemble………………………...........................................;Ens; 15 963   
+4155;1 entrée et 7 départs avec vannes;;
+;L'Ensemble………………………...........................................;Ens; 19 791   
+4156;1 entrée et 8 départs avec vannes;;
+;L'Ensemble………………………...........................................;Ens; 19 791   
+;;;
+4160;Chauffe-eau électrique;;
+;Fourniture, pose et raccordement d'un chauffe-eau électrique pour alimentation de divers points, du type vertical ou horizontal selon l'espace disponible.;;
+;L'appareil comportera tous les accessoires et sécurités nécessaires (groupe de sécurité avec purge et soupape, thermostat etc...).;;
+4161;Capacité : 50 litres;;
+;L'Unité………………………....................................................;U; 33 653   
+4162;Capacité : 100 litres;;
+;L'Unité………………………....................................................;U; -   
+4163;Capacité : 200 litres;;
+;L'Unité………………………....................................................;U; -   
+;;;
+4200;Plomberie Sanitaire - Evacuation;;
+4210;Tuyauterie en PVC apparent ;;
+;Fourniture, pose et raccordement de tuyauterie en PVC série évacuation (ép: 3mm) apparente ou encastrée pour eaux usées, eaux vannes et eaux pluviales y compris tous les accessoires, coudes, réductions, tés, raccords, bouchons de dégorgement aux changements de direction avec tampons, manchons de dilatation tous les deux niveaux,supports, colliers de serrage, supports de fixation et toutes sujétions de pose et de raccordement.;;
+4211;DN 40;;
+;Le Mètre linéaire………………………...............................;ml; 489 039   
+4212;DN 50;;
+;Le Mètre linéaire………………………...............................;ml; -   
+4213;DN 63;;
+;Le Mètre linéaire………………………...............................;ml; -   
+4214;DN 100;;
+;Le Mètre linéaire………………………...............................;ml; -   
+4215;DN 110;;
+;Le Mètre linéaire………………………...............................;ml; -   
+4216;DN 125;;
+;Le Mètre linéaire………………………...............................;ml; 1 477   
+;;;
+4220;Tuyauterie PVC enterrée;;
+;Fourniture, pose et raccordement de tuyauterie enterrée en PVC série évacuation (ép : 3mm) ;;
+;Le prix comprend la fourniture pose et raccordement des conduites y compris les pièces spéciales de raccordement (tés, coudes cônes de réduction, joints raccords,etc...);;
+;le prix comprend également l’ouverture de tranchée, la mise en place d’une couche d’enrobage de sable (Epaisseur min. : 10 cm) autour des conduites, le grillage avertisseur, le remblaiement de la tranchée et le compactage et toutes sujétions de mise en œuvre.;;
+4221;DN 100;;
+;Le Mètre linéaire………………………...............................;ml; 1 267   
+4222;DN 110;;
+;Le Mètre linéaire………………………...............................;ml; 5 033   
+4223;DN 125;;
+;Le Mètre linéaire………………………...............................;ml; 3 057   
+4224;DN 160;;
+;Le Mètre linéaire………………………...............................;ml; -   
+;;;
+4230;Tuyauterie enterrée d'évacuation de cuisine en C-PVC;;
+;Fourniture, pose et raccordement y compris toutes sujétions de tuyauterie enterrée pour évacuation d'eau de cuisine , en C-PVC collé, y compris tous les accessoires de raccordement, de réductions, de collage, pièces spéciales, coudes, té, raccord CPVC-autre matériaux, etc…;;
+;La réalisation des réseaux enterrés d'évacuation des eaux de cuisine se fera en tubes CPVC PN16 et plus.;;
+;Le C-PVC doit être classé M1 (B-S1-d0) ou mieux.;;
+;le prix comprend également l’ouverture de tranchée, la mise en place d’une couche d’enrobage de sable (Epaisseur min. : 10 cm) autour des conduites, le grillage avertisseur, le remblaiement de la tranchée et le compactage et toutes et toutes sujétions de pose et de raccordement.;;
+4231;DN100;;
+;Le Mètre linéaire………………………...............................;ml; -   
+;;;
+4240;Tuyauterie en Polyéthylène pour évacuations de laboratoires;;
+;Les tuyauteries d’évacuation des eaux usées chargées pour les laboratoires seront réalisées en tubes de Polyéthylène densité intermédiaire, type SERAP/GEBERIT ou équivalent, y compris tous les accessoires, coudes, réductions, tés, raccords polyfusés ou électrosoudés, bouchons, tés de dégorgement avec tampons, manchons de dilatation,  points fixes, points mobiles.;;
+;Les tuyauteries exécutées en apparent, en gaines techniques ou en sous plafond seront fixées par supports, colliers de fixation et toutes sujétions de pose et de raccordement.;;
+;Les tuyauteries enterrées seront exécutées en tranché y compris fouille, lit de sable, grillage avertisseurs, remblai et toutes sujétions.;;
+4241;DN50;;
+;Le Mètre linéaire………………………...............................;ml; 159 909   
+;;;
+4300;Plomberie Sanitaire - Appareils Sanitaires et Accessoires;;
+;NOTA;;
+;L'Entrepreneur devra assurer la fourniture, le branchement et la mise en place des appareils sanitaires, avec leurs accessoires et de toutes leurs robinetteries.;;
+;La pose comporte toutes les sujétions de scellements, raccords, maçonnerie, plomberie et autres corps d'état pour la finition y compris la mise à la terre des masses métalliques.;;
+;;;
+4301;Lave main ;;
+;Fourniture, pose et raccordement d'un lave mains d'environ (470 x 360) en porcelaine vitrifiée, équipé d'un robinet simple temporisé chromé luxe, fixe avec vidange. ;;
+;La vidange sera prévue par bonde siphon chromé de première qualité en PVC, bague à joint américain y compris toutes sujétions.;;
+;Chaque lave mains sera supporté par des consoles en fonte et  fixé contre le mur à l’aide de boulons , rondelles avec écrou cadmié et application de mastic silicone et toutes sujétions.;;
+;L'Ensemble………………………...........................................;Ens; 7 534   
+;;;
+4302;Lavabo;;
+;Fourniture, pose et raccordement d'un lavabo d'environ (520 x 410) en porcelaine vitrifiée, équipé d'un robinet simple temporisé chromé luxe, fixe avec vidange. ;;
+;La vidange sera prévue par bonde siphon chromé de première qualité en PVC, bague à joint américain y compris toutes sujétions.;;
+;Chaque lavabo sera supporté par des consoles en fonte et  fixé contre le mur à l’aide de boulons , rondelles avec écrou cadmié et application de mastic silicone et toutes sujétions.;;
+;L'Ensemble………………………...........................................;Ens; 3 213   
+;;;
+4303;Lavabo sur colonne  ;;
+;Fourniture, pose et raccordement d'un lavabo d'environ (520 x 410) en porcelaine vitrifiée sur colonne en porcelaine, équipé d'un robinet simple temporisé chromé luxe, fixe avec vidange. ;;
+;La vidange sera prévue par bonde siphon de première qualité en PVC, bague à joint américain y compris toutes sujétions.;;
+;Chaque lavabo sera fixé contre le mur à l’aide de boulons, rondelles avec écrou cadmié et application de mastic silicone. Il reposera sur une colonne en porcelaine vitrifiée et toutes sujétions.;;
+;L'Ensemble………………………...........................................;Ens; 3 336   
+;;;
+4304;Lavabo de type collectivité;;
+;Fourniture, pose et raccordement d'un lavabo de type collectivité, de dimensions minimales (120 x 40 x 33 cm) environ, y compris deux robinets simples temporisées de type mural à bouton poussoir, avec bec de dimension minimale 100 mm,  système antiblocage, fixation renforcé par vis cachés, y compris système de vidange complet et toutes sujétions.;;
+;La vidange sera prévue par bonde et siphon chromés de première qualité en PVC, bague à joint américain y compris toutes sujétions.;;
+;L'Ensemble………………………...........................................;Ens; 5 312   
+;;;
+4305;Lavabo vasque pour laboratoire;;
+;Fourniture, pose et raccordement d'un lavabo vasque de dimensions minimales 60x50*14cm, en porcelaine vitrifiée à une cuve équipé d'un robinet simple de type col de cygne à embout à cannelure avec vidange. ;;
+;La vidange sera prévue par bonde siphon de première qualité en PVC,  bague à joint américain y compris toutes sujétions.;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4306;Robinet pour lavabo collectif maçonné;;
+;Fourniture, pose et raccordement d'un robinet simple temporisée de type mural à bouton poussoir pour lavabo collectif maçonné, avec bec de dimension minimale 100 mm,  système antiblocage, fixation renforcé par vis cachés et toutes sujétions.;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4307;WC avec réservoir de chasse ;;
+;Fourniture, pose et raccordement d'un bloc WC, siège à l'anglaise en porcelaine vitrifiée de première qualité (sortie verticale ou horizontale) avec réservoir de chasse formant un ensemble fonctionnel.;;
+;Il sera équipé d'un abattant double en plastique de première qualité et sera installé conformément aux règles des DTU, y compris toutes sujétions.;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4308;WC avec robinet de chasse temporisé apparent;;
+;Fourniture, pose et raccordement d'un bloc WC, siège à l'anglaise en porcelaine vitrifiée de première qualité (sortie horizontale ou verticale) avec robinet de chasse directe chromé (1''1/4) formant un ensemble fonctionnel et équipé de tous les accessoires et robinetterie d'origine nécessaires à son bon fonctionnement, notamment :;;
+;- d'un raccord d'arrivée;;
+;- d'un robinet d'arrêt et de réglage droit ou d'équerre chromé;;
+;- d'un robinet de chasse chromé du type temporisé à bouton poussoir;;
+;- d'un raccord de départ avec tube de chasse coudé DN 32, chromé complet avec accessoires de jonction à la cuvette.;;
+;- structure, tiges et accessoires d'origine de fixation de la cuvette et colliers de fixation.;;
+;La pose comporte toutes les sujétions de raccordement et de scellement.;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4309;Receveur de douche ;;
+;Fourniture, pose et raccordement d'un receveur de douche (700mmx700mm) environ, en porcelaine vitrifiée de première qualité avec fond anti-dérapant, avec mélangeur ou mitigeur mural, flexible de douche, douchette, crochet et vidange chromée siphonnée et toutes sujétions.;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4310;Douche  maçonnée;;
+;Fourniture, pose et raccordement d'une douche de type maçonnée composée d’un mélangeur ou mitigeur mural, flexible de douche, douchette, crochet et d’un siphon de sol de type système d'évacuation linéaire en inox poli à sortie horizontale de dimensions approximatives (80 x 8 cm) et toutes sujétions.;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4311;Evier en porcelaine à un bac;;
+;Fourniture, pose et raccordement d'évier en porcelaine vitrifiée à un bac, avec égouttoir fourni posé avec toutes sujétions de pose, de raccordement y compris vidange d'évier, trop plein et robinet simple chromé avec bec en col de cygne orientable, de première qualité et toutes sujétions.;;
+;L'Ensemble………………………...........................................;Ens; 51 927   
+;;;
+4312;Evier en porcelaine à un bac avec mélangeur;;
+;Fourniture, pose et raccordement d'évier en porcelaine vitrifiée à un bac, avec égouttoir fourni posé avec toutes sujétions de pose, de raccordement y compris vidange d'évier, trop plein et mélangeur chromé avec bec en col de cygne orientable, de première qualité et toutes sujétions.;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4313;Distributeur de papier;;
+;Fourniture et pose d'un distributeur papier en acier inox poli  (un par WC).;;
+;L'Unité………………………....................................................;U; 51 927   
+;;;
+4400;Fluides - Travaux électriques et Divers;;
+4410;Raccordements ;;
+;Raccordements électriques des équipements de fluides (climatisation-ventilation-plomberie-lutte incendie) aux amenées de l'électricien dans les endroits concernés , y compris coffrets et/ou  armoires nécessaires,  câbles, chemins de câbles protégés, fourreaux et toutes sujétions.;;
+;L'Ensemble………………………...........................................;Ens ; 210 606   
+;;;
+4420;Mise à la terre;;
+;Mise à la terre équipotentielle de toutes les masses métalliques des équipements, y compris câblage.;;
+;Fourniture, pose et raccordement avec toutes sujétions.;;
+;L'Ensemble………………………...........................................;Ens ; 25 374   
+;;;
+4430;Percement et rebouchage;;
+;Percements toutes dimensions dans les parois en béton ou autre, rebouchage et calfeutrement après passage des tuyauteries y compris toutes sujétions et conformément aux instructions du Maître d'ouvrage ou son représentant.;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+4500;Climatisation et Ventilation;;
+;Sans Objet;;
+;;;
+4600;Lutte contre l'incendie;;
+4610;Extincteurs de 6l à eau pulvérisée;;
+;Fourniture et pose d’extincteur à eau avec additif de capacité 6 litres.;;
+;L'Unité………………………....................................................;U; -   
+;;;
+4620;Extincteurs de 6kg de poudre ABC;;
+;Fourniture et pose d’extincteur à poudre polyvalente ABC de capacité 6kg.;;
+;L'Unité………………………....................................................;U; -   
+;;;
+4630;Extincteurs de 5kg de CO2 ;;
+;Fourniture et pose d’extincteur à dioxyde de carbone CO2 de capacité 5 kg.;;
+;L'Unité………………………....................................................;U; -   
+;;;
+4640;Grille de prise d'air neuf  et  de rejet;;
+;Fourniture, pose et raccordement d'une grille de prise d'air neuf ou de rejet, type pare-pluie avec grillage de protection anti-volatiles,  construction en aluminium extrudé protégé par oxydation anodique, y compris toutes sujétions.;;
+4641;200  x 100;;
+;L'Unité………………………....................................................;U; -   
+4642;500 x 500;;
+;L'Unité………………………....................................................;U; -   
+;;;
+5000;VOIRIE ET RESEAUX DIVERS (VRD);;
+5200;Alimentation en eau;;
+5210;Construction d'une bâche à eau et d'un local supresseur ;;
+;Les dimensions de la bâche à eau sont données à titre indicatif, l'implantation et les dimensions de la bâche et du local surpresseur sont à soumettre à l’approbation de SEEG avant commencement des travaux.;;
+;pour la définition des articles ci-dessous, se référer aux articles série 1000 du BPU du LOT 4-1;;
+5211;Terrassement;;
+5211-1;Fouille en puit ;;
+;idem article 1101;;
+;Le mètre cube: …………………………….;m3; -   
+;…………………………………………………………………………………………………………………………;;
+5211-2;Remblai d'apport;;
+;idem article 1103;;
+;Le mètre cube: …………………………….;m3; -   
+;…………………………………………………………………………………………………………………………;;
+5212;Travaux de Béton armé;;
+5212-1;Béton de propreté;;
+;idem article 1201;;
+;Le mètre cube: …………………………….;m3; 6 508   
+;…………………………………………………………………………………………………………………………;;
+5212-2;Béton armé  en fondation;;
+;idem article 1202;;
+;Le mètre cube: …………………………….;m3; 3 098   
+;…………………………………………………………………………………………………………………………;;
+5212-3;Béton armé en élévation y compris socle en béton armé, dallette de couverture pour regard... ;;
+;idem article 1301;;
+;Le mètre cube: …………………………….;m3; -   
+;…………………………………………………………………………………………………………………………;;
+5212-4;Cuvelage de la bâche à eau;;
+;"Fourniture et mise en œuvre d'un revêtement d'imperméabilisation au mortier de ciment amélioré d'un hydrofuge, suivant un procédé agréé conformément aux prescriptions du D.T.U N°14.1 ""TRAVAUX DE CUVELAGE CAHIER DES CLAUSES TECHNIQUES"".
+Le prix du présent article comprend en outre : 
+- Le repiquage à vif des bétons,
+- Le traitement des fissures de retrait,
+- Le nettoyage des surfaces à l'air comprimé et au jet d'eau,
+- Le traitement des traversées de revêtement (pièces à sceller). 
+Cet article concerne les surfaces horizontales, verticales et autres . 
+Le produit d'imperméabilisation doit être de type alimentaire pour le stockage d'eau potable,
+Ce prix comporte aussi l'assurance décennale.";;
+;Le mètre carré: …………………………….;m²; -   
+;…………………………………………………………………………………………………………………………;;
+5213;Travaux de second œuvres (maçonnerie, enduits, Revêtements, menuiserie extérieure, grilles de ventilation, peinture, Forme de pente, étanchéité en terrasse, DEP et accessoires,…...);;
+;Pour les prescriptions des différents ouvrages, se référer aux articles série 2000 du BPU du LOT 4-1;;
+;Le Forfait :…………………….....................................;Ft; 118 883   
+;…………………………………………………………………………………………………………………………;;
+5214;Travaux divers;;
+5214-1;Electrification du local (éclairage et prises de courants);;
+;Se référer aux prescriptions des articles série 3000;;
+;Le Forfait :…………………….....................................;Ft; 33 066   
+;…………………………………………………………………………………………………………………………;;
+5214-2;Extincteur à CO2 de 5kg;;
+;Se référer aux prescriptions des articles série 4600;;
+;L'unité…………………….....................................................................;U; 2 502 626   
+;…………………………………………………………………………………………………………………………;;
+5214-3;Bloc autonome d'éclairage de sécurité ;;
+;Se référer aux prescriptions des articles série 3400;;
+;L'unité……………………….......................................................................;U; -   
+;…………………………………………………………………………………………………………………………;;
+5220;Bâche à eau;;
+5221;Equipements bâche à eau potable;;
+;Fourniture, pose et raccordement d'équipements de bâche comprenant principalement :;;
+;-Robinet à flotteur selon diamètre indiqué sur plan ;;
+;-Alarme niveau haut ;;
+;-Alarme niveau bas;;
+;-Trop plein;;
+;-Clapet crépine d'aspiration;;
+;-Tube d'évent;;
+;-Echelle en inox;;
+;-Trappe d'accès de 80x 80, en acier inox;;
+;-Pièces à sceller pour aspiration, vidange, remplissage, etc…;;
+;-Vidange avec vanne selon diamètre indiqué sur le plan;;
+;y compris toutes sujétions.;;
+;L'Ensemble………………………...........................................;Ens; 119 173   
+;;;
+5222;Pompes de relevage;;
+;Fourniture, pose et raccordement d'un groupe de 2 pompes de relevage immergées, de mêmes caractéristiques techniques (1 en service et l'autre en secours) y compris armoire électrique de commande et de protection à installer contre le mur comprenant protection à flotteurs de niveau et toutes sujétions.;;
+;Ainsi que tous les accessoires necessaires au puisard contenant les pompes (grille de protection en cailliboutis d'acier, peinture antirouille, échelle de visite etc...) et ce conformément aux plans.;;
+;Fourniture, pose et raccordement y compris vannes, clapets, collecteurs, automatismes et toutes sujétions.;;
+;Débit unitaire: 10 m3/h;;
+;H M T : 15 mCE;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+5230;Local surpresseur;;
+5231;Surpresseur d'eau potable en inox à vitesse variable;;
+;"Fourniture, pose et raccordement (hydraulique et électrique) d'un ""kit"" surpresseur complet pour eau potable tout inox (pompes et collecteurs) sur ""silent bloc"" composé d'un ensemble d'électropompes centrifuges de même caractéristiques techniques (dont une de secours) et à vitesse variable.";;
+;y compris :;;
+; - Vase de maintien de pression 10 l;;
+; - Robinet de vidange;;
+; - Soupape de sécurité, Manometres avec vannes, pressostats et modules électroniques de commande;;
+; - Anti-bélier à l'aspiration;;
+; - Armoire électrique, de commande et de sécurité ;;
+; - Collecteurs d'aspiration et de refoulement (en inox) avec vannes et clapets.;;
+; - Vannes, manchon et Clapet anti-retour sur chaque électropompes.;;
+; -Un ou plusieurs variateurs de fréquence pour la variation de la vitesse de chaque pompe et toutes sujétions y compris capteurs de pression et tous les accessoires nécessaires pour la variation de vitesse.;;
+;Débit total (hors pompe de secours) : 45 m3/h;;
+;H M T : 55 mCE;;
+;L'Ensemble………………………...........................................;Ens; 119 173   
+;;;
+5232;Tuyauterie local surpresseur;;
+;Fourniture, pose et raccordement de tuyauteries en PVC-C ou acier galvanisé de différents diamètres dans local surpresseur, y compris accessoires, supportage et toutes sujétions de pose.;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+5233;Clapet anti-retour;;
+;Fourniture, pose et raccordement de clapets anti-retour;;
+;DN100;;
+;L'Unité………………………....................................................;U; 6 224 924   
+;;;
+5234;Vanne;;
+;Fourniture et pose de vannes d'arrêt en bronze taraudé à boisseau sphérique 1/4 de tour jusqu'à 40/49 et à papillon à bride à partir de 50/60;;
+;DN100;;
+;L'Unité………………………....................................................;U; -   
+;;;
+5235;Manchon anti-vibratil;;
+;Fourniture, pose et raccordement de manchons souples, antivibratiles à brides sur l'aspiration et le refoulement du groupe surpresseur.;;
+;DN100;;
+;L'Unité………………………....................................................;U; -   
+;;;
+5240;Réseau d'alimentation EP;;
+5241;Tuyauterie en polyéthylène enterrée;;
+;Fourniture, pose et raccordement de tuyauterie enterrée  d'eau potable en polyéthylène de haute densité PEHD (bandes bleues) PN10 - PE80 et PE100.;;
+;Le prix comprend la fourniture pose et raccordement des conduites y compris les pièces spéciales de raccordement électrosoudables (tés, coudes cônes de réduction, joints raccords : polyéthylène - multicouche ou cuivre ou acier, attentes bouchonnées, collier de prise en charge, etc...); ;
+;Le prix comprend également l’ouverture de tranchée, la mise en place d’une couche d’enrobage de sable (Epaisseur min. : 10 cm) autour des conduites, le grillage avertisseur, le remblaiement de la tranchée et le compactage et toutes sujétions de pose et de raccordement, ainsi que tous les accessoires pour la mise en œuvre selon le marché, les règles de l'art et la règlementation en vigueur.;;
+5241-1;DN 25;;
+;Le Mètre linéaire………………………...............................;ml; 351 927   
+5241-2;DN 32;;
+;Le Mètre linéaire………………………...............................;ml; -   
+5241-3;DN 40;;
+;Le Mètre linéaire………………………...............................;ml; -   
+5241-4;DN 50;;
+;Le Mètre linéaire………………………...............................;ml; -   
+5241-5;DN 63;;
+;Le Mètre linéaire………………………...............................;ml; 1 546   
+5241-6;DN 75;;
+;Le Mètre linéaire………………………...............................;ml; 2 040   
+5241-7;DN 90;;
+;Le Mètre linéaire………………………...............................;ml; 3 213   
+5241-8;DN 110;;
+;Le Mètre linéaire………………………...............................;ml; 4 818   
+;;;
+5242;Regard à vanne - Génie Civil;;
+;Construction de regard en béton pour vanne d'arrêt d'eau potable de dimensions intérieures 500x500 mm et de profondeur variable y compris cadre et tampon en acier et toutes sujétions.;;
+;L'Unité………………………....................................................;Ens; 11 238   
+;;;
+5300;ALIMENTATION EN ELECTRICITE;;
+5310;DEPOSE  DES INSTALLATIONS ELECTRIQUES EXISTANTES;;
+5311;Dépose des réseaux électriques extérieurs objet de la présente rénovation ( buses , câbles, regards ) et leur entreposage dans un endroit fixé par le MO;;
+;L'Ensemble………………………...........................................;Ens; 154 471   
+;;;
+5320;GROUPE ELECTROGENE DE SECOURS;;
+5321;Fourniture, pose, raccordement et mise en marche conformément aux prescriptions du CPTP d'un groupe électrogène de secours de puissance unitaire 10 KVA continu, du type capoté  à refroidissement par eau et à démarrage automatique et manuel y compris armoire de démarrage automatique, chargeur des batteries, silencieux, canalisations d'échappement, canalisations fuel, nourrice journalière 50 litres,  dispositifs de protection incendie, conduits de fumée, et toutes sujétions.;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+5322;Lot de pièces de rechange  composé de : 1 jeu de courroies, 1 jeu de fusibles, 1 jeu de joints, 1 jeu de sondes de mesure, 1jeu de filtres, 1 régulateur de tension et 1 régulateur de vitesse  ;;
+;Le lot : …………………………………………………………..;Lot; 1 719 904   
+;;;
+5323;Socle groupe électrogène - Génie civil;;
+;Le Forfait : …………………………………………………;Ft; -   
+;;;
+5324;Abri groupe électrogène;;
+;Le Forfait : …………………………………………………;Ft; -   
+;;;
+5330;TABLEAUX GENERAUX BASSE TENSION;;
+;Fourniture, pose et raccordement conformément aux plans et aux prescriptions du CPTP d'un TGBT   y compris l'enveloppe en tôle d'acier jeux de barres en cuivre, le disjoncteur général, les disjoncteurs divisionnaires, les contacteurs, les jeux de barres principaux et divisionnaires, la centrale de mesure numérique, les voyants de signalisation, les parafoudres de protection contre les surtensions atmosphériques, le câblage, filerie, peinture, serrurerie, mise à la terre, plastron et toutes sujétions;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+5340;BATTERIE DE CONDENSATEURS ;;
+;Fourniture et pose d'une batterie de condensateurs de compensation 100 KVAR à gradins , y compris  câble de liaison et toutes sujétions;;
+;L'Ensemble………………………...........................................;Ens; -   
+;;;
+5350;CANALISATION ELECTRIQUES  B.T ET COURANTS FAIBLES;;
+5351;Tranchées;;
+;Exécution de tranchées en terrains de toutes nature de largeur minimale 0.60m et 0,80 m de profondeur y compris, fouilles, déblais remblais, compactage repérage et toutes sujétions.;;
+;Le Mètre linéaire………………………...............................;ml; -   
+;;;
+5352;Buses en PVC;;
+;Fourniture et pose de buses en PVC ayant les diamètres suivants pour les réseaux courants forts et faibles y compris toutes sujétions;;
+5352-1;Buse diamètre 63;;
+;Le Mètre linéaire………………………...............................;ml; -   
+;;;
+5352-2;Buse diamètre 100;;
+;Le Mètre linéaire………………………...............................;ml; -   
+;;;
+5352-3;Buse diamètre 200;;
+;Le Mètre linéaire………………………...............................;ml; 5 258   
+;;;
+5353;Regards;;
+;Exécution d'un regard  en béton armé  y compris couvercle ayant les dimensions suivants :;;
+5353-1;Regard  60 x60 x 60 ;;
+;L'Ensemble………………………...........................................;Ens; 7 553   
+;;;
+5353-2;Regard   80 x80 x 80  ;;
+;L'Ensemble………………………...........................................;Ens; 9 561   
+;;;
+5354;Câbles;;
+;Fourniture, déroulage, pose et raccordement de câbles de la série U1000 RO 2V ayant les sections suivantes y compris accessoires de pose et de fixation et toutes sujétions;;
+5354-1;4 x  4 mm² ;;
+;Le Mètre linéaire………………………...............................;ml; -   
+;;;
+5354-2;4 x 6 mm² ;;
+;Le Mètre linéaire………………………...............................;ml; 102 039   
+;;;
+5354-3;3x 70+35 mm² ;;
+;Le Mètre linéaire………………………...............................;ml; 139 731   
+;;;
+5354-4;3 x 95+50 mm² ;;
+;Le Mètre linéaire………………………...............................;ml; -   
+;;;
+5600;CURAGE DU RESEAU D'ASSAINISSEMENT DES EAUX USEES EXISTANT;;
+;"Ce prix comprend le curage du réseau d'assainissement des eaux usées y compris les conduites, boîtes de branchement, regards, fosses septiques et puits perdus, Il comprend: 
+- Vidange des fosses septiques, transport des boues dans un site agréé par le Maître d'Ouvrage;
+- Curage des canalisations entre la fosse et les regards, test de bon écoulement, élimination de tartre, décollement des déchets et des boues accumulés sur les parois des canalisations et des fonds des ouvrages par les moyens les plus appropriés tels que l'aspiration, le ramonage et l'application d'eau sous haute pression, y compris l'amenée et le repli du matériel nécessaire à la bonne exécution de l'opération.
+- Curage des puits perdus, le dégagement et le remplacement des lits d'infiltration des fonds des puits.";;
+;Le Forfait………………………............................................;Ft; 5 374   
+;;;
+5700;REHABILITATION DE LA CLOTURE EXISTANTE;;
+;"Réhabilitation de la clôture existante y compris réparation des fissures, reprise de l'enduit défectueux.
+Ce prix comprend également les travaux de maçonnerie et d'enduit dans les tronçons manquants ou abimés.";;
+;Le Forfait………………………............................................;Ft; 40 814   

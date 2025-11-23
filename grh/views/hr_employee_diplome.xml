@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_employee_diplome_form" model="ir.ui.view">
+            <field name="name">hr.employee.diplomes.form.grh</field>
+            <field name="model">hr.employee.diplomes</field>
+            <field name="arch" type="xml">
+                <form string="Conjoints ">
+                    <sheet>
+                        <group name="employee_diplomes">
+                            <group>
+                                <field name="name"/>
+                                <field name="date_obtention" />
+
+                            </group>
+                            <group>
+                                <field name="mention" />
+                                <!--<field name="year" />-->
+
+                            </group>
+                        </group>
+
+                    </sheet>
+                </form>
+           </field>
+        </record>
+         <record id="view_hr_employee_diplome_tree" model="ir.ui.view">
+            <field name="name">hr.employee.diplomes.tree.grh</field>
+            <field name="model">hr.employee.diplomes</field>
+            <field name="arch" type="xml">
+                <tree string="Liste des Diplômes ">
+
+                                <field name="name"/>
+                                <field name="date_obtention" />
+                                <!--<field name="year" />-->
+
+                                <field name="mention" />
+
+
+
+                </tree>
+           </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="project_config_view_form" model="ir.ui.view">
+            <field name="name">project.config.view.form</field>
+            <field name="model">project.config.settings</field>
+            <field name="arch" type="xml">
+                <form string="Configuration " create="false">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nom Projet"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="enabled_description_sdp"/>
+                            </group>
+                            <group>
+                                <field name="project_id"/>
+                                <field name="company_id" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="infos" string="infos">
+                                <group string="Projet">
+
+                                    <group string="Compte Bancaire">
+                                         <field name="bank_account_id"/>
+                                         <field name="exoneration_tva" />
+                                         <field name="exoneration_customs" />
+                                         <field name="tva_enable" />
+                                         <field name="taxe_tva_id" required="tva_enable == True" />
+                                         <field name="ais_enable" />
+                                         <field name="taxe_ais_id" required="ais_enable == True"  />
+                                        <field name="css_enable" />
+                                        <field name="taxe_css_id" required="css_enable == True"  />
+                                    </group>
+
+                                    <group string="Marge Bénéficaire">
+                                        <label for="profit_margin" />
+                                        <div class="o_row">
+                                        <field name="profit_margin"  /><span>%</span>
+                                        </div>
+                                        <field name="customs_position_enable" />
+                                    </group>
+                                </group>
+
+                                <group >
+                                    <group string="Caution de Soumission">
+                                        <field name="soumission_deposit_rate" />
+                                        <field name="soumission_deposit"  widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                        <field name="soumission_deposit_start_date" />
+                                        <field name="soumission_deposit_end_date" />
+                                    </group>
+                                    <group string="Avance Caution">
+                                        <field name="advance_deposit_rate" />
+                                        <field name="advance_deposit"  widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                        <field name="advance_deposit_start_date" />
+                                        <field name="advance_deposit_end_date" />
+                                    </group>
+                                    <group string="Caution de Garanti">
+                                        <field name="guarantee_deposit_rate" />
+                                        <field name="guarantee_deposit_end_date" />
+                                    </group>
+                                    <group string="Caution de Garanti">
+                                        <field name="guarantee_deposit"  widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                        <field name="guarantee_deposit_start_date" />
+                                    </group>
+
+                                </group>
+                            </page>
+                            <page name="general_fee" string="Frais Généraux">
+                                <field name="fee_ids">
+                                    <tree>
+                                        <field name="item"/>
+                                        <field name="resource_id"/>
+                                        <field name="rate"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+
+                </form>
+            </field>
+        </record>
+
+        <record id="project_config_views_tree" model="ir.ui.view">
+            <field name="model">project.config.settings</field>
+            <field name="arch" type="xml">
+                <tree string="Configuration" create="false">
+                    <field name="name" />
+                    <field name="project_id" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="project_config_views_form_search" model="ir.ui.view">
+            <field name="model">project.config.settings</field>
+            <field name="arch" type="xml">
+                <search string="Configuration">
+
+                    <field name="name" filter_domain="['|',('name','ilike',self),('project_id','ilike',self)]" string="Config"/>
+                    <separator/>
+                    <field name="create_uid"/>
+                   <group expand="0" string="Group By">
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="name" string="Nom" domain="[]" context="{'group_by':'name'}" />
+                        <filter name="created_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+
+                </search>
+            </field>
+        </record>
+
+        <record id="action_project_configuration" model="ir.actions.act_window">
+            <field name="name">Configuration</field>
+            <field name="res_model">project.config.settings</field>
+            <field name="view_mode">form,tree</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="view_id" ref="project_config_views_form_search"/>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Clic pour ajouter une nouvelle configuration.
+              </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_config_views_form">
+            <field name="act_window_id" ref="action_project_configuration"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="project_config_view_form"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="action_project_config_views_tree">
+            <field name="act_window_id" ref="action_project_configuration"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="project_config_views_tree"/>
+        </record>
+
+        <menuitem id="menu_project_general_settings"
+                  name="Configuration"
+                  parent="btp.menu_btp_configuration_root"
+                  sequence="104"
+                  action="action_project_configuration"/>
+
+        <menuitem id="menu_res_general_settings"
+                  name="Infos Société"
+                  parent="btp.menu_btp_configuration_root"
+                  sequence="105"
+                  groups="base.group_erp_manager"
+                  action="base.action_res_company_form"/>
+
+
+</odoo>
+

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+      <record id="caisse_solde_init_backup_views_form" model="ir.ui.view">
+            <field name="name">caisse.solde.init.backup.form</field>
+            <field name="model">caisse.solde.init.backup</field>
+            <field name="arch" type="xml">
+                <form delete="false" duplicate="false" update="false" string="Solde de caisse">
+                    <header>
+
+                        <button name="update_solde_caisse"
+                            string="update this" type="object"
+                            icon="fa-rotate-left"
+                            class="btn"/>
+
+                        <button name="generate_all_solde_caisse"
+                            string="generer all solde" type="object"
+                            groups="base.group_no_one"
+                            class="btn btn-success"/>
+
+                        <button name="update_all"
+                            string="update all solde" type="object"
+                            groups="base.group_erp_manager"
+                            class="btn btn-success"/>
+
+                        <field name="state" widget="statusbar" />
+                    </header>
+                    <sheet>
+
+                        <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                        </div>
+                        <group >
+                            <group   >
+                                <field name="date"  readonly="state in ['close']"  />
+                            </group>
+                            <group >
+                                <field name="journal_id" required="1" readonly="state in ['close']"  domain="[('type','in',['bank','cash'])]" />
+                                <field name="id" invisible="1" />
+                                <field name="agence_id" invisible="1" groups="base.group_erp_manager" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Infos" name="infos">
+                                <group>
+                                    <group readonly="state in ['close']" >
+                                        <field name="currency_id" invisible="1" />
+                                        <field name="debit" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                        <field name="credit" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    </group>
+                                    <group readonly="state in ['close']">
+                                        <field name="solde" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                        <field name="solde_report" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                        <field name="solde_equilibre" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                        <field name="solde_courant" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    </group>
+
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez cet element" />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+      </record>
+
+      <record id="caisse_solde_init_backup_views_tree" model="ir.ui.view">
+            <field name="name">caisse.solde.init.backup.tree</field>
+            <field name="model">caisse.solde.init.backup</field>
+            <field name="arch" type="xml">
+                <tree delete="false" string="Solde de caisse" decoration-danger="solde  &lt; 0" decoration-warning="solde == 0 ">
+                    <field name="date"/>
+                    <field name="name"/>
+                    <field name="journal_id"/>
+                    <field name="debit" invisible="1" sum="total"/>
+                    <field name="credit" invisible="1" sum="total"/>
+                    <field name="solde" sum="total"/>
+                    <field name="solde_courant" sum="total"/>
+                    <button name="update_solde_caisse"
+                            string="update state" type="object"
+                            icon="fa-rotate-left"
+                            class="btn"/>
+                </tree>
+            </field>
+      </record>
+
+      <record id="caisse_solde_init_backup_views_search" model="ir.ui.view">
+            <field name="name">caisse.solde.init.backup.search</field>
+            <field name="model">caisse.solde.init.backup</field>
+            <field name="arch" type="xml">
+                <search string="Stat">
+                    <field name="name"  string="Stat" filter_domain="['|','|',('name','ilike',self),('date','ilike',self),('journal_id','ilike',self)]" />
+                    <group expand="0" string="Group By">
+                        <filter name="date" string="Date" domain="[]" context="{'group_by':'date'}"/>
+                        <filter name="journal" string="Caisse" domain="[]" context="{'group_by':'journal_id'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+      </record>
+
+      <record id="caisse_solde_init_backup_action" model="ir.actions.act_window">
+            <field name="name">Solde de caisse</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">caisse.solde.init.backup</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="caisse_solde_init_backup_views_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter un nouveau solde de caisse
+                </p>
+            </field>
+        </record>
+
+       <record id="action_caisse_solde_init_backup_views_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="15"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="caisse_solde_init_backup_views_tree"/>
+            <field name="act_window_id" ref="caisse_solde_init_backup_action"/>
+        </record>
+
+      <record id="action_caisse_solde_init_backup_views_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="20"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="caisse_solde_init_backup_views_form"/>
+            <field name="act_window_id" ref="caisse_solde_init_backup_action"/>
+        </record>
+
+        <menuitem id="menu_solde_caisse_backup"
+            parent="sale_hotel.menu_financial"
+            sequence="23"
+            name="Backup Solde de Caisse"
+            groups="sale_hotel.group_officer"
+            action="caisse_solde_init_backup_action"/>
+
+
+  </data>
+</odoo>

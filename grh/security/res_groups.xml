@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Optionnel: On n'est pas obligé d'indiquer la catégorie du groupe-->
+        <record id="grh_group_category" model="ir.module.category">
+            <field name="name">GRH </field>
+            <field name="description">GRH by Myrabilys</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="grh.group_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="comment">Utilisateur ressources humains</field>
+            <field name="category_id" ref="grh_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="grh.group_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="comment">Gestionnaire ressources humains</field>
+            <field name="category_id" ref="grh_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('grh.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="grh.group_responsible" model="res.groups">
+            <field name="name">Responsable RH</field>
+            <field name="comment">Responsable RH</field>
+            <field name="category_id" ref="grh_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('grh.group_manager'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+    </data>
+    <data noupdate="1">
+
+        <record id="hr_employee_comp_rule" model="ir.rule">
+            <field name="name">Employee multi company rule</field>
+            <field name="model_id" ref="model_hr_employee"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('company_id','=',user.company_id.id),('company_id','child_of',[user.company_id.id])]</field>
+        </record>
+
+        <record id="hr_contract_comp_rule" model="ir.rule">
+            <field name="name">Contract multi company rule</field>
+            <field name="model_id" ref="model_hr_contract"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('company_id','=',user.company_id.id),('company_id','child_of',[user.company_id.id])]</field>
+        </record>
+
+
+        <record id="hr_employee_categorie_rule" model="ir.rule">
+            <field name="name">Employee Category multi company rule</field>
+            <field name="model_id" ref="model_hr_employee_categorie"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('company_id','=',user.company_id.id),('company_id','child_of',[user.company_id.id])]</field>
+        </record>
+
+    </data>
+</odoo>

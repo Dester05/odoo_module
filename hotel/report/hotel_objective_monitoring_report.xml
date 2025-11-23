@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_hotel_objective_monitoring" model="report.paperformat">
+            <field name="name">French Check hotel_objective_monitoring</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+
+       <record id="hotel_objective_monitoring_report" model="ir.actions.report">
+            <field name="name">Objective Monitoring</field>
+            <field name="model">hotel.objective.monitoring</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">hotel.hotel_objective_monitoring_action_template</field>
+            <field name="report_file">hotel.hotel_objective_monitoring_action_template</field>
+            <field name="paperformat_id" ref="hotel.paperformat_report_hotel_objective_monitoring"/>
+            <field name="print_report_name">'hotel_objective_monitoring_ %s' % (object.get_date_report().strftime('%d-%m-%Y'))</field>
+            <field name="binding_model_id" ref="model_hotel_objective_monitoring"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="hotel_objective_monitoring_action_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col- 3 mb4">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+                            <div class="col-4 text-left"   name="company_address">
+                            </div>
+                            <div class="col-5 text-right"   name="company_address">
+                            </div>
+                        </div>
+                        <div t-if="doc.company_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+                    </div>
+                     <div >
+                        <h3 align="center"><font style="border-bottom: 1px solid black;"><strong>RAPPORT SUIVI DES OBJECTIFS DU <span t-esc="doc.get_date_report().strftime('%d-%m-%Y')" /></strong></font></h3>
+                    </div>
+                   <div class="page" style="font-family:Verdana, Arial, Helvetica, sans-serif;font-size:0.7em;">
+                   <br/>
+                       <div class="row">
+                           <div class="col-3">Utilisateur:</div><div class="col-3"><strong><span t-esc="doc.user_id.partner_id.name"></span></strong></div>
+                           <div class="col-3">DATE DU JOUR:</div><div class="col-3"><strong><span t-esc="doc.date.strftime('%d-%m-%Y')"/></strong></div>
+                       </div>
+                     <br/>
+
+                       <caption><strong><div class="text-center">ROOM - PLANNIFICATION</div></strong></caption>
+                        <table class="table table-bordered tab">
+                            <thead class="th_color">
+
+                                <th style="color:white;">Service</th>
+                                <th style="color:white;">Objectif mensuel</th>
+                                <th style="color:white;" width="10%">Objectif Jour</th>
+                                <th style="color:white;" width="10%">Réel Jour</th>
+                                <th style="color:white;" width="10%">Objectif Cumul Jour</th>
+                                <th style="color:white;" width="10%">Réel Cumul Jour</th>
+                                <th style="color:white;" width="10%">Ecart à date</th>
+                                <th style="color:white;" width="7%">% Couvert réel</th>
+                                <th style="color:white;" width="7%">% Couvert prev</th>
+                                <th style="color:white;"  width="10%">Objectif Restant</th>
+
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td align="left">Capacité</td>
+                                    <td align="center"><span t-esc="doc.room_capacity_mensuel" /></td>
+                                    <td align="center"><span t-esc="doc.room_capacity_prev" /></td>
+                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.room_capacity_reel" /></td>
+                                    <td align="center"><span t-esc="doc.room_capacity_prev_cumul" /></td>
+                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.room_capacity_reel_cumul" /></td>
+                                    <td align="center"><span t-esc="doc.room_capacity_reel_cumul - doc.room_capacity_prev_cumul" /></td>
+                                    <t t-if="doc.room_capacity_mensuel != 0">
+                                        <td style="background-color:#D5F5E3;" align="center"><span t-esc="round(doc.room_capacity_reel_cumul * 100/doc.room_capacity_mensuel,2)" />%</td>
+                                        <td align="center"><span t-esc="round(doc.room_capacity_prev_cumul * 100/doc.room_capacity_mensuel,2)" />%</td>
+                                    </t>
+                                    <t t-if="doc.room_capacity_mensuel == 0">
+                                        <td style="background-color:#D5F5E3;" align="center">0%</td>
+                                        <td align="center">0%</td>
+                                    </t>
+                                    <td align="center"><span t-esc="round(doc.room_capacity_reel_cumul - doc.room_capacity_mensuel)" /></td>
+                                </tr>
+                                <tr>
+                                    <td align="left">Total Chambre Hors Service</td>
+                                    <td align="center"><span t-esc="doc.room_hs_mensuel" /></td>
+                                    <td align="center"><span t-esc="doc.room_hs_prev" /></td>
+                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.room_hs_reel" /></td>
+                                    <td align="center"><span t-esc="doc.room_hs_prev_cumul" /></td>
+                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.room_hs_reel_cumul" /></td>
+                                    <td align="center"><span t-esc="doc.room_hs_reel_cumul - doc.room_hs_prev_cumul" /></td>
+                                    <t t-if="doc.room_hs_mensuel != 0">
+                                        <td style="background-color:#D5F5E3;" align="center"><span t-esc="round(doc.room_hs_reel_cumul * 100/doc.room_hs_mensuel,2)" />%</td>
+                                        <td align="center"><span t-esc="round(doc.room_hs_prev_cumul * 100/doc.room_hs_mensuel,2)" />%</td>
+                                    </t>
+                                    <t t-if="doc.room_hs_mensuel == 0">
+                                        <td style="background-color:#D5F5E3;" align="center">0%</td>
+                                        <td align="center">0%</td>
+                                    </t>
+                                    <td align="center"><span t-esc="round(doc.room_hs_reel_cumul - doc.room_hs_mensuel)" /></td>
+                                </tr>
+
+                                <tr>
+                                    <td align="left">Total Chambre Disponible</td>
+                                    <td align="center"><span t-esc="doc.room_available_mensuel" /></td>
+                                    <td align="center"><span t-esc="doc.room_available_prev" /></td>
+                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.room_available_reel" /></td>
+                                    <td align="center"><span t-esc="doc.room_available_prev_cumul" /></td>
+                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.room_available_reel_cumul" /></td>
+                                    <td align="center"><span t-esc="doc.room_available_reel_cumul - doc.room_available_prev_cumul" /></td>
+                                    <t t-if="doc.room_available_mensuel != 0">
+                                        <td style="background-color:#D5F5E3;" align="center"><span t-esc="round(doc.room_available_reel_cumul * 100/doc.room_available_mensuel,2)" />%</td>
+                                        <td align="center"><span t-esc="round(doc.room_available_prev_cumul * 100/doc.room_available_mensuel,2)" />%</td>
+                                    </t>
+                                    <t t-if="doc.room_available_mensuel == 0">
+                                        <td style="background-color:#D5F5E3;" align="center">0%</td>
+                                        <td align="center">0%</td>
+                                    </t>
+                                    <td align="center"><span t-esc="round(doc.room_available_reel_cumul - doc.room_available_mensuel)" /></td>
+                                </tr>
+
+                                <tr>
+                                    <td align="left">Total Chambre Occupé</td>
+                                    <td align="center"><span t-esc="doc.room_occupied_mensuel" /></td>
+                                    <td align="center"><span t-esc="doc.room_occupied_prev" /></td>
+                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.room_occupied_reel" /></td>
+                                    <td align="center"><span t-esc="doc.room_occupied_prev_cumul" /></td>
+                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.room_occupied_reel_cumul" /></td>
+                                    <td align="center"><span t-esc="doc.room_occupied_reel_cumul - doc.room_occupied_prev_cumul" /></td>
+                                    <t t-if="doc.room_occupied_mensuel != 0">
+                                        <td style="background-color:#D5F5E3;" align="center"><span t-esc="round(doc.room_occupied_reel_cumul * 100/doc.room_occupied_mensuel,2)" />%</td>
+                                        <td align="center"><span t-esc="round(doc.room_occupied_prev_cumul * 100/doc.room_occupied_mensuel,2)" />%</td>
+                                    </t>
+                                    <t t-if="doc.room_occupied_mensuel == 0">
+                                        <td style="background-color:#D5F5E3;" align="center">0%</td>
+                                        <td align="center">0%</td>
+                                    </t>
+                                    <td align="center"><span t-esc="round(doc.room_occupied_reel_cumul - doc.room_occupied_mensuel)" /></td>
+                                </tr>
+
+                                <tr>
+                                    <td align="left">Total Total Client</td>
+                                    <td align="center"><span t-esc="doc.total_partner_day_mensuel" /></td>
+                                    <td align="center"><span t-esc="doc.total_partner_day_prev" /></td>
+                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.total_partner_day_reel" /></td>
+                                    <td align="center"><span t-esc="doc.total_partner_day_prev_cumul" /></td>
+                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.total_partner_day_reel_cumul" /></td>
+                                    <td align="center"><span t-esc="doc.total_partner_day_reel_cumul - doc.total_partner_day_prev_cumul" /></td>
+                                    <t t-if="doc.total_partner_day_mensuel != 0">
+                                        <td style="background-color:#D5F5E3;" align="center"><span t-esc="round(doc.total_partner_day_reel_cumul * 100/doc.total_partner_day_mensuel,2)" />%</td>
+                                        <td align="center"><span t-esc="round(doc.total_partner_day_prev_cumul * 100/doc.total_partner_day_mensuel,2)" />%</td>
+                                    </t>
+                                    <t t-if="doc.total_partner_day_mensuel == 0">
+                                        <td style="background-color:#D5F5E3;" align="center">0%</td>
+                                        <td align="center">0%</td>
+                                    </t>
+                                    <td align="center"><span t-esc="round(doc.total_partner_day_reel_cumul - doc.total_partner_day_mensuel)" /></td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+
+
+
+                       <caption><strong><div class="text-center">STATISTIQUES</div></strong></caption>
+                        <table class="table table-bordered tab">
+                            <thead class="th_color">
+
+                                <th style="color:white;">Service</th>
+                                <th style="color:white;">Objectif mensuel</th>
+                                <th style="color:white;" width="10%">Objectif Jour</th>
+                                <th style="color:white;" width="10%">Réel Jour</th>
+                                <th style="color:white;" width="10%">Objectif Cumul Jour</th>
+                                <th style="color:white;" width="10%">Réel Cumul Jour</th>
+                                <th style="color:white;" width="10%">Ecart à date</th>
+                                <th style="color:white;" width="7%">% Couvert réel</th>
+                                <th style="color:white;" width="7%">% Couvert prev</th>
+                                <th style="color:white;"  width="10%">Objectif Restant</th>
+
+                            </thead>
+                            <t t-foreach="doc.get_objective_line_data()" t-as="data">
+                                <t t-if=" 'ligne' in data ">
+                                    <t t-foreach="data['ligne']" t-as="line">
+                                        <t t-if="not line['totalisable']">
+                                            <t t-if="line['id'] in [14] ">
+                                                <tr>
+                                                    <td align="left"><span t-esc="line['cat']" /></td>
+                                                    <td align="center"><span t-esc="round((line['objective_mensuel']),1 )" /></td>
+                                                    <td align="center"><span t-esc="round((line['amount_prev']),1 )" /></td>
+                                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="round((line['amount_reel']),1 )" /></td>
+                                                    <td align="center"><span t-esc="round((line['amount_prev_cumul']),1 )" /></td>
+                                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="round((line['amount_reel_cumul']),1 )" /></td>
+                                                    <td style="background-color:#424643;" ></td>
+                                                    <td style="background-color:#424643;" ></td>
+                                                    <td style="background-color:#424643;" ></td>
+                                                    <td style="background-color:#424643;" ></td>
+<!--                                                    <td align="center"><span t-esc="round((line['ecart_date']),1 )" /></td>-->
+<!--                                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="round(line['couverture_rate_reel'],2)" />%</td>-->
+<!--                                                    <td align="center"><span t-esc="round(line['couverture_rate_prev'],2)" />%</td>-->
+<!--                                                    <td align="center"><span t-esc="round((line['retard_mensuel']),1 )" /></td>-->
+                                                </tr>
+                                            </t>
+                                            <t t-else="">
+                                                <tr>
+                                                    <td align="left"><span t-esc="line['cat']" /></td>
+                                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['objective_mensuel']),' ' )" /></td>
+                                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['amount_prev']),' ' )" /></td>
+                                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(int(line['amount_reel']),' ' )" /></td>
+                                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['amount_prev_cumul']),' ' )" /></td>
+                                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(int(line['amount_reel_cumul']),' ' )" /></td>
+                                                    <td style="background-color:#424643;" ></td>
+                                                    <td style="background-color:#424643;" ></td>
+                                                    <td style="background-color:#424643;" ></td>
+                                                    <td style="background-color:#424643;" ></td>
+<!--                                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['ecart_date']),' ' )" /></td>-->
+<!--                                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="round(line['couverture_rate_reel'],2)" />%</td>-->
+<!--                                                    <td align="center"><span t-esc="round(line['couverture_rate_prev'],2)" />%</td>-->
+<!--                                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['retard_mensuel']),' ' )" /></td>-->
+                                                </tr>
+                                            </t>
+
+                                        </t>
+                                    </t>
+                                </t>
+
+                            </t>
+                        </table>
+
+                       <caption><strong><div class="text-center">CHIFFRE D'AFFAIRES</div></strong></caption>
+                        <table class="table table-bordered tab">
+                            <thead class="th_color">
+                                
+                                <th style="color:white;">Service</th>
+                                <th style="color:white;">Objectif mensuel</th>
+                                <th style="color:white;" width="10%">Objectif Jour</th>
+                                <th style="color:white;" width="10%">Réel Jour</th>
+                                <th style="color:white;" width="10%">Objectif Cumul Jour</th>
+                                <th style="color:white;" width="10%">Réel Cumul Jour</th>
+                                <th style="color:white;" width="10%">Ecart à date</th>
+                                <th style="color:white;" width="7%">% Couvert réel</th>
+                                <th style="color:white;" width="7%">% Couvert prev</th>
+                                <th style="color:white;"  width="10%">Objectif Restant</th>
+
+                            </thead>
+                            <t t-foreach="doc.get_objective_line_data()" t-as="data">
+                                <t t-if=" 'ligne' in data ">
+                                    <t t-foreach="data['ligne']" t-as="line">
+                                        <t t-if="line['totalisable']">
+                                                <tr>
+                                                    <td align="left"><span t-esc="line['cat']" /></td>
+                                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['objective_mensuel']),' ' )" /></td>
+                                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['amount_prev']),' ' )" /></td>
+                                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(int(line['amount_reel']),' ' )" /></td>
+                                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['amount_prev_cumul']),' ' )" /></td>
+                                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(int(line['amount_reel_cumul']),' ' )" /></td>
+                                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['ecart_date']),' ' )" /></td>
+                                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="round(line['couverture_rate_reel'],2)" />%</td>
+                                                    <td align="center"><span t-esc="round(line['couverture_rate_prev'],2)" />%</td>
+                                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['retard_mensuel']),' ' )" /></td>
+
+
+                                                </tr>
+
+                                        </t>
+                                    </t>
+                                </t>
+                                <t t-if=" 'total' in data ">
+                                    <t t-foreach="data['total']" t-as="line">
+                                        <tr class="tr_total">
+                                           <td align="left">TOTAL</td>
+                                           <td align="center"><span t-esc="doc.separateur_millier(line['total_objective_mensuel'],' ' )" /></td>
+                                           <td align="center"><span t-esc="doc.separateur_millier(line['total_prev'],' ' )" /></td>
+                                           <td align="center"><span t-esc="doc.separateur_millier(line['total_reel'],' ' )" /></td>
+                                           <td align="center"><span t-esc="doc.separateur_millier(line['total_prev_cumul'],' ' )" /></td>
+                                           <td align="center"><span t-esc="doc.separateur_millier(line['total_reel_cumul'],' ' )" /></td>
+                                           <td align="center"><span t-esc="doc.separateur_millier(line['total_ecart_date'],' ' )" /></td>
+                                            <t t-if=" line['total_objective_mensuel'] != 0 ">
+                                                <td align="center"><span t-esc="round(line['total_reel_cumul'] * 100/line['total_objective_mensuel'],2)" />%</td>
+                                                <td align="center"><span t-esc="round(line['total_prev_cumul'] * 100/line['total_objective_mensuel'],2)" />%</td>
+                                            </t>
+                                            <t t-if=" line['total_objective_mensuel'] == 0 ">
+                                                <td style="background-color:#D5F5E3;" align="center">0%</td>
+                                                <td align="center">0%</td>
+                                            </t>
+                                            <td align="center"><span t-esc="doc.separateur_millier(line['total_retard_mensuel'],' ' )" /></td>
+
+                                       </tr>
+                                    </t>
+                                </t>
+                            </t>
+                        </table>
+
+
+                       <caption><strong><div class="text-center">INFOS COMPLEMENTAIRES</div></strong></caption>
+                        <table class="table table-bordered tab">
+                            <thead class="th_color">
+                                <th style="color:white;">Service</th>
+                                <th style="color:white;">Objectif mensuel</th>
+                                <th style="color:white;" width="10%">Objectif Jour</th>
+                                <th style="color:white;" width="10%">Réel Jour</th>
+                                <th style="color:white;" width="10%">Objectif Cumul Jour</th>
+                                <th style="color:white;" width="10%">Réel Cumul Jour</th>
+                                <th style="color:white;" width="10%">Ecart à date</th>
+                                <th style="color:white;" width="7%">% Couvert réel</th>
+                                <th style="color:white;" width="7%">% Couvert prev</th>
+                                <th style="color:white;"  width="10%">Objectif Restant</th>
+
+                            </thead>
+                            <t t-set="current_amount_reel" t-value="0"/>
+                            <t t-set="current_amount_reel_cumul" t-value="0"/>
+                            <t t-set="current_amount_prev" t-value="0"/>
+                            <t t-set="current_amount_prev_cumul" t-value="0"/>
+                            <t t-set="current_ecart_date" t-value="0"/>
+                            <t t-set="current_retard_mensuel" t-value="0"/>
+                            <t t-set="current_couverture_rate_reel" t-value="0"/>
+                            <t t-set="current_couverture_rate_prev" t-value="0"/>
+                            <t t-set="current_objective_mensuel" t-value="0"/>
+
+                            <t t-foreach="doc.objective_manuel_line_ids" t-as="line">
+                                <tr>
+                                    <td align="left"><span t-esc="line.categ_stat_id.name" /></td>
+
+                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['objective_mensuel']),' ' )" /></td>
+                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['amount_prev']),' ' )" /></td>
+                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(int(line['amount_reel']),' ' )" /></td>
+                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['amount_prev_cumul']),' ' )" /></td>
+                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(int(line['amount_reel_cumul']),' ' )" /></td>
+                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['ecart_date']),' ' )" /></td>
+                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="round(line['couverture_rate_reel'],2)" />%</td>
+                                    <td align="center"><span t-esc="round(line['couverture_rate_prev'],2)" />%</td>
+                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['retard_mensuel']),' ' )" /></td>
+
+                                    <t t-set="current_objective_mensuel" t-value="current_objective_mensuel + line.objective_mensuel "/>
+                                    <t t-set="current_amount_reel" t-value="current_amount_reel + line.amount_reel "/>
+                                    <t t-set="current_amount_reel_cumul" t-value="current_amount_reel_cumul + line.amount_reel_cumul "/>
+                                    <t t-set="current_amount_prev" t-value="current_amount_prev + line.amount_prev "/>
+                                    <t t-set="current_amount_prev_cumul" t-value="current_amount_reel_cumul + line.amount_prev_cumul "/>
+                                    <t t-set="current_ecart_date" t-value="current_amount_reel_cumul + line.ecart_date "/>
+                                    <t t-set="current_retard_mensuel" t-value="current_amount_reel_cumul + line.retard_mensuel "/>
+                                    <t t-set="current_couverture_rate_reel" t-value="current_couverture_rate_reel + line.couverture_rate_reel "/>
+                                    <t t-set="current_couverture_rate_prev" t-value="current_couverture_rate_prev + line.couverture_rate_reel "/>
+                                </tr>
+                            </t>
+                            <tr class="tr_total">
+                                   <td align="left">TOTAL</td>
+                                   <td align="center"><span t-esc="doc.separateur_millier(current_objective_mensuel,' ' )" /></td>
+                                   <td align="center"><span t-esc="doc.separateur_millier(current_amount_prev,' ' )" /></td>
+                                   <td align="center"><span t-esc="doc.separateur_millier(current_amount_reel,' ' )" /></td>
+                                   <td align="center"><span t-esc="doc.separateur_millier(current_amount_prev_cumul,' ' )" /></td>
+                                   <td align="center"><span t-esc="doc.separateur_millier(current_amount_reel_cumul,' ' )" /></td>
+                                   <td align="center"><span t-esc="doc.separateur_millier(current_ecart_date,' ' )" /></td>
+
+                                    <t t-if=" current_objective_mensuel != 0 ">
+                                        <td align="center"><span t-esc="round(current_amount_reel_cumul * 100/current_objective_mensuel,2)" />%</td>
+                                        <td align="center"><span t-esc="round(current_amount_prev_cumul * 100/current_objective_mensuel,2)" />%</td>
+                                    </t>
+                                    <t t-if=" current_objective_mensuel == 0 ">
+                                        <td align="center">0%</td>
+                                        <td align="center">0%</td>
+                                    </t>
+
+                                    <td align="center"><span t-esc="doc.separateur_millier(current_retard_mensuel,' ' )" /></td>
+<!--                                    <t t-if="current_objective_mensuel != 0">-->
+<!--                                        <td align="center"><span t-esc="round(current_retard_mensuel * 100 / current_objective_mensuel,2)" /></td>-->
+<!--                                    </t>-->
+<!--                                    <t t-if=" current_objective_mensuel == 0">-->
+<!--                                        <td></td>-->
+<!--                                    </t>-->
+
+                               </tr>
+                        </table>
+
+                        <table class="table table-bordered tab">
+                            <tr>
+                                <td>
+                                    ENCAISSEMENT. <strong>Cf. Etat des encaissements</strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Observation: <span t-esc="doc.observation" />
+                                </td>
+                            </tr>
+                        </table>
+
+                       <div  class="row">
+                           <div class="col-7"></div>
+                            <div class="col-5" >
+                                    Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong>
+                                </div>
+                        </div>
+
+                       <div class="row">
+                            <div class="col-6">Signature: </div>
+
+                            <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+
+                       </div>
+
+                   </div>
+
+                </t>
+            </t>
+       </template>
+   </data>
+</odoo>

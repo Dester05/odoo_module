@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+	    <menuitem id="menu_btp_root"
+		sequence="45"
+		name="Project Management"
+		web_icon="btp,static/description/icon.png"/>
+
+		<menuitem id="menu_dao_root"
+			parent="menu_btp_root"
+			sequence="9"
+			name="DAO"/>
+
+		<menuitem id="menu_dao_root_appel"
+			parent="menu_dao_root"
+			sequence="5"
+			action="appeldoffre.dao_appel_offres_action"
+			name="Appel d'offre"/>
+
+		<menuitem id="menu_dao_root_piece_dao"
+			parent="menu_dao_root"
+			sequence="10"
+			action="appeldoffre.dao_pieces_action"
+			name="Pieces DAO"/>
+
+<!--		<menuitem id="menu_dao_root_piece_timbre"-->
+<!--			parent="menu_dao_root"-->
+<!--			sequence="15"-->
+<!--			action="appeldoffre.dao_timbres_action"-->
+<!--			name="Timbres"/>-->
+
+		<menuitem id="menu_dao_root_market"
+			parent="menu_dao_root"
+			sequence="15"
+			action="appeldoffre.dao_market_action"
+			name="Marchés"/>
+
+
+
+
+		  <menuitem id="menu_btp_ressource_root"
+				parent="menu_btp_root"
+				sequence="20"
+				name="Ressources"/>
+
+		<menuitem id="menu_root_root_market"
+			parent="menu_btp_root"
+			sequence="21"
+			action="appeldoffre.dao_market_action"
+			name="Marchés"/>
+
+		<menuitem id="menu_btp_report_root"
+				parent="menu_btp_root"
+				sequence="25"
+				name="Rapports"/>
+
+		<menuitem id="menu_btp_product_product_res"
+			parent="menu_btp_ressource_root"
+			sequence="65"
+			action="sale.product_template_action"
+			name="Articles"/>
+
+		  <menuitem id="menu_btp_task_root"
+				parent="menu_btp_root"
+				sequence="25"
+				name="Tâches"/>
+
+		 <menuitem id="menu_btp_product_product_task"
+			parent="menu_btp_task_root"
+			sequence="65"
+			action="sale.product_template_action"
+			name="Articles"/>
+
+		  <menuitem id="menu_btp_configuration_root"
+				parent="menu_btp_root"
+				sequence="50"
+				name="Configuration"/>
+
+		 <menuitem id="project_config_settings_menu_action"
+				  name="Configuration"
+				  parent="menu_btp_configuration_root"
+            	  sequence="1"
+				  action="project.project_config_settings_action"
+				  groups="btp.group_manager"/>
+
+		 <menuitem id="menu_btp_project_task_type"
+				parent="menu_btp_configuration_root"
+				sequence="3"
+				action="project.open_task_type_form"
+				name="Etapes"/>
+
+		 <menuitem id="menu_btp_project_sale"
+				parent="menu_btp_configuration_root"
+				sequence="7"
+				action="sale.action_quotations_with_onboarding"
+				name="Cotations"/>
+
+		<menuitem id="menu_btp_project_out_invoice"
+				parent="menu_btp_configuration_root"
+				sequence="11"
+				action="account.action_move_out_invoice_type"
+				name="Factures Client"/>
+
+		<menuitem id="menu_btp_project_in_invoice"
+				parent="menu_btp_configuration_root"
+				sequence="12"
+				action="account.action_move_in_invoice_type"
+				name="Factures Fournisseur"/>
+
+
+		<menuitem id="menu_dao_root_config"
+			parent="menu_btp_configuration_root"
+			sequence="20"
+			action="appeldoffre.action_dao_configuration"
+			name="DAO Config"/>
+
+		<menuitem id="menu_dao_root_simult_cost"
+			parent="menu_btp_configuration_root"
+			sequence="25"
+			action="appeldoffre.dao_simulationcost_action"
+			name="Simulations Fourniture"/>
+
+
+
+    </data>
+</odoo>

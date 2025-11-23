@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+<!--    <record id="view_product_product_form_inherited" model="ir.ui.view">-->
+<!--        <field name="name">view.product.product.form.inherited</field>-->
+<!--        <field name="model">product.product</field>-->
+<!--        <field name="inherit_id" ref="product.product_normal_form_view" />-->
+<!--        <field name="arch" type="xml">-->
+
+<!--            <xpath expr="//field[@name='active']" position="after">-->
+<!--                <field name="isroom" />-->
+<!--            </xpath>-->
+
+
+
+<!--        </field>-->
+<!--    </record>-->
+
+    <record id="hotel_product_template_form" model="ir.ui.view">
+        <field name="name">hotel.product.template.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='categ_id']" position="after">
+                <field name="categ_stat_id" />
+            </xpath>
+            <xpath expr="/form/header" position="before">
+
+                <button name="update_token_product"
+                        string="update token product"
+                        type="object" class="btn-default"
+                        groups="base.group_erp_manager"/>
+
+            </xpath>
+
+        </field>
+    </record>
+
+<!--    PRODUCT CATEGORY STATISTIQUE-->
+    <record id="product_category_statistique_form" model="ir.ui.view">
+        <field name="name">product.category.statistique.form</field>
+        <field name="model">product.category.statistique</field>
+        <field name="arch" type="xml">
+            <form string="Categorie Statistique">
+                <sheet>
+                    <div class="oe_button_box" name="button_box" groups="base.group_user">
+                        <button name="toggle_active" type="object"
+                                        class="oe_stat_button" icon="fa-archive">
+                                    <field name="active" widget="boolean_button"
+                                        options='{"terminology": "archive"}'/>
+                                </button>
+
+                    </div>
+                    <group>
+                        <field name="name" />
+                        <field name="sequence" />
+                        <field name="objective_mensuel"/>
+                    </group>
+                    <group>
+                        <field name="is_totalisable" colspan="1" />
+                        <field name="is_display" colspan="1" />
+                    </group>
+                    <group>
+                        <field name="agence_id" invisible="1"/>
+                        <field name="company_id" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="product_category_statistique_tree" model="ir.ui.view">
+        <field name="name">product.category.statistique.tree</field>
+        <field name="model">product.category.statistique</field>
+        <field name="arch" type="xml">
+            <tree string="Categorie Statistique">
+                <field name="name" />
+                <field name="sequence" />
+                <field name="is_totalisable" invisible="1" />
+                <field name="agence_id" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="product_category_statistique_search" model="ir.ui.view">
+            <field name="name">product.category.statistique.search</field>
+            <field name="model">product.category.statistique</field>
+            <field name="arch" type="xml">
+                <search string="Catégorie Statistique">
+
+                   <field name="name" string="Categorie" filter_domain="[('name','ilike',self)]"/>
+                   <group expand="0" string="Group By">
+                        <filter string="Company" name="company" domain="[]" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                   </group>
+               </search>
+            </field>
+        </record>
+
+    <record id="product_category_statistique_action" model="ir.actions.act_window">
+            <field name="name">Catégorie Statistique</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">product.category.statistique</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="product_category_statistique_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une nouvelle Catégorie statistique.
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_product_category_statistique"
+        parent="stock.menu_product_in_config_stock"
+        sequence="10"
+        name="Catégorie Statistique"
+        action="product_category_statistique_action"/>
+
+</odoo>

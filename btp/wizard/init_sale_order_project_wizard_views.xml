@@ -1,0 +1,48 @@
+<odoo>
+        <!--Form view for room hs wizard -->
+    <record id="view_init_sale_order_wizard" model="ir.ui.view">
+        <field name="name">init.sale.order.wizard.form</field>
+        <field name="model">init.sale.order.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Initialiser un devis projet">
+                <div class="oe_title">
+                    <h1>Initialiser un devis projet</h1>
+                </div>
+                <group>
+                    <group>
+                        <field name="sale_order_id" required="1" domain="[('project_id','=',project_id)]" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"  />
+                    </group>
+                    <group>
+                        <field name="project_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"  />
+                    </group>
+                </group>
+                <footer>
+
+                    <button
+                            name="validated"
+                            string="Initialiser"
+                            type="object"
+                            class="oe_highlight"
+                    />
+
+
+
+                    <button
+                            string="Quit"
+                            icon="fa-close"
+                            class="btn btn-danger"
+                            special="cancel"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+            <!--Action for folio report wizard -->
+    <record id="init_sale_order_wizard_action" model="ir.actions.act_window">
+    <field name="name">Initialiser un devis projet</field>
+    <field name="res_model">init.sale.order.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_init_sale_order_wizard"/>
+    <field name="target">new</field>
+    </record>
+</odoo>

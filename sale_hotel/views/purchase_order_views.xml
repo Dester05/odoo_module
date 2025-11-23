@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--Surcharge sale form-->
+        <record id="sale_hotel_purchase_order_views_form" model="ir.ui.view">
+	    <field name="name">sale_hotel.order.transit.form</field>
+	    <field name="model">purchase.order</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form" position="attributes">
+                    <attribute name="delete">false</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='notes']" position="after">
+                    <field name="amount_ttc_letter" placeholder="Montant Net à payer en lettre" />
+                    <field name="status" invisible="1"/>
+                </xpath>
+
+                <xpath expr="//field[@name='date_order']" position="before">
+                    <field name="purchase_number"  invisible="state in ['draft']" />
+                </xpath>
+
+                <button id="draft_confirm" position="replace">
+                    <button name="button_confirm" type="object" invisible="state not in ['draft']" string="Envoyé pour validation" id="draft_confirm" class="btn btn-success"/>
+                </button>
+
+
+                <xpath expr="//field[@name='date_order']" position="after">
+                    <field name="memo" placeholder="donner une indication sur l'origine de la commande" />
+                    <field name="picking_type_id" />
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/tree/field[@name='product_id']" position="replace">
+				    <field
+                        name="product_id"
+                        attrs="{
+                            'readonly': [('state', 'in', ('purchase', 'to approve','done', 'cancel'))],
+                            'required': [('display_type', '=', False)],
+                        }"
+                        context="{'partner_id':parent.partner_id, 'quantity':product_qty,'uom':product_uom, 'company_id': parent.company_id}"
+                        force_save="1" domain="[('purchase_ok', '=', True), '|', ('company_id', '=', False), ('company_id', '=', parent.company_id)]"
+                        options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"
+                    />
+
+
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="sale_hotel_purchase_order_views_tree" model="ir.ui.view">
+	    <field name="name">sale_hotel.order.tree</field>
+	    <field name="model">purchase.order</field>
+	    <field name="inherit_id" ref="purchase.purchase_order_tree"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="delete">false</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='state']" position="after">
+                       <field name="status" />
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

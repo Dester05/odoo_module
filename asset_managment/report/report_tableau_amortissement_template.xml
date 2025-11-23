@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_frenchcheck_tableau_amor" model="report.paperformat">
+            <field name="name">French Check Tableau amor</field>
+            <field name="default" eval="True"/>
+             <field name="margin_top">25</field> <!-- definir marge haut entete -->
+             <field name="margin_bottom">20</field> <!-- definir marge bas entete  -->
+             <field name="header_spacing">20</field> <!-- definir hauteur entete  -->
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report id="tableau_amor_report"-->
+<!--               model="account.asset"-->
+<!--               string="Tableau des ammortissement"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="asset_managment.tableau_amor_action"-->
+<!--               file="asset_managment.tableau_amor_action"-->
+<!--               paperformat="paperformat_frenchcheck_tableau_amor"-->
+<!--               print_report_name="'Fiche_immobilisation_%s' % (object.name)"-->
+
+<!--               />-->
+
+<!--       <template id="tableau_amor_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="asset_managment.tableau_amor_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="tableau_amor_report" model="ir.actions.report">
+            <field name="name">Tableau des ammortissement</field>
+            <field name="model">account.asset</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">asset_managment.tableau_amor_template</field>
+            <field name="report_file">asset_managment.tableau_amor_template</field>
+            <field name="paperformat_id" ref="asset_managment.paperformat_frenchcheck_tableau_amor"/>
+            <field name="print_report_name">'Fiche_immobilisation_%s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_account_asset"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="tableau_amor_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                        <div class="header">
+                            <div class="row">
+                                <div class="col-5 mb4">
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:100px;" alt="Logo"/>
+                                </div>
+                                <div class="col-2 text-left"   name="company_address">
+<!--                                    <span t-field="res_company.street"/><br/>-->
+<!--                                    BP. <span t-field="res_company.zip"/>  <span t-field="res_company.city"/> <br/>-->
+<!--                                    <strong>Tel: </strong> <span t-field="res_company.phone" /><br/>-->
+                                </div>
+                                <div class="col-5 text-right"   name="company_address">
+<!--                                    <br/>-->
+<!--                                    <strong>RC: </strong><span t-field="res_company.company_registry"/><br/>-->
+<!--                                    <strong>N.IU: </strong> <span t-field="res_company.vat" /><br/>-->
+                                    <div align="center" style="border: 1px solid black;padding:10px;" >
+                                        FICHE D'IMMOBILISATION
+                                    </div>
+                                </div>
+                            </div>
+                            <div t-if="res_company.logo" class="row zero_min_height">
+                                <div class="col-12">
+                                    <div style="border-bottom: 1px solid black;"/>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                            <br/>
+                            <br/>
+                            <div class="page" style="font-family:Georgia, serif;font-size:0.8em;">
+
+                            <div class="row">
+                                <div class="text-right col-4"> Immobilisation (Designation):</div>
+                                <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.name" /></div>
+                            </div>
+                            <t t-if="doc.asset_managment_id">
+                                <div class="row">
+                                    <div class="text-right col-4"> Catégorie:</div>
+                                    <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.asset_managment_id.category_id.name" /></div>
+                                </div>
+                            </t>
+                            <div class="row">
+                                <div class="text-right col-4"> Ref / Code:</div>
+                                <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.ref" />
+                                      <img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128',doc.ref, 600, 100)" style="width:310px;height:20px;"/>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="text-right col-4"> Acquisition ou Mise en Service:</div>
+                                <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.acquisition_date.strftime('%d-%m-%Y')" /></div>
+                            </div>
+                            <t t-if="doc.asset_managment_id and doc.asset_managment_id.purchase_order_id">
+                                <div class="row">
+                                    <div class="text-right col-4"> Fournisseur:</div>
+                                    <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.asset_managment_id.purchase_order_id.partner_id.name" /></div>
+                                </div>
+                            </t>
+                            <hr size="3"/>
+                            <div class="row">
+                                <div class="text-right col-4"> Valeur Acquisition (FCFA):</div>
+                                <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.separateur_millier(int(doc.original_value),' ')" /></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="text-right col-4"> Valeur Réevaluée (Montant):</div>
+                                <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.separateur_millier(int(doc.new_original_value),' ')" /></div>
+                            </div>
+                            <div class="row">
+
+                                <div class="text-right col-3"> Taxe Déductible:</div>
+                                <div align="" class="col-3" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.separateur_millier(int(0),' ')" /></div>
+                                <div class="text-right col-3"> Taxe Non Déductible:</div>
+                                <div align="" class="col-3" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.separateur_millier(int(0),' ')" /></div>
+
+                            </div>
+
+                            <hr size="3"/>
+
+                            <div class="row">
+                                <div class="text-right col-4"> Compte Immobilisation:</div>
+                                <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.account_asset_id.code" /></div>
+                            </div>
+                            <div class="row">
+                                <div class="text-right col-4"> Compte Amortissement:</div>
+                                <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.account_depreciation_id.code" /></div>
+                            </div>
+                            <div class="row">
+                                <div class="text-right col-4"> Compte Dotation:</div>
+                                <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.account_depreciation_expense_id.code" /></div>
+                            </div>
+
+                            <hr size="3"/>
+
+                            <div class="row">
+                                <div class="text-right col-4"> Base d'Amortissement:</div>
+                                <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.separateur_millier(int(doc.original_value),' ')" /></div>
+                            </div>
+                            <div class="row">
+
+                                <div class="text-right col-3"> Mode d'Amortissement:</div>
+                                <div align="" class="col-3" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.method" /></div>
+                                <div class="text-right col-3"> Durée d'Amortissement:</div>
+                                <div align="" class="col-3" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.method_number" /> <span t-esc="doc.get_method_period()" /> </div>
+
+                            </div>
+
+                            <h5 align="center"><font style="border-bottom: 1px solid black;"><strong>TABLEAU AMMORTISSEMENT <span t-esc="doc.name" /> </strong></font></h5>
+
+                            <table class="table table-bordered tab">
+                                <thead style="background-color:#EBEEF1;color:black;">
+<!--                                    <th width="9%" class="center">Reference</th>-->
+                                    <th class="center">Date Ammortissement </th>
+                                    <th class="center">Ammortissement </th>
+                                    <th class="center">Ammortissement accumulé </th>
+                                    <th class="center">Valeur Ammortissable </th>
+                                    <th class="center">Piece Comptable </th>
+
+                                </thead>
+                                <tbody>
+                                   <t t-foreach="doc.get_data_depreciation_move_ids()" t-as="line">
+                                       <tr>
+<!--                                           <td>-->
+<!--                                              <strong> <span t-esc="line.ref" /></strong>-->
+<!--                                           </td>-->
+                                           <td>
+                                              <span t-esc="line.date.strftime('%d-%m-%Y')" />
+                                           </td>
+                                           <td class="text-right">
+                                              <span t-esc="doc.separateur_millier(int(line.amount_total),' ' )" />
+                                           </td>
+                                           <td class="text-right">
+                                              <span t-esc="doc.separateur_millier(int(line.asset_depreciated_value),' ' )" />
+                                           </td>
+                                           <td class="text-right">
+                                              <span t-esc="doc.separateur_millier(int(line.asset_remaining_value),' ' )" />
+                                           </td>
+                                           <td>
+                                              <strong> <span t-esc="line.name" /></strong>
+                                           </td>
+                                        </tr>
+
+                                   </t>
+                                </tbody>
+                            </table>
+
+                            <div class="row">
+                                <div class="text-right col-5"> Date de cession:</div>
+                                <div align="" class="col-7" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"> . </div>
+                            </div>
+                            <div class="row">
+                                <div class="text-right col-5"> Valeur Nette Comptable:</div>
+                                <div align="" class="col-7" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.separateur_millier(doc.get_report_data_json_to_list()[0],' ' )" /></div>
+                            </div>
+
+                            <div class="row">
+                                <div class="text-right col-5"> Prix de Cession:</div>
+                                <div align="" class="col-7" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"> <span t-esc="doc.separateur_millier(doc.get_report_data_json_to_list()[1],' ' )" /> </div>
+                            </div>
+
+                            <div class="row">
+                               <div class="col-4">
+                                   <font><i>Visa Comptable</i></font>
+                               </div>
+                               <div class="col-4">
+                                   <font><i></i></font>
+                               </div>
+                               <div class="col-4">
+                                   <font><i>Visa Chef Comptable</i></font>
+                               </div>
+
+                           </div>
+
+
+                       </div>
+
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+
+   </data>
+</odoo>

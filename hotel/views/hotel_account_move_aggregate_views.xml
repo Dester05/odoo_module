@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+      <record id="account_move_aggregate_views_form" model="ir.ui.view">
+            <field name="name">account.move.aggregate.form</field>
+            <field name="model">account.move.aggregate</field>
+            <field name="arch" type="xml">
+                <form create="false" update="false" string="Hotel folio room backup">
+                    <header>
+                        <button name="button_print_account_move_aggregate"
+                            string="imprimer" type="object"
+                            class="btn btn-success"/>
+
+                        <button name="button_print_account_move_aggregate_detail"
+                            string="imprimer detail" type="object"
+                            class="btn btn-success"/>
+
+                        <button name="valided"
+                            string="validé" type="object"
+                                invisible="state not in ['draft']"
+                            class="btn btn-success"/>
+
+                        <button name="set_draft"
+                            string="set draft" type="object"
+                                invisible="state not in ['done']"
+                                groups="base.group_no_one"
+                            class="btn btn-default"/>
+
+                        <button name="set_done"
+                            string="set draft" type="object"
+                                invisible="state not in ['draft']"
+                                groups="base.group_no_one"
+                            class="btn btn-default"/>
+
+                        <field name="state" widget="statusbar" />
+
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="user_id"/>
+                                <field name="partner_id"/>
+                            </group>
+                            <group>
+                                <field name="date" />
+                                <field name="code" />
+                                <field name="amount_total" widget="monetary" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="FACTURES" name="infos">
+                                <field name="move_ids" domain="[('partner_id','=',partner_id)]" />
+<!--                                ('name','=like','OD%')-->
+                            </page>
+                            <page string="POS VENTE" name="infos">
+                                <field name="pos_order_ids" domain="[('partner_id','=',partner_id)]" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" >
+                                    <tree string="POS Orders" decoration-info="state == 'draft'" decoration-muted="state in ('done','cancel')">
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="state" invisible="1"/>
+                                        <field name="name"/>
+                                        <field name="session_id" />
+                                        <field name="date_order"/>
+                                        <field name="pos_reference"/>
+                                        <field name="partner_id"/>
+                                        <field name="amount_total" sum="Amount total" widget="monetary"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+      </record>
+
+      <record id="account_move_aggregate_views_tree" model="ir.ui.view">
+            <field name="name">account.move.aggregate.tree</field>
+            <field name="model">account.move.aggregate</field>
+            <field name="arch" type="xml">
+                   <tree string="Invoice Aggregate" decoration-info="state == 'draft'" decoration-muted="state == 'done'">
+                       <field name="name" />
+                       <field name="date" />
+                       <field name="user_id" />
+                       <field name="partner_id" />
+                       <field name="state" />
+                   </tree>
+            </field>
+      </record>
+
+      <record id="account_move_aggregate_views_search" model="ir.ui.view">
+            <field name="name">account.move.aggregate.search</field>
+            <field name="model">account.move.aggregate</field>
+            <field name="arch" type="xml">
+                <search string="Invoice Aggregate">
+                    <field name="name"  string="Invoice Aggregate" filter_domain="['|','|',('name','ilike',self),('date','ilike',self),('user_id','ilike',self)]" />
+
+                    <group expand="0" string="Group By">
+                        <filter name="date" string="Date" domain="[]" context="{'group_by':'date'}"/>
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+      </record>
+
+      <record id="account_move_aggregate_action" model="ir.actions.act_window">
+            <field name="name">Groupage de Facture</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">account.move.aggregate</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="account_move_aggregate_views_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter un nouveau groupage de facture
+                </p>
+            </field>
+        </record>
+
+      <record id="action_account_move_aggregate_views_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="15"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="account_move_aggregate_views_tree"/>
+            <field name="act_window_id" ref="account_move_aggregate_action"/>
+        </record>
+
+      <record id="action_account_move_aggregate_views_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="20"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="account_move_aggregate_views_form"/>
+            <field name="act_window_id" ref="account_move_aggregate_action"/>
+        </record>
+
+
+       <menuitem id="menu_ntph_invoice"
+			parent="sale_hotel.menu_sale_hotel_root"
+			sequence="50"
+			name="Factures"/>
+
+
+        <menuitem id="menu_account_move_aggregate"
+            parent="hotel.menu_ntph_invoice"
+            sequence="40"
+            name="Groupage de facture"
+            action="account_move_aggregate_action"/>
+
+      <menuitem id="menu_account_move_aggregate_hotel"
+            parent="hotel.hotel_caisse_menu"
+            sequence="13"
+            name="Groupage de facture"
+            action="account_move_aggregate_action"/>
+
+  </data>
+</odoo>

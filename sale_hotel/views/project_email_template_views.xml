@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--HR EXPENSE AND EXPENSE SHEET-->
+        <record id="email_template_expense_sheet_submit" model="mail.template">
+            <field name="name">email_template_ca_room_planning_submit</field>
+            <field name="email_from">{{object.employee_id.user_id.partner_id.email}}</field> <!-- employee qui envoie  -->
+            <field name="subject">{{object.company_id.company_small_code}} - DEMANDE DE FOND A APPROUVER</field>
+            <field name="partner_to">{{object.user_id.partner_id.id}}</field> <!-- employee responsable qui reçois  -->
+            <field name="model_id" ref="sale_hotel.model_hr_expense_sheet"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="lang">{{object.employee_id.user_id.partner_id.lang}}</field>
+            <field name="body_html" type="html">
+                <!--<![CDATA[ content here ]]>-->
+                <div>
+                    <p>
+                        <h2>Cher {{object.user_id.partner_id.name}},</h2>
+                        Juste vous informer que la demande de fond suivante <br/>
+                        <h3> {{object.name}} </h3> <br/>
+                        a été soumise à votre attention,<br/>
+
+                        Merci
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <record id="email_template_expense_sheet_approve" model="mail.template">
+            <field name="name">email_template_expense_sheet_approve</field>
+            <field name="email_from">{{object.user_id.partner_id.email}}</field> <!-- employee responsable qui envoie  -->
+            <field name="subject">{{object.company_id.company_small_code}} - VALIDATION DEMANDE DE FOND</field>
+            <field name="partner_to">{{object.employee_id.user_id.partner_id.id}}</field> <!-- employee qui reçois  -->
+            <field name="model_id" ref="sale_hotel.model_hr_expense_sheet"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="lang">{{object.employee_id.user_id.partner_id.lang}}</field>
+            <field name="body_html" type="html">
+                <!--<![CDATA[ content here ]]>-->
+                <div>
+                    <p>
+                        <h2>Cher {{object.employee_id.name}},</h2>
+                        Juste vous informer que votre demande de fond <h3> {{object.name}} </h3> a été validé,<br/>
+                        veuillez passer récuperer l'argent.<br/>
+                        Ne pas oublier de nous ramener la pièce justificatif après l'exécution de la tâche<br/>
+                        Merci
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <record id="email_template_expense_sheet_refuse" model="mail.template">
+            <field name="name">email_template_expense_sheet_refuse</field>
+            <field name="email_from">{{object.user_id.partner_id.email}}</field> <!-- employee responsable qui envoie  -->
+            <field name="subject">{{object.company_id.company_small_code}} - REFUS DEMANDE DE FOND</field>
+            <field name="partner_to">{{object.employee_id.user_id.partner_id.id}}</field> <!-- employee qui reçois  -->
+            <field name="model_id" ref="sale_hotel.model_hr_expense_sheet"/>
+            <field name="auto_delete" eval="True"/>
+            <field name="lang">{{object.employee_id.user_id.partner_id.lang}}</field>
+            <field name="body_html" type="html">
+                <!--<![CDATA[ content here ]]>-->
+                <div>
+                    <p>
+                        <h2>Cher {{object.employee_id.name}},</h2>
+                        Juste vous informer que votre demande de fond<br/>
+                        <h3> {{object.name}} </h3>
+                        <br/>
+                        a été réfusée<br/>
+                        La raison du refus est la suivante: <br/>
+                        {{object.reason}}<br/>
+                        veuillez reformuler votre demande.<br/>
+                        Merci
+                    </p>
+                </div>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

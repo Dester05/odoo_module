@@ -1,0 +1,251 @@
+<odoo>
+    <!--Form view for folio report wizard -->
+    <record id="view_bilan_caisse_dayly_wizard" model="ir.ui.view">
+        <field name="name">caisse.dayly.report.wizard</field>
+        <field name="model">folio.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bilan Report">
+                <group >
+                    <group>
+                        <field name="user_id" readonly="1" />
+                        <field name="type_report" widget="radio" options="{'horizontal': true}"/>
+                        <field name="work_place_id" groups="base.group_erp_manager" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                        <field name="agence_id" groups="base.group_erp_manager" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                    </group>
+                    <group>
+                        <field name="date" invisible="type_report != 'dayly'"  />
+
+                        <field name="date_in"  invisible="type_report == 'dayly'" required="type_report == 'periodic'" />
+                        <field name="date_out" invisible="type_report == 'dayly'" required="type_report == 'periodic'"  />
+
+                        <field name="date_start" invisible="type_report == 'dayly'" required="type_report == 'periodic'" />
+                        <field name="date_end" invisible="type_report == 'dayly'" required="type_report == 'periodic'"  />
+
+                        <field name="journal_id" domain="[('type','in',['bank','cash'])]" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+
+
+                    </group>
+                </group>
+                <footer>
+                    <button
+                        name="print_billan_caisse_dayly_by_payment"
+                        string="bilan Paiement"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_dex,sale_hotel.group_manager"
+                        class="btn-primary btn-warning"
+                    />
+
+                    <button
+                        name="print_billan_caisse_dayly_by_payment_detail"
+                        string="bilan Paiement Detail"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_dex,sale_hotel.group_manager"
+                        class="btn-primary btn-warning"
+                    />
+
+                    <button
+                        name="print_billan_sale_list_detail"
+                        string="bilan détail vente"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_dex,sale_hotel.group_manager"
+                        class="btn-primary btn-warning"
+                    />
+
+                    <button
+                        name="bilan_suivi_autre_vente"
+                        string="bilan suivi des autres ventes"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_dex,sale_hotel.group_manager"
+                        class="btn-primary btn-warning"
+                    />
+
+                    <button
+                        name="get_detail_operation_vente_compta_csv"
+                        string="bilan suivi des autres ventes (csv/excel)"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_dex,sale_hotel.group_manager"
+                        class="btn-success"
+                    />
+
+
+
+                    <button
+                        name="print_bilan_suivi_reglement"
+                        string="bilan suivi des autres reglements"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_dex,sale_hotel.group_manager"
+                        class="btn-primary btn-warning"
+                    />
+
+                    <button
+                        name="get_bilan_suivi_reglement_csv"
+                        string="bilan suivi des autres reglements (csv/excel)"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_dex,sale_hotel.group_manager"
+                        class="btn-success"
+                    />
+
+
+                    <button
+                        name="print_billan_sale_cat_statistique"
+                        string="bilan vente par catégorie statistique"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_dex,sale_hotel.group_manager"
+                        class="btn-primary btn-warning"
+                    />
+
+                    <button
+                        name="print_billan_sale_cat_statistique_detail"
+                        string="bilan vente par catégorie statistique détail"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_dex,sale_hotel.group_manager"
+                        class="btn-primary btn-warning"
+                    />
+
+                    <button
+                        name="print_billan_sale_cat_statistique_by_product"
+                        string="bilan vente par catégorie statistique par produit"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_dex,sale_hotel.group_manager"
+                        class="btn-primary btn-warning"
+                    />
+
+                    <button
+                        name="get_sale_by_category_statistique_by_product_csv"
+                        string="export vente par catégorie statistique par produit (csv/excel)"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_dex,sale_hotel.group_manager"
+                        class="btn-success"
+                    />
+
+                    <button
+                        name="print_billan_sale_cat_statistique_horizontal"
+                        string="bilan vente par catégorie statistique par jour"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_dex,sale_hotel.group_manager"
+                        class="btn-primary btn-warning"
+                    />
+
+                    <button
+                        name="get_sale_by_category_statistique_horizontal_align_csv"
+                        string="bilan vente par catégorie statistique par jour (csv/excel)"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_dex,sale_hotel.group_manager"
+                        class="btn-success"
+                    />
+
+
+                    <button
+                        name="send_bilan_mails"
+                        string="send bilan mail"
+                        icon="fa-print"
+                        type="object"
+                        groups="base.group_system"
+                        class="btn btn-default"
+                    />
+
+                    <button
+                        name="create_val_folio_room_back"
+                        string="create folio room backup"
+                        icon="fa-task"
+                        type="object"
+                        groups="base.group_no_one,hotel.group_dex"
+                        class="btn btn-default"
+                    />
+
+                    <button
+                        name="btn_create_val_folio_room_back_day_choice"
+                        string="create folio room backup from date periodik"
+                        icon="fa-task"
+                        type="object"
+                        groups="base.group_no_one,hotel.group_dex"
+                        class="btn btn-default"
+                    />
+
+                    <button
+                        name="print_pos_order_with_discount"
+                        string="liste remise sur les ventes POS"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_dex,sale_hotel.group_manager"
+                        class="btn-primary btn-warning"
+                    />
+
+                    <button
+                        name="print_pos_order_price_unit_modify"
+                        string="liste variation pu sur les ventes POS"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_dex,sale_hotel.group_manager"
+                        class="btn-primary btn-warning"
+                    />
+
+                    <button
+                            name="print_hotel_creance_global"
+                            string="Suivi des créances hebergement"
+                            type="object"
+                            groups="sale_hotel.group_dg,hotel.group_dex"
+                            class="btn-primary btn-success"
+                    />
+
+                    <button
+                            name="print_chiffre_affaire_global"
+                            string="Suivi des statistiques"
+                            type="object"
+                            groups="sale_hotel.group_dg,hotel.group_dex"
+                            class="btn-primary btn-success"
+                    />
+
+
+                    <button
+                        string="Cancel"
+                        icon="fa-close"
+                        class="btn btn-danger"
+                        special="cancel"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <!--Action for folio report wizard -->
+    <record id="bilan_caisse_dayly_wizard" model="ir.actions.act_window">
+        <field name="name">Bilan Report</field>
+        <field name="res_model">folio.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_bilan_caisse_dayly_wizard"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_bilan_caisse_dayly"
+            parent="hotel.hotel_caisse_menu"
+            sequence="15"
+            name="Bilan Journalier"
+            action="bilan_caisse_dayly_wizard"/>
+
+    <menuitem id="menu_sale_hotel_bilan_caisse_dayly"
+            parent="sale_hotel.menu_sale_hotel_caisse"
+            sequence="25"
+            name="Bilan Journalier"
+            action="bilan_caisse_dayly_wizard"/>
+
+    <menuitem id="menu_sale_hotel_bilan_menu_financial"
+            parent="sale_hotel.menu_financial"
+            sequence="10"
+            name="Bilan Journalier"
+            action="bilan_caisse_dayly_wizard"/>
+
+
+</odoo>

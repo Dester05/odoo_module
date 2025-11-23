@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+        <record id="paperformat_frenchcheck_ticket_pay" model="report.paperformat">
+            <field name="name">French Check ticket</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+             <field name="margin_top">5</field> <!-- definir marge haut entete -->
+             <field name="margin_bottom">10</field> <!-- definir marge bas entete  -->
+             <field name="header_spacing">5</field> <!-- definir hauteur entete  -->
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report id="payment_report_ticket"-->
+<!--               model="account.payment"-->
+<!--               string="Paiement Ticket"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="sale_hotel.payment_ticket_action"-->
+<!--               file="sale_hotel.payment_ticket_action"-->
+<!--               paperformat="paperformat_frenchcheck_ticket_pay"-->
+<!--               print_report_name="'ticket_facture - %s' % (object.partner_id.name)"-->
+<!--       />-->
+
+
+<!--       <template id="payment_ticket_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="sale_hotel.payment_ticket_template" t-lang="doc.partner_id.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="payment_report_ticket" model="ir.actions.report">
+            <field name="name">réçu paiement 2</field>
+            <field name="model">account.payment</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sale_hotel.payment_ticket_template</field>
+            <field name="report_file">sale_hotel.payment_ticket_template</field>
+            <field name="paperformat_id" ref="sale_hotel.paperformat_frenchcheck_ticket_pay"/>
+            <field name="print_report_name">'ticket_facture - %s' % (object.partner_id.name)</field>
+            <field name="binding_model_id" ref="model_account_payment"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="payment_ticket_template">
+
+           <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row col-12" style="font-family: 'Inconsolata';font-size:0.7em;">
+                            <span t-field="doc.date"/>
+                        </div>
+                    </div>
+                   <div class="page" style="font-family: 'Inconsolata';font-size:0.7em;margin-left:0px; padding-left:0px; ">
+                       <div class="row" style="font-family: 'Inconsolata';font-size:0.7em;">
+                           <div class="col-4" style="font-family: 'Inconsolata';">
+                                <span t-field="doc.company_id.name"/><br/>
+                                Téléphone: <span t-field="doc.agence_id.phone"/><br/>
+                                Adresse: <span t-field="doc.agence_id.street"/> &#160;<br/>
+                                Email. <span t-field="doc.agence_id.email"/>
+                                <t t-if="doc.partner_id">
+                                 <div name="company_address" class="mb4">
+                                    Client: <br/>
+                                    <span class="company_address" t-field="doc.partner_id"
+                                        t-options='{"widget": "contact", "fields": ["address", "name", "phone","mobile"], "no_marker": true}'/>
+                                </div>
+                                </t>
+                                Caissier: <span t-field="doc.create_uid.partner_id.name" /><br/>
+                               <t t-if="doc.payment_type == 'transfer' ">
+                                DE: <span t-esc="doc.journal_id.name" />  VERS: <span t-esc="doc.destination_journal_id.name" />
+                               </t>
+
+                           </div>
+                           <div class="col-8 text-end mb4">
+
+                            </div>
+                       </div>
+
+                       <div class="row">
+                           <div class="col-4">
+
+                               <div class="row">
+                                   <div class="col-8" align="center">TICKET PAIEMENT N° &#160; <span t-field="doc.name" /> </div>
+<!--                                   <div class="col-7">-->
+<!--                                       <img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', doc.name, 400, 80)" style="width:180px;height:10px;"/>-->
+<!--                                   </div>-->
+
+                                </div>
+
+                               <br/>
+                               <table  class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>code</th>
+                                            <th>Description</th>
+                                            <th width="12%" class="text-end">Montant</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                         <tr>
+
+                                             <td><span t-field="doc.id"/></td>
+                                             <td class="text-left"><span t-esc="doc.name"/>&#160; &#160;</td>
+                                             <td class="text-end">
+                                                <span t-esc="doc.separateur_millier_with_vide(doc.amount, ' ')" />&#160; &#160;
+                                            </td>
+
+                                         </tr>
+                                    </tbody>
+                                </table>
+                               <table class="table" >
+                                    <tr class="">
+                                        <td><strong>Total</strong></td>
+                                        <td class="text-end">
+                                            &#160; &#160;<span t-esc="doc.separateur_millier_with_vide(doc.amount, ' ')" />
+                                        </td>
+                                    </tr>
+                                </table>
+
+                            <div align="center">
+                                ******** Merci ********
+                            </div>
+
+                           </div>
+
+                           <div class="col-8">
+
+                           </div>
+
+                       </div>
+                   </div>
+                    <div class="footer ">
+
+                    </div>
+                </t>
+           </t>
+        </template>
+
+
+   </data>
+</odoo>

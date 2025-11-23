@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+<!--       <report id="attestation_n_endet_n_licen"-->
+<!--               model="hr.employee"-->
+<!--               string="Attestation non endettement"-->
+<!--               report_type="qweb-pdf"-->
+<!--               name="grh.attestation_n_endet_n_licen_action"-->
+<!--               file="grh.attestation_n_endet_n_licen_action"-->
+<!--               print_report_name="'Attestation_non_endettement - %s' % (object.name)"-->
+<!--       />-->
+
+<!--       <template id="attestation_n_endet_n_licen_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="e">-->
+<!--                    <t t-call="grh.attestation_non_endettement_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="attestation_n_endet_n_licen" model="ir.actions.report">
+            <field name="name">Attestation non endettement</field>
+            <field name="model">hr.employee</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">grh.attestation_non_endettement_template</field>
+            <field name="report_file">grh.attestation_non_endettement_template</field>
+            <field name="print_report_name">'Attestation non endettement - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_hr_employee"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="attestation_non_endettement_template">
+            <t t-foreach="docs" t-as="e">
+                <t t-call="web.basic_layout">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" >-->
+                    <t t-set="e" t-value="e.with_context({'lang':user.lang})" />
+                       <div class="header">
+                           <div class="row">
+                               <div class="col-6" style="font-family:Comic Sans Ms;">
+                               <h4 style="text-align:center">
+                                   ASSOCIATION POUR LA PROMOTION<BR/>
+                               DES ÉCOLES PUBLIQUES CONVENTIONNÉES
+                               </h4>
+                               <h5 style="text-align:center;font-size:1em;">
+                               Association à but non lucratif <br/> Régie par la loi 35/62 du 10 décembre 1962<br/>
+                               Enregistrée sous le n° 146/MISPID/SG/ZER du 07/04/2011<br/> B.P. 3945 LIBREVILLE(GABON)
+                               </h5>
+                               </div>
+                               <div class="col-6">
+
+                               </div>
+
+                           </div><br/><br/>
+                       </div>
+                       <div class="page" style="font-family:Comic Sans Ms;margin:10px;font-size:1.4em;">
+                           <br/>
+
+                               <strong><h3 align="center" style="text-decoration:underline;"><font style="border-bottom: 1px double black;line-height:1.6em;">ATTESTATION DE NON ENDETTEMENT ET DE <br/> NON LICENCIEMENT</font></h3></strong><br/><br/><br/><br/><br/>
+
+
+                           <p style="line-height:1.6em">
+                               &#160; &#160; &#160; &#160; &#160;L'Association pour la Promotion des Ecoles Publiques Conventionnées (A.P.E.P.C), représentée par son Président, Monsieur <span t-field="res_company.x_company_dg" />
+                               atteste que  <strong><span t-esc="e._compute_titre_employee()" />  <span t-field="e.name"/></strong> en qualité <t t-if="e._test_debut_chaine_voyelle(e.job_id.name) == False">de</t> <t t-if="e._test_debut_chaine_voyelle(e.job_id.name) == True">d'</t><span t-field="e.job_id.name"/> à l'Ecole Publique Conventionnée
+                               <t t-if="e._test_debut_chaine_voyelle(e.department_id.x_city) == False">de</t> <t t-if="e._test_debut_chaine_voyelle(e.department_id.x_city) == True">d'</t><span t-field="e.department_id.x_city"/>
+                               depuis le <span t-esc="e._compute_date_debut()" />, perçoit une rénumération mensuelle de <span t-field="e.contract_id.wage"/> Fcfa,(<span t-field="e.contract_id.x_amount_in_letter"/>) irrévocablement versée sur son
+                               compte bancaire intitulé Mme/Mr <span t-field="e.bank_account_id.partner_id.name"/> n° <span t-field="e.bank_account_id.acc_number"/>, domicilié à l'agence <span t-field="e.bank_account_id.bank_id.name"/> <t t-if="e._test_debut_chaine_voyelle(e.bank_account_id.bank_id.city) == False">de</t> <t t-if="e._test_debut_chaine_voyelle(e.bank_account_id.bank_id.city) == True">d'</t><span t-field="e.bank_account_id.bank_id.city"/>.<br/><br/>
+
+                               &#160; &#160; &#160; &#160; &#160;<strong><span t-esc="e._compute_titre_employee()" />  <span t-field="e.name"/></strong>, en  <span t-field="e.contract_id.type_id.name"/> avec l'APEPC,
+                               n'est redevable à cette date d'aucune somme envers le Fonds des Ecoles Publiques Conventionnées. Et <span t-esc="e._compute_pronom_perso()" /> est
+                               toujours en poste.<br/>
+                               &#160; &#160; &#160; &#160; &#160;En foi de quoi, la présente attestation lui est délivrée pour servir et valoir ce que de droit./-<br/>
+
+                               </p><br/>
+                           <div>
+                               <div class="col-md-4"></div><div class="col-md-2"></div>
+                                    <div class="col-md-6">
+                                       <div style="font-family:Comic Sans Ms;margin:10px;">
+                                            Fait à <span t-field="e.company_id.city"/>, Le <span t-esc="e.getNameDate(time.strftime('%Y-%m-%d'))"/>.
+                                       <br/><br/>
+
+
+                                        </div>
+                                    </div>
+                           </div>
+                           <div>
+                               <div class="col-md-4"></div><div class="col-md-4"></div>
+                                    <div class="col-md-4"><br/>
+                                        <br/><font style=""><strong>Le président <br/><br/>
+                                        <span t-field="res_company.x_company_dg" /> <br/>
+                                    </strong></font>
+
+                                    </div>
+
+                           </div>
+                       </div>
+
+                       <div class="footer ">
+                           <hr />
+                           <div align="center" style="font-family:Comic Sans Ms;text-align:center;font-size:1em;">
+                             Association pour la Promotion des EPC(APEPC) BP. 3945 - Libreville Gabon - Tél: (+241) 01 76 37 48/Fax (+241) 01 76 30 11<br/>
+                               Email: <font style="text-decoration:underline;color:blue;">secretariat.apepc@apepc.org</font>
+                            </div>
+                       </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+   </data>
+ </odoo>

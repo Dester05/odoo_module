@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="btp_dao_views_form" model="ir.ui.view">
+            <field name="name">btp.dao.appeloffre.form</field>
+            <field name="model">dao.appeloffre</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="appeldoffre.dao_appel_offre_views_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button class="oe_stat_button" type="object" string="Projet"
+                            name="btp_site_construction_action"  icon="fa-task" invisible="is_win != True" >
+                    </button>
+                </xpath>
+                <xpath expr="//div[@class='oe_title']" position="after">
+                    <group >
+                        <group>
+                            <field name="project_programme_id"  readonly="state not in ['draft']"/>
+                            <field name="project_type" readonly="state not in ['draft']"/>
+                            <field name="project_nature_id" readonly="state not in ['draft']"/>
+                        </group>
+                        <group>
+                            <field name="financial_type" readonly="state not in ['draft']" />
+                            <field name="funder_partner_id" invisible="financial_type not in ['funder']" readonly="state not in ['draft']"/>
+                            <field name="ministry_tutel_id" invisible="financial_type not in ['country_budget']" readonly="state not in ['draft']"/>
+
+                        </group>
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="btp_dao_simulationcost_views_form" model="ir.ui.view">
+            <field name="name">btp.dao.simulationcost.form</field>
+            <field name="model">dao.simulationcost</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="appeldoffre.dao_simulationcost_views_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='type_simulation']" position="after">
+                    <field name="btp_resource_id"  />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="btp_dao_market_views_form" model="ir.ui.view">
+            <field name="name">btp.dao.market.form</field>
+            <field name="model">dao.market</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="appeldoffre.dao_market_views_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='infos_generale']" position="after">
+                    <page name="caution" string="Cautions">
+                        <field name="caution_ids"/>
+                    </page>
+                </xpath>
+
+                <xpath expr="//button[@name='generate_dao_market_avenant']" position="after">
+                    <button name="action_create_decompte_advance"
+                            string="créer une facture de demarrage"
+                            type="object"
+                            icon="fa-print"
+                            groups="btp.btp_admin"
+                            class="btn btn-default"/>
+
+                    <button name="print_get_budget_monitoring_data"
+                            string="suivi budgetaire" type="object"
+                            groups="btp.group_manager"
+                            class=""/>
+
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

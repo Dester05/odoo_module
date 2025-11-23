@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="action_btp_dashbord" model="ir.actions.client">
+            <field name="name">Tableau de bord</field>
+            <field name="tag">account_report</field>
+            <field name="context" eval="{'model': 'btp.project.dashboad'}" />
+        </record>
+    </data>
+</odoo>

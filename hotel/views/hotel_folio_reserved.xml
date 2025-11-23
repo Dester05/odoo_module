@@ -1,0 +1,710 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Form view of hotel folio -->
+    <record id="view_hotel_folio_reserved_form" model="ir.ui.view">
+        <field name="name">hotel.folio.reserved.form</field>
+        <field name="model">hotel.folio</field>
+        <field name="arch" type="xml">
+            <form delete="false" duplicate="false" string="Hotel Folio">
+                <header>
+                        <button name="confirm_folio"
+                            invisible="state not in ['draft','discount']"
+                            string="Confirmer La reservation"
+                            class="oe_highlight o_expense_sheet_pay" type="object"/>
+
+                    <button name="button_apercu_fiche_identification"
+                            string="Apercu fiche identification"
+                            class="btn-warning" type="object"/>
+
+                    <button name="button_print_fiche_identification"
+                            string="fiche identification" icon="fa-print"
+                            class="btn-warning" type="object"/>
+
+                   <button name="print_folio_proforma"
+                            string="Imprimer facture proforma"
+                            type="object"
+                            class="btn-primary btn-warning"
+                            invisible="state not in ['sent','sale','to_treat']"
+                    />
+
+
+
+                    <button name="action_cancel"
+                            invisible="state not in ['draft','discount']"
+                            string="Annuler la reservation"
+                            type="object" icon="fa-check-square-o"
+                            class="oe_highlight"/>
+
+
+                    <button name="%(hotel.hotel_folio_register_payment_wizard_action)d"
+                            type="action" string="Enregistrer un Déposit"
+                            class="oe_highlight o_expense_sheet_pay"
+                            invisible="state in ['done']"
+                            context="{'folio': id,'default_folio_id': id,'default_amount': solde_folio}"/>
+
+                    <button name="%(hotel.hotel_folio_register_payment_return_wizard_action)d"
+                            type="action" string="Retourner un Déposit"
+                            class="oe_highlight o_expense_sheet_pay btn-danger"
+                            invisible="state in ['done']"
+                            context="{'folio': id,'default_folio_id': id, 'default_amount': solde_folio,'default_type':'outbound','default_partner_type':'supplier'}"/>
+
+
+                   <button name="room_views_check"
+                            string="Etat Chambres"
+                            icon="fa-eye"
+                            type="object" class="btn-primary"/>
+
+
+                    <field
+                        name="state"
+                        select="2"
+                        widget="statusbar"
+                        statusbar_visible="draft,sent,sale,to_treat,done"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box" >
+                        <button  class="oe_stat_button"
+                                 name="action_get_attachment_tree_view"
+                                 type="object" icon="fa-files-o">
+                            <field string="Documents" name="doc_number" widget="statinfo"/>
+                        </button>
+
+                        <button class="oe_stat_button" type="object" name="folio_hotel_purchase_order_action"
+                                icon="fa-money"  invisible="is_partner_company == False">
+                            <field name="amount_purchase_order" string="Ordre Achat" widget="statinfo" />
+                        </button>
+
+                        <button class="oe_stat_button" type="object" name="folio_invoice_action"
+                             icon="fa-money">
+                            <field name="amount_total_folio" string="Total Folio" widget="statinfo" />
+                        </button>
+
+
+                        <button class="oe_stat_button" type="object"
+                                name="folio_payment_action"  icon="fa-money">
+                                <field name="payment_amount" string="Paiement(s)"  widget="statinfo"/>
+                            </button>
+
+                        <button class="oe_stat_button" style="color:red; font-size:1.4em;" icon="fa-money">
+                                <field name="solde_folio" string="SOLDE"  widget="statinfo"/>
+                            </button>
+
+                        <button class="oe_stat_button" type="object"
+                            name="folio_invoice_action"  icon="fa-money">
+                            <field name="invoice_number" widget="statinfo" />
+                        </button>
+
+                        <button class="oe_stat_button" style="color:red; font-size:0.9em;" icon="fa-money">
+                                <field name="old_solde_folio" string="ANCIEN SOLDE"  widget="statinfo"/>
+                            </button>
+
+                    </div>
+                    <field name="qr_code" widget='image' class="oe_avatar"/>
+                    <label for="name" string="Folio N°" />
+                    <h1>
+                        <field name="name" colspan="4" />
+                    </h1>
+                    <group colspan="4" col="4">
+                        <field name="date_order" string="Date Reservation" readonly="0"/>
+                        <field name="checkin_date"/>
+                        <field name="checkout_date_probable" string="Date Probable de sortie" widget="date"  />
+<!--                        <field name="checkin_date" string="Date Arrivée" widget="date" />-->
+                        <field name="agence_id" string="Agence" readonly="0" groups="base.group_erp_manager" />
+                        <field name="work_place_id" string="Lieu Travail" />
+                        <field name="company_id" string="Société" invisible="1"/>
+
+                        <field name="warehouse_id" string="Branch" invisible="1"/>
+                        <field name="id" string="ID" invisible="1"/>
+                        <field name="invoice_status"/>
+                        <field
+                            name="hotel_invoice_id"
+                            invisible="state not in ['sale','done','cancel']"
+                            readonly="1"
+                        />
+                        <field name="is_partner_company" string="Facturé sur Société client" />
+                        <field name="partner_company_id" context="{'default_company_type':'company'}" invisible="is_partner_company != True" required="is_partner_company == True" />
+                        <field name="is_invoice_extra_customer" string="Facturé surplus au client" />
+                        <field name="pdj_offer"/>
+
+                        <button type="object" name="folio_hotel_purchase_order_action" string="Ajouter un ordre d'achat"
+                                    invisible="is_partner_company == False">
+                            </button>
+
+                    </group>
+                    <notebook>
+                        <page name="folio" string="Hotel Folio ">
+                            <group colspan="4" col="4">
+                                <field
+                                    name="partner_id"
+                                    string="Nom client"
+                                    required="1"
+                                    context="{'default_company_type':'person'}"
+                                />
+                                <field
+                                    name="partner_invoice_id"
+
+                                />
+<!--                                domain="[('parent_id','=',partner_id)]"-->
+                                <field name="partner_dest" required="1"/>
+                                <field name="partner_origin" required="1"/>
+
+
+                                <field
+                                    name="partner_shipping_id" invisible="1"
+                                    domain="[('parent_id','=',partner_id)]"
+                                />
+                                <field name="nb_person_male" string="Nombres d'adultes"/>
+                                <field name="nb_person_female" invisible="1" />
+                                <field name="nb_person_child"/>
+                                <field name="company_id" invisible="1" />
+                            </group>
+                            <newline />
+                            <group colspan="4" col="4" invisible="1">
+                                <field name="checkin_date" />
+                                <field name="checkout_date" />
+                                <field name="duration" readonly="1" />
+                                <field name="duration_dummy" invisible="1" />
+                            </group>
+                            <separator string="Main Courante/Ligne de chambre" colspan="4" />
+                            <field
+                                name="room_line_ids"
+                                colspan="4"
+                                string="Ligne de chambre "
+                                nolabel="1"
+                                context="{'checkin':checkin_date,'checkout':checkout_date,'folio':context.get('folio')}"
+                            >
+                                <form string="Ligne de chambre">
+                                    <notebook>
+                                        <page name="folio_name"
+                                              string="Ligne Folio">
+                                            <group col="6" colspan="4">
+                                                <field name="checkin_date"/>
+                                                <field name="checkout_date"/>
+                                                <separator
+                                                    string="Declaration Automatique"
+                                                    col="6"
+                                                    colspan="4"/>
+                                                <field name="product_uom_qty"
+                                                       context="{'partner_id':parent.partner_id,'quantity':product_uom_qty,'pricelist':parent.pricelist_id,}"
+                                                       invisible="1"/>
+
+                                                <field name="room_id"
+                                                       domain="[('status','in',['available','reserved','occupied'])]"
+                                                        options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"
+
+                                                />
+
+                                                <field name="product_id"
+                                                       context="{'partner_id':parent.partner_id,'quantity':product_uom_qty,'pricelist':parent.pricelist_id,}"
+                                                        domain="[('isroom','=',True)]"
+                                                        options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"
+                                                        string="Produit"
+
+                                                        />
+
+                                                <field name="product_uom"
+                                                       string="unité"/>
+
+                                                <field name="company_id" invisible="1"/>
+
+
+
+                                                <field name="product_uom_category_id"
+                                                    invisible="1"/>
+                                            </group>
+                                            <separator
+                                                string="Description Manuelle"
+                                                colspan="4"/>
+                                            <field name="name" colspan="4"
+                                                   select="2"
+                                                   placeholder="Description"/>
+                                            <group col="4" colspan="2">
+                                                <field name="price_unit"
+                                                       select="2"
+                                                       string="Montant"/>
+                                                <field name="discount" groups="hotel.group_hotel_user"/>
+                                                <newline/>
+                                                <field name="tax_id" colspan="4"
+                                                       nolabel="1"/>
+                                                <separator string="States"
+                                                           colspan="4"/>
+                                                <field name="state" select="2"/>
+                                                <field name="invoice_status"/>
+                                            </group>
+
+                                            <div class="row" string="Simulation Remise">
+                                                <div class="col-6" groups="hotel.group_dex">
+                                                    <label for="total_amount" /><field name="total_amount" /><br/>
+                                                    <label for="sale_discount" /><field name="sale_discount" /><br/>
+                                                    <label for="amount_to_get" /><field name="amount_to_get" /><br/>
+                                                </div>
+                                            </div>
+
+                                        </page>
+
+                                        <page name="history" string="History">
+                                            <field name="invoice_lines"
+                                                   colspan="4" nolabel="1"
+                                                   readonly="1"/>
+                                        </page>
+                                    </notebook>
+                                </form>
+                                <tree string="Ligne chambre">
+                                    <field name="product_id"/>
+                                    <field name="name" string="Description"/>
+                                    <field name="checkin_date"  />
+                                    <field name="checkout_date"  />
+                                    <field name="product_id" string="N° chambre" optional="hide"/>
+                                    <field name="product_uom" string="unité" optional="hide"/>
+                                    <field name="price_unit" string="Montant"/>
+                                    <field name="product_uom_qty" string="Quantité"/>
+                                    <field name="discount" string="Rem.%"/>
+                                    <field name="price_subtotal"/>
+                                    <field name="state" invisible="1"/>
+                                    <button name="set_room_available"
+                                        string=""
+                                        icon="fa-check-circle"
+                                        title="Mettre Chambre à disponible"
+                                        groups="hotel.group_hotel_manager,hotel.group_dex"
+                                        type="object" class="btn-default"/>
+
+<!--                                    <button name="set_room_hs"-->
+                                    <button name="%(hotel.hotel_room_hs_wizard_action)d"
+                                        string=""
+                                        icon="fa-close"
+                                        title="Mettre Chambre Hors Service"
+                                        context="{'default_room_id': False,'folio_line_id': id}"
+                                        type="action" class="btn-default"/>
+                                </tree>
+
+                            </field>
+                            <separator string="Main Courante/Ligne Service " colspan="4" />
+                            <field
+                                name="service_line_ids"
+                                colspan="4"
+                                string="Ligne Service"
+                                nolabel="1"
+                                context="{'checkin':checkin_date,'checkout':checkout_date}"
+                            >
+<!--                                -->
+                                <tree editable="bottom" string="Service Line">
+                                    <field
+                                        name="product_id"
+                                        required="1"
+                                        domain="[('isservice','=',True)]"
+                                        context="{'partner_id':parent.partner_id,'quantity':product_uom_qty,'pricelist':parent.pricelist_id,'hotel':parent.warehouse_id,}"
+                                        options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"
+                                    />
+                                    <field name="name" />
+                                    <field
+                                        name="company_id"
+                                        options="{'no_create': True}"
+                                        groups="base.group_multi_company"
+                                        invisible="1"
+                                    />
+                                    <field name="product_uom_qty" string="Duration" />
+                                    <field
+                                        name="product_uom_category_id"
+                                        invisible="1"
+                                    />
+                                    <field
+                                            name="product_uom"
+                                            string="Rent(UOM)"
+                                            readonly="state in ['sale','done', 'cancel']"
+                                            context="{'company_id': parent.company_id}"
+                                            groups="uom.group_uom"
+                                            options="{'no_open': True}"
+                                    />
+                                    <field name="price_unit" />
+                                    <field
+                                        domain="[('type_tax_use','=','sale'),('company_id','=',parent.company_id)]"
+                                        name="tax_id"
+                                        options="{'no_create': True}"
+                                        widget="many2many_tags"
+                                    />
+                                    <field
+                                        groups="product.group_discount_per_so_line,hotel.group_dex"
+                                        name="discount"
+                                    />
+                                    <field
+                                        groups="account.group_show_line_subtotals_tax_excluded"
+                                        name="price_subtotal"
+                                        widget="monetary"
+                                    />
+                                    <field
+                                        groups="account.group_show_line_subtotals_tax_included"
+                                        name="price_total"
+                                        widget="monetary"
+                                    />
+                                    <field invisible="1" name="currency_id" />
+                                    <field name="state" invisible="1" />
+                                </tree>
+                            </field>
+                            <group class="row" string="Simulation Remise" groups="hotel.group_dex">
+                                <div class="col-6" groups="hotel.group_dex">
+                                    <label for="total_amount" /><field name="total_amount" /><br/>
+                                    <label for="sale_discount" /><field name="sale_discount" /><br/>
+                                    <label for="amount_to_get" /><field name="amount_to_get" /><br/>
+                                    <button name="update_sale_discount"
+                                                    class="btn btn-info"
+                                                    string="actualiser remise"
+                                                    type="object"
+                                                    icon="fa-rotate-left"
+                                                    invisible="state in ['done'] or amount_to_get == 0"/>
+                                </div>
+                            </group>
+                            <group colspan="2" class="oe_subtotal_footer oe_right">
+                                <field
+                                    name="amount_untaxed"
+                                    sum="Untaxed amount"
+                                    widget='monetary'
+                                />
+                                <field name="amount_tax" widget='monetary' />
+                                <div class="oe_subtotal_footer_separator oe_inline">
+                                    <label for="amount_total" />
+                                </div>
+                                <field
+                                    name="amount_total"
+                                    nolabel="1"
+                                    sum="Total amount"
+                                    widget='monetary'
+                                />
+                            </group>
+                            <div class="oe_clear" />
+                        </page>
+                        <page name="expense_pos" string="BAR-RESTO">
+                            <group>
+                                <field name="is_pos_order_compute"  invisible="state in ['done','cancel']" />
+
+                                <button name="add_pos_order_folio"
+                                        class="btn btn-info"
+                                        string=""
+                                        type="object"
+                                        icon="fa-rotate-left"
+                                        invisible="state in ['done','cancel']"/>
+
+                            </group>
+                            <group>
+                                <field name="pos_order_folio" readonly="0">
+                                    <tree editable="bottom">
+                                        <field name="name"/>
+                                        <field name="pos_reference"/>
+                                        <field name="cashier"/>
+                                        <field name="amount_total" sum="total"/>
+                                        <field name="is_surplus_folio"/>
+                                    </tree>
+                                </field>
+                            </group>
+                        </page>
+                        <page string="Observation" name="observation">
+                            <field name="observation" />
+                        </page>
+                        <page name='other_data' string="Autre infos">
+
+                            <group>
+                                <group>
+                                    <field name="user_id"/>
+                                    <field name="hotel_policy"
+                                           areadonly="state not in ['draft']"/>
+                                    <field name="client_order_ref"/>
+                                    <field name="pricelist_id" invisible="1" />
+                                </group>
+                                <group>
+                                    <field name="partner_origin" required="1"/>
+                                    <field name="partner_dest" required="1"/>
+                                    <field name="checkin_date" string="Date Arrivée"  />
+                                    <field name="checkout_date" string="Date Sortie Réel" />
+                                </group>
+                                <group>
+                                    <field name="nb_person_male" string="Nombre d'adultes"/>
+                                    <field name="nb_person_female" invisible="1"/>
+                                    <field name="nb_person_child"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page name="invoice_history" string="Historique">
+                            <separator string="Related invoices" colspan="4" />
+                            <field name="invoice_ids" colspan="4" nolabel="1" />
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="hotel.group_hotel_manager" widget="mail_followers" help="Suivez ce projet btp pour suivre automatiquement les événements associés aux tâches et aux problèmes de ce projet." />
+                    <field name="activity_ids" groups="hotel.group_hotel_manager" widget="mail_activity"/>
+                    <field name="message_ids" groups="hotel.group_hotel_manager" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <!-- Tree view of hotel folio -->
+    <record id="view_hotel_folio_reserved_tree" model="ir.ui.view">
+        <field name="name">hotel.folio.reserved.tree</field>
+        <field name="model">hotel.folio</field>
+        <field name="arch" type="xml">
+            <tree delete="false" duplicate="false" string="Hotel Folio" decoration-warning="color==3" decoration-info="color==11" decoration-success="color==10 ">
+                <field name="partner_id" />
+                <field name="checkin_date" />
+                <field name="checkout_date" />
+                <field name="name" />
+                <field name="date_order" />
+                <field name="state" />
+                <field name="color" invisible="1" />
+                <field name="amount_total" sum="Total " />
+                <field name="payment_amount" string="Paiement" sum="Paiement " />
+                <field name="amount_total_folio" sum="Total Global" />
+                <field name="solde_folio" sum="Solde" />
+            </tree>
+        </field>
+    </record>
+    <!-- Calendar view of hotel folio -->
+    <record id="hotel_folio_calendar_reserved_view" model="ir.ui.view">
+        <field name="name">Hotel- Folios Calendar</field>
+        <field name="model">hotel.folio</field>
+        <field name="arch" type="xml">
+            <calendar
+                string="Folios"
+                date_start="checkin_date"
+                color="user_id"
+                date_stop="checkout_date"
+            >
+                <field name="rooms_name" />
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="duration" />
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_hotel_folio_reserved_kanban" model="ir.ui.view">
+        <field name="name">hotel.folio.reserved.kanban</field>
+        <field name="model">hotel.folio</field>
+        <field name="arch" type="xml">
+            <kanban default_order="checkin_date desc">
+                <field name="name"/>
+                <field name="state"/>
+                <field name="color"/>
+                <field name="amount_total"/>
+                <field name="solde_folio"/>
+                <field name="id"/>
+                <field name="partner_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div
+                            t-attf-class="oe_kanban_color_#{kanban_getcolor(record.color.raw_value)} oe_kanban_card oe_kanban_global_click">
+                            <div class="o_dropdown_kanban dropdown"
+                                 groups="base.group_user">
+                                <a role="button" class="dropdown-toggle btn"
+                                   data-toggle="dropdown" href="#">
+                                    <span title="fa_icon"
+                                          class="fa fa-bars fa-lg"/>
+                                </a>
+                                <ul class="dropdown-menu" role="menu"
+                                    aria-labelledby="dLabel">
+                                    <t t-if="widget.editable">
+                                        <li>
+                                            <a type="edit">Modifier</a>
+                                        </li>
+                                    </t>
+                                    <t t-if="widget.deletable">
+                                        <li>
+                                            <a type="delete">Supprimer</a>
+                                        </li>
+                                    </t>
+                                    <li>
+                                        <ul class="oe_kanban_colorpicker"
+                                            data-field="color"/>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="oe_kanban_details"
+                                 style='margin-top: -5px;'>
+                                <div class="oe_kanban_content">
+                                    <div class="oe_kanban_project_list">
+                                        <H3>
+                                            <a type="open">
+                                                <t t-if="record.name.raw_value" style="margin-right: 10px">
+                                                    <t t-if="record.state.raw_value != 'done' " style="background-color: green; color: white;">
+                                                    [
+                                                    <field name="name"/>
+                                                    ][<field name="rooms_name" />]
+                                                    </t>
+                                                    <t t-if="record.state.raw_value == 'done' " style="background-color: red; color: white;">
+                                                    [
+                                                    <field name="name"/>
+                                                    ][<field name="rooms_name" />]
+                                                    </t>
+                                                </t>
+
+                                            </a>
+                                        </H3>
+                                    </div>
+                                    <field name="partner_id"/>
+                                    <div name="tags"/>
+                                    <ul>
+                                        <li>
+                                            Status:
+                                            <field name="state" widget="label_selection" options="{'classes': {'sale': 'success', 'done': 'danger','sent':'success', 'draft': 'warning',  'cancel': 'primary'} }" /><br/>
+
+                                        </li>
+                                        <li>
+                                            Sode Encours:
+                                            <field name="solde_folio"></field>
+                                        </li>
+                                        <li>
+                                            Date Enregistrement:
+                                            <field name="date_order"></field>
+                                        </li>
+                                        <li>
+                                            Date Début Hebergement:
+                                            <field name="checkin_date"></field>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="oe_kanban_bottom_right">
+                                    <button name="set_rooms_line_available"
+                                        string="Mettre Chambre à disponible"
+                                        icon="fa-check-circle"
+                                            invisible="state not in ['done']"
+                                        title="Mettre Chambre à disponible"
+                                        type="object" class="btn-default"/>
+
+                                    <field name="partner_company_id"/>
+                                </div>
+                            </div>
+                            <div class="oe_clear"></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <!-- Search view of hotel folio -->
+    <record id="view_hotel_folio_reserved_search" model="ir.ui.view">
+        <field name="name">hotel.folio.search</field>
+        <field name="model">hotel.folio</field>
+        <field name="arch" type="xml">
+            <search string="Tables Detail">
+
+
+                <field name="name" filter_domain="['|','|','|','|','|',('name','ilike',self),('partner_id','ilike',self), ('checkin_date','ilike',self),('partner_id','ilike',self),('partner_company_id','ilike',self),('room_line_ids','ilike',self)]" string="Folio"/>
+                <field name="name" filter_domain="['|','|','|','|','|',('name','ilike',self),('partner_id','ilike',self), ('checkin_date','ilike',self),('partner_id','ilike',self),('partner_company_id','ilike',self),('room_line_ids','ilike',self)]" string="Folio2"/>
+
+                <field name="partner_id" />
+                <field name="partner_country_id" />
+
+                <filter name="draft" string="Réservation" domain="[('state','in',['draft'])]"/>
+                <filter name="cancel" string="Folio Annulé" domain="[('state','in',['cancel'])]"/>
+<!--                <filter name="encours" string="Folio EnCours" domain="[('state','in',['draft','sent','sale'])]"/>-->
+<!--                <filter name="close" string="Folio Terminé" domain="[('state','in',['done'])]"/>-->
+
+                <filter
+                    name="checkout_date"
+                    string="Current Booking"
+                    domain="[('checkout_date','&gt;=',datetime.datetime.now().replace(hour=0, minute=0, second=0)),('checkin_date','&lt;=',datetime.datetime.now().replace(hour=23, minute=59, second=59))]"
+                />
+<!--                <filter-->
+<!--                        name="folio_end"-->
+<!--                        string="Folio à Terme"-->
+<!--                        domain="[('checkout_date','&gt;=',datetime.datetime.now().replace(hour=0, minute=0, second=0)),('checkout_date','&lt;=',datetime.datetime.now().replace(hour=23, minute=59, second=59)),('state','in',['sent','sale'])]"-->
+
+<!--                    />-->
+                <group expand="0" string="Group By">
+                    <filter
+                        name="checkin_date"
+                        string="Group Début Hébergement"
+                        context="{'group_by':'checkin_date:day'}"
+                    />
+                    <filter
+                        name="date_order"
+                        string="Order By Month"
+                        context="{'group_by':'date_order:day'}"
+                    />
+                    <filter
+                        name="partner_id"
+                        string="Customer"
+                        context="{'group_by':'partner_id'}"
+                    />
+                    <filter
+                        name="partner_origin"
+                        string="Venant de"
+                        context="{'group_by':'partner_origin'}"
+                    />
+                    <filter
+                        name="partner_country_id"
+                        string="Nationalité"
+                        context="{'group_by':'partner_country_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+    <!--graph view of hotel folio -->
+    <record id="view_hotel_folio_reserved_graph" model="ir.ui.view">
+        <field name="name">view.hotel.folio.reserved.graph</field>
+        <field name="model">hotel.folio</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="date_order" type="row" />
+                <field name="amount_total" type="measure" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="hotel_folio_reserved_action" model="ir.actions.act_window">
+            <field name="name">Réservations</field>
+            <field name="res_model">hotel.folio</field>
+            <field name="view_mode">kanban,tree,form,calendar,graph</field>
+            <field name="domain">[('state','in',['draft','cancel'])]</field>
+            <field name="context">{'order':'checkin_date_day desc','search_checkin_date':1,'search_default_checkin_date':1,'search_draft':1,'search_default_draft':1}</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="view_hotel_folio_reserved_search"/>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Clic pour ajouter une nouvelle reservation.
+              </p><p>
+                    Un Folio ( main courante ) represente l'ensemble des charges (frais de chambre, service, restaurant, etc..) lié à un service d'herbegmennt d'hôtel
+              </p>
+            </field>
+        </record>
+
+    <record model="ir.actions.act_window.view" id="action_view_hotel_folio_reserved_graph">
+        <field name="act_window_id" ref="hotel_folio_reserved_action"/>
+        <field name="sequence" eval="80"/>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="view_hotel_folio_reserved_graph"/>
+    </record>
+
+    <record model="ir.actions.act_window.view" id="action_hotel_folio_calendar_reserved_view">
+        <field name="act_window_id" ref="hotel_folio_reserved_action"/>
+        <field name="sequence" eval="70"/>
+        <field name="view_mode">calendar</field>
+        <field name="view_id" ref="hotel_folio_calendar_reserved_view"/>
+    </record>
+
+    <record model="ir.actions.act_window.view" id="action_view_hotel_folio_reserved_form">
+        <field name="act_window_id" ref="hotel_folio_reserved_action"/>
+        <field name="sequence" eval="60"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_hotel_folio_reserved_form"/>
+    </record>
+
+    <record model="ir.actions.act_window.view" id="action_view_hotel_folio_reserved_tree">
+        <field name="act_window_id" ref="hotel_folio_reserved_action"/>
+        <field name="sequence" eval="50"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_hotel_folio_reserved_tree"/>
+    </record>
+
+    <record model="ir.actions.act_window.view" id="action_view_hotel_folio_reserved_kanban">
+        <field name="act_window_id" ref="hotel_folio_reserved_action"/>
+        <field name="sequence" eval="40"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_hotel_folio_reserved_kanban"/>
+    </record>
+
+
+
+</odoo>

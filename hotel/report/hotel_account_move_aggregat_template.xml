@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_frenchcheck_folio_accoun_aggreg" model="report.paperformat">
+            <field name="name">French Check folio_account_aggreg</field>
+            <field name="default" eval="True"/>
+            <field name="margin_top">25</field> <!-- definir marge haut entete -->
+            <field name="margin_bottom">20</field> <!-- definir marge bas entete  -->
+            <field name="header_spacing">20</field> <!-- definir hauteur entete  -->
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report id="folio_account_move_aggregate_report"-->
+<!--               model="account.move.aggregate"-->
+<!--               string="Groupage de facture"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="hotel.folio_account_move_aggregate_action"-->
+<!--               file="hotel.folio_account_move_aggregate_action"-->
+<!--               paperformat="paperformat_frenchcheck_folio_accoun_aggreg"-->
+<!--               print_report_name="'groupage_facture_ - %s' % (object.partner_id.name)"-->
+<!--       />-->
+
+<!--       <template id="folio_account_move_aggregate_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="hotel.folio_account_move_aggregate_template" t-lang="doc.partner_id.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="folio_account_move_aggregate_report" model="ir.actions.report">
+            <field name="name">Groupage de facture no detail</field>
+            <field name="model">account.move.aggregate</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hotel.folio_account_move_aggregate_template</field>
+            <field name="report_file">hotel.folio_account_move_aggregate_template</field>
+            <field name="paperformat_id" ref="hotel.paperformat_frenchcheck_folio_accoun_aggreg"/>
+            <field name="print_report_name">'groupage_facture_ - %s' % (object.partner_id.name)</field>
+            <field name="binding_model_id" ref="model_account_move_aggregate"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="folio_account_move_aggregate_template">
+            <t t-foreach="docs" t-as="doc">
+            <t t-call="web.basic_layout">
+            <t t-set="doc" t-value="doc.with_context({'lang':doc.partner_id.lang})" />
+                <div class="header">
+                    <div class="row">
+                        <div class="col-3 ">
+                            <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:55px;" alt="Logo"/>
+                        </div>
+                        <div class="col-4 text-left"   name="company_address">
+                            <span t-field="doc.branch_id.street"/><br/>
+                            BP. <span t-field="doc.branch_id.zip"/>  <span t-field="doc.branch_id.city"/> <br/>
+                            <strong>Tel: </strong> <span t-field="doc.branch_id.phone" /><br/>
+                        </div>
+                        <div class="col-5 text-right"   name="company_address">
+                            <br/>
+                            <strong>RC: </strong><span t-field="res_company.company_registry"/><br/>
+                            <strong>NIU: </strong> <span t-field="res_company.vat" /><br/>
+                        </div>
+                    </div>
+                    <div t-if="res_company.logo" class="row zero_min_height">
+                        <div class="col-12">
+                            <div style="border-bottom: 1px solid black;"/>
+                        </div>
+                    </div>
+
+                </div>
+
+                <br/>
+                <div class="row" >
+                    <div class="col-4 mb4" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+                        <div  name="company_address">
+                            <div t-field="res_company.partner_id"
+                                 t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: true}"/>
+
+                        </div>
+                    </div>
+
+                    <div class="col-4 text-left mb4" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+                        <strong>Client:</strong><br/>
+                        <span style="font-weight: bold;" t-field="doc.partner_id.name" />
+                            <div t-field="doc.partner_id"
+                                    t-options='{"widget": "contact", "fields": ["address", "phone","mobile"], "no_marker": True}' />
+                                <p t-if="doc.partner_id.vat"><t t-esc="doc.company_id.country_id.vat_label or ''"/><span t-field="doc.partner_id.vat"/></p>
+
+
+                    </div>
+
+
+                    <div class="col-4 text-left mb4" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+                        <strong>
+                            <div class="text-center">
+                                    FACTURE N° <br/> <span t-field="doc.code"/>
+                            </div>
+                        </strong>
+                    </div>
+                </div>
+
+
+
+                <div class="page o_report_layout_background">
+
+                     <div class="row mt32 mb32" >
+                        <div t-if="doc.partner_id" class="col-auto">
+                            <strong>Reference Client:</strong>
+                            <p t-field="doc.partner_id.ref"/>
+                        </div>
+                        <div t-if="doc.date" class="col-auto">
+                            <strong>Date:</strong>
+                            <p t-esc="doc.date.strftime('%d-%m-%Y')"/>
+                        </div>
+                        <div t-if="doc.user_id" class="col-auto">
+                            <strong>Affaire suivie par:</strong>
+                            <p t-field="doc.user_id.name"/>
+                        </div>
+
+                    </div>
+
+                     <table class="table table-bordered tab">
+                            <thead >
+                                <tr class="th_color" style="color:white;">
+                                    <th style="color:white;">Libellé</th>
+                                    <th width="8%" style="color:white;" class="text-center">Unité</th>
+                                    <th width="7%" style="color:white;" class="text-center">Qté</th>
+                                    <th width="11%" style="color:white;" class="text-center">Prix Unitaire</th>
+                                    <th width="11%" style="color:white;" class="text-center">Taxe</th>
+                                    <th width="11%" style="color:white;" class="text-right">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.get_line_data()" t-as="data">
+                                    <t t-if=" 'block' in data ">
+                                        <t t-foreach="data['block']" t-as="line">
+                                            <t t-if=" 'ligne' in line ">
+                                                <t t-foreach="line['ligne']" t-as="l">
+                                                    <tr>
+                                                       <td align="left"><span t-esc="l.get('libelle')" /></td>
+                                                       <td align="center"><span t-esc="l.get('uom')" /></td>
+                                                       <td align="center"><span t-esc="l.get('qty')" /></td>
+                                                       <td align="center"><span t-esc="doc.separateur_millier(l.get('pu'),' ' )" /></td>
+                                                       <td align="center"><span t-esc="doc.separateur_millier(l.get('taxe'),' ' )" /></td>
+                                                       <td align="right"><span t-esc="doc.separateur_millier(l.get('total'),' ' )" /></td>
+                                                   </tr>
+                                                </t>
+                                            </t>
+                                        </t>
+                                    </t>
+
+                                    <t t-if=" 'total' in data ">
+                                        <tr class="tr_total">
+                                           <td colspan="5" align="left">TOTAL</td>
+                                           <td align="right"><span t-esc="doc.separateur_millier(data['total'],' ' )" /></td>
+                                       </tr>
+                                    </t>
+
+                                </t>
+                            </tbody>
+                     </table>
+
+                    <p t-if="doc.amount_total">
+                         Arrêtée la présente facture à la somme de  : <strong><b><span t-esc="doc.get_amount_ttc_letter(doc.amount_total)" /></b></strong>
+                    </p>
+
+
+
+                    <table class="table table-bordered">
+                        <tr>
+                            <td width="35%">
+                                Visa Client:<br/><br/>
+                            </td>
+                            <td width="35%">
+
+                            </td>
+                            <td width="35%">
+                                La Direction:<br/><br/>
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="oe_structure"/>
+
+                </div>
+
+                <div class="footer">
+                    <hr color="#4682B4" size='1'/>
+                    <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                          <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                         <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                         <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                    </div>
+
+                </div>
+
+
+            </t>
+            </t>
+        </template>
+   </data>
+</odoo>

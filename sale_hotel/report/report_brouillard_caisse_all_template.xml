@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_balance_brou_all" model="report.paperformat">
+            <field name="name">French Check report brouillard all tier</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Landscape</field>
+        </record>
+       
+
+       <record id="brouillard_caisse_all_report" model="ir.actions.report">
+            <field name="name">Brouillard de caisse all</field>
+            <field name="model">report.account.accountant.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sale_hotel.brouillard_caisse_all_report_template</field>
+            <field name="report_file">sale_hotel.brouillard_caisse_all_report_template</field>
+            <field name="paperformat_id" ref="sale_hotel.paperformat_report_balance_brou_all"/>
+            <field name="print_report_name">'brouillard_caisse_all_%s' % (object.company_id.name)</field>
+            <field name="binding_model_id" ref="model_report_account_accountant_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="brouillard_caisse_all_report_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                        <div class="header">
+                            <div class="row">
+                                <div class="col- 3 mb4">
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:55px;" alt="Logo"/>
+                                </div>
+                                <div class="col-4 text-left"   name="company_address">
+                                    <span t-field="res_company.street"/><br/>
+                                    BP. <span t-field="res_company.zip"/>  <span t-field="res_company.city"/> <br/>
+                                    <strong>Tel: </strong> <span t-field="res_company.phone" /><br/>
+                                </div>
+                                <div class="col-5 text-right"   name="company_address">
+                                    <br/>
+
+                                </div>
+                            </div>
+                            <div t-if="res_company.logo" class="row zero_min_height">
+                                <div class="col-12">
+                                    <div style="border-bottom: 1px solid black;"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div >
+
+                            <h2 align="center"><font style="border-bottom: 1px solid black;"><strong>BROUILLARD DE TRESORERIE ALL</strong></font></h2>
+
+                        </div>
+                       <div class="page" style="font-family:Georgia, serif;font-size:0.9em;">
+                           <br/>
+                                <div class="row">
+                                    <div class="col-6">
+<!--                                        CAAISSE: <t t-if="doc.journal_id"><strong><span t-esc="doc.journal_id.name"></span></strong></t> <br/>-->
+                                        MOIS ENCOURS: <strong><span t-esc="doc.get_month()"/></strong>
+                                    </div>
+                                    <div>
+                                        INTERVALE: <strong><span t-esc="doc.date_start.strftime('%d-%m-%Y')"/> - <span t-esc="doc.date_end.strftime('%d-%m-%Y')"/></strong>
+                                    </div>
+                                </div>
+                                <span class="text-right" style="font-size:0.9em;">
+
+                               </span>
+                                <br/>
+                               <table class="table table-bordered tab">
+                                <t t-set="total_debit" t-value="0"/>
+                                <t t-set="total_credit" t-value="0"/>
+                                <t t-set="total_solde" t-value="0"/>
+                                <tbody>
+                                    <t t-foreach="doc.get_brouillard_all()" t-as="data">
+                                        <t t-if=" 'list_journal' in data ">
+                                            <t t-foreach="data['list_journal']" t-as="jj">
+
+                                                <thead class="tr_s_total">
+                                                    <tr class="" style="background-color:#0c72b0 ;color:white;font-size:0.9em;">
+                                                        <th colspan="9" class="text-center"> CAISSE/BANQUE:  <span t-esc="jj['journal']" />  </th>
+                                                    </tr>
+                                                    <tr>
+                                                        <th width="10%" class="left"> Date </th>
+                                                        <th class="left">Utilisateur</th>
+                                                        <th class="left">Employé</th>
+                                                        <th width="12%" class="center">libelle</th>
+                                                        <th width="12%" class="text-left">Ref.</th>
+                                                        <th width="10%" class="center">Nature</th>
+                                                        <th width="11%" class="text-right">Debit </th>
+                                                        <th width="11%" class="text-right">Credit </th>
+                                                        <th width="13%" class="text-right"> Solde</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <t t-foreach="jj['list']" t-as="l">
+                                                        <tr >
+                                                            <td align="left"><span t-esc="l['date']" /></td>
+                                                            <td align="center"><span t-esc="l['user']" /></td>
+                                                            <td align="center"><span t-esc="l['user_expense']" /></td>
+                                                            <td align="center"><span t-esc="l['libelle']" /></td>
+                                                            <td align="left"><span t-esc="l['ref']" /></td>
+                                                            <td align="center"><span t-esc="l['type_piece']" /></td>
+                                                            <td align="right"><span t-esc="doc.separateur_millier(l['credit'],' ' )" /></td>
+                                                            <td align="right"><span t-esc="doc.separateur_millier(l['debit'],' ' )" /></td>
+                                                            <td width="13%" align="right"><span t-esc="doc.separateur_millier(l['solde'],' ' )" /></td>
+
+                                                            <t t-set="total_debit" t-value="l['debit'] + total_debit"/>
+                                                            <t t-set="total_credit" t-value="l['credit'] + total_credit"/>
+
+                                                        </tr>
+                                                    </t>
+                                                    <tr class="tr_s_total tr_total ">
+                                                        <td colspan="8" align="left"> SOLDE <span t-esc="jj['journal']" /></td>
+                                                        <td width="13%" align="right"><span t-esc="doc.separateur_millier(jj['total_solde'],' ' )" /></td>
+                                                        <t t-set="total_solde" t-value="jj['total_solde'] + total_solde"/>
+                                                    </tr>
+                                                </tbody>
+                                            </t>
+                                        </t>
+                                        <tr class="tr_s_total tr_total" style="background-color:#0c72b0 ;color:white;font-size:1em;">
+                                            <td colspan="6" align="left"> SOLDE GLOBAL</td>
+                                            <td width="13%" align="right"><span t-esc="doc.separateur_millier(total_credit,' ' )" /></td>
+                                            <td width="13%" align="right"><span t-esc="doc.separateur_millier(total_debit,' ' )" /></td>
+                                            <td width="13%" align="right"><span t-esc="doc.separateur_millier(total_solde,' ' )" /></td>
+                                        </tr>
+
+
+                                    </t>
+
+                                </tbody>
+                               </table>
+
+                            <br/><br/>
+                            <div class="row">
+                                <div class="col-6">
+
+                                </div>
+                                <div class="col-6" >
+                                    Fait à <strong><span t-field="res_company.city"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong><br/>
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">Signature: </div>
+
+                                <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+                             </div>
+
+                       </div>
+                       <div class="footer ">
+                            <hr color="black"/>
+                            <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                                <span t-field="res_company.name"/>&#160; &#160;<span t-field="res_company.street"/>&#160; &#160;<span t-field="res_company.phone"/>
+                                <div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                            </div>
+
+                       </div>
+
+                    </t>
+                </t>
+       </template>
+   </data>
+ </odoo>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_pos_order" model="report.paperformat">
+            <field name="name">French Check report pos order</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Landscape</field>
+        </record>
+
+<!--       <report id="pos_order_discount_detail_report"-->
+<!--               model="folio.report.wizard"-->
+<!--               string="pos order discount"-->
+<!--               report_type="qweb-html"-->
+<!--               attachment_use="False"-->
+<!--               name="hotel.pos_order_discount_detail_action"-->
+<!--               file="hotel.pos_order_discount_detail_action"-->
+<!--               paperformat="paperformat_report_pos_order"-->
+<!--               print_report_name="'pos_order_discount_%s' % (object.agence_id.name)"-->
+<!--               menu="True"-->
+<!--               />-->
+<!--        <template id="pos_order_discount_detail_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="hotel.pos_order_discount_detail_action_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="pos_order_discount_detail_report" model="ir.actions.report">
+            <field name="name">pos order discount</field>
+            <field name="model">folio.report.wizard</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">hotel.pos_order_discount_detail_action_template</field>
+            <field name="report_file">hotel.pos_order_discount_detail_action_template</field>
+            <field name="paperformat_id" ref="hotel.paperformat_report_pos_order"/>
+            <field name="print_report_name">'pos_order_discount_%s' % (object.agence_id.name)</field>
+            <field name="binding_model_id" ref="model_folio_report_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="pos_order_discount_detail_action_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col- 3 mb4">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+                            <div class="col-4 text-left"   name="company_address">
+                            </div>
+                            <div class="col-5 text-right"   name="company_address">
+                            </div>
+                        </div>
+                        <div t-if="doc.company_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div >
+                        <h3 align="center"><font style="border-bottom: 1px solid black;"><strong>LISTE DES REMISES  </strong></font></h3>
+                    </div>
+
+                    <div class="page" style="font-family:Georgia, Verdana, Arial, Helvetica, sans-serif;font-size:0.9em;">
+                        <div class="row">
+                            <div class="col-6">
+                                DATE DU JOUR: <strong><span t-esc="doc.date.strftime('%d-%m-%Y')"/></strong><br/>
+                                AGENCE: <strong><span t-esc="doc.agence_id.name"/></strong><br/>
+                            </div>
+                            <div class="col-6">
+                                LIEU: <strong><span t-esc="doc.work_place_id.name"/></strong><br/>
+                                <t t-if="doc.type_report == 'dayly' ">
+                                    INTERVALE: <strong><span t-esc="doc.date.strftime('%d-%m-%Y')"/> - <span t-esc="doc.date.strftime('%d-%m-%Y')"/></strong>
+                                </t>
+                                <t t-if="doc.type_report == 'periodic' ">
+                                INTERVALE: <strong><span t-esc="doc.date_start.strftime('%d-%m-%Y')"/> - <span t-esc="doc.date_end.strftime('%d-%m-%Y')"/></strong>
+                                </t>
+<!--                                INTERVALE: <strong><span t-esc="doc.date_start.strftime('%d-%m-%Y')"/> - <span t-esc="doc.date_end.strftime('%d-%m-%Y')"/></strong>-->
+                            </div>
+                        </div>
+                        <br/>
+                        <table class="table table-bordered tab">
+                            <thead class="tr_s_total">
+                                <th class="left">Vendeur</th>
+                                <th class="left">Client</th>
+                                <th class="left">N° Vente</th>
+                                <th class="text-center"> Date</th>
+                                <th class="text-center"> Article</th>
+                                <th class="text-center"> Qté</th>
+                                <th class="text-right"> PU</th>
+                                <th class="text-right"> Rem(%)</th>
+                                <th class="text-right"> Montan Rem</th>
+                                <th class="text-right"> Total</th>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.get_pos_order_with_discount()" t-as="data">
+                                    <t t-if=" 'ligne' in data ">
+                                        <t t-foreach="data['ligne']" t-as="l">
+                                            <tr>
+                                                <td align="left"><span t-esc="l['vendeur']" /></td>
+                                                <td align="left"><span t-esc="l['partner_name']" /></td>
+                                                <td align="left"><span t-esc="l['vente']" /></td>
+                                                <td align="left"><span t-esc="l['date']" /></td>
+                                                <td align="left"><span t-esc="l['product']" /></td>
+                                                <td align="center"><span t-esc="l['qty']" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier(l['pu'],' ' )" /></td>
+                                                <td align="right"><span t-esc="l['discount']" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier(l['amount_discount'],' ' )" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier(l['total'],' ' )" /></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+
+                                    <t t-if=" 'total' in data ">
+                                        <t t-foreach="data['total']" t-as="l">
+                                            <tr class="tr_s_total">
+                                                <td colspan="8" align="left">TOTAL</td>
+                                                <td style="background-color:yellow;" align="right"><span t-esc="doc.separateur_millier(l['total_discount'],' ' )" /></td>
+                                                <td style="background-color:yellow;" align="right"><span t-esc="doc.separateur_millier(l['total_vente'],' ' )" /></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+
+                                </t>
+                            </tbody>
+                        </table>
+                        <div class="row">
+                            <div class="col-6">
+
+                            </div>
+                            <div class="col-6" >
+                                Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong><br/>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">Signature: </div>
+
+                            <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+
+
+                       </div>
+
+
+
+                    </div>
+                </t>
+            </t>
+       </template>
+
+   </data>
+</odoo>

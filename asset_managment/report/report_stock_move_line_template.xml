@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+       <record id="paperformat_report_stock_move_line" model="report.paperformat">
+            <field name="name">French Check report stock location categ</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Landscape</field>
+        </record>
+
+<!--       <report id="stock_move_line_report"-->
+<!--               model="stock.wizard"-->
+<!--               string="Mouvement Stock Produit "-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="False"-->
+<!--               name="asset_managment.stock_move_line_action"-->
+<!--               file="asset_managment.stock_move_line_action"-->
+<!--               paperformat="paperformat_report_stock_move_line"-->
+<!--               print_report_name="'mouvement_stock_de_%s' % (object.stock_location_id.name)"-->
+<!--               menu="True"-->
+<!--               />-->
+
+<!--        <template id="stock_move_line_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="asset_managment.stock_move_line_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="stock_move_line_action" model="ir.actions.report">
+            <field name="name">Mouvement Stock Produit</field>
+            <field name="model">stock.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">asset_managment.stock_move_line_template</field>
+            <field name="report_file">asset_managment.stock_move_line_template</field>
+            <field name="paperformat_id" ref="asset_managment.paperformat_report_stock_move_line"/>
+            <field name="print_report_name">'mouvement_stock_de_%s' % (object.stock_location_id.name)</field>
+            <field name="binding_model_id" ref="model_stock_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="stock_move_line_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col- 3 mb4">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+                            <div class="col-4 text-left"   name="company_address">
+<!--                                <span t-field="doc.company_id.street"/><br/>-->
+<!--                                BP. <span t-field="doc.company_id.zip"/>  <span t-field="doc.company_id.city"/> <br/>-->
+<!--                                <strong>Tel: </strong> <span t-field="doc.company_id.phone" /><br/>-->
+                            </div>
+                            <div class="col-5 text-right"   name="company_address">
+<!--                                <br/>-->
+<!--                                <strong>RC: </strong><span t-field="doc.company_id.company_registry"/><br/>-->
+<!--                                <strong>NIU: </strong> <span t-field="doc.company_id.vat" /><br/>-->
+                            </div>
+                        </div>
+                        <div t-if="doc.company_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div >
+                        <h3 align="center"><font style="border-bottom: 1px solid black;"><strong>FICHE MOUVEMENT STOCK <strong><span t-esc="doc.stock_location_id.name.upper()"></span></strong></strong></font></h3>
+                    </div>
+
+                    <div class="page" style="font-family:Georgia, serif;font-size:0.8em;">
+                        DATE DU JOUR: <strong><span t-esc="time.strftime('%d-%m-%Y')"/></strong><br/>
+                        DEPOT/MAGASIN: <t t-if="doc.stock_location_id"> <span t-esc="doc.stock_location_id.name" /> </t> <t t-if=" not doc.stock_location_id"> ALL</t>
+                        <br/>
+                        <table class="table table-bordered tab">
+                            <thead>
+                                <tr class="tr_s_total">
+                                    <th  class="text-center">Ref.Prod</th>
+                                    <th  class="text-center">Désignation</th>
+                                    <th  class="text-center"> Ref.</th>
+                                    <th  class="text-center"> Date.</th>
+                                    <th  class="text-center"> Source </th>
+                                    <th  class="text-center"> Dest</th>
+                                    <th  class="text-center"> Type</th>
+                                    <th width="8%" class="text-center"> Qty mvté</th>
+                                    <th  class="text-center"> Udm</th>
+                                    <th width="8%" class="text-center"> SF.Src</th>
+                                    <th width="10%" class="text-center"> SF.Cond</th>
+                                    <th width="8%" class="text-center"> SF.Dest</th>
+                                    <th width="10%" class="text-center"> SF.Cond</th>
+                                    <th width="8%" class="text-center"> Observation.</th>
+                                </tr>
+
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.get_stock_move_line2()" t-as="l">
+                                    <tr>
+                                        <td align="left"><span t-esc="l['code_prod']" /></td>
+                                        <td align="left"><span t-esc="l['libelle']" /></td>
+                                        <td align="center"><span t-esc="l['ref']" /></td>
+                                        <td align="center"><span t-esc="l['date']" /></td>
+                                        <td align="center"><span t-esc="l['src']" /></td>
+                                        <td align="center"><span t-esc="l['dest']" /></td>
+                                        <td align="center"><span t-esc="l['type']" /></td>
+                                        <td align="center"><span t-esc="l['qty_move']" /></td>
+                                        <td align="center"><span t-esc="l['uom']" /></td>
+                                        <td align="center"><span t-esc="l['sf_src']" /></td>
+                                        <td align="center"><span t-esc="l['sf_src_cond']" /> <span t-esc="l['sf_uom_cond']" /></td>
+                                        <td align="center"><span t-esc="l['sf_dest']" /></td>
+                                        <td align="center"><span t-esc="l['sf_dest_cond']" /> <span t-esc="l['sf_uom_cond']" /></td>
+                                        <td align="right">.</td>
+
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <div class="row">
+                            <div class="col-6">
+
+                            </div>
+                            <div class="col-6" >
+                                Fait à <strong><span t-field="res_company.city"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong><br/>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">Signature: </div>
+
+                            <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+
+
+                       </div>
+
+
+
+                    </div>
+                </t>
+            </t>
+       </template>
+
+   </data>
+</odoo>

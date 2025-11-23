@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+        <record id="paperformat_frenchcheck_landscape_sdp" model="report.paperformat">
+            <field name="name">French Check</field>
+            <field name="default" eval="True"/>
+            <field name="orientation" >Portrait</field>
+       </record>
+
+<!--       <report id="dao_simulation_sous_prix_detail"-->
+<!--               model="project.price.detail"-->
+<!--               string="sous detail prix unitaire"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="btp.dao_simulation_sous_prix_detail_action"-->
+<!--               file="btp.dao_simulation_sous_prix_detail_action"-->
+<!--               paperformat="paperformat_frenchcheck_landscape_sdp"-->
+<!--               print_report_name="'sous detail prix unitaire - %s' % (object.project_id.name)"-->
+<!--       />-->
+
+
+<!--       <template id="dao_simulation_sous_prix_detail_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="e">-->
+<!--                    <t t-call="btp.simulation_sous_prix_detail_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="dao_simulation_sous_prix_detail" model="ir.actions.report">
+            <field name="name">sous detail prix unitaire</field>
+            <field name="model">project.price.detail</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">btp.simulation_sous_prix_detail_template</field>
+            <field name="report_file">btp.simulation_sous_prix_detail_template</field>
+            <field name="paperformat_id" ref="btp.paperformat_frenchcheck_landscape_sdp"/>
+            <field name="print_report_name">'sous detail prix unitaire - %s' % (object.project_id.name)</field>
+            <field name="binding_model_id" ref="model_project_price_detail"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="simulation_sous_prix_detail_template">
+            <t t-foreach="docs" t-as="e">
+			<t t-call="web.basic_layout">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" >  -->
+                    <t t-set="e" t-value="e.with_context({'lang':user.lang})" />
+                       <div class="header first-page">
+                           <div class="row" >
+                               <div class="col-4">
+                                    <img t-if="res_company.logo" t-att-src="'data:image/png;base64,%s' % to_text(res_company.logo) " style="max-height:55px;" />
+                                </div>
+                               <div class="col-3" >
+                                  <p>
+                                    <span t-esc="e.project_id.name" /> <br/>
+                                      <strong>N° <span t-field="e.project_id.btp_site_construction_number"/></strong><br/>
+                                    du <strong><span t-esc="e.project_id.date_open.strftime('%d-%m-%Y')"/></strong> <br/>
+
+                                  </p>
+                               </div>
+                               <div class="col-4">
+                                <p>
+                                    <strong>SOUS DETAIL DES PRIX UNITAIRES</strong> <br/>
+                                    Objet: <strong><span t-esc="e.project_id.object" /></strong>
+                                </p>
+                               </div>
+
+                           </div>
+                       </div>
+                       <div class="page" style="font-family:serif;margin:2px;font-size:0.9em;">
+                           <br/>
+                           <table class="table table-bordered table-condensed">
+                               <thead class="th_color">
+                                   <tr style="border:1px solid black;">
+                                       <td colspan="5">Désignation: <strong><span t-field="e.product_id.name" /></strong></td>
+                                   </tr>
+                                   <tr  >
+
+                                       <th width="10%" class="text-center">N° Prix</th>
+                                       <th class="text-left">Rendement journalier</th>
+                                       <th width="15%" class="text-right">Quantité Totale</th>
+                                       <th width="15%" class="text-center">Unité</th>
+                                       <th width="15%" class="text-right">Durée d'activité (j)</th>
+
+                                   </tr>
+                               </thead>
+                               <tbody>
+
+                                   <tr >
+                                       <td align="center">
+                                           <span t-field="e.item" />
+                                       </td>
+                                       <td rowspan="2">
+                                           <span t-field="e.daily_yield" />
+                                       </td>
+                                       <td rowspan="2" align="right">
+                                           <span t-field="e.total_quantity" />
+                                       </td>
+                                       <td rowspan="2" align="center">
+                                           <span t-field="e.uom_id.name" />
+                                       </td>
+                                       <td rowspan="2" align="right">
+                                           <span t-field="e.total_duration" />
+                                       </td>
+                                   </tr>
+                                   <tr>
+                                       <td align="center">
+                                           <span t-field="e.other_item" />
+                                       </td>
+                                   </tr>
+                                   <tr >
+                                       <td colspan="5" class="tr_total"><strong>MAIN D'OEUVRE</strong></td>
+                                   </tr>
+                                   <tr >
+                                       <td></td>
+                                       <td><strong>CATEGORIE</strong></td>
+                                       <td><strong>Salaire journalier</strong></td>
+                                       <td><strong>jours Facturés</strong></td>
+                                       <td><strong>Montant</strong></td>
+                                   </tr>
+                                   <t t-set="subtotal" t-value="0"/>
+                                   <t t-foreach="e.hand_line_ids" t-as="l">
+                                       <tr >
+                                           <td></td>
+                                           <td class="text-left"><span t-esc="l.name.name" /></td>
+                                           <td align="right"><span t-esc="e.separateur_millier(l.price_unit,' ')" /></td>
+                                           <td align="right"><span t-esc="l.quantity" /></td>
+                                           <td align="right"><span t-esc="e.separateur_millier(l.amount_total,' ')" /></td>
+                                           <t t-set="subtotal" t-value="subtotal+l.amount_total"/>
+                                       </tr>
+
+                                   </t>
+                                   <tr >
+                                       <td></td>
+                                       <td colspan="3"><strong>Total A</strong></td>
+                                       <td align="right"><span t-esc="e.separateur_millier(subtotal,' ')" /></td>
+                                   </tr>
+
+
+                                   <tr >
+                                       <td colspan="5" class="tr_total"><strong>MATERIELS ET ENGINS</strong></td>
+                                   </tr>
+                                   <tr >
+                                       <td></td>
+                                       <td ><strong>TYPE</strong></td>
+                                       <td><strong>Taux Journalier</strong></td>
+                                       <td><strong>jours Facturés</strong></td>
+                                       <td><strong>Montant</strong></td>
+                                   </tr>
+                                   <t t-set="subtotal" t-value="0"/>
+                                   <t t-foreach="e.mat_engin_line_ids" t-as="l">
+                                       <tr >
+                                           <td></td>
+                                           <td class="text-left"><span t-esc="l.name.name" /></td>
+                                           <td align="right"><span t-esc="e.separateur_millier(l.price_unit,' ')" /></td>
+                                           <td align="right"><span t-esc="l.quantity" /></td>
+                                           <td align="right"><span t-esc="e.separateur_millier(l.amount_total,' ')" /></td>
+                                           <t t-set="subtotal" t-value="subtotal+l.amount_total"/>
+                                       </tr>
+                                   </t>
+                                   <tr >
+                                       <td></td>
+                                       <td colspan="3"><strong>Total B</strong></td>
+                                       <td align="right"><span t-esc="e.separateur_millier(subtotal,' ')" /></td>
+                                   </tr>
+
+
+                                   <tr >
+                                       <td colspan="5" class="tr_total"><strong>DIVERS MATERIAUX</strong></td>
+                                   </tr>
+                                   <tr >
+                                       <td></td>
+                                       <td><strong>TYPE</strong></td>
+                                       <td align="center"><strong>Prix Unitaire</strong></td>
+                                       <td align="center"><strong>Consommation</strong></td>
+                                       <td align="center"><strong>Montant</strong></td>
+                                   </tr>
+                                   <t t-set="subtotal" t-value="0"/>
+                                   <t t-foreach="e.divers_mat_line_ids" t-as="l">
+                                       <tr >
+                                           <td></td>
+                                           <td class="text-left"><span t-esc="l.name.name" /></td>
+                                           <td align="right"><span t-esc="e.separateur_millier(l.price_unit,' ')" /></td>
+                                           <td align="right"><span t-esc="l.quantity" /></td>
+                                           <td align="right"><span t-esc="e.separateur_millier(l.amount_total,' ')" /></td>
+                                           <t t-set="subtotal" t-value="subtotal+l.amount_total"/>
+                                       </tr>
+                                   </t>
+                                   <tr >
+                                       <td></td>
+                                       <td colspan="3"><strong>Total C</strong></td>
+                                       <td align="right"><span t-esc="e.separateur_millier(subtotal,' ')" /></td>
+                                   </tr>
+                                   <tr>
+                                       <td colspan="5">.
+
+                                       </td>
+                                   </tr>
+                                   <tr >
+                                       <td align="center">D</td>
+                                       <td colspan="2">
+                                          <strong>Total Coûts Directs</strong>
+                                       </td>
+                                       <td align="center">
+                                            <strong>A+B+C</strong>
+                                       </td>
+                                       <td align="right"><strong><span t-field="e.total_cost_line" /></strong></td>
+                                   </tr>
+
+                                   <t t-foreach="e.general_fee_ids" t-as="l">
+                                       <tr>
+                                           <td align="center"><span t-field="l.item" /></td>
+                                           <td colspan="2" class="text-left"><span t-esc="l.name" /></td>
+                                           <td align="center"><span t-esc="l.rate" />%</td>
+                                           <td align="right"><span t-esc="e.separateur_millier(l.amount,' ')" /></td>
+
+                                       </tr>
+                                   </t>
+                                   <tr>
+                                       <td align="center">H</td>
+                                       <td colspan="2"><strong>COUT DE REVIENT</strong></td>
+                                       <td align="center"><strong>D+E+F+G</strong></td>
+                                       <td align="right"><span t-esc="e.separateur_millier(e.cost_price,' ')" /></td>
+                                   </tr>
+
+                                   <t t-foreach="e.margin_fee_ids" t-as="l">
+                                       <tr>
+                                           <td align="center"><span t-field="l.item" /></td>
+                                           <td colspan="2" class="text-left"><span t-esc="l.name" /></td>
+                                           <td align="center"><span t-esc="l.rate" />%</td>
+                                           <td align="right"><span t-esc="e.separateur_millier(l.amount,' ')" /></td>
+
+                                       </tr>
+                                   </t>
+                                   <tr>
+                                       <td align="center">J</td>
+                                       <td colspan="2"><strong>REMISE</strong></td>
+                                       <td align="center"><strong>Qte*Remise</strong></td>
+                                       <td align="right"><span t-esc="e.separateur_millier(e.discount * e.total_quantity,' ')" /></td>
+                                   </tr>
+                                   <tr>
+                                       <td align="center">P</td>
+                                       <td colspan="2"><strong>PRIX DE VENTE TOTAL HORS TAXE</strong></td>
+                                       <td align="center"><strong>H+I-J</strong></td>
+                                       <td align="right"><span t-esc="e.separateur_millier(e.amount_sale_tax_exclude_discount,' ')" /></td>
+                                   </tr>
+                                   <tr class="tr_total">
+                                       <td align="center">V</td>
+                                       <td colspan="2"><strong>PRIX DE VENTE UNITAIRE HORS TAXE</strong></td>
+                                       <td align="center"><strong>P/Qte</strong></td>
+                                       <td align="right"><span t-esc="e.separateur_millier(e.amount_sale_unit_tax_exclude,' ')" /></td>
+                                   </tr>
+
+                               </tbody>
+                           </table>
+                           <br/>
+                           <div class="row">
+
+
+                           </div>
+
+                       </div>
+
+                        <div class="footer">
+                                <hr color="#0f6fab" size='2'/>
+                                <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                                      <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                                     <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                                     <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                                </div>
+                            </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+   </data>
+ </odoo>

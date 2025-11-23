@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_frenchcheck_list_amort" model="report.paperformat">
+            <field name="name">French Check list asset</field>
+            <field name="default" eval="True"/>
+<!--             <field name="margin_top">25</field> &lt;!&ndash; definir marge haut entete &ndash;&gt;-->
+<!--             <field name="margin_bottom">20</field> &lt;!&ndash; definir marge bas entete  &ndash;&gt;-->
+<!--             <field name="header_spacing">20</field> &lt;!&ndash; definir hauteur entete  &ndash;&gt;-->
+            <field name="orientation">Landscape</field>
+        </record>
+
+<!--       <report id="list_amor_report_23"-->
+<!--               model="asset.report.wizard"-->
+<!--               string="Liste des immobilisations"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="asset_managment.list_amort_23_action"-->
+<!--               file="asset_managment.list_amort_23_action"-->
+<!--               paperformat="paperformat_frenchcheck_list_amort"-->
+<!--               print_report_name="'23_list_immobilisation_%s' % (object.name)"-->
+
+<!--               />-->
+
+<!--       <template id="list_amort_23_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="asset_managment.list_amort_23_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="list_amor_report_23" model="ir.actions.report">
+            <field name="name">Liste des immobilisations</field>
+            <field name="model">asset.report.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">asset_managment.list_amort_23_template</field>
+            <field name="report_file">asset_managment.list_amort_23_template</field>
+            <field name="paperformat_id" ref="asset_managment.paperformat_frenchcheck_list_amort"/>
+            <field name="print_report_name">'23_list_immobilisation_%s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_asset_report_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="list_amort_23_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                        <div class="header">
+                            <div class="row">
+                                <div class="col-5 mb4">
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:100px;" alt="Logo"/>
+                                </div>
+                                <div class="col-2 text-left"   name="company_address">
+<!--                                    <span t-field="res_company.street"/><br/>-->
+<!--                                    BP. <span t-field="res_company.zip"/>  <span t-field="res_company.city"/> <br/>-->
+<!--                                    <strong>Tel: </strong> <span t-field="res_company.phone" /><br/>-->
+                                </div>
+                                <div class="col-5 text-right"   name="company_address">
+<!--                                    <br/>-->
+<!--                                    <strong>RC: </strong><span t-field="res_company.company_registry"/><br/>-->
+<!--                                    <strong>N.IU: </strong> <span t-field="res_company.vat" /><br/>-->
+                                    <div align="center" style="border: 1px solid black;padding:10px;" >
+                                        LISTE DES AMORTISSEMENTS PERIODE DU <span t-esc="doc.date_start.strftime('%d-%m-%Y')"/> AU <span t-esc="doc.date_close.strftime('%d-%m-%Y')"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div t-if="res_company.logo" class="row zero_min_height">
+                                <div class="col-13">
+                                    <div style="border-bottom: 1px solid black;"/>
+                                </div>
+                            </div>
+                        </div>
+
+                       <div class="page" style="font-family:verdana, serif;font-size:0.75em;">
+                            <table class="table table-bordered">
+                                <tr >
+                                    <td class="text-center" colspan="15" style="font-size:1.4em;font-weight:bold;" >
+                                            <span t-esc="doc.categ_parent_id.name"/>
+                                    </td>
+                                </tr>
+                                <tr class="th_color" >
+<!--                                    style="background-color:#EBEEF1;color:black;"-->
+                                    <th width="25%" rowspan="2" class="text-left"> Designation </th>
+                                    <th colspan="6" class="text-center"> IMMOBILISATION </th>
+                                    <th colspan="7" class="text-center"> AMORTISSEMENTS </th>
+                                    <th rowspan="2" class="text-center"> Valeur Residuelle </th>
+                                </tr>
+                                <tr class="th_color">
+
+                                    <th width="8%" class="text-center"> Date Acquisition </th>
+                                    <th width="10%" class="text-center"> VO Avant Réeval</th>
+                                    <th class="text-center"> VO Reevaluée </th>
+<!--                                    <th class="text-center"> Acquisition Antérieur </th>-->
+                                    <th class="text-center"> Acquisition Exercice </th>
+                                    <th class="text-center"> Cession/Mise au rebut </th>
+                                    <th width="10%" class="text-center"> Totaux </th>
+                                    <th class="text-center"> Compte Amort </th>
+                                    <th class="text-center"> Taux </th>
+                                    <th class="text-center"> Anterieur </th>
+                                    <th class="text-center"> Anterieur reevalué </th>
+                                    <th class="text-center"> Exercice </th>
+                                    <th class="text-center"> Cession/Mise au rebut </th>
+                                    <th width="10%" class="text-center"> Totaux </th>
+
+                                </tr>
+                                <t t-set="total_vo" t-value="0"/>
+                                <t t-set="total_new_vo" t-value="0"/>
+                                <t t-set="total_immo_value_next" t-value="0"/>
+                                <t t-set="total_immo_value" t-value="0"/>
+                                <t t-set="total_new_immo_value" t-value="0"/>
+                                <t t-set="total_immo_value_exo" t-value="0"/>
+                                <t t-set="total_immo_value_cession" t-value="0"/>
+                                <t t-set="total_total_imo" t-value="0"/>
+                                <t t-set="total_amort_value_next" t-value="0"/>
+                                <t t-set="total_amort_value" t-value="0"/>
+                                <t t-set="total_total_amort" t-value="0"/>
+                                <t t-set="total_residual_value" t-value="0"/>
+                                <t t-set="total_amort_anterieur_value" t-value="0"/>
+                            <t t-foreach="doc.generate_report_list_asset()" t-as="data">
+                                <tr >
+                                    <td colspan="15">
+                                            .
+                                    </td>
+                                </tr>
+                                <tr >
+                                    <td style="font-size:1.4em;font-weight:bold;background-color:#0e812d;color:white;" class="text-center" colspan="15">
+                                            <span t-esc="data['categ']"/>
+                                    </td>
+                                </tr>
+                                <t t-if=" data['categ_id'] == 65 ">
+                                    <tr class="th_color">
+                                        <th width="25%" class="text-left"> Designation </th>
+                                        <th width="8%" class="text-center"> Date Acquisition </th>
+<!--                                        <th class="text-center"> Valeur d'origine </th>-->
+                                        <th class="text-center"> Valeur d'origine reevaluee </th>
+                                        <th class="text-center"> Acquisition Anterieur  </th>
+                                        <th class="text-center"> Acquisition Exercice </th>
+                                        <th class="text-center"> Cession/Mise au rebut </th>
+                                        <th width="10%" class="text-center"> Totaux </th>
+                                        <th class="text-center"> Compte Amort </th>
+                                        <th class="text-center"> Taux </th>
+                                        <th class="text-center"> Anterieur </th>
+                                        <th class="text-center"> Exercice </th>
+                                        <th width="10%" class="text-center"> Totaux </th>
+                                        <th class="text-center"> Valeur Residuelle </th>
+
+                                    </tr>
+                                    <t t-if=" 'ligne_detail' in data ">
+                                        <t t-foreach="data['ligne_detail']" t-as="line">
+
+                                             <tr>
+                                                <td >
+                                                    <span t-esc="line['asset']" />
+                                                 </td>
+                                                 <td class="text-center">
+                                                   <span t-esc="line['date_acquisition']" />
+                                                 </td>
+
+<!--                                                 <td class="text-center">-->
+<!--                                                   <span t-esc="line['immo_value']" />-->
+<!--                                                 </td>-->
+
+                                                 <td class="text-center">
+                                                   <span t-esc="line['new_immo_value']" />
+                                                 </td>
+
+                                                 <td class="text-center">
+                                                   <span t-esc="line['immo_value_next']" />
+                                                 </td>
+
+                                                 <td class="text-center">
+                                                   <span t-esc="line['immo_value_exo']" />
+                                                 </td>
+                                                 <td class="text-center">
+                                                   <span t-esc="line['immo_value_cession']" />
+                                                 </td>
+                                                 <td width="11%" class="text-center">
+                                                   <span t-esc="line['total_imo']" />
+                                                 </td>
+                                                 <td>
+<!--                                                   <span t-esc="line['compte_amort']" />-->.
+                                                 </td>
+                                                 <td class="text-center">
+                                                   <span t-esc="line['taux']" />%
+                                                 </td>
+                                                 <td class="text-center">
+                                                   <span t-esc="line['amort_value_next']" />
+                                                 </td>
+                                                 <td class="text-center">
+                                                   <span t-esc="line['amort_value']" />
+                                                 </td>
+                                                 <td width="11%" class="text-center">
+                                                   <span t-esc="line['total_amort']" />
+                                                 </td>
+
+                                                 <td  class="text-center">
+                                                   <span t-esc="line['residual_value']" />
+                                                 </td>
+                                             </tr>
+                                        </t>
+                                    </t>
+                                </t>
+                                <t t-if=" data['categ_id'] != 65 ">
+
+                                    <t t-if=" 'ligne_detail' in data ">
+                                        <t t-foreach="data['ligne_detail']" t-as="line">
+                                             <tr>
+                                                <td >
+                                                    <span t-esc="line['asset']" />
+                                                 </td>
+                                                 <td class="text-center">
+                                                   <span t-esc="line['date_acquisition']" />
+                                                 </td>
+                                                 <td width="10%" class="text-center">
+                                                   <span t-esc="line['asset_original_value']" />
+                                                 </td>
+                                                 <td class="text-center">
+                                                   <span t-esc="line['asset_new_original_value']" />
+                                                 </td>
+
+<!--                                                 <td class="text-center">-->
+<!--                                                   <span t-esc="line['immo_value_next']" />-->
+<!--                                                 </td>-->
+
+                                                 <td class="text-center">
+                                                   <span t-esc="line['immo_value']" />
+                                                 </td>
+
+                                                 <td class="text-center">
+                                                   <span t-esc="line['immo_value_cession']" />
+                                                 </td>
+                                                 <td width="11%" class="text-center">
+                                                   <span t-esc="line['total_imo']" />
+                                                 </td>
+                                                 <td>
+<!--                                                   <span t-esc="line['compte_amort']" />-->.
+                                                 </td>
+                                                 <td class="text-center">
+                                                   <span t-esc="line['taux']" />%
+                                                 </td>
+                                                  <td class="text-center">
+                                                   <span t-esc="line['amort_anterieur_value']" />
+                                                 </td>
+                                                 <td class="text-center">
+                                                   <span t-esc="line['amort_value_next']" />
+                                                 </td>
+                                                 <td class="text-center">
+                                                   <span t-esc="line['amort_value']" />
+                                                 </td>
+                                                 <td width="11%" class="text-center">
+                                                   .
+                                                 </td>
+                                                 <td width="11%" class="text-center">
+                                                   <span t-esc="line['total_amort']" />
+                                                 </td>
+
+                                                 <td  class="text-center">
+                                                   <span t-esc="line['residual_value']" />
+                                                 </td>
+
+                                             </tr>
+
+                                        </t>
+                                    </t>
+                                </t>
+                                <t t-if=" data['categ_id'] != 65 ">
+
+                                    <tr style="background-color:#DAD9D7;color:black;font-weight:bold;" >
+
+                                        <td colspan="2" class="text-center"> Total <span t-esc="data['categ']"/> </td>
+                                        <td width="10%" class="text-center"> <span t-esc="doc.separateur_millier(data['total_vo'])"/> </td>
+                                        <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_new_vo'])"/> </td>
+<!--                                        <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_immo_value_next'])"/> </td>-->
+                                        <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_immo_value'])"/> </td>
+                                        <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_immo_value_cession'])"/> </td>
+                                        <td width="11%" class="text-center"> <span t-esc="doc.separateur_millier(data['total_total_imo'])"/> </td>
+                                        <td class="text-center"> . </td>
+                                        <td class="text-center"> . </td>
+                                        <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_amort_anterieur_value'])"/> </td>
+                                        <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_amort_value_next'])"/> </td>
+                                        <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_amort_value'])"/> </td>
+                                        <td class="text-center"> . </td>
+                                        <td width="11%" class="text-center"> <span t-esc="doc.separateur_millier(data['total_total_amort'])"/> </td>
+                                        <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_residual_value'])"/> </td>
+
+                                        <t t-set="total_vo" t-value="total_vo + data['total_vo']"/>
+                                        <t t-set="total_new_vo" t-value="total_new_vo + data['total_new_vo']"/>
+                                        <t t-set="total_immo_value_next" t-value="total_immo_value_next + data['total_immo_value_next']"/>
+                                        <t t-set="total_immo_value" t-value="total_immo_value + data['total_immo_value']"/>
+                                        <t t-set="total_immo_value_cession" t-value="total_immo_value_cession + data['total_immo_value_cession']"/>
+                                        <t t-set="total_total_imo" t-value="total_total_imo + data['total_total_imo']"/>
+                                        <t t-set="total_amort_value_next" t-value="total_amort_value_next + data['total_amort_value_next']"/>
+                                        <t t-set="total_amort_value" t-value="total_amort_value + data['total_amort_value']"/>
+                                        <t t-set="total_amort_anterieur_value" t-value="total_amort_anterieur_value + data['total_amort_anterieur_value']"/>
+                                        <t t-set="total_residual_value" t-value="total_residual_value + data['total_residual_value']"/>
+
+                                    </tr>
+                                </t>
+                                <t t-if=" data['categ_id'] == 65 ">
+
+                                    <tr style="background-color:#DAD9D7;color:black;font-weight:bold;">
+
+                                    <td colspan="2" class="text-center"> Total <span t-esc="data['categ']"/> </td>
+<!--                                    <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_immo_value'])"/> </td>-->
+                                    <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_new_immo_value'])"/> </td>
+                                    <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_immo_value_next'])"/> </td>
+                                    <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_immo_value_exo'])"/> </td>
+                                    <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_immo_value_cession'])"/> </td>
+                                    <td width="11%" class="text-center"> <span t-esc="doc.separateur_millier(data['total_total_imo'])"/> </td>
+                                    <td class="text-center"> . </td>
+                                    <td class="text-center"> . </td>
+                                    <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_amort_value_next'])"/> </td>
+                                    <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_amort_value'])"/> </td>
+                                    <td width="11%" class="text-center"> <span t-esc="doc.separateur_millier(data['total_total_amort'])"/> </td>
+                                    <td class="text-center"> <span t-esc="doc.separateur_millier(data['total_residual_value'])"/> </td>
+
+                                    <t t-set="total_immo_value_next" t-value="total_immo_value_next + data['total_immo_value_next']"/>
+                                    <t t-set="total_new_immo_value" t-value="total_new_immo_value + data['total_new_immo_value']"/>
+                                    <t t-set="total_immo_value" t-value="total_immo_value + 0 "/>
+                                    <t t-set="total_immo_value_exo" t-value="total_immo_value_exo + data['total_immo_value_exo']"/>
+                                    <t t-set="total_immo_value_cession" t-value="total_immo_value_cession + data['total_immo_value_cession']"/>
+                                    <t t-set="total_total_imo" t-value="total_total_imo + data['total_total_imo']"/>
+                                    <t t-set="total_amort_value_next" t-value="total_amort_value_next + data['total_amort_value_next']"/>
+                                    <t t-set="total_amort_value" t-value="total_amort_value + data['total_amort_value']"/>
+                                    <t t-set="total_total_amort" t-value="total_total_amort + data['total_total_amort']"/>
+                                    <t t-set="total_residual_value" t-value="total_residual_value + data['total_residual_value']"/>
+
+                                </tr>
+
+                                </t>
+
+                            </t>
+                                <tr >
+
+                                        <th colspan="2" class="text-center"> TOTAL GLOBAL <span t-esc="doc.categ_parent_id.name"/> </th>
+                                        <th width="10%" class="text-center"> <span t-esc="doc.separateur_millier(total_vo)"/> </th>
+                                        <th  class="text-center"> <span t-esc="doc.separateur_millier(total_new_vo)"/> </th>
+<!--                                        <th  class="text-center"> <span t-esc="doc.separateur_millier(total_immo_value_next)"/> </th>-->
+                                        <th class="text-center"> <span t-esc="doc.separateur_millier(total_immo_value)"/> </th>
+                                        <th class="text-center"> <span t-esc="doc.separateur_millier(total_immo_value_cession)"/> </th>
+                                        <th width="11%" class="text-center"> <span t-esc="doc.separateur_millier(total_total_imo)"/> </th>
+                                        <th  class="text-center"> . </th>
+                                        <th  class="text-center"> . </th>
+                                        <th class="text-center"> <span t-esc="doc.separateur_millier(total_amort_anterieur_value)"/> </th>
+                                        <th class="text-center"> <span t-esc="doc.separateur_millier(total_amort_value_next)"/> </th>
+                                        <th class="text-center"> <span t-esc="doc.separateur_millier(total_amort_value)"/> </th>
+                                        <th  class="text-center"> . </th>
+                                        <th width="11%" class="text-center"> <span t-esc="doc.separateur_millier(total_total_amort)"/> </th>
+                                        <th class="text-center"> <span t-esc="doc.separateur_millier(total_residual_value)"/> </th>
+
+
+                                    </tr>
+
+                            </table>
+                       </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+
+   </data>
+</odoo>

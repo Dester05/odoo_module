@@ -1,0 +1,114 @@
+<odoo>
+    <!--Form view for folio report wizard -->
+    <record id="view_hotel_room_planning_wizard" model="ir.ui.view">
+        <field name="name">folio.report.wizard</field>
+        <field name="model">folio.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Folio Planning Room Report">
+<!--                <group>-->
+<!--                    <group>-->
+<!--                        <field name="date_start" required="1"/>-->
+<!--                        <field name="date_end" required="1"/>-->
+<!--                    </group>-->
+<!--                </group>-->
+                <group>
+                    <field name="work_place_id"  options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                    <field name="agence_id"  options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                </group>
+                <group col="4">
+                    <field name="user_id" readonly="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                    <field name="date"  />
+                </group>
+                <footer>
+                    <button
+                        name="button_print_planing_room"
+                        string="Print Planning Room"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_hotel_user"
+                        class="oe_highlight"
+                    />
+
+                    <button
+                        name="button_print_planing_day_single_room"
+                        string="Print Planning Room single"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_hotel_user"
+                        class="btn-warning oe_highlight"
+                    />
+                    
+                    <button
+                        name="button_partner_come_out_today_room"
+                        string="CHambre En Fin De Sejour"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_hotel_user"
+                        class="oe_highlight"
+                    />
+                    <button
+                        name="button_partner_encours"
+                        string="check client en cours"
+                        icon="fa-eye"
+                        type="object"
+                        class="oe_highlight"
+                    />
+
+                    <button
+                        name="button_print_planing_room_choice_day"
+                        string="Print Planning Room Day Choice"
+                        icon="fa-print"
+                        type="object"
+                        groups="hotel.group_hotel_user"
+                        class="oe_highlight"
+                    />
+                    <button
+                        string="Cancel"
+                        icon="fa-close"
+                        class="btn btn-default"
+                        special="cancel"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <!--Action for folio report wizard -->
+    <record id="hotel_room_planning_wizard" model="ir.actions.act_window">
+        <field name="name">Hotel Room PLanning Report</field>
+        <field name="res_model">folio.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_hotel_room_planning_wizard"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        name="Hotel Room Planning Report"
+        action="hotel_room_planning_wizard"
+        id="wizard_hotel_planning_room_menu"
+        parent="hotel_report_menu"
+        sequence="35"
+    />
+
+    <menuitem
+        name="Client Encours Hotel"
+        action="hotel_room_planning_wizard"
+        id="wizard_hotel_planning_room_menu_ntph"
+        parent="sale_hotel.menu_sale_hotel_root"
+        sequence="35"
+    />
+
+    <menuitem id="wizard_hotel_planning_room_menu_ntph_pos"
+            parent="point_of_sale.menu_point_root"
+            sequence="10"
+            name="Client Encours Hotel"
+        action="hotel_room_planning_wizard"/>
+
+    <menuitem
+        name="Client Encours"
+        action="hotel_room_planning_wizard"
+        id="wizard_hotel_planning_room_menu_hotel"
+        parent="hotel_management_menu"
+        sequence="19"
+    />
+
+</odoo>

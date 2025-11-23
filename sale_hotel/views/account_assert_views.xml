@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--Surcharge invoice form-->
+        <record id="sale_hotel_account_assert_views_form" model="ir.ui.view">
+            <field name="name">account.asset.hotel.form</field>
+            <field name="model">account.asset</field>
+            <field name="inherit_id" ref="account_asset.view_account_asset_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='original_value']" position="before">
+                    <field name="ref" />
+                    <field name="partner_id" />
+                </xpath>
+
+                <xpath expr="//field[@name='prorata_computation_type']" position="after">
+                    <field name="piece_number" />
+                    <field name="observation" />
+                </xpath>
+
+                <button name="validate" position="after">
+                    <button name="confirm_import_asset" string="confirmer les ecritures passés"
+                        type="object"
+                        class="btn btn-success"
+                            groups="account.group_account_user"/>
+                 </button>
+
+            </field>
+        </record>
+
+        <record id="sale_hotel_account_assert_views_tree" model="ir.ui.view">
+            <field name="name">account.asset.hotel.tree</field>
+            <field name="model">account.asset</field>
+            <field name="inherit_id" ref="account_asset.view_account_asset_purchase_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='company_id']" position="after">
+                    <field name="partner_id" />
+                    <field name="piece_number" />
+                </xpath>
+                <xpath expr="//field[@name='book_value']" position="before">
+                    <field name="original_value" widget="monetary" />
+                </xpath>
+                <xpath expr="//field[@name='value_residual']" position="replace">
+                    <field name="value_residual" widget="monetary" invisible="1" />
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

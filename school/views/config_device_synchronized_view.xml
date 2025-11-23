@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="school_device_synchronized_form" model="ir.ui.view">
+            <field name="name">school.device.synchronized.form</field>
+            <field name="model">school.device.synchronized</field>
+            <field name="arch" type="xml">
+                <form create="false" string="Synchronisation">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nom device" required="1"/>
+                            </h1>
+                        </div>
+                        <notebook>
+                            <page name="infos" string="infos">
+                                <group>
+                                    <field name="synchronized_auth" />
+                                    <field name="last_date_synch" />
+                                </group>
+                                <group>
+                                    <field name="device_number"/>
+                                    <field name="company_id"/>
+                                </group>
+                                <group>
+                                    <field name="server_token" readonly="1"/>
+                                </group>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                </form>
+
+            </field>
+        </record>
+
+        <record id="school_device_synchronized_tree" model="ir.ui.view">
+            <field name="name">school.device.synchronized.tree</field>
+            <field name="model">school.device.synchronized</field>
+            <field name="arch" type="xml">
+                <tree create="false" decoration-success="synchronized_auth != False "  decoration-danger="synchronized_auth == False ">
+                    <field name="name"/>
+                    <field name="synchronized_auth" />
+                    <field name="last_date_synch" />
+                    <field name="device_number"/>
+
+                </tree>
+            </field>
+        </record>
+
+        <record id="school_device_synchronized_search" model="ir.ui.view">
+            <field name="name">school.device.synchronized.search</field>
+            <field name="model">school.device.synchronized</field>
+            <field name="arch" type="xml">
+                <search string="Synchronisation ">
+                    <field name="name" string="synchro" filter_domain="['|','|',('name','ilike',self),('device_number','ilike',self),('last_date_synch','ilike',self)]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="school_device_synchronized_action" model="ir.actions.act_window">
+            <field name="name">Device synchronisé </field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">school.device.synchronized</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="school_device_synchronized_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une nouvelle device.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_school_device_synchronized_form">
+            <field name="act_window_id" ref="school_device_synchronized_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="school_device_synchronized_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_school_device_synchronized_tree">
+            <field name="act_window_id" ref="school_device_synchronized_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="school_device_synchronized_tree"/>
+        </record>
+
+        <menuitem id="menu_school_device_synchronized"
+            parent="school.menu_configuration"
+            sequence="175"
+            name="device Synchronisé"
+            groups="base.group_system"
+            action="school_device_synchronized_action"/>
+
+    </data>
+</odoo>

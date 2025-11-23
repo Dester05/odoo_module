@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+<!--       <report id="btp_hack_payment_report"-->
+<!--               model="hr.hack.paiement"-->
+<!--               string="réçu paiement Intérimaire"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="btp.btp_hack_payment_action"-->
+<!--               file="btp.btp_hack_payment_action"-->
+<!--               print_report_name="'reçu paiement - %s' % (object.employee_id.name)"-->
+<!--       />-->
+
+<!--        <template id="btp_hack_payment_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="btp.btp_hack_payment_template" t-lang="user.lang"/>-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="btp_hack_payment_report" model="ir.actions.report">
+            <field name="name">réçu paiement Intérimaire</field>
+            <field name="model">hr.hack.paiement</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">btp.btp_hack_payment_template</field>
+            <field name="report_file">btp.btp_hack_payment_template</field>
+            <field name="print_report_name">'reçu_paiement_%s' % (object.employee_id.name)</field>
+            <field name="binding_model_id" ref="model_hr_hack_paiement"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="btp_hack_payment_template" >
+           <t t-foreach="docs" t-as="doc">
+               <t t-call="web.basic_layout">
+                    <div class="header o_boxed_header">
+                        <div class="row mb8">
+                            <div class="col-6">
+                                <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:85px;width:100px;" alt="Logo"/>
+
+                            </div>
+                            <div class="col-6 text-right mb4">
+                                <h4 class="mt0" t-field="doc.company_id.report_header"/>
+                                <div name="company_address" class="mb4">
+                                    <span class="company_address" t-field="doc.company_id.partner_id"
+                                        t-options='{"widget": "contact", "fields": ["address", "name", "phone","mobile","email"], "no_marker": true}'/>
+                                    <p t-if="doc.company_id.partner_id.vat"><t t-esc="doc.company_id.country_id.vat_label or 'Tax ID'"/>: <span t-field="doc.company_id.partner_id.vat"/></p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                   <div class="page" style="font-family:verdana;">
+                        <div class="oe_structure"/>
+
+                       <h2>
+                           <div align="center">
+                               <strong>&amp;nbsp;PAIEMENT&amp;nbsp;N°&amp;nbsp;<span t-field="doc.purchase_id.name"/></strong>
+                               <img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', doc.purchase_id.name, 600, 100)" style="width:200px;height:35px;"/>
+                           </div>
+
+                       </h2>
+
+                       <div class="row mt32 mb32" id="informations">
+
+                            <div  class="col-6">
+                                Fait le, <span t-esc="doc.getNameDate(doc.date_paiement.strftime('%Y-%m-%d'))"/><br/>
+                                Nom du Personnel : <strong><span t-field="doc.task_resource_employee_id.employee_id.address_home_id.name"/></strong><br/>
+                            </div>
+
+                        </div>
+
+                        <table class="table table-condensed">
+
+                            <tr class="t_boody th__color" style="font-size:18px;">
+                                    <td align="left"><strong>Code</strong></td>
+                                    <td align="left"><strong>Designation</strong></td>
+                                    <td class="text-right"><strong>Montant</strong></td>
+                            </tr>
+                            <tbody>
+                                <t t-foreach="doc.get_amount_base_line_data()" t-as="line">
+                                    <tr>
+                                        <td align="left"><span t-esc="line.get('code')"/></td>
+                                        <td align="left"><span t-esc="line.get('name')" /></td>
+                                        <td align="right" class="text-right"><span t-esc="doc.separateur_millier(line.get('amount'),' ')"/></td>
+                                    </tr>
+                                </t>
+                                <t t-foreach="doc.get_taxe_line_data()" t-as="line">
+                                    <tr>
+                                        <td align="left"><span t-esc="line.get('code')"/></td>
+                                        <td align="left"><span t-esc="line.get('name')" /></td>
+                                        <td align="right" class="text-right"><span t-esc="doc.separateur_millier(line.get('amount'),' ')"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+
+                       <div class="row" name="total">
+                            <div class="col-6"></div>
+                            <div class="col-6 pull-right">
+                                <table class="table table-condensed">
+                                    <tr class="border-black active">
+                                        <td><strong>Net à percevoir</strong></td>
+                                        <td class="text-right">
+                                            <span t-esc="doc.separateur_millier(doc.get_net_a_percevoir_data(),' ')" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                       <p t-if="doc.purchase_id.amount_ttc_letter">
+                           la somme de : <strong><b><span t-esc="doc.get_net_a_percevoir_letter()" /></b></strong>
+                        </p>
+                       <div class="row">
+                           <div class="col-5">
+
+                           </div>
+                           <div class="col-3">
+                                <font class="text-right"><u>Signature du DAF</u></font>
+                           </div>
+                           <div class="col-4">
+                               <font class="text-right"><u>Signature du personnel</u></font>
+
+                           </div>
+
+                       </div>
+                        <div class="oe_structure"/>
+
+                   </div>
+
+                   <!--__________________________________________________________________________________________ -->
+                    <br/><br/><br/><br/>
+                   <div align="center">_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ </div>
+                    <br/><br/>
+
+                   <div class="o_boxed_header">
+                        <div class="row mb8">
+                            <div class="col-6">
+                                <img t-if="doc.company_id.logo" t-att-src="'data:image/png;base64,%s' % to_text(doc.company_id.logo) " />
+                            </div>
+                            <div class="col-6 text-right mb4">
+                                <h4 class="mt0" t-field="doc.company_id.report_header"/>
+                                <div name="company_address" class="mb4">
+                                    <span class="company_address" t-field="doc.company_id.partner_id"
+                                        t-options='{"widget": "contact", "fields": ["address", "name", "phone","mobile","email"], "no_marker": true}'/>
+                                    <p t-if="doc.company_id.partner_id.vat"><t t-esc="doc.company_id.country_id.vat_label or 'Tax ID'"/>: <span t-field="doc.company_id.partner_id.vat"/></p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <br/>
+                   <div class="page" style="font-family:verdana;">
+                        <div class="oe_structure"/>
+
+                       <h2>
+                           <div align="center">
+                               <strong>&amp;nbsp;PAIEMENT&amp;nbsp;N°&amp;nbsp;<span t-field="doc.purchase_id.name"/></strong>
+                               <img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', doc.purchase_id.name, 600, 100)" style="width:200px;height:35px;"/>
+                           </div>
+
+                       </h2>
+
+                       <div class="row mt32 mb32" id="informations">
+
+                            <div  class="col-6">
+                                Fait le, <span t-esc="doc.getNameDate(doc.date_paiement.strftime('%Y-%m-%d'))"/><br/>
+                                Nom du Personnel : <strong><span t-field="doc.task_resource_employee_id.employee_id.address_home_id.name"/></strong><br/>
+                            </div>
+
+                        </div>
+
+                        <table class="table table-condensed">
+
+                            <tr class="t_boody th__color" style="font-size:18px;">
+                                    <td align="left"><strong>Code</strong></td>
+                                    <td align="left"><strong>Designation</strong></td>
+                                    <td class="text-right"><strong>Montant</strong></td>
+                            </tr>
+                            <tbody>
+                                <t t-foreach="doc.get_amount_base_line_data()" t-as="line">
+                                    <tr>
+                                        <td align="left"><span t-esc="line.get('code')"/></td>
+                                        <td align="left"><span t-esc="line.get('name')" /></td>
+                                        <td align="right" class="text-right"><span t-esc="doc.separateur_millier(line.get('amount'),' ')"/></td>
+                                    </tr>
+                                </t>
+                                <t t-foreach="doc.get_taxe_line_data()" t-as="line">
+                                    <tr>
+                                        <td align="left"><span t-esc="line.get('code')"/></td>
+                                        <td align="left"><span t-esc="line.get('name')" /></td>
+                                        <td align="right" class="text-right"><span t-esc="doc.separateur_millier(line.get('amount'),' ')"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+
+                       <div class="row" name="total">
+                            <div class="col-6"></div>
+                            <div class="col-6 pull-right">
+                                <table class="table table-condensed">
+
+                                    <tr class="border-black active">
+                                        <td><strong>Net à percevoir</strong></td>
+                                        <td class="text-right">
+                                            <span t-esc="doc.separateur_millier(doc.get_net_a_percevoir_data(),' ')" />
+                                        </td>
+                                    </tr>
+
+                                </table>
+                            </div>
+                        </div>
+                       <p t-if="doc.purchase_id.amount_ttc_letter">
+                           la somme de : <strong><b><span t-esc="doc.get_net_a_percevoir_letter()" /></b></strong>
+                        </p>
+                       <div class="row">
+                           <div class="col-5">
+
+                           </div>
+                           <div class="col-3">
+                                <font class="text-right"><u>Signature du DAF</u></font>
+                           </div>
+                           <div class="col-4">
+                               <font class="text-right"><u>Signature du personnel</u></font>
+
+                           </div>
+
+                       </div>
+                        <div class="oe_structure"/>
+
+                   </div>
+
+               </t>
+           </t>
+       </template>
+
+   </data>
+</odoo>

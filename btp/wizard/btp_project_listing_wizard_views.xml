@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="btp_project_listing_wizard_form" model="ir.ui.view">
+            <field name="name">btp.project.listing.wizard.form</field>
+            <field name="model">btp.project.listing.wizard</field>
+            <field name="arch" type="xml">
+                <form string="listing projet réalisé">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nom listing"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                            </group>
+                            <group>
+                                <field name="dao_id" options="{'no_create': True}"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+
+                            <page name="listing_project" string="Liste project"  >
+                                <field name="lines_ids"  >
+                                    <tree editable="bottom">
+                                        <field name="project_id" options="{'no_create': True}" domain="[('state','in',['close','finished','open']) ]" />
+                                        <field name="item" />
+                                    </tree>
+                                    <form>
+                                        <field name="project_id" options="{'no_create': True}" />
+                                        <field name="item" />
+                                        <field name="btp_listing_id" />
+                                    </form>
+                                </field>
+
+                            </page>
+
+                        </notebook>
+                    </sheet>
+
+                    <footer>
+                        <button name="print_listing_project" string="Imprimer listing" type="object" class="btn-primary" />
+                        <button name="generate" string="Générer" type="object" class="btn-primary" />
+                        <button string="Fermer" class="btn-danger" special="cancel" />
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="action_btp_project_listing_wizard" model="ir.actions.act_window">
+            <field name="name">Générer listing Projet</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">btp.project.listing.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="context">{}
+            </field>
+            <field name="view_id" ref="btp_project_listing_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem id="menu_btp_project_listing_wizard"
+            parent="btp.menu_btp_report_root"
+            sequence="5"
+            name="Listing Projet Réelisé"
+            action="action_btp_project_listing_wizard"/>
+
+
+    </data>
+</odoo>

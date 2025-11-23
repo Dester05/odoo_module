@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--    REPORT GROUPER-->
+
+    <record id="student_student_card_visit_wizard_form" model="ir.ui.view">
+            <field name="name">student.student.card.visit.wizard.form</field>
+            <field name="model">student.student.card.visit.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Impression Carte Access">
+                    <sheet>
+                        <field name="id" invisible="1"/>
+                        <div class="oe_title">
+                            <h1><field name="name" required="1" /> </h1>
+                        </div>
+
+                        <notebook>
+                            <page name="infos" string="Elèves">
+
+                                <field name="student_ids"/>
+
+                            </page>
+                            <page name="infos" string="Enseignant">
+
+                                <field name="teachers_ids"/>
+
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer>
+                        <button string='Imprimer carte élève' name="button_print_student_card_list" type="object" class="btn btn-info"/>
+                        <button string='Imprimer carte enseignant' name="button_print_teacher_card_list" type="object" class="btn btn-info"/>
+                        <button string="Quitter" class="btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="student_student_card_visit_wizard_form_action" model="ir.actions.act_window">
+            <field name="name">Impression Carte access</field>
+            <field name="res_model">student.student.card.visit.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="student_student_card_visit_wizard_form"/>
+            <field name="target">new</field>
+            <field name="context">{}</field>
+            <field name="domain">[]</field>
+        </record>
+
+        <act_window
+            name="Impression Liste carte Access eleve"
+            res_model="student.student.card.visit.wizard"
+            binding_model="student.student"
+            binding_views="list"
+            view_mode="form"
+            target="new"
+            view_id="student_student_card_visit_wizard_form"
+            id="student_student_card_visit_wizard_action"
+        />
+
+
+
+
+</odoo>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+       <record id="paperformat_frenchcheck_landscape_list_task" model="report.paperformat">
+            <field name="name">French Check</field>
+            <field name="default" eval="True"/>
+            <field name="margin_top">30</field> <!-- definir marge haut entete -->
+            <field name="margin_bottom">20</field> <!-- definir marge bas entete  -->
+            <field name="header_spacing">25</field> <!-- definir hauteur entete  -->
+            <field name="orientation" >Landscape</field>
+       </record>
+
+<!--       <report id="project_list_methodology_report"-->
+<!--               model="btp.report.wizard"-->
+<!--               string="liste des methodologie"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="btp.project_list_methodology_action"-->
+<!--               file="btp.project_list_methodology_action"-->
+<!--               paperformat="paperformat_frenchcheck_landscape_list_task"-->
+<!--               print_report_name="'_%s' % (object.get_name())"-->
+<!--               menu="True"-->
+<!--       />-->
+
+<!--       <template id="project_list_methodology_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="e">-->
+<!--                    <t t-call="btp.project_list_methodology_template" t-lang="user.lang"/> &lt;!&ndash; e.partner_id.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="project_list_methodology_report" model="ir.actions.report">
+            <field name="name">liste des methodologie</field>
+            <field name="model">btp.report.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">btp.project_list_methodology_template</field>
+            <field name="report_file">btp.project_list_methodology_template</field>
+            <field name="paperformat_id" ref="btp.paperformat_frenchcheck_landscape_list_task"/>
+            <field name="print_report_name">'_%s' % (object.get_name())</field>
+            <field name="binding_model_id" ref="model_btp_report_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="project_list_methodology_template">
+            <t t-foreach="docs" t-as="e">
+			<t t-call="web.basic_layout">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" > first-page -->
+                    <t t-set="e" t-value="e.with_context({'lang':user.lang})" />
+                       <div class="header">
+                           <div class="row" >
+                               <div class="col-4">
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:85px;width:100px;" alt="Logo"/>
+
+                               </div>
+                               <div class="col-8" >
+                                  <p>
+                                      <t  t-if="e.project_id" class="row">
+                                            PROJET <strong><span t-esc="e.project_id.name" /> </strong> du <strong><span t-esc="e.project_id.date_open.strftime('%d-%m-%Y')"/></strong> <br/>
+                                      </t>
+                                      <strong>METHODOLOGIE D'EXECUTION DES TACHES</strong><br/>
+
+                                  </p>
+                               </div>
+                           </div>
+                       </div>
+                       <div class="page" style="font-family:serif;margin:2px;font-size:0.9em;">
+                           <br/>
+                           <t t-foreach="e.get_task()" t-as="t">
+                               <p style="">
+                                   <div align="center">
+                                       <strong>METHODOLOGIE D'EXECUTION</strong><br/>
+                                   </div>
+                                   <div style="border-radius: 25px; border: 1px solid black;padding:5px;">
+
+                                     <div  class="row">
+                                            <div class="col-4">
+                                                <strong> NOM DE LA TACHE: </strong>
+                                            </div>
+                                            <div class="col-8"><strong><span t-esc="t.name"/></strong></div>
+                                     </div>
+                                     <div   class="row">
+                                            <div class="col-4">
+                                                <strong> CODE DE LA TACHE: </strong>
+                                            </div>
+                                            <div class="col-8"><strong><span t-esc="t.sequence_chn"/></strong></div>
+                                     </div>
+                                       <div   class="row">
+                                            <div class="col-4">
+                                                <strong> ETIQUETE: </strong>
+                                            </div>
+                                            <div class="col-8"><strong><span t-esc="t.get_tag_chn()"/></strong></div>
+                                     </div>
+
+                                </div>
+                                <br/>
+
+                               <t t-foreach="e.get_list_methodologie_project(t.id)" t-as="task">
+
+                                       <table class="table table-bordered table-condensed">
+                                           <thead class="th_color">
+
+                                               <tr>
+                                                   <th width="25%" class="text-center">Méthodologie de mise en oeuvre</th>
+                                                   <th width="25%" class="text-center">Outillage Nécessaire</th>
+                                                   <th width="25%" class="text-center">Matériaux Utilisés</th>
+                                                   <th width="25%" class="text-center">Contrôleur Interne</th>
+                                               </tr>
+                                           </thead>
+                                           <tbody>
+                                               <t t-foreach="task['ligne']" t-as="res">
+                                                   <tr>
+                                                       <td><span t-raw="res.get('methodologie')" /><br/></td>
+                                                       <td><span t-raw="res.get('outillage')" /><br/></td>
+                                                       <td><span t-raw="res.get('meteriaux_use')" /><br/></td>
+                                                       <td><span t-raw="res.get('personnel_control')" /><br/></td>
+                                                   </tr>
+                                               </t>
+                                           </tbody>
+                                       </table>
+
+
+                                   <br/>
+                                   <br/>
+                               </t>
+                               </p>
+                               <p style="page-break-before:always;">.</p>
+                           </t>
+
+                       </div>
+
+                        <div class="footer">
+                                <hr color="#0f6fab" size='2'/>
+                                <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                                      <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                                     <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                                     <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                                </div>
+                            </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+
+
+
+
+
+
+   </data>
+</odoo>

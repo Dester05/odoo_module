@@ -1,0 +1,55 @@
+<odoo>
+    <!--Form view for room hs wizard -->
+    <record id="view_hotel_stock_wizard_wizard" model="ir.ui.view">
+        <field name="name">stock.wizard.wizard</field>
+        <field name="model">stock.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stock Produit">
+                <group col="4">
+                    <field name="name" />
+                    <field name="product_categ_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                    <field name="stock_location_id" domain="[('usage','in',['internal'])]" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                </group>
+                <footer>
+                    <button
+                        name="print_stock"
+                        string="Imprimer par categorie"
+                        type="object"
+                        class="oe_highlight"
+                    />
+
+                    <button
+                        name="get_get_stock_location_categ_excel"
+                        string="Export Stock Categ Excel"
+                        type="object"
+                        class="oe_highlight"
+                    />
+
+                    <button
+                        name="get_get_stock_location_all_excel"
+                        string="Export Stock All Emplacement Excel"
+                        type="object"
+                        class="oe_highlight"
+                    />
+
+                    <button
+                        string="Quit"
+                        icon="fa-close"
+                        class="btn btn-primary"
+                        special="cancel"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <!--Action for folio report wizard -->
+    <record id="hotel_stock_wizard_action" model="ir.actions.act_window">
+        <field name="name">Stock Produits</field>
+        <field name="res_model">stock.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_hotel_stock_wizard_wizard"/>
+        <field name="target">new</field>
+    </record>
+
+
+</odoo>

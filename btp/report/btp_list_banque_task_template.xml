@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+       <record id="paperformat_frenchcheck_landscape_bank_task" model="report.paperformat">
+            <field name="name">French Check</field>
+            <field name="default" eval="True"/>
+            <field name="margin_top">25</field> <!-- definir marge haut entete -->
+            <field name="margin_bottom">20</field> <!-- definir marge bas entete  -->
+            <field name="header_spacing">20</field> <!-- definir hauteur entete  -->
+            <field name="orientation" >Portrait</field>
+       </record>
+
+<!--       <report id="report_btp_project_task_wizard_report"-->
+<!--               model="report.btp.project.task.wizard"-->
+<!--               string="listing banque des tâches"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="btp.btp_project_task_wizard_action"-->
+<!--               file="btp.btp_project_task_wizard_action"-->
+<!--               paperformat="paperformat_frenchcheck_landscape_bank_task"-->
+<!--               print_report_name="'listing_banque_taches_ %s' % (object.name)"-->
+<!--               menu="True"-->
+<!--       />-->
+
+<!--       <template id="btp_project_task_wizard_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="e">-->
+<!--                    <t t-call="btp.btp_project_task_wizard_template" t-lang="user.lang"/> &lt;!&ndash; e.partner_id.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="report_btp_project_task_wizard_report" model="ir.actions.report">
+            <field name="name">listing banque des tâches</field>
+            <field name="model">report.btp.project.task.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">btp.btp_project_task_wizard_template</field>
+            <field name="report_file">btp.btp_project_task_wizard_template</field>
+            <field name="paperformat_id" ref="btp.paperformat_frenchcheck_landscape_bank_task"/>
+            <field name="print_report_name">'listing_banque_taches_ %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_report_btp_project_task_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="btp_project_task_wizard_template">
+            <t t-foreach="docs" t-as="e">
+			<t t-call="web.basic_layout">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" > first-page -->
+                    <t t-set="e" t-value="e.with_context({'lang':user.lang})" />
+                       <div class="header ">
+                           <div class="row" >
+                               <div class="col-4">
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:85px;width:100px;" alt="Logo"/>
+
+                               </div>
+                               <div class="col-8" >
+
+                               </div>
+                           </div>
+                       </div>
+                       <div class="page" style="font-family:serif;margin:2px;font-size:0.9em;">
+                           <br/>
+                           <t t-foreach="e.get_task()" t-as="t">
+                               <p style="">
+                                   <div class="row" style="border-radius: 25px; border: 1px solid black;padding:5px;">
+
+                                    <div class="col-8 mb8" >
+                                        <div align="left">
+                                            <strong>DETAIL DES TACHES</strong><br/>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-4 text-end mb4" >
+                                    </div>
+
+                                </div>
+                                <br/>
+
+                               <t t-foreach="e.get_list_task_project(t.id)" t-as="task">
+                                   <table class="table table-bordered table-condensed">
+                                       <tr>
+                                           <td width="20%">Nom de la Tâche: </td>
+                                           <td colspan="3" class="text-end"><strong> <span t-esc="task.get('name')"></span> </strong></td>
+
+                                       </tr>
+                                       <tr>
+                                           <td  width="20%">Quantité: </td>
+                                           <td class="text-left"><strong> <span t-esc="task.get('quantity')"></span> </strong></td>
+                                           <td width="20%">Unité: </td>
+                                           <td width="25%" class="text-end"><strong> <span t-esc="task.get('task').uom_id.name"></span> </strong></td>
+                                       </tr>
+                                       <tr>
+                                           <td  width="20%">Heures planifiées: </td>
+                                           <td class="text-left"><strong> <span t-esc="round(task.get('task').resource_planned_hours,2)"></span> </strong></td>
+                                           <td width="20%">Jours planifiés: </td>
+                                           <td width="25%" class="text-end"><strong> <span t-esc="round(task.get('task').resource_planned_days,2)"></span> </strong></td>
+                                       </tr>
+                                       <tr>
+                                           <td  width="20%">Coût Prévisionnel: </td>
+                                           <td class="text-left"><strong> <span t-esc="e.separateur_millier_with_vide(task.get('task').provisional_total_amount,'')"></span> </strong></td>
+                                           <td width="20%"> </td>
+                                           <td width="25%" class="text-end"><strong>  </strong></td>
+                                       </tr>
+
+
+                                   </table>
+                                   <table class="table table-bordered table-condensed">
+                                       <thead class="th_color">
+                                           <tr>
+                                               <th rowspan="2" class="text-left">Description</th>
+                                               <th class="text-center">Consommation Stock</th>
+                                               <th colspan="4" class="text-center">Infos Suplémentaire</th>
+                                           </tr>
+                                           <tr>
+                                               <th width="10%" class="text-center">Quantité</th>
+                                               <th width="10%" class="text-center">Udm</th>
+                                               <th width="10%" class="text-end">Prix Unit Prévu</th>
+                                               <th width="10%" class="text-end">Tps prévu</th>
+                                               <th width="12%" class="text-end">Total Prévu</th>
+                                           </tr>
+                                       </thead>
+                                       <tbody>
+                                           <t t-foreach="task['bloc_task']" t-as="bloc">
+                                               <t t-foreach="bloc['ligne']" t-as="res">
+                                                   <tr>
+                                                       <td><span t-esc="res.get('ressource')" /> </td>
+                                                       <td class="text-center"><span t-esc="res.get('quantity')" /> </td>
+                                                       <td class="text-center"><span t-esc="res.get('uom')" /> </td>
+                                                       <td class="text-end"><span t-esc="res.get('price_unit_prev')" /> </td>
+                                                       <td class="text-end"><span t-esc="res.get('total_resource_time_prev')" /> </td>
+                                                       <td class="text-end"><span t-esc="res.get('total_amount_prev')" /> </td>
+                                                   </tr>
+                                               </t>
+                                           </t>
+                                       </tbody>
+                                   </table>
+
+                                   <div class="row">
+                                       <div class="col-4"></div>
+                                        <div class="col-8">
+                                        <table class="table table-bordered table-condensed">
+                                            <tr t-if="task.get('quantity') != 0" >
+                                                <td width="30%"><strong>Prix Prévisionnel HT:</strong></td><td class="text-end"><strong> <span t-esc="e.separateur_millier_with_vide(task.get('provisional_total_amount')/task.get('quantity'),' ')" /> </strong><br/></td>
+                                            </tr>
+                                            <tr t-if="task.get('quantity') != 0" >
+                                                <td width="30%"><strong>Prix Prévisionnel HT:</strong></td><td class="text-left"><strong> <p t-esc="e.get_amount_ttc_letter(task.get('provisional_total_amount')/task.get('quantity'))" /> </strong></td>
+                                            </tr>
+                                        </table>
+                                       </div>
+                                   </div>
+                                   <br/>
+                                   <br/>
+                               </t>
+                               </p>
+                               <p style="page-break-before:always;">.</p>
+                           </t>
+
+                       </div>
+
+                        <div class="footer">
+                                <hr color="#0f6fab" size='2'/>
+                                <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                                      <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                                     <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                                     <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                                </div>
+                            </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+
+
+
+
+
+
+   </data>
+</odoo>

@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_frenchcheck_btp_pur" model="report.paperformat">
+            <field name="name">French Check btp purchase</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+<!--       <report-->
+<!--            id="btp_purchase_report"-->
+<!--            string="Devis/Commande Achat btp"-->
+<!--            model="purchase.order"-->
+<!--            report_type="qweb-pdf"-->
+<!--            name="btp.btp_purchaseorder_action"-->
+<!--            file="btp.btp_purchaseorder_action"-->
+<!--            paperformat="paperformat_frenchcheck_btp_pur"-->
+<!--            print_report_name="-->
+<!--                (object.state in ('draft', 'sent') and 'Demande de prix- %s' % (object.name) or-->
+<!--                'Commande achat - %s' % (object.name))"-->
+<!--        />-->
+
+<!--       <template id="btp_purchaseorder_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="o">-->
+<!--                    <t t-call="btp.btp_purchaseorder_template" t-lang="o.partner_id.lang"/>-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="btp_purchase_report" model="ir.actions.report">
+            <field name="name">Devis/Commande Achat btp</field>
+            <field name="model">purchase.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">btp.btp_purchaseorder_template</field>
+            <field name="report_file">btp.btp_purchaseorder_template</field>
+            <field name="paperformat_id" ref="btp.paperformat_frenchcheck_btp_pur"/>
+            <field name="print_report_name">(object.state in ('draft', 'sent') and 'Demande de prix- %s' % (object.name) or
+                'Commande achat - %s' % (object.name))</field>
+            <field name="binding_model_id" ref="model_purchase_order"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="btp_purchaseorder_template">
+            <t t-call="web.basic_layout">
+                <div class="header o_boxed_header first-page">
+                    <div class="row mb8">
+                        <div class="col-6">
+                            <img t-if="res_company.logo" t-att-src="'data:image/png;base64,%s' % to_text(res_company.logo) " />
+                        </div>
+                        <div class="col-6 text-right mb4">
+                            <h4 class="mt0" t-field="res_company.report_header"/>
+                            <div name="company_address" class="mb4">
+                                <span class="company_address" t-field="res_company.partner_id"
+                                    t-options='{"widget": "contact", "fields": ["address", "name", "phone","mobile"], "no_marker": true}'/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="page" style="font-size:0.8em; font-family:verdana;">
+                    <div class="oe_structure"/>
+
+                    <div class="row">
+                        <div class="col-6 mb6">
+                            <div  t-if="o.project_id" class="row">
+                                <div class="col-4"><strong> N° PROJET: </strong></div> <div class="col-8"><span t-field="o.project_id.btp_site_construction_number"/></div>
+                            </div>
+                            <br/>
+                        </div>
+                        <div class="col-6 text-right mb6">
+                            <t t-set="address">
+                                <div t-field="o.partner_id"
+                                t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True, "phone_icons": True}'/>
+                                <p t-if="o.partner_id.vat"><t t-esc="o.company_id.country_id.vat_label or 'Tax ID'"/>: <span t-field="o.partner_id.vat"/></p>
+                            </t>
+                        </div>
+                    </div>
+                    <br/><br/>
+
+                    <h4>
+                        <div align="center">
+                            <span t-if="o.state == 'draft'">DEMANDE DE PRIX N° <span t-field="o.name"/></span>
+                            <span t-if="o.state in ['sent', 'to approve']">BON DE COMMANDE N° <span t-field="o.name"/></span>
+                            <span t-if="o.state in ['purchase', 'done']">CONFIRMATION BON DE COMMANDE N°<span t-field="o.name"/></span>
+                            <span t-if="o.state == 'cancel'">ANNULATION BON DE COMMANDE N°<span t-field="o.name"/></span>
+                            <img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', o.name, 600, 100)" style="width:320px;height:30px;"/>
+                        </div>
+                    </h4>
+
+
+                    <div class="row mt32 mb32">
+                        <div t-if="o.name" class="col-3">
+                            <strong>Notre référence:</strong>
+                            <p t-field="o.name"/>
+                        </div>
+                        <div t-if="o.partner_ref" class="col-3">
+                            <strong>Référence Fournisseur:</strong>
+                            <p t-field="o.partner_ref"/>
+                        </div>
+                        <div t-if="o.date_order" class="col-3">
+                            <strong>Date Commande:</strong>
+                            <p t-field="o.date_order"/>
+                        </div>
+                        <div t-if="o.project_id and o.project_id.user_id" class="mr32">
+                            <strong>Affaire suivie par:</strong>
+                            <p t-field="o.project_id.user_id.name"/>
+                        </div>
+                    </div>
+
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr class="th_color">
+                                <th class="text-center">N°</th>
+                                <th><strong>Description</strong></th>
+<!--                                <th><strong>Taxes</strong></th>-->
+<!--                                <th class="text-center"><strong>Date Req.</strong></th>-->
+                                <th class="text-center"><strong>Qty</strong></th>
+                                <th width="8%" class="text-center"><strong>Unité</strong></th>
+                                <th width="12%" class="text-center"><strong>Prix Unitaire</strong></th>
+                                <th width="12%" class="text-right"><strong>Total</strong></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="i" t-value="1"/>
+                            <tr t-foreach="o.order_line" t-as="line">
+                                <td class="text-center"><span t-esc="i"/> </td>
+                                <td>
+                                    <span t-field="line.name"/>
+                                </td>
+<!--                                <td class="text-center">-->
+<!--                                    <span t-esc="', '.join(map(lambda x: x.name, line.taxes_id))"/>-->
+<!--                                </td>-->
+<!--                                <td class="text-center">-->
+<!--                                    <span t-field="line.date_planned"/>-->
+<!--                                </td>-->
+                                <td class="text-center">
+                                    <span t-field="line.product_qty"/>
+                                </td>
+                                <td class="text-center">
+                                    <span t-field="line.product_uom.name" groups="uom.group_uom"/>
+                                </td>
+                                <td class="text-right">
+                                    <span t-field="line.price_unit"/>
+                                </td>
+                                <td class="text-right">
+                                    <span t-field="line.price_subtotal"
+                                        t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                </td>
+                                <t t-set="i" t-value="i+1"/>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="row justify-content-end">
+                        <div class="col-4">
+                            <table class="table table-bordered">
+                                <tr class="">
+                                    <td><strong>Total Hors Taxe</strong></td>
+                                    <td class="text-right">
+                                        <span t-field="o.amount_untaxed"
+                                            t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Taxes</td>
+                                    <td class="text-right">
+                                        <span t-field="o.amount_tax"
+                                            t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr class="td_net_color">
+                                    <td><strong>Total</strong></td>
+                                    <td class="text-right">
+                                        <span t-field="o.amount_total"
+                                            t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <p t-field="o.notes"/>
+                    <div class="oe_structure"/>
+                </div>
+
+                <div class="footer">
+                    <hr color="#4682B4" size='1'/>
+                    <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                          <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                         <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                         <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                    </div>
+		        </div>
+
+
+            </t>
+        </template>
+
+
+
+   </data>
+</odoo>

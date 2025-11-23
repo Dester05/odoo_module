@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE xml>
+<odoo noupdate="1">
+    <!--Group for hotel user -->
+
+    <record id="hotel_group_category" model="ir.module.category">
+            <field name="name">Hotel Management</field>
+            <field name="description">Gestion Hotel</field>
+            <field name="sequence">21</field>
+    </record>
+
+     <record id="hotel.group_visitor" model="res.groups">
+        <field name="name">Hotel Management/ Visitor</field>
+         <field name="category_id" ref="hotel_group_category"/>
+        <field eval="[(4, ref('base.group_user'))]" name="implied_ids"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+
+    <record id="group_hotel_user" model="res.groups">
+        <field name="name">Hotel Management / User</field>
+        <field name="category_id" ref="hotel_group_category"/>
+        <field eval="[(4, ref('base.group_user')), (4, ref('hotel.group_visitor'))]" name="implied_ids" />
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!--Group for hotel manager -->
+    <record id="group_hotel_manager" model="res.groups">
+        <field name="name">Hotel Management/ Manager</field>
+        <field name="category_id" ref="hotel_group_category"/>
+        <field eval="[(4, ref('hotel.group_hotel_user'))]" name="implied_ids" />
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]" />
+    </record>
+
+
+    <record id="group_dex" model="res.groups">
+        <field name="name">Hotel Management/ Dex</field>
+        <field name="category_id" ref="hotel_group_category"/>
+        <field eval="[(4, ref('hotel.group_hotel_user'))]" name="implied_ids"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+
+    <record id="group_dg" model="res.groups">
+        <field name="name">Hotel Management/ DG</field>
+        <field name="category_id" ref="hotel_group_category"/>
+        <field eval="[(4, ref('hotel.group_hotel_user'))]" name="implied_ids"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+
+    <!--    RULE HOTEL-->
+
+
+
+    <record id="hotel_move_rule" model="ir.rule">
+        <field name="name">Hotel move multi branch rule</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+    </record>
+
+
+
+    <record id="hotel_payment_rule" model="ir.rule">
+        <field name="name">Hotel payment multi branch rule</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+    </record>
+
+
+
+    <record id="hotel_batiment_rule" model="ir.rule">
+        <field name="name">Hotel batiment multi branch rule</field>
+        <field name="model_id" ref="model_hotel_batiment"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+    </record>
+
+    <record id="hotel_floor_rule" model="ir.rule">
+        <field name="name">Hotel floor multi branch rule</field>
+        <field name="model_id" ref="model_hotel_floor"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+    </record>
+
+    <record id="hotel_floor_rule" model="ir.rule">
+        <field name="name">Hotel floor multi branch rule</field>
+        <field name="model_id" ref="model_hotel_floor"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+    </record>
+
+    <record id="hotel_room_type_rule" model="ir.rule">
+        <field name="name">Hotel room type multi branch rule</field>
+        <field name="model_id" ref="model_hotel_room_type"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+    </record>
+
+    <record id="hotel_room_rule" model="ir.rule">
+        <field name="name">Hotel room multi branch rule</field>
+        <field name="model_id" ref="model_hotel_room"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+    </record>
+
+    <record id="hotel_room_rule_work_place" model="ir.rule">
+        <field name="name">Hotel room multi work_place rule</field>
+        <field name="model_id" ref="model_hotel_room"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('work_place_id','=',False),('work_place_id','in',user.work_place_ids.ids)]</field>
+    </record>
+
+    <record id="hotel_room_amenities_rule" model="ir.rule">
+        <field name="name">Hotel room amenities multi branch rule</field>
+        <field name="model_id" ref="model_hotel_room_amenities"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+    </record>
+
+    <record id="hotel_room_amenities_type_rule" model="ir.rule">
+        <field name="name">Hotel room multi branch rule</field>
+        <field name="model_id" ref="model_hotel_room_amenities_type"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+    </record>
+
+    <record id="hotel_hotel_room_type_rule" model="ir.rule">
+        <field name="name">Hotel room multi branch rule</field>
+        <field name="model_id" ref="model_hotel_room_type"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+    </record>
+
+    <record id="hotel_hotel_services_rule" model="ir.rule">
+        <field name="name">Hotel service multi branch rule</field>
+        <field name="model_id" ref="model_hotel_services"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+    </record>
+
+    <record id="hotel_hotel_services_type_rule" model="ir.rule">
+        <field name="name">Hotel service type multi branch rule</field>
+        <field name="model_id" ref="model_hotel_service_type"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+    </record>
+
+<!--    <record id="hotel_product_product_rule" model="ir.rule">-->
+<!--        <field name="name">Hotel product multi branch rule</field>-->
+<!--        <field name="model_id" ref="model_product_product"/>-->
+<!--        <field name="global" eval="True"/>-->
+<!--        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>-->
+<!--    </record>-->
+
+    <record id="hotel_sale_order_rule" model="ir.rule">
+        <field name="name">Hotel sale multi branch rule</field>
+        <field name="model_id" ref="model_sale_order"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+    </record>
+
+    <record id="hotel_place_sale_order_rule" model="ir.rule">
+        <field name="name">Hotel folio multi workplace rule</field>
+        <field name="model_id" ref="model_hotel_folio"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|',('work_place_id','=',False),('work_place_id','in',user.work_place_ids.ids)]</field>
+    </record>
+
+    <record id="hotel_caisse_dayly_visibly_rule" model="ir.rule">
+            <field name="name">Hotel caisse dayly visibly rule</field>
+            <field name="model_id" ref="model_caisse_dayly"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('groups_list','in',user.compute_group_users()),('groups_list','=',False)]</field>
+        </record>
+
+</odoo>

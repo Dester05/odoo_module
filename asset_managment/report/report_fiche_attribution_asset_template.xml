@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_frenchcheck_fiche_attribution" model="report.paperformat">
+            <field name="name">French Check fiche</field>
+            <field name="default" eval="True"/>
+<!--             <field name="margin_top">25</field> &lt;!&ndash; definir marge haut entete &ndash;&gt;-->
+<!--             <field name="margin_bottom">20</field> &lt;!&ndash; definir marge bas entete  &ndash;&gt;-->
+<!--             <field name="header_spacing">20</field> &lt;!&ndash; definir hauteur entete  &ndash;&gt;-->
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report id="fiche_attribution_asset_report"-->
+<!--               model="asset.attribution"-->
+<!--               string="Fiche Sortie Materiel"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="asset_managment.fiche_attribution_asset_action"-->
+<!--               file="asset_managment.fiche_attribution_asset_action"-->
+<!--               paperformat="paperformat_frenchcheck_fiche_attribution"-->
+<!--               print_report_name="'fiche_sorti_materiel_ %s' % (object.asset_id.name)"-->
+
+<!--               />-->
+
+<!--       <template id="fiche_attribution_asset_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="asset_managment.fiche_attribution_asset_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="fiche_attribution_asset_report" model="ir.actions.report">
+            <field name="name">Fiche Sortie Materiel</field>
+            <field name="model">asset.attribution</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">asset_managment.fiche_attribution_asset_template</field>
+            <field name="report_file">asset_managment.fiche_attribution_asset_template</field>
+            <field name="paperformat_id" ref="asset_managment.paperformat_frenchcheck_fiche_attribution"/>
+            <field name="print_report_name">'fiche_attribution_ %s' % (object.asset_id.name)</field>
+            <field name="binding_model_id" ref="model_asset_attribution"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="fiche_attribution_asset_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                        <div class="header">
+                            <div class="row">
+                                <div class="col-5 mb4">
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:100px;" alt="Logo"/>
+                                </div>
+                                <div class="col-2 text-left"   name="company_address">
+<!--                                    <span t-field="res_company.street"/><br/>-->
+<!--                                    BP. <span t-field="res_company.zip"/>  <span t-field="res_company.city"/> <br/>-->
+<!--                                    <strong>Tel: </strong> <span t-field="res_company.phone" /><br/>-->
+                                </div>
+                                <div class="col-5 text-right"   name="company_address">
+<!--                                    <br/>-->
+<!--                                    <strong>RC: </strong><span t-field="res_company.company_registry"/><br/>-->
+<!--                                    <strong>N.IU: </strong> <span t-field="res_company.vat" /><br/>-->
+                                    <div align="center" style="border: 1px solid black;padding:10px;" >
+                                        FICHE SORTIE/ATTRIBUTION MATERIEL <span t-esc="doc.asset_id.name.upper()" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div t-if="res_company.logo" class="row zero_min_height">
+                                <div class="col-12">
+                                    <div style="border-bottom: 1px solid black;"/>
+                                </div>
+                            </div>
+                        </div>
+
+                       <div class="page" style="font-family:verdana, serif;font-size:1.2em;">
+                            <h2>
+                                   <div align="center">
+                                       <strong>FICHE SORTIE/ATTRIBUTION MATERIEL</strong>
+                                   </div>
+
+                            </h2>
+
+                           <br/>
+                           <br/>
+
+                           <div class="row">
+                                   <div class="text-left col-4"> MATERIEL:</div>
+                                    <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.asset_id.name" /></div>
+                           </div>
+                           <div class="row">
+                                   <div class="text-left col-4"> DATE ATTRIBUTION:</div>
+                                    <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.date.strftime('%d-%m-%Y')" /></div>
+                           </div>
+                           <div class="row">
+                                   <div class="text-left col-4"> CODE ATTRIBUTION:</div>
+                                    <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.code" /></div>
+                           </div>
+                           <div class="row">
+                                   <div class="text-left col-4"> DETENTEUR:</div>
+                                    <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.employee_id.name" /></div>
+                           </div>
+                           <div class="row">
+                                   <div class="text-left col-4"> CATEGORIE MATERIEL:</div>
+                                    <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.asset_id.category_id.name" /></div>
+                           </div>
+                           <div class="row">
+                                   <div class="text-left col-4"> DIRECTION:</div>
+                                   <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.department_id.name" /></div>
+                           </div>
+                           <div class="row">
+                                   <div class="text-left col-4"> STRUCTURE:</div>
+                                   <t t-if="doc.service_id">
+                                        <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.service_id.name" /></div>
+                                   </t>
+                           </div>
+                           <div class="row">
+                                   <div class="text-left col-4"> QUANTITE:</div>
+                                   <t >
+                                        <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.quantity" /></div>
+                                   </t>
+                           </div>
+                           <div class="row">
+                                   <div class="text-left col-4"> RESPONSABLE:</div>
+                                   <t t-if="doc.responsible_id">
+                                        <div align="" class="col-8" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:5px;"><span t-esc="doc.responsible_id.partner_id.name" /></div>
+                                   </t>
+                           </div>
+                           <br/>
+                           <br/>
+                           <div class="row">
+                               <div class="col-4">
+                                   <font><i>Visa Detenteur</i></font>
+                               </div>
+                               <div class="col-4">
+                                   <font><i></i></font>
+                               </div>
+                               <div class="col-4">
+                                   <font><i>Visa Responsable</i></font>
+                               </div>
+
+                           </div>
+
+                       </div>
+
+                        <div class="footer">
+
+                            <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+
+                                <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                                 <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                                 <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                            </div>
+
+                        </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+
+   </data>
+</odoo>

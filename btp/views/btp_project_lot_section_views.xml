@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="btp_project_lot_section_form" model="ir.ui.view">
+            <field name="name">btp.project.lot.section.form</field>
+            <field name="model">btp.project.lot.section</field>
+            <field name="arch" type="xml">
+                <form string="Lot / section">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" type="object" string="Alert des Contrôles"
+                                name="btp_alert_control_action" icon="fa-tasks" >
+                            </button>
+
+                            <button class="oe_stat_button" type="object" string="Actualiser Activités"
+                                name="update_loading_activity" icon="fa-tasks" >
+                            </button>
+                        </div>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name"  placeholder="Nom lot/section/phase" required="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+
+                                <field name="project_id" required="1"  />
+                                <field name="sequence" required="1"  />
+                                <field name="id" invisible="1"  />
+                                <field name="sale_order_id" domain="[('project_id','=',project_id)]"/>
+                                <button class="btn btn-info" groups="btp.group_manager" type="object" string="imprimer devis"
+                                        name="print_sale_order_project" icon="fa-task">
+                                    </button>
+
+                            </group>
+                            <group>
+                                <field name="activities_ids" domain="[('project_id','=',project_id),('child_count','=',0)]" widget="many2many_tags" />
+                            </group>
+                            <group>
+
+                                <field name="coef_eloigment" />
+                                <field name="fee_supervisor_rate" />
+
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page name="alert_control" string="Alerte des Contrôles">
+                                <field name="alert_control_ids" default="{'default_project_id':project_id,'default_lot_id':id}"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="btp_project_lot_section_tree" model="ir.ui.view">
+            <field name="name">btp.project.lot.section.tree</field>
+            <field name="model">btp.project.lot.section</field>
+            <field name="arch" type="xml">
+                    <tree>
+                        <field name="name"/>
+                        <field name="project_id" />
+                        <field name="activities_ids" />
+                        <field name="sequence" />
+                    </tree>
+            </field>
+        </record>
+
+
+        <record id="btp_project_lot_section_kanban" model="ir.ui.view">
+            <field name="name">btp.project.lot.section.tree</field>
+            <field name="model">btp.project.lot.section</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="name"/>
+                    <field name="project_id" />
+                    <field name="activities_ids" />
+                    <field name="sequence" />
+                    <templates>
+                        <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_vignette">
+                                <field name="name"/><br/>
+                                <div class="oe_kanban_details">
+                                    <field name="project_id"  /><br/>
+                                </div>
+
+                                <div class="oe_kanban_bottom_rigth">
+                                    Sequence <field name="sequence"/>&#160;&#160;<br/>
+                                </div>
+                            </div>
+                        </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+
+        <record id="btp_project_lot_section_filter" model="ir.ui.view">
+            <field name="name">btp.project.lot.section.search</field>
+            <field name="model">btp.project.lot.section</field>
+            <field name="arch" type="xml">
+                <search string="Tâche ">
+                    <field name="name" string="Lot/Section" filter_domain="['|','|','|',('name','ilike',self),('project_id','ilike',self),('activities_ids','ilike',self),('sequence','ilike',self)]"/>
+                    <field string="Activité" name="activities_ids" />
+                    <separator/>
+
+                    <group expand="0" string="Group By">
+                        <filter name="project" string="Projet" domain="[]" context="{'group_by':'project_id'}"/>
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+
+        <record id="btp_project_lot_section_action" model="ir.actions.act_window">
+            <field name="name">Lot - Section </field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">btp.project.lot.section</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" ref="btp_project_lot_section_filter"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une nouveau Lot/Section.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_btp_project_lot_section_form">
+            <field name="act_window_id" ref="btp_project_lot_section_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="btp_project_lot_section_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_btp_project_lot_section_tree">
+            <field name="act_window_id" ref="btp_project_lot_section_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="btp_project_lot_section_tree"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_btp_project_lot_section_kanban">
+            <field name="act_window_id" ref="btp_project_lot_section_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="btp_project_lot_section_kanban"/>
+        </record>
+
+        <menuitem id="menu_btp_project_lot_section"
+            parent="menu_btp_task_root"
+            sequence="32"
+            name="Lot Section"
+            action="btp_project_lot_section_action"/>
+
+
+    </data>
+</odoo>

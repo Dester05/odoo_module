@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--Surcharge sale form-->
+        <record id="btp_purchase_order_views_form" model="ir.ui.view">
+	    <field name="name">btp.purchase.order.form</field>
+	    <field name="model">purchase.order</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_ref']" position="after">
+                        <field name="project_id" string="Projet" required="0" readonly="state in ['done','cancel'] " />
+                </xpath>
+
+                <xpath expr="//field[@name='notes']" position="after">
+                    <field name="amount_ttc_letter" placeholder="Montant Net à payer en lettre" />
+                </xpath>
+
+                <xpath expr="//field[@name='date_order']" position="before">
+                    <field name="purchase_number" invisible="state in ['draft']"/>
+                </xpath>
+
+                <xpath expr="//field[@name='currency_id']" position="after">
+                    <field name="doc_attachment_id" domain="[('res_model','=','purchase.order')]" options="{'no_quick_create':True, 'no_create_edit' : True}"/>
+                </xpath>
+
+                <xpath expr="/form/header[1]" position="inside">
+                    <button name="button_print_quotation" string="Imprimer" type="object" invisible="state not in ['draft','purchase','done']" class="oe_highlight"/>
+                </xpath>
+
+                <xpath expr="//button[@name='print_quotation']" position="replace">
+                    <button name="print_quotation" string="Print RFQ"
+                        type="object" invisible="state not in ['draft']" class="oe_highlight"
+                        groups="base.group_user"/>
+
+                        <button class="btn btn-success" type="action"
+                                string="export Achat excel"
+                                name="%(action_open_btp_sale_export_excel_wizard)d"
+                                groups="btp.group_manager"
+                                context="{'default_project_id':id, 'project_id':project_id, 'purchase_id': id}" icon="fa-tasks">
+                        </button>
+
+                        <button name="validate_loading_file" string="Charger achat Excel"
+                            type="object"
+                                invisible="doc_attachment_id == False or state not in ['draft']"
+                                class="btn btn-default"
+                            groups="base.group_user"/>
+                 </xpath>
+
+
+                <xpath expr="//field[@name='order_line']/tree[1]" position="attributes">
+                    <attribute name="editable"/>
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/form/group/group/field[@name='taxes_id']" position="before">
+                    <field name="project_id" />
+                    <field name="analytic_line_ids" widget="many2many_tags" />
+<!--                    <field name="analytic_distribution" widget="analytic_distribution"-->
+<!--                           />-->
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/form/group/group/field[@name='price_unit']" position="after">
+                    <field name="task_id" domain="[('project_id','=',project_id)]" required="0" />
+<!--                    <field name="btp_resource_id"  required="0" />-->
+<!--                    <field name="budget_post_id"  required="0" />-->
+                    <field name="product_type" invisible="1"/>
+                </xpath>
+
+<!--                <xpath expr="//field[@name = 'order_line']/tree/field[@name = 'product_id']" position="before">-->
+<!--                    <field name="budget_id" invisible="1"/>-->
+<!--					<field name="budget_post_id" options="{'no_create': True,'no_open': True}"-->
+<!--                           groups="enhanced_budget.group_budget_consumer,enhanced_budget.group_budget_validator,purchase.group_purchase_user,purchase.group_purchase_manager"/>-->
+<!--				</xpath>-->
+
+                <button id="draft_confirm" position="replace">
+                    <button name="button_confirm" type="object" invisible="state not in ['draft']" string="Envoyé pour validation" id="draft_confirm" class="btn btn-success"/>
+                </button>
+
+                <xpath expr="//form/sheet/div[@name = 'button_box']" position="inside">
+                    <button  class="oe_stat_button"
+                             name="action_get_attachment_tree_view"
+                             type="object" icon="fa-files-o">
+                        <field string="Documents" name="doc_number" widget="statinfo"/>
+                    </button>
+               </xpath>
+
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

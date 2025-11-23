@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+        <record id="paperformat_report_folio_ident" model="report.paperformat">
+            <field name="name">French Check report folio ident</field>
+            <field name="default" eval="True"/>
+            <field name="margin_top">25</field> <!-- definir marge haut entete -->
+             <field name="margin_bottom">20</field> <!-- definir marge bas entete  -->
+             <field name="header_spacing">20</field> <!-- definir hauteur entete  -->
+            <field name="orientation">Landscape</field>
+        </record>
+
+<!--       <report id="folio_identification_report_html"-->
+<!--               model="hotel.folio"-->
+<!--               string="fiche identification"-->
+<!--               report_type="qweb-html"-->
+<!--               attachment_use="True"-->
+<!--               name="hotel.folio_identification_html_action"-->
+<!--               file="hotel.folio_identification_html_action"-->
+<!--               paperformat="paperformat_report_folio_ident"-->
+<!--               print_report_name="'fiche_ident_%s' % (object.partner_id.name)"-->
+<!--               menu="True"-->
+<!--               />-->
+
+<!--       <template id="folio_identification_html_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="hotel.folio_identification_html_template" t-lang="user.lang"/>-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="folio_identification_report_html" model="ir.actions.report">
+            <field name="name">fiche identification</field>
+            <field name="model">hotel.folio</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">hotel.folio_identification_html_template</field>
+            <field name="report_file">hotel.folio_identification_html_template</field>
+            <field name="paperformat_id" ref="hotel.paperformat_report_folio_ident"/>
+            <field name="print_report_name">'fiche_ident_%s' % (object.partner_id.name)</field>
+            <field name="binding_model_id" ref="model_hotel_folio"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="folio_identification_html_template" >
+           <t t-foreach="docs" t-as="doc">
+               <t t-call="web.basic_layout">
+                    <div class="header first-page">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="row">
+
+                                    <div class="col-5" style="font-family:verdana; text-align:center;">
+                                       <font style="text-align:center;font-size:1em;">
+                                            <strong>
+                                                <span t-esc="res_company.name.upper()" />
+                                            </strong>
+                                       </font>
+                                       <h5 style="text-align:center;font-size:0.8em;">
+                                           Tel. <span t-field="res_company.phone" /> <br/>
+                                           N° CONT. <span t-field="res_company.vat"/><br/>
+                                           TVA. <span t-field="res_company.company_registry"/><br/>
+                                           <div style="text-align:center;font-size:0.8em;" >
+                                           <span t-field="res_company.email"/><br/>
+                                           <span t-field="res_company.website"/>
+                                           </div>
+                                        </h5>
+                                    </div>
+
+                                    <div align="center" class="col-3">
+                                        <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:51px" alt="Logo"/>
+                                    </div>
+
+                                   <div  class="col-4" style="text-align:center;" >
+                                        <font style="font-size:0.8em;">
+                                            REPUBLIQUE DU CAMEROUN <br/>
+                                            *******<br/>
+                                            <t t-if="doc.agence_id.x_region" >REGION <span t-esc="doc.agence_id.x_region.upper()"/> </t><br/>
+                                            *******<br/>
+                                            <t t-if="doc.agence_id.x_region" >DEPARTEMENT <span t-esc="doc.agence_id.x_departement.upper()"/></t><br/>
+                                       </font>
+                                   </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+                                <div class="row">
+
+                                    <div class="col-5" style="font-family:verdana; text-align:center;">
+                                       <font style="text-align:center;font-size:1em;">
+                                            <strong>
+                                                <span t-esc="res_company.name.upper()" />
+                                            </strong>
+                                       </font>
+                                       <h5 style="text-align:center;font-size:0.8em;">
+                                           Tel. <span t-field="res_company.phone" /> <br/>
+                                           N° CONT. <span t-field="res_company.vat"/><br/>
+                                           TVA. <span t-field="res_company.company_registry"/><br/>
+                                           <div style="text-align:center;font-size:0.8em;" >
+                                           <span t-field="res_company.email"/><br/>
+                                           <span t-field="res_company.website"/>
+                                           </div>
+                                        </h5>
+                                    </div>
+
+                                    <div class="col-3">
+                                        <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:51px" alt="Logo"/>
+                                    </div>
+
+                                   <div  class="col-4" style="text-align:center;" >
+                                        <font style="font-size:0.8em;">
+                                            REPUBLIQUE DU CAMEROUN <br/>
+                                            *******<br/>
+                                            <t t-if="doc.agence_id.x_region" >REGION <span t-esc="doc.agence_id.x_region.upper()"/> </t><br/>
+                                            *******<br/>
+                                            <t t-if="doc.agence_id.x_region" >DEPARTEMENT <span t-esc="doc.agence_id.x_departement.upper()"/></t><br/>
+                                       </font>
+                                   </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                   <div class="page" style="font-family:verdana;font-size:0.7em;">
+                       <div class="oe_structure"/><br/><br/>
+                       <div class="row">
+                           <div class="col-6">
+                               <h3>
+                                   <div align="center" style="font-size:0.7em;">
+                                       <strong>&amp;nbsp;FICHE&amp;nbsp;D'IDENTIFICATION CLIENT&amp;nbsp;</strong>
+                                   </div>
+                               </h3>
+
+                                <div class="row">
+                                    <div class="col-3"> Nom(s):<br/><span style="font-size:0.6em;font-weight: bold;">Name</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.name" />.</strong></div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-3"> Nom Jeune Fille(s):<br/><span style="font-size:0.6em;">Maiden name</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.maiden_name" />.</strong></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-3"> Date de Naissance:<br/><span style="font-size:0.6em;">Date of birth</span></div>
+                                    <div align="" class="col-3" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong> <t t-if="doc.partner_id.birthday"> <span t-esc="doc.partner_id.birthday.strftime('%d/%m/%Y')" />. </t></strong></div>
+
+                                    <div class="col-3"> Lieu Naissance:<br/><span style="font-size:0.6em;">Place of birth</span></div>
+                                    <div align="" class="col-3" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.place_birthday" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3"> Pays Origine:<br/><span style="font-size:0.6em;font-weight: bold;">Native country</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.country_id.name" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3"> Pays résident:<br/><span style="font-size:0.6em;font-weight: bold;">country residence</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.country_resident_id.name" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3"> Adresse:<br/><span style="font-size:0.6em;font-weight: bold;">Adress</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.street" /> - <span t-esc="doc.partner_id.city" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3"> Téléphone:<br/><span style="font-size:0.6em;font-weight: bold;">contacts</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.phone" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3"> Profession/Fonct.:<br/><span style="font-size:0.6em;font-weight: bold;">Occupation</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.function" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3">Venant de:<br/><span style="font-size:0.6em;font-weight: bold;">Arriving from</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_origin" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3">Se randant à:<br/><span style="font-size:0.6em;font-weight: bold;">Travelling to</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_dest" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3">Nb personne:<br/><span style="font-size:0.6em;font-weight: bold;">Count of person</span></div>
+                                   <table width="30%">
+                                       <tr>
+                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;">Ad</td>
+<!--                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;">F</td>-->
+                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;">E</td>
+                                       </tr>
+                                       <tr>
+                                           <td style="margin:1px;text-align:center;"><strong><span t-esc="doc.nb_person_male" /></strong></td>
+<!--                                           <td style="margin:1px;text-align:center;"><strong><span t-esc="doc.nb_person_female" /></strong></td>-->
+                                           <td style="margin:1px;text-align:center;"><strong><span t-esc="doc.nb_person_child" /></strong></td>
+                                       </tr>
+                                   </table>
+                               </div>
+                               <div class="row">
+                                    <div class="col-3">N° Identification:<br/><span style="font-size:0.6em;font-weight: bold;">identity card</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.identification" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3">Délivré le:<br/><span style="font-size:0.6em;font-weight: bold;">Deliver on</span></div>
+                                   <div align="" class="col-3" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><t t-if="doc.partner_id.date_deliver"> <span t-esc="doc.partner_id.date_deliver.strftime('%d/%m/%Y')" />.</t></strong></div>
+
+                                   <div class="col-3">A:<br/><span style="font-size:0.6em;font-weight: bold;">At</span></div>
+                                    <div align="" class="col-3" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.identification_place_deliver" />.</strong></div>
+                               </div>
+                               <div class="row">
+                                    <div class="col-3">Date de départ:<br/><span style="font-size:0.6em;font-weight: bold;">Date of departure</span></div>
+                                   <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><t t-if="doc.checkout_date"><span t-esc="doc.checkout_date.strftime('%d/%m/%Y')" />.</t></strong></div>
+                                </div>
+
+
+
+                               <div class="row">
+                                   <table width="100%">
+                                       <tr>
+                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#DCDADA ;margin:1px;">Chambre N°</td>
+                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#DCDADA ;margin:1px;">Date arrivé</td>
+                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#DCDADA ;margin:1px;">T.Nuitées</td>
+                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#DCDADA ;margin:1px;">Prix</td>
+                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#DCDADA ;margin:1px;">Receptioniste</td>
+                                       </tr>
+                                       <t t-foreach="doc.room_line_ids" t-as="line">
+                                           <tr>
+                                            <td style="margin:1px; text-align:center;"><strong><span t-esc="line.product_id.name" /></strong></td>
+                                            <td style="margin:1px; text-align:center;"><strong><span t-esc="line.checkin_date.strftime('%d/%m/%Y')" /></strong></td>
+                                            <td style="margin:1px; text-align:center;"><strong><span t-esc="line.product_uom_qty" /></strong></td>
+                                            <td style="margin:1px; text-align:center;"><strong><span t-esc="doc.separateur_millier_with_vide(line.price_unit, ' ')" /></strong></td>
+                                            <td style="margin:1px; text-align:center;"><strong><span t-esc="doc.user_id.name" /></strong></td>
+                                            </tr>
+                                       </t>
+
+                                   </table>
+                               </div>
+
+                               <div class="row">
+                                    <div class="col-6">Signature du client:<br/><span style="font-size:0.6em;font-weight: bold;">Signature of guest</span></div><br/>
+
+                               </div>
+                               <div class="row">
+                                    <div class="col-6"></div>
+                                    <div class="col-3">Editer Le:<br/><span style="font-size:0.6em;font-weight: bold;">Create date</span></div>
+                                    <div class="col-3" style="margin:1px;"><span t-esc="doc.date_order.strftime('%d-%m-%Y %H:%M:%S')"/>.</div>
+
+                               </div>
+
+
+
+                           </div>
+
+                           <div class="col-6">
+                               <h3>
+                                   <div align="center" style="font-size:0.7em;">
+                                       <strong>&amp;nbsp;FICHE&amp;nbsp;D'IDENTIFICATION CLIENT&amp;nbsp;</strong>
+                                   </div>
+                               </h3>
+
+                               <div class="row">
+                                    <div class="col-3"> Nom(s):<br/><span style="font-size:0.6em;font-weight: bold;">Name</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.name" />.</strong></div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-3"> Nom Jeune Fille(s):<br/><span style="font-size:0.6em;">Maiden name</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.maiden_name" />.</strong></div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-3"> Date de Naissance:<br/><span style="font-size:0.6em;">Date of birth</span></div>
+                                    <div align="" class="col-3" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong> <t t-if="doc.partner_id.birthday"> <span t-esc="doc.partner_id.birthday.strftime('%d/%m/%Y')" />. </t></strong></div>
+
+                                    <div class="col-3"> Lieu Naissance:<br/><span style="font-size:0.6em;">Place of birth</span></div>
+                                    <div align="" class="col-3" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.place_birthday" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3"> Pays Origine:<br/><span style="font-size:0.6em;font-weight: bold;">Native country</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.country_id.name" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3"> Pays résident:<br/><span style="font-size:0.6em;font-weight: bold;">country residence</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.country_resident_id.name" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3"> Adresse:<br/><span style="font-size:0.6em;font-weight: bold;">Adress</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.street" /> - <span t-esc="doc.partner_id.city" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3"> Téléphone:<br/><span style="font-size:0.6em;font-weight: bold;">contacts</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.phone" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3"> Profession/Fonct.:<br/><span style="font-size:0.6em;font-weight: bold;">Occupation</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.function" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3">Venant de:<br/><span style="font-size:0.6em;font-weight: bold;">Arriving from</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_origin" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3">Se randant à:<br/><span style="font-size:0.6em;font-weight: bold;">Travelling to</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_dest" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3">Nb personne:<br/><span style="font-size:0.6em;font-weight: bold;">Count of person</span></div>
+                                   <table width="30%">
+                                       <tr>
+                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;">Ad</td>
+<!--                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;">F</td>-->
+                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;">E</td>
+                                       </tr>
+                                       <tr>
+                                           <td style="margin:1px;text-align:center;"><strong><span t-esc="doc.nb_person_male" /></strong></td>
+<!--                                           <td style="margin:1px;text-align:center;"><strong><span t-esc="doc.nb_person_female" /></strong></td>-->
+                                           <td style="margin:1px;text-align:center;"><strong><span t-esc="doc.nb_person_child" /></strong></td>
+                                       </tr>
+                                   </table>
+                               </div>
+                               <div class="row">
+                                    <div class="col-3">N° Identification:<br/><span style="font-size:0.6em;font-weight: bold;">identity card</span></div>
+                                    <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.identification" />.</strong></div>
+                                </div>
+                               <div class="row">
+                                    <div class="col-3">Délivré le:<br/><span style="font-size:0.6em;font-weight: bold;">Deliver on</span></div>
+                                   <div align="" class="col-3" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><t t-if="doc.partner_id.date_deliver"> <span t-esc="doc.partner_id.date_deliver.strftime('%d/%m/%Y')" />.</t></strong></div>
+
+                                   <div class="col-3">A:<br/><span style="font-size:0.6em;font-weight: bold;">At</span></div>
+                                    <div align="" class="col-3" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><span t-esc="doc.partner_id.identification_place_deliver" />.</strong></div>
+                               </div>
+                               <div class="row">
+                                    <div class="col-3">Date de départ:<br/><span style="font-size:0.6em;font-weight: bold;">Date of departure</span></div>
+                                   <div align="" class="col-9" style="border-bottom: 1px dotted black;background-color:#F2F9FC;margin:1px;"><strong><t t-if="doc.checkout_date"><span t-esc="doc.checkout_date.strftime('%d/%m/%Y')" />.</t></strong></div>
+                                </div>
+
+
+                               <div class="row">
+                                   <table width="100%">
+                                       <tr>
+                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#DCDADA ;margin:1px;">Chambre N°</td>
+                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#DCDADA ;margin:1px;">Date arrivé</td>
+                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#DCDADA ;margin:1px;">T.Nuitées</td>
+                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#DCDADA ;margin:1px;">Prix</td>
+                                           <td width="10%" style="text-align:center; border-bottom: 1px dotted black;background-color:#DCDADA ;margin:1px;">Receptioniste</td>
+                                       </tr>
+                                       <t t-foreach="doc.room_line_ids" t-as="line">
+                                           <tr>
+                                            <td style="margin:1px; text-align:center;"><strong><span t-esc="line.product_id.name" /></strong></td>
+                                            <td style="margin:1px; text-align:center;"><strong><span t-esc="line.checkin_date.strftime('%d/%m/%Y')" /></strong></td>
+                                            <td style="margin:1px; text-align:center;"><strong><span t-esc="line.product_uom_qty" /></strong></td>
+                                            <td style="margin:1px; text-align:center;"><strong><span t-esc="doc.separateur_millier_with_vide(line.price_unit, ' ')" /></strong></td>
+                                            <td style="margin:1px; text-align:center;"><strong><span t-esc="doc.user_id.name" /></strong></td>
+                                            </tr>
+                                       </t>
+
+                                   </table>
+                               </div>
+
+                               <div class="row">
+                                    <div class="col-6">Signature du client:<br/><span style="font-size:0.6em;font-weight: bold;">Signature of guest</span></div><br/>
+
+                               </div>
+                               <div class="row">
+                                    <div class="col-6"></div>
+                                    <div class="col-3">Editer Le:<br/><span style="font-size:0.6em;font-weight: bold;">Create date</span></div>
+                                    <div class="col-3" style="margin:1px;"><span t-esc="doc.date_order.strftime('%d-%m-%Y %H:%M:%S')"/>.</div>
+
+                               </div>
+
+
+                           </div>
+
+                       </div>
+
+
+                   </div>
+
+
+               </t>
+           </t>
+       </template>
+   </data>
+</odoo>

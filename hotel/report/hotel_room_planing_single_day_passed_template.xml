@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_room_planing" model="report.paperformat">
+            <field name="name">French Check report room planing</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Landscape</field>
+        </record>
+
+<!--       <report id="room_planing_single_day_passed_report"-->
+<!--               model="folio.report.wizard"-->
+<!--               string="planification chambre"-->
+<!--               report_type="qweb-html"-->
+<!--               attachment_use="True"-->
+<!--               name="hotel.room_planing_single_day_passed_action"-->
+<!--               file="hotel.room_planing_single_day_passed_action"-->
+<!--               paperformat="paperformat_report_room_planing"-->
+<!--               print_report_name="'planing_room_single_%s' % (object.date.strftime('%d-%m-%Y'))"-->
+<!--               menu="True"-->
+<!--               />-->
+<!--        <template id="room_planing_single_day_passed_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="hotel.room_planing_single_day_passed_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="room_planing_single_day_passed_report" model="ir.actions.report">
+            <field name="name">planification chambre</field>
+            <field name="model">folio.report.wizard</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">hotel.room_planing_single_day_passed_template</field>
+            <field name="report_file">hotel.room_planing_single_day_passed_template</field>
+            <field name="paperformat_id" ref="hotel.paperformat_report_room_planing"/>
+            <field name="print_report_name">'planing_room_single_%s' % (object.date.strftime('%d-%m-%Y'))</field>
+            <field name="binding_model_id" ref="model_folio_report_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="room_planing_single_day_passed_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col- 3 mb4">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+                             <div class="col-4 text-left"   name="company_address">
+                            </div>
+                            <div class="col-5 text-right"   name="company_address">
+                            </div>
+                        </div>
+                        <div t-if="doc.company_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div >
+                        <h3 align="center"><font style="border-bottom: 1px solid black;"><strong>STATISTIQUE PLANNING ROOMS - CA</strong></font></h3>
+                    </div>
+
+                    <div class="page" style="font-family:verdana, serif;font-size:0.8em;">
+                        Utilisateur: <strong><span t-esc="doc.user_id.partner_id.name"></span></strong><br/>
+                        DATE DU JOUR: <strong><span t-esc="doc.date.strftime('%d-%m-%Y')"/></strong>
+                        NB: <strong>La date du planning à considérer est la date du jour moins 1 </strong>
+                        <br/>
+                        <table class="table table-bordered tab">
+                            <thead class="tr_s_total">
+                                <th class="left">N°</th>
+                                <th class="text-center"> Chbre</th>
+                                <th class="text-center"> Type</th>
+                                <th class="text-center"> Status</th>
+                                <th class="text-left"> Client</th>
+                                <th class="text-left"> Scté</th>
+                                <th width="8%" class="text-center"> D.Entr</th>
+                                <th width="8%" class="text-center"> D.Sort</th>
+                                <th width="6%" class="text-center"> Chmb</th>
+                                <th width="6%" class="text-center"> Solde J-1.</th>
+                                <th width="6%" class="text-center"> Cons.J</th>
+                                <th width="6%" class="text-center"> Global.J</th>
+                                <th width="6%" class="text-center"> Deposit.J</th>
+                                <th width="6%" class="text-center"> Solde.J</th>
+                            </thead>
+                            <tbody>
+                                <t t-set="i" t-value="1"/>
+                                <t t-foreach="doc.get_rapport_planning_room_for_day_passed()" t-as="data">
+                                    <t t-if=" 'ligne' in data ">
+                                        <t t-foreach="data['ligne']" t-as="l">
+                                            <tr>
+                                                <t t-if="l['is_take_after_close'] == 'ok' ">
+                                                    <td style="background-color:#5CF19D;color:white;" align="left"><span t-esc="i"/></td>
+                                                </t>
+                                                <t t-if="l['is_take_after_close'] != 'ok' ">
+                                                    <td align="left"><span t-esc="i"/></td>
+                                                </t>
+                                                <td align="center"><span t-esc="l['chambre'].upper()" /></td>
+                                                <td align="center"><span t-esc="l['type'].upper()" /></td>
+
+                                                <t t-if="l['etat'] == 'occupée' ">
+                                                    <td style="background-color:#F1948A;" align="center"><span t-esc="l['etat']" /></td>
+                                                </t>
+                                                <t t-if="l['etat'] == 'reservée' ">
+                                                    <td style="background-color:#F9E79F ;" align="center"><span t-esc="l['etat']" /></td>
+                                                </t>
+                                                <t t-if="l['etat'] == 'disponible' ">
+                                                    <td style="background-color:#ABEBC6;" align="center"><span t-esc="l['etat']" /></td>
+                                                </t>
+                                                <t t-if="l['etat'] == 'liberé' ">
+                                                    <td style="background-color:#F5B041;" align="center"><span t-esc="l['etat']" /></td>
+                                                </t>
+                                                <t t-if="l['etat'] == 'hors service' ">
+                                                    <td  align="center"><span t-esc="l['etat']" /></td>
+                                                </t>
+
+                                                <td align="left"><span t-esc="l['client']" /></td>
+                                                <td align="left"><span t-esc="l['societe']" /></td>
+                                                <td align="center"><span t-esc="l['checkin_date']" /></td>
+                                                <td align="center"><span t-esc="l['checkout_date']" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier_with_vide(l['pu'],' ')" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier_with_vide(l['solde_j_1'],' ')" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier_with_vide(l['cons_j'],' ')" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier_with_vide(l['global_j'],' ')" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier_with_vide(l['deposit_j'],' ')" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier_with_vide(l['solde_j'],' ')" /></td>
+
+                                                <t t-set="i" t-value="i+1"/>
+                                            </tr>
+                                        </t>
+                                    </t>
+
+                                    <t t-if=" 'total' in data ">
+                                        <t t-foreach="data['total']" t-as="l">
+                                            <tr>
+                                                <td colspan="8">TOTAL</td>
+                                                <td style="background-color:#ABEBC6;" align="right"><span t-esc="doc.separateur_millier_with_vide(l['total_somme_pu'],' ')" /></td>
+                                                <td style="background-color:#ABEBC6;" align="right"><span t-esc="doc.separateur_millier_with_vide(l['total_solde_j_1'],' ')" /></td>
+                                                <td style="background-color:#ABEBC6;" align="right"><span t-esc="doc.separateur_millier_with_vide(l['total_cons_j'],' ')" /></td>
+                                                <td style="background-color:#ABEBC6;" align="right"><span t-esc="doc.separateur_millier_with_vide(l['total_global_j'],' ')" /></td>
+                                                <td style="background-color:#ABEBC6;" align="right"><span t-esc="doc.separateur_millier_with_vide(l['total_deposit_j'],' ')" /></td>
+                                                <td style="background-color:#ABEBC6;" align="right"><span t-esc="doc.separateur_millier_with_vide(l['total_solde_j'],' ')" /></td>
+
+                                            </tr>
+                                        </t>
+                                    </t>
+
+                                </t>
+
+
+                            </tbody>
+                        </table>
+
+                        <table class="table table-bordered tab">
+                            <thead class="tr_s_total">
+                                <th class="text-center">TOTAL CHAMBRE </th>
+                                <th class="text-center">CHAMBRE OCCUPEE</th>
+                                <th class="text-center">CHAMBRE DISPONIBLE</th>
+                                <th class="text-center">CHAMBRE HORS-SERVICE</th>
+                                <th class="text-center">CHAMBRE RESERVEE</th>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.get_rapport_planning_room_for_day_passed()" t-as="data">
+                                    <t t-if=" 'total' in data ">
+                                        <t t-foreach="data['total']" t-as="l">
+                                            <tr>
+                                                <td style="" align="center"><span t-esc="l['total_room']" /></td>
+                                                <td style="background-color:#F1948A;" align="center"><span t-esc="l['total_occupe']" /></td>
+                                                <td style="background-color:#ABEBC6;" align="center"><span t-esc="l['total_dispo']" /></td>
+                                                <td style="background-color:;" align="center"><span t-esc="l['total_hs']" /></td>
+                                                <td style="background-color:#F9E79F ;" align="center"><span t-esc="l['total_reserve']" /></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                </t>
+                            </tbody>
+                        </table>
+
+
+                        <div class="row">
+                            <div class="col-6">
+
+                            </div>
+                            <div class="col-6" >
+                                Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong><br/>
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">Signature: </div>
+
+                            <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+
+
+                       </div>
+
+                    </div>
+
+
+
+                </t>
+            </t>
+       </template>
+
+
+   </data>
+</odoo>

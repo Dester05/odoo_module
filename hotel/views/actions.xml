@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Action of hotel floor -->
+    <record id="open_hotel_floor_form_tree" model="ir.actions.act_window">
+        <field name="name">Etages</field>
+        <field name="res_model">hotel.floor</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Action for hotel room type -->
+    <record id="open_hotel_room_type_form_tree" model="ir.actions.act_window">
+        <field name="name">Catégorie Chambre</field>
+        <field name="res_model">hotel.room.type</field>
+        <field name="context">{}</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Action for hotel room amenities type -->
+    <record
+        id="action_hotel_room_amenities_type_view_form"
+        model="ir.actions.act_window"
+    >
+        <field name="name">Catégorie Service de chambre</field>
+        <field name="res_model">hotel.room.amenities.type</field>
+        <field name="context">{}</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Action for hotel room amenities -->
+    <record id="action_hotel_room_amenities_view_form" model="ir.actions.act_window">
+        <field name="name">Services de chambre</field>
+        <field name="res_model">hotel.room.amenities</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'default_iscategid':1,'default_available_in_pos':0}
+        </field>
+        <field name="view_id" ref="view_hotel_room_amenities_list" />
+    </record>
+    <!-- Action for hotel room -->
+
+    <record id="action_hotel_room_form" model="ir.actions.act_window">
+        <field name="name">Chambres</field>
+        <field name="res_model">hotel.room</field>
+        <field name="context" >{'default_isroom':1,'default_rental':1,'default_available_in_pos':0,'search_default_category':1,'search_default_grp_status':1}</field>
+        <field name="view_id" ref="view_hotel_room_tree" />
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+        <record model="ir.actions.act_window.view" id="action_view_hotel_room_form">
+            <field name="act_window_id" ref="action_hotel_room_form"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_hotel_room_form"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="action_view_hotel_room_kanban">
+            <field name="act_window_id" ref="action_hotel_room_form"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="view_hotel_room_kanban"/>
+        </record>
+         <record model="ir.actions.act_window.view" id="action_view_hotel_room_tree">
+            <field name="act_window_id" ref="action_hotel_room_form"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_hotel_room_tree"/>
+        </record>
+
+    <!-- Action for hotel folio -->
+    <record id="open_hotel_folio1_form_tree_all" model="ir.actions.act_window">
+        <field name="name">Hébergements</field>
+        <field name="res_model">hotel.folio</field>
+        <field name="view_mode">tree,form,calendar,graph</field>
+        <field name="context">{'folio': True}</field>
+    </record>
+
+    <!-- Action for hotel service type -->
+    <record id="open_hotel_service_type_form_tree" model="ir.actions.act_window">
+        <field name="name">Catégorie Service</field>
+        <field name="res_model">hotel.service.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- Action for hotel service -->
+    <record id="action_hotel_services_form" model="ir.actions.act_window">
+        <field name="name">Services</field>
+        <field name="res_model">hotel.services</field>
+        <field name="context">{'default_isservice':1,'default_available_in_pos':0}
+        </field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_hotel_flash_dayly" model="report.paperformat">
+            <field name="name">French Check hotel_flash_dayly</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+       <record id="hotel_flash_dayly_report" model="ir.actions.report">
+            <field name="name">flash dayly report</field>
+            <field name="model">hotel.flash.dayly</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">hotel.hotel_flash_dayly_action_template</field>
+            <field name="report_file">hotel.hotel_flash_dayly_action_template</field>
+            <field name="paperformat_id" ref="hotel.paperformat_report_hotel_flash_dayly"/>
+            <field name="print_report_name">'hotel_flash_dayly_ %s' % (object.get_date_report().strftime('%d-%m-%Y'))</field>
+            <field name="binding_model_id" ref="model_hotel_flash_dayly"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="hotel_flash_dayly_action_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col- 3 mb4">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+    <!--                        <div class="col-4 text-right" style="margin-top:22px;" t-field="res_company.report_header" name="moto"/>-->
+                            <div class="col-4 text-left"   name="company_address">
+<!--                                <span t-field="doc.company_id.street"/><br/>-->
+<!--                                BP. <span t-field="doc.company_id.zip"/>  <span t-field="doc.company_id.city"/> <br/>-->
+<!--                                <strong>Tel: </strong> <span t-field="doc.company_id.phone" /><br/>-->
+                            </div>
+                            <div class="col-5 text-right"   name="company_address">
+<!--                                <br/>-->
+<!--                                <strong>RC: </strong><span t-field="doc.company_id.company_registry"/><br/>-->
+<!--                                <strong>NIU: </strong> <span t-field="doc.company_id.vat" /><br/>-->
+<!--                                <strong>CBC BANK: </strong> 10008 00050 37150246101-13-->
+                            </div>
+                        </div>
+                        <div t-if="doc.company_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+                    </div>
+                     <div >
+                        <h3 align="center"><font style="border-bottom: 1px solid black;"><strong>FLASH DAILY REPORT DU <span t-esc="doc.get_date_report().strftime('%d-%m-%Y')" /></strong></font></h3>
+                    </div>
+                   <div class="page" style="font-family:Verdana, Arial, Helvetica, sans-serif;font-size:0.9em;">
+                   <br/>
+                       <div class="row">
+                           <div class="col-3">Utilisateur:</div><div class="col-3"><strong><span t-esc="doc.user_id.partner_id.name"></span></strong></div>
+                           <div class="col-3">DATE DU JOUR:</div><div class="col-3"><strong><span t-esc="doc.date.strftime('%d-%m-%Y')"/></strong></div>
+                       </div>
+                     <br/>
+                       <div class="row">
+                            <div class="col-4"></div>
+                            <div class="col-2"><strong>prévu</strong></div>
+                            <div class="col-2"><strong>réel</strong></div>
+                            <div class="col-2"><strong>cumul.prévu</strong></div>
+                            <div class="col-2"><strong>cumul.réel</strong></div>
+                        </div>
+                       <div class="row">
+                           <div class="col-4">Capacité</div>
+                           <div class="col-2"><strong><span t-esc="doc.room_capacity_prev" /></strong></div>
+                           <div class="col-2"><strong><span t-esc="doc.room_capacity_reel" /></strong></div>
+                           <div class="col-2"><strong><span t-esc="doc.room_capacity_prev_cumul" /></strong></div>
+                           <div class="col-2"><strong><span t-esc="doc.room_capacity_reel_cumul" /></strong></div>
+                       </div>
+                        <div class="row">
+                            <div class="col-4">Total Chambre Hors Service</div>
+                            <div class="col-2"><strong><span t-esc="doc.room_hs_prev" /></strong></div>
+                            <div class="col-2"><strong><span t-esc="doc.room_hs_reel" /></strong></div>
+                            <div class="col-2"><strong><span t-esc="doc.room_hs_prev_cumul" /></strong></div>
+                            <div class="col-2"><strong><span t-esc="doc.room_hs_reel_cumul" /></strong></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-4">Total Chambre Disponible</div>
+                            <div class="col-2"><strong><span t-esc="doc.room_available_prev" /></strong></div>
+                            <div class="col-2"><strong><span t-esc="doc.room_available_reel" /></strong></div>
+                            <div class="col-2"><strong><span t-esc="doc.room_available_prev_cumul" /></strong></div>
+                            <div class="col-2"><strong><span t-esc="doc.room_available_reel_cumul" /></strong></div>
+                        </div>
+
+                       <div class="row">
+                            <div class="col-4">Total Chambre Vendue</div>
+                            <div class="col-2"><strong><span t-esc="doc.room_occupied_prev" /></strong></div>
+                            <div class="col-2"><strong><span t-esc="doc.room_occupied_reel" /></strong></div>
+                            <div class="col-2"><strong><span t-esc="doc.room_occupied_prev_cumul" /></strong></div>
+                            <div class="col-2"><strong><span t-esc="doc.room_occupied_reel_cumul" /></strong></div>
+                        </div>
+<!--                       <div class="row">-->
+<!--                            <div class="col-4">Total Chambre Réservé</div>-->
+<!--                            <div class="col-2"><strong><span t-esc="doc.room_reserved_prev" /></strong></div>-->
+<!--                            <div class="col-2"><strong><span t-esc="doc.room_reserved_reel" /></strong></div>-->
+<!--                            <div class="col-2"><strong><span t-esc="doc.room_reserved_prev_cumul" /></strong></div>-->
+<!--                            <div class="col-2"><strong><span t-esc="doc.room_reserved_reel_cumul" /></strong></div>-->
+<!--                        </div>-->
+                       <div class="row">
+                            <div class="col-4">Total Client Ce Jour</div>
+                            <div class="col-2"><strong><span t-esc="doc.total_partner_day_prev" /></strong></div>
+                            <div class="col-2"><strong><span t-esc="doc.total_partner_day_reel" /></strong></div>
+                            <div class="col-2"><strong><span t-esc="doc.total_partner_day_prev_cumul" /></strong></div>
+                            <div class="col-2"><strong><span t-esc="doc.total_partner_day_reel_cumul" /></strong></div>
+                        </div>
+                       <caption><strong><div class="text-center">STATISTIQUES</div></strong></caption>
+                       <table class="table table-bordered tab">
+                            <thead class="th_color">
+                                <th style="color:white;">Service</th>
+                                <th style="color:white;">Prévu</th>
+                                <th style="color:white;">Réel</th>
+                                <th style="color:white;">Cumul Prévu</th>
+                                <th style="color:white;">Cumul Réel</th>
+                            </thead>
+                            <t t-foreach="doc.get_flash_dayly_line_data()" t-as="data">
+                                <t t-if=" 'ligne' in data ">
+                                    <t t-foreach="data['ligne']" t-as="line">
+                                        <t t-if="not line['totalisable']">
+
+                                            <t t-if="line['id'] == 12">
+                                                   <tr>
+                                                            <td align="left"><span t-esc="line['cat']" /></td>
+                                                           <td align="center"><span t-esc="round(line['amount_prev'],2)" />%</td>
+                                                           <td style="background-color:#D5F5E3;" align="center"><span t-esc="round(line['amount_reel'],2)" />%</td>
+                                                           <td align="center"><span t-esc="round(line['amount_prev_cumul'],2)" />%</td>
+                                                           <td style="background-color:#D5F5E3;" align="center"><span t-esc="round(line['amount_reel_cumul'],2)" />%</td>
+
+                                                   </tr>
+                                            </t>
+
+                                            <t t-if="line['id'] == 13">
+                                                <tr>
+                                                    <td align="left"><span t-esc="line['cat']" /></td>
+                                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['amount_prev']),' ' )" /></td>
+                                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(int(line['amount_reel']),' ' )" /></td>
+                                                    <td align="center"><span t-esc="doc.separateur_millier(int(line['amount_prev_cumul']),' ' )" /></td>
+                                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(int(line['amount_reel_cumul']),' ' )" /></td>
+
+                                                </tr>
+
+                                            </t>
+
+                                            <t t-if="line['id'] != 13 and line['id'] != 12">
+                                                <tr>
+                                                    <td align="left"><span t-esc="line['cat']" /></td>
+                                                           <td align="center"><span t-esc="round(line['amount_prev'],2)" /></td>
+                                                           <td style="background-color:#D5F5E3;" align="center"><span t-esc="round(line['amount_reel'],2)" /></td>
+                                                           <td align="center"><span t-esc="round(line['amount_prev_cumul'],2)" /></td>
+                                                           <td style="background-color:#D5F5E3;" align="center"><span t-esc="round(line['amount_reel_cumul'],2)" /></td>
+
+                                                   </tr>
+
+                                            </t>
+
+                                        </t>
+
+                                    </t>
+                                </t>
+
+                            </t>
+                        </table>
+
+                       <caption><strong><div class="text-center">CHIFFRE D'AFFAIRES</div></strong></caption>
+                        <table class="table table-bordered tab">
+                            <thead class="th_color">
+                                <th style="color:white;">Service</th>
+                                <th style="color:white;">Prévu</th>
+                                <th style="color:white;">Réel</th>
+                                <th style="color:white;"> Cumul Prévu</th>
+                                <th style="color:white;">Cumul Réel</th>
+                            </thead>
+                            <t t-foreach="doc.get_flash_dayly_line_data()" t-as="data">
+                                <t t-if=" 'ligne' in data ">
+                                    <t t-foreach="data['ligne']" t-as="line">
+                                        <t t-if="line['totalisable']">
+                                                <tr>
+                                                    <td align="left"><span t-esc="line['cat']" /></td>
+                                                    <td align="center"><span t-esc="doc.separateur_millier(line['amount_prev'],' ' )" /></td>
+                                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(line['amount_reel'],' ' )" /></td>
+                                                    <td align="center"><span t-esc="doc.separateur_millier(line['amount_prev_cumul'],' ' )" /></td>
+                                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(line['amount_reel_cumul'],' ' )" /></td>
+
+                                                </tr>
+
+                                        </t>
+                                    </t>
+                                </t>
+                                <t t-if=" 'total' in data ">
+                                    <t t-foreach="data['total']" t-as="line">
+                                        <tr class="tr_total">
+                                           <td align="left">TOTAL</td>
+                                           <td align="center"><span t-esc="doc.separateur_millier(line['total_prev'],' ' )" /></td>
+                                           <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(line['total_reel'],' ' )" /></td>
+                                           <td align="center"><span t-esc="doc.separateur_millier(line['total_prev_cumul'],' ' )" /></td>
+                                           <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(line['total_reel_cumul'],' ' )" /></td>
+                                       </tr>
+                                    </t>
+                                </t>
+                            </t>
+                        </table>
+
+
+                       <caption><strong><div class="text-center">INFOS COMPLEMENTAIRES</div></strong></caption>
+                        <table class="table table-bordered tab">
+                            <thead class="th_color">
+                                <th style="color:white;">Service</th>
+                                <th style="color:white;">Prévu</th>
+                                <th style="color:white;">Réel</th>
+                                <th style="color:white;">Cumul Prévu</th>
+                                <th style="color:white;">Cumul Réel</th>
+                            </thead>
+                            <t t-set="current_amount_reel" t-value="0"/>
+                            <t t-set="current_amount_reel_cumul" t-value="0"/>
+                            <t t-set="current_amount_prev" t-value="0"/>
+                            <t t-set="current_amount_prev_cumul" t-value="0"/>
+
+                            <t t-foreach="doc.flash_dayly_manuel_line_ids" t-as="line">
+                                <tr>
+                                    <td align="left"><span t-esc="line.categ_stat_id.name" /></td>
+                                    <td align="center"><span t-esc="doc.separateur_millier(line.amount_prev,' ' )" /></td>
+                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(line.amount_reel,' ' )" /></td>
+                                    <td align="center"><span t-esc="doc.separateur_millier(line.amount_prev_cumul,' ' )" /></td>
+                                    <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(line.amount_reel_cumul,' ' )" /></td>
+                                    <t t-set="current_amount_reel" t-value="current_amount_reel + line.amount_reel "/>
+                                    <t t-set="current_amount_reel_cumul" t-value="current_amount_reel_cumul + line.amount_reel_cumul "/>
+                                    <t t-set="current_amount_prev" t-value="current_amount_prev + line.amount_prev "/>
+                                    <t t-set="current_amount_prev_cumul" t-value="current_amount_reel_cumul + line.amount_prev_cumul "/>
+                                </tr>
+                            </t>
+                            <tr class="tr_total">
+                                   <td align="left">TOTAL</td>
+                                   <td align="center"><span t-esc="doc.separateur_millier(current_amount_prev,' ' )" /></td>
+                                   <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(current_amount_reel,' ' )" /></td>
+                                   <td align="center"><span t-esc="doc.separateur_millier(current_amount_prev_cumul,' ' )" /></td>
+                                   <td style="background-color:#D5F5E3;" align="center"><span t-esc="doc.separateur_millier(current_amount_reel_cumul,' ' )" /></td>
+                               </tr>
+                        </table>
+
+                        <table class="table table-bordered tab">
+                            <tr>
+                                <td>
+                                    ENCAISSEMENT. <strong>Cf. Etat des encaissements</strong>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Observation: <span t-esc="doc.observation" />
+                                </td>
+                            </tr>
+                        </table>
+
+                       <div  class="row">
+                           <div class="col-7"></div>
+                            <div class="col-5" >
+                                    Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong>
+                                </div>
+                        </div>
+
+                       <div class="row">
+                            <div class="col-6">Signature: </div>
+
+                            <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+
+                       </div>
+
+                   </div>
+
+                </t>
+            </t>
+       </template>
+   </data>
+</odoo>

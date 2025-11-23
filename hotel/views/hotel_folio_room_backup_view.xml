@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+      <record id="hotel_folio_room_backup_views_form" model="ir.ui.view">
+            <field name="name">hotel.folio.room.backup.form</field>
+            <field name="model">hotel.folio.room.backup</field>
+            <field name="arch" type="xml">
+                <form create="false" string="Hotel folio room backup">
+                    <header>
+                    </header>
+                    <sheet>
+
+                        <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        </div>
+                        <group >
+                            <group >
+
+                                <field name="date"  />
+                                <field name="date_time"   />
+                                <field name="room_id"   />
+                                <field name="room_type_id"   />
+                            </group>
+                            <group>
+                                <field name="folio_id"  />
+                                <field name="folio_line_id"  />
+                                <field name="partner_id"  />
+                                <field name="partner_company_id"  />
+
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Infos" name="infos">
+                                <group>
+                                    <group  >
+                                        <field name="room_status" />
+                                        <field name="checkin_date" />
+                                        <field name="checkout_date" />
+                                        <field name="room_price" />
+                                    </group>
+                                    <group >
+                                        <field name="duration_cons"  />
+                                        <field name="duration_total" />
+                                        <field name="amount_cons" widget="monetary" />
+                                        <field name="amount_global" widget="monetary" />
+                                        <field name="amount_deposit" widget="monetary" />
+                                        <field name="solde" widget="monetary" />
+                                    </group>
+
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+
+                </form>
+            </field>
+      </record>
+
+      <record id="hotel_folio_room_backup_views_tree" model="ir.ui.view">
+            <field name="name">hotel.folio.room.backup.tree</field>
+            <field name="model">hotel.folio.room.backup</field>
+            <field name="arch" type="xml">
+                <tree create="false" string="Hotel folio room backup" decoration-success="room_status == 'available' " decoration-danger="room_status == 'occupied' " decoration-warning="room_status == 'reserved' " decoration-info=" room_status == 'hs' ">
+                    <field name="date"/>
+                    <field name="date_time"/>
+                    <field name="name"/>
+                    <field name="room_id"/>
+                    <field name="room_status"/>
+                    <field name="partner_id"/>
+                    <field name="partner_company_id"/>
+                    <field name="checkin_date"/>
+                    <field name="checkout_date"/>
+                    <field name="room_price" sum="total" />
+                    <field name="duration_cons"/>
+                    <field name="duration_total"/>
+                    <field name="amount_cons" sum="total" />
+                    <field name="amount_global" sum="total" />
+                    <field name="amount_deposit" sum="total" />
+                    <field name="solde" sum="total" />
+                </tree>
+            </field>
+      </record>
+
+      <record id="hotel_folio_room_backup_views_search" model="ir.ui.view">
+            <field name="name">hotel.folio.room.backup.search</field>
+            <field name="model">hotel.folio.room.backup</field>
+            <field name="arch" type="xml">
+                <search string="Room planning Backup">
+                    <field name="name"  string="Stat" filter_domain="['|',('name','ilike',self),('date','ilike',self),]" />
+                    <group expand="0" string="Group By">
+                        <filter name="date" string="Date" domain="[]" context="{'group_by':'date'}"/>
+                        <filter name="room_status" string="Status" domain="[]" context="{'group_by':'room_status'}"/>
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+      </record>
+
+      <record id="hotel_folio_room_backup_action" model="ir.actions.act_window">
+            <field name="name">Room planning Backup</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hotel.folio.room.backup</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="hotel_folio_room_backup_views_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter un nouveau
+                </p>
+            </field>
+        </record>
+
+      <record id="action_hotel_folio_room_backup_views_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="15"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="hotel_folio_room_backup_views_tree"/>
+            <field name="act_window_id" ref="hotel_folio_room_backup_action"/>
+        </record>
+
+      <record id="action_hotel_folio_room_backup_views_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="20"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="hotel_folio_room_backup_views_form"/>
+            <field name="act_window_id" ref="hotel_folio_room_backup_action"/>
+        </record>
+
+
+      <menuitem id="menu_hotel_folio_room_backup"
+            parent="sale_hotel.menu_sale_hotel_caisse"
+            sequence="35"
+            groups="hotel.group_dex,sale_hotel.group_manager"
+            name="Planning Room Backup"
+            action="hotel_folio_room_backup_action"/>
+
+
+      <menuitem id="menu_hotel_folio_room_backup_folio"
+            parent="hotel.hotel_caisse_menu"
+            sequence="35"
+            groups="hotel.group_dex,sale_hotel.group_manager"
+            name="Planning Room Backup"
+            action="hotel_folio_room_backup_action"/>
+
+
+  </data>
+</odoo>

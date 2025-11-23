@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_hotel_creance_global_report" model="report.paperformat">
+            <field name="name">French Check report creance global</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Landscape</field>
+        </record>
+
+
+       <record id="hotel_creance_global_report" model="ir.actions.report">
+            <field name="name">bilan creance hebergement</field>
+            <field name="model">folio.report.wizard</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">hotel.hotel_creance_global_template</field>
+            <field name="report_file">hotel.hotel_creance_global_template</field>
+            <field name="paperformat_id" ref="hotel.paperformat_hotel_creance_global_report"/>
+            <field name="print_report_name">'_bilan_creance_du_ %s' % (object.agence_id.name)</field>
+            <field name="binding_model_id" ref="model_folio_report_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="hotel_creance_global_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col-3">
+                                <img t-if="doc.company_id.logo" t-att-src="image_data_uri(doc.company_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+                            <div class="col-4 text-left"   name="company_address">
+                            </div>
+                            <div class="col-5 text-right"   name="company_address">
+                            </div>
+                        </div>
+                        <div t-if="doc.company_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+
+                    </div>
+                     <div >
+                        <h3 align="center"><font style="border-bottom: 1px solid black;"><strong>CREANCE DES HEBERGEMENTS DETAIL</strong></font></h3>
+                    </div>
+                   <div class="page" style="font-family:Verdana, Arial, Helvetica, sans-serif;font-size:0.8em;">
+                   <br/>
+                       <div class="row">
+                            <div class="col-6">
+                                Utilisateur: <strong><span t-esc="doc.user_id.partner_id.name"></span></strong><br/>
+                                DATE DU JOUR: <strong><span t-esc="doc.date.strftime('%d-%m-%Y')"/></strong><br/>
+                            </div>
+                            <div class="col-6">
+                                AGENCE: <strong><span t-esc="doc.agence_id.name"/></strong><br/>
+                            </div>
+                        </div>
+                        <t t-set="item" t-value="1"/>
+                        <table class="table table-bordered tab">
+                            <thead class="th" style="color:white;">
+                                <th width="5%">N°</th>
+                                <th>Partenaire</th>
+                                <th>Societé</th>
+                                <t t-foreach="doc.get_report_data_json_to_list()" t-as="data">
+                                    <t t-foreach="data['list_value_key']" t-as="i">
+                                        <th width="7%" align="center" style="font-size:0.75em;">
+                                            <span t-esc="data['t_column_name'][0].get(i)" />
+                                        </th>
+                                    </t>
+                                </t>
+                            </thead>
+
+                            <t t-foreach="doc.get_report_data_json_to_list()" t-as="data">
+                                <t t-foreach="data['ligne']" t-as="l">
+                                   <tr>
+                                       <td style="background-color:black;color:white;border-bottom:solid 1px white;border-right:solid 1px white;" width="4%" align="center"><span t-esc="item" /></td>
+                                       <td style="background-color:black;color:white;border-bottom:solid 1px white;border-right:solid 1px white;" width="10%" align="left"><span t-esc="l['partner']" /></td>
+                                       <td style="background-color:black;color:white;border-bottom:solid 1px white;border-right:solid 1px white;"  align="left"><span t-esc="l['0']" /></td>
+                                       <t t-foreach="data['list_value_key']" t-as="i">
+                                           <td width="7%" align="center" t-att-style="'background-color:#66EE40;color:black;' if i == '14' else ''">
+                                               <span t-esc="doc.separateur_millier(l[i].get('val'),' ' )" /><br/>
+                                               <t t-if="l[i].get('val') != 0 and i != '14' ">
+                                                    [<span style="font-size:0.65em;" t-esc="l[i].get('vendeur')"/>]
+                                               </t>
+                                           </td>
+                                       </t>
+                                       <t t-set="item" t-value="item + 1"/>
+                                   </tr>
+                                </t>
+                                <tr style="background-color:#66EE40;color:black;">
+                                   <td colspan="3" align="left">TOTAL CREANCE</td>
+                                   <t t-foreach="data['list_value_key']" t-as="i">
+                                       <td width="7%" align="center" t-att-style="'background-color:yellow;color:black;' if i == '14' else ''"> <strong> <span t-esc="doc.separateur_millier(data['total_colonne'].get(i),' ' )" /> </strong></td>
+                                   </t>
+                               </tr>
+
+                            </t>
+
+                        </table>
+
+                        <div>
+                            <h3 align="center"><font style="border-bottom: 1px solid black;"><strong>CREANCE DES HEBERGEMENTS CUMULS</strong></font></h3>
+                        </div>
+                         <t t-set="item" t-value="1"/>
+                       <table class="table table-bordered tab">
+
+                            <thead class="th" style="color:white;">
+                                <th width="5%">N°</th>
+                                <th width="50%">Partenaire</th>
+                                <th align="right"> Montant Créance </th>
+                            </thead>
+
+                            <t t-foreach="doc.get_creance_folio_global()" t-as="data">
+
+                                <t t-foreach="data['ligne']" t-as="l">
+                                    <tr>
+                                        <td style="background-color:black;color:white;border-bottom:solid 1px white;border-right:solid 1px white;" width="5%" align="center"><span t-esc="item" /></td>
+                                        <td style="background-color:black;color:white;border-bottom:solid 1px white;border-right:solid 1px white;"  align="left"><span t-esc="l.get('partner')" /></td>
+                                        <td align="right"><span t-esc="doc.separateur_millier(l.get('creance'),' ' )" /></td>
+                                    </tr>
+                                    <t t-set="item" t-value="item + 1"/>
+                                </t>
+
+                                <tr style="background-color:#66EE40;color:black;">
+                                    <td colspan="2" align="left">TOTAL</td>
+                                    <td align="right" style="background-color:yellow;color:black;" > <strong> <span t-esc="doc.separateur_millier(data['total'],' ' )" /> </strong></td>
+                                </tr>
+
+                            </t>
+
+                        </table>
+
+
+                       <div  class="row">
+                           <div class="col-7"></div>
+                            <div class="col-5" >
+                                    Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong>
+                                </div>
+                        </div>
+
+                       <div class="row">
+                            <div class="col-6">Signature: </div>
+
+                            <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+
+                       </div>
+
+                   </div>
+
+                </t>
+            </t>
+       </template>
+   </data>
+</odoo>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="hotel_room_followup_views_form" model="ir.ui.view">
+            <field name="name">hotel.room.followup.form</field>
+            <field name="model">hotel.room.followup</field>
+            <field name="arch" type="xml">
+                <form string="Suivi Chambre">
+                    <header>
+
+                        <button name="loading_default_data"
+                                string="charger data" type="object"
+                                invisible="state not in ['open']"
+                                group="base.group_system"
+                                class="btn btn-default"/>
+
+                        <button name="validate"
+                                string="valider" type="object"
+                                invisible="state not in ['open']"
+                                class="oe_highlight btn btn-success"/>
+
+                        <button name="set_close"
+                                string="cloturer" type="object"
+                                invisible="state not in ['open']"
+                                class="oe_highlight btn btn-success"/>
+
+                        <button name="set_open"
+                                string="set_open" type="object"
+                                invisible="state not in ['done']"
+                                group="base.group_erp_manager"
+                                class="btn btn-default"/>
+
+                        <button name="buton_print_report"
+                            string="imprimer" type="object"
+                            class="btn btn-success"/>
+
+                        <field
+                                name="state"
+                                widget="statusbar"
+                        />
+
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1>
+                                <field name="name" required="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="date" required="1"  readonly="state in ['close']"/>
+                            </group>
+                            <group>
+                                <field name="user_id" readonly="state in ['close']" />
+                            </group>
+                        </group>
+                        <notebook>
+                             <page string="ligne suivi" name="line_followup">
+                                 <field name="lines_ids" readonly="state in ['close']">
+                                     <form>
+                                         <header>
+                                             <button name="update_room"
+                                                     string="update room" type="object"
+                                                     class="btn btn-success"/>
+                                         </header>
+                                         <sheet>
+                                             <group>
+                                                 <group>
+                                                     <field name="room_followup_id" />
+                                                     <field name="room_id" />
+                                                 </group>
+                                                 <group>
+                                                     <field name="state" widget="radio" options="{'horizontal': true}" />
+                                                 </group>
+                                             </group>
+                                         </sheet>
+                                     </form>
+                                     <tree editable="bottom" decoration-danger="state == 'libre_salle'" decoration-warning="state == 'recouche'" decoration-info="state == 'libere'" decoration-success="state == 'libre_propre'">
+                                         <field name="room_id" />
+                                         <field name="state"   />
+                                         <field name="observation"   />
+                                         <button name="update_room"
+                                                 string="update room" type="object"
+                                                 class="oe_highlight btn btn-warning"/>
+                                         <button name="%(hotel.hotel_room_hs_wizard_action)d"
+                                                type="action" string="Mettre Chambre Hors Service"
+                                                class="oe_highlight o_expense_sheet_pay"
+                                                context="{'default_room_id': room_id}"/>
+                                     </tree>
+                                 </field>
+                             </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez ce projet btp pour suivre automatiquement les événements associés aux tâches et aux problèmes de ce projet." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+
+                </form>
+            </field>
+        </record>
+
+        <record id="hotel_room_followup_views_tree" model="ir.ui.view">
+        <field name="name">hotel.room.followup.tree</field>
+        <field name="model">hotel.room.followup</field>
+        <field name="arch" type="xml">
+            <tree string="Suivi Chambre">
+                <field name="name" />
+                <field name="date" />
+                <field name="user_id" />
+                <field name="state" />
+            </tree>
+        </field>
+        </record>
+
+        <record id="hotel_room_followup_views_search" model="ir.ui.view">
+            <field name="name">hotel.room.followup.search</field>
+            <field name="model">hotel.room.followup</field>
+            <field name="arch" type="xml">
+                <search string="Suivi chambre">
+                    <field name="name"  string="Suivi Chambre" filter_domain="['|','|',('name','ilike',self),('date','ilike',self),('user_id','ilike',self)]" />
+
+                    <group expand="0" string="Group By">
+                        <filter name="date" string="Date" domain="[]" context="{'group_by':'date'}"/>
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="hotel_room_followup_views_action" model="ir.actions.act_window">
+            <field name="name">Suivi des chambres</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hotel.room.followup</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="hotel_room_followup_views_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter un nouveau suivi de chambre
+                </p>
+            </field>
+        </record>
+
+        <record id="action_hotel_room_followup_views_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="15"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="hotel_room_followup_views_tree"/>
+            <field name="act_window_id" ref="hotel_room_followup_views_action"/>
+        </record>
+
+        <record id="action_hotel_room_followup_views_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="20"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="hotel_room_followup_views_form"/>
+            <field name="act_window_id" ref="hotel_room_followup_views_action"/>
+        </record>
+
+        <menuitem id="menu_hotel_room_followup"
+                  parent="hotel.hotel_suivi_menu"
+                  sequence="47"
+                  name="Suivi des Chambres"
+                  groups="hotel.group_visitor,hotel.group_dex"
+                  action="hotel_room_followup_views_action"/>
+
+    </data>
+</odoo>

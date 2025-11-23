@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_frenchcheck_sale_maj_inv" model="report.paperformat">
+            <field name="name">French Check sale_maj Invoice</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report id="sale_maj_invoice_report"-->
+<!--               model="account.move"-->
+<!--               string="Facture Maj"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="sale_hotel.sale_maj_invoice_action"-->
+<!--               file="sale_hotel.sale_maj_invoice_action"-->
+<!--               paperformat="paperformat_frenchcheck_sale_maj_inv"-->
+<!--               print_report_name="'facture - %s' % (object.partner_id.name)"-->
+<!--       />-->
+
+<!--       <template id="sale_maj_invoice_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="o">-->
+<!--                    <t t-call="sale_hotel.sale_maj_invoice_template" t-lang="o.partner_id.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="sale_maj_invoice_report" model="ir.actions.report">
+            <field name="name">Facture Maj</field>
+            <field name="model">account.move</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sale_hotel.sale_maj_invoice_template</field>
+            <field name="report_file">sale_hotel.sale_maj_invoice_template</field>
+            <field name="paperformat_id" ref="sale_hotel.paperformat_frenchcheck_sale_maj_inv"/>
+            <field name="print_report_name">'facture - %s' % (object.partner_id.name)</field>
+            <field name="binding_model_id" ref="model_account_move"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="sale_maj_invoice_template">
+           <t t-foreach="docs" t-as="o">
+            <t t-call="web.basic_layout">
+                <t t-set="o" t-value="o.with_context({'lang':o.partner_id.lang})" />
+                <div class="header o_boxed_header">
+                    <div class="row mb8">
+                        <div class="col-6">
+                            <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:51px" alt="Logo"/>
+                        </div>
+                        <div class="col-6 text-end mb4">
+                            <h4 class="mt0" t-field="res_company.report_header"/>
+                            <div name="company_address" class="mb4">
+                                <span class="company_address" t-field="res_company.partner_id"
+                                    t-options='{"widget": "contact", "fields": ["address", "name","phone","mobile"], "no_marker": true}'/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" >
+                    <div class="col-4 mb4" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+                        <div  name="company_address">
+                            <div t-field="res_company.partner_id"
+                                 t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: true}"/>
+
+                        </div>
+                    </div>
+
+                    <div class="col-4 text-left mb4" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+                        <strong>Client:</strong><br/>
+                        <span style="font-weight: bold;" t-field="o.partner_id.name" />
+                            <div t-field="o.partner_id"
+                                    t-options='{"widget": "contact", "fields": ["address", "phone","mobile"], "no_marker": True}' />
+                                <p t-if="o.partner_id.vat"><t t-esc="o.company_id.country_id.vat_label or ''"/><span t-field="o.partner_id.vat"/></p>
+
+                    </div>
+                    <div class="col-4 text-end mb4" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+
+                        <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128',o.name, 600, 100)" style="width:310px;height:20px;"/>
+
+                    </div>
+
+                </div>
+               
+                <div class="page">
+
+                    <div class="row text-end" >
+                        <h2>
+                            <div class="text-end" >
+                            <span t-if="o.move_type == 'out_invoice' and (o.state == 'open' or o.state == 'posted')">FACTURE N°</span>
+                            <span t-if="o.move_type == 'out_invoice' and o.state == 'draft'">FACTURE BROUILLON</span>
+                            <span t-if="o.move_type == 'out_invoice' and o.state == 'cancel'">FACTURE ANNULEE</span>
+                            <span t-if="o.move_type == 'out_refund'">Note de Crédit</span>
+                            <span t-if="o.move_type == 'in_refund'">Note de crédit Fournisseur</span>
+                            <span t-if="o.move_type == 'in_invoice'">FACTURE FOURNISSEUR</span>
+                            <span t-field="o.name"/>
+                            </div>
+                        </h2>
+                    </div>
+
+                    <div class="row mt32 mb32">
+                        <div class="col-auto" t-if="o.name" name="name">
+                            <strong>Description:</strong>
+                            <p t-field="o.name"/>
+                        </div>
+                        <div class="col-auto" t-if="o.invoice_date" name="invoice_date">
+                            <strong>Date Facture:</strong>
+                            <p t-field="o.invoice_date"/>
+                        </div>
+                        <div class="col-auto" t-if="o.invoice_date_due and o.move_type == 'out_invoice' and o.state in ('open', 'in_payment', 'paid')" name="due_date">
+                            <strong>Date d'échéance:</strong>
+                            <p t-field="o.invoice_date_due"/>
+                        </div>
+                        <div class="col-auto" t-if="o.invoice_origin" name="invoice_origin">
+                            <strong>Source:</strong>
+                            <p t-field="o.invoice_origin"/>
+                        </div>
+                        <div class="col-auto" t-if="o.partner_id.ref" name="partner_id">
+                            <strong>Code client:</strong>
+                            <p t-field="o.partner_id.ref"/>
+                        </div>
+                        <div name="invoice_payment_ref" class="col-auto" t-if="o.invoice_payment_ref">
+                            <strong>Référence:</strong>
+                            <p t-field="o.invoice_payment_ref"/>
+                        </div>
+                        <div t-if="o.user_id.name"  class="col-auto" >
+                            <strong>Affaire suivie par:</strong>
+                            <p t-field="o.user_id.name"/>
+                        </div>
+                        <div t-if="o.folio_id" class="col-auto">
+                            <strong>Date Entrée:</strong>
+                           <p t-esc="o.folio_id.checkin_date.strftime('%d-%m-%Y')"/>
+                        </div>
+                        <div t-if="o.folio_id" class="col-auto">
+                            <strong>Date Sortie:</strong>
+                           <p t-esc="o.folio_id.checkout_date.strftime('%d-%m-%Y')"/>
+                        </div>
+
+                    </div>
+
+                    <t t-set="display_discount" t-value="any([l.discount for l in o.invoice_line_ids])"/>
+
+                    <table class="table table-bordered" name="invoice_line_table">
+                        <thead>
+                            <tr class="th_color">
+                                <t t-set="colspan" t-value="11"/>
+
+                                <th class="text-center">N°</th>
+                                <th class="text-center">Référence</th>
+                                <th class="text-center">Désignation</th>
+                                <th class="text-center"><span>Qte</span></th>
+                                <th class="text-end">Cond.</th>
+                                <th t-attf-class="text-center {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"><span>P.U</span></th>
+                                <th t-if="display_discount" t-attf-class="text-center {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+                                    <span>Rem.(%)</span>
+                                    <t t-set="colspan" t-value="colspan+1"/>
+                                </th>
+<!--                                <th t-attf-class="text-center {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}"><span>Taxes</span></th>-->
+                                <th class="text-end">
+                                    <span>Total</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="invoice_tbody">
+                            <t t-set="current_subtotal" t-value="0"/>
+                            <t t-set="i" t-value="1"/>
+                            <t t-set="lines" t-value="o.invoice_line_ids.sorted(key=lambda l: (-l.sequence, l.date, l.move_name, -l.id), reverse=True)"/>
+
+                            <t t-foreach="lines" t-as="line">
+
+                                <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal" groups="account.group_show_line_subtotals_tax_excluded"/>
+                                <t t-set="current_subtotal" t-value="current_subtotal + line.price_total" groups="account.group_show_line_subtotals_tax_included"/>
+
+                                <tr t-att-class="'bg-200 fw-bold o_line_section' if line.display_type == 'line_section' else 'fst-italic o_line_note' if line.display_type == 'line_note' else ''">
+                                   <t t-if="line.display_type == 'product'" name="account_invoice_line_accountable">
+
+                                        <td class="text-center"><span t-esc="i"/> </td>
+                                        <td><span t-field="line.product_id.default_code"/></td>
+                                        <td name="account_invoice_line_name"><span t-field="line.name"/></td>
+                                        <td class="text-center">
+                                            <span t-esc="round(line.quantity,1)"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-field="line.product_uom_id"  groups="uom.group_uom"/>
+                                        </td>
+                                        <td t-attf-class="text-center {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+                                            <span t-esc="o.separateur_millier_with_vide(line.price_unit, ' ')"/>
+                                        </td>
+                                        <td t-if="display_discount" t-attf-class="text-center {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+                                            <span t-field="line.discount"/>
+                                        </td>
+                                         <td t-attf-class="text-left {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+                                            <span t-esc="', '.join(map(lambda x: (x.description or x.name), line.tax_ids))" id="line_tax_ids"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-esc="o.separateur_millier_with_vide(line.price_subtotal, ' ')"/>
+                                        </td>
+                                    </t>
+                                    <t t-if="line.display_type == 'line_section'">
+                                        <td t-att-colspan="colspan">
+                                            <span t-field="line.name"/>
+                                        </td>
+                                        <t t-set="current_section" t-value="line"/>
+                                        <t t-set="current_subtotal" t-value="0"/>
+                                    </t>
+                                    <t t-if="line.display_type == 'line_note'">
+                                        <td t-att-colspan="colspan">
+                                            <span t-field="line.name"/>
+                                        </td>
+                                    </t>
+                                     <t t-set="i" t-value="i+1"/>
+                                </tr>
+
+                                <t t-if="current_section and (line_last or o.invoice_line_ids[line_index+1].display_type == 'line_section')">
+                                    <tr class="is-subtotal text-end">
+                                        <td t-att-colspan="colspan">
+                                            <strong class="mr16">Subtotal</strong>
+                                            <span
+                                                t-esc="current_subtotal"
+                                                t-options='{"widget": "monetary", "display_currency": o.currency_id}'
+                                            />
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <div class="clearfix mb-6">
+                        <div id="total" class="row">
+                            <div t-attf-class="#{'col-6' if report_type != 'html' else 'col-sm-7 col-md-6'} ms-auto">
+                                <table  class="table table-sm table-borderless" style="page-break-inside: avoid;">
+                                    <t t-set="tax_totals" t-value="o.tax_totals"/>
+                                    <t t-foreach="tax_totals['groups_by_subtotal'][subtotal_to_show]" t-as="amount_by_group">
+                                        <tr>
+                                            <t t-if="tax_totals['display_tax_base']">
+                                                <td>
+                                                    <span t-esc="amount_by_group['tax_group_name']"/>
+                                                    <span class="text-nowrap"> on
+                                                        <t t-esc="amount_by_group['formatted_tax_group_base_amount']"/>
+                                                    </span>
+                                                </td>
+                                                <td class="text-end o_price_total">
+                                                    <span class="text-nowrap" t-esc="amount_by_group['formatted_tax_group_amount']"/>
+                                                </td>
+                                            </t>
+                                            <t t-else="">
+                                                <td><span class="text-nowrap" t-esc="amount_by_group['tax_group_name']"/></td>
+                                                <td class="text-end o_price_total">
+                                                    <span class="text-nowrap" t-esc="amount_by_group['formatted_tax_group_amount']" />
+                                                </td>
+                                            </t>
+                                        </tr>
+
+                                    </t>
+
+                                    <t t-foreach="tax_totals['subtotals']" t-as="subtotal">
+                                        <tr class="border-black o_subtotal">
+                                            <td><strong t-esc="subtotal['name']"/></td>
+
+                                            <td class="text-end">
+                                                <span
+                                                    t-att-class="oe_subtotal_footer_separator"
+                                                    t-esc="subtotal['formatted_amount']"
+                                                />
+                                            </td>
+                                        </tr>
+
+                                        <t t-set="subtotal_to_show" t-value="subtotal['name']"/>
+                                        <t t-call="account.tax_groups_totals"/>
+                                    </t>
+
+                                    <!--Total amount with all taxes-->
+                                    <tr class="border-black o_total">
+                                        <td><strong>Total TTC</strong></td>
+                                        <td class="text-end">
+                                            <span t-esc="tax_totals['formatted_amount_total']"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <p t-if="o.amount_ttc_letter">
+                        Arrêté à la somme de : <strong><b><span t-field="o.amount_ttc_letter" /></b></strong>
+                    </p>
+                    <p t-if="o.invoice_payment_ref">
+                        Veuillez utiliser la référence suivante pour votre paiement : <b><span t-field="o.invoice_payment_ref"/></b>
+                    </p>
+                    <p t-if="o.narration" name="narration">
+                        <span t-field="o.narration"/>
+                    </p>
+                    <p t-if="o.invoice_payment_term_id" name="payment_term">
+                        <span t-field="o.invoice_payment_term_id.note"/>
+                    </p>
+                    <p t-if="o.fiscal_position_id.note" name="note">
+                        <span t-field="o.fiscal_position_id.note"/>
+                    </p>
+<!--                    <div id="qrcode" t-if="(o.partner_id.country_id.code in ['BE', 'AT', 'DE', 'FI', 'NL']) and (o.company_id.qr_code) and (o.currency_id.name == 'EUR') and (o.partner_bank_id.acc_number != False)">-->
+<!--                        <p t-if="(o.partner_bank_id.qr_code_valid)">-->
+<!--                            <strong class="text-center">Scannez-moi avec votre application bancaire.</strong><br /><br />-->
+<!--                            <img class="border border-dark rounded" t-att-src="o.partner_bank_id.build_qr_code_url(o.residual,(o.invoice_payment_ref) if (o.invoice_payment_ref) else o.invoice_number)"/>-->
+<!--                        </p>-->
+<!--                        <p t-if="(o.partner_bank_id.qr_code_valid == False)">-->
+<!--                            <strong class="text-center">Les informations du code QR SEPA ne sont pas définies correctement.</strong><br />-->
+<!--                        </p>-->
+<!--                    </div>-->
+
+                </div>
+
+                <div class="footer">
+                    <hr color="#4682B4" size='1'/>
+                    <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                          <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                         <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                         <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                    </div>
+		        </div>
+
+            </t>
+            </t>
+        </template>
+
+   </data>
+</odoo>

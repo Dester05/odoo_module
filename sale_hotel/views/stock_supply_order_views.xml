@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+      <record id="stock_supply_order_views_form" model="ir.ui.view">
+            <field name="name">stock.supply.order.form</field>
+            <field name="model">stock.supply.order</field>
+            <field name="arch" type="xml">
+                <form delete="false"  string="Demande approvisionnement">
+                    <header>
+
+                        <button name="submit"
+                            string="Soumettre"
+                            states="draft"
+                            type="object" class="btn-success"
+                        />
+
+                        <button name="set_refused"
+                            string="Refuser"
+                            states="open"
+                            type="object" class="btn-success"
+                        />
+
+                        <button name="stock_supply_order_transform_to_stock_picking"
+                            string="transformer en transfert interne"
+                            attrs="{'invisible' : ['|',('picking_id', '!=', False),('state','in',['draft'])]}"
+                            type="object" class="btn-success"
+                        />
+
+                        <button name="set_draft"
+                            string="set draft"
+                            states="done,open"
+                            groups="base.group_no_one"
+                            type="object" class="btn-default"
+                        />
+
+                        <field name="state" readonly="1" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" >
+                            <button class="oe_stat_button" type="object" string="Transfert(s)"
+                                name="action_get_picking_view"  icon="fa-shopping-cart"
+                                    attrs="{'invisible' : [('picking_id', '=', False)]}"
+                            >
+
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <label for="name" string="Nom" />
+                            <h1>
+                                <field name="name" />
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group >
+                                <field name="code" readonly="1" />
+                                <field name="date_order" attrs="{'readonly' : [('state', 'in', ['open','close'])]}"/>
+                                <field name="responsible_id" readonly="1" />
+                                <field name="user_dest_id" attrs="{'readonly' : [('state', 'in', ['open','close'])]}" />
+                            </group>
+                            <group attrs="{'readonly' : [('state', 'in', ['open','close'])]}">
+                                <field name="location_src_id" domain="[('usage','in',['internal']),('agence_id','=',agence_id)]" attrs="{'readonly' : [('state', 'in', ['open','close'])]}" groups="base.group_erp_manager" />
+                                <field name="location_dest_id" domain="[('usage','in',['internal']),('agence_id','=',agence_id)]" attrs="{'readonly' : [('state', 'in', ['open','close'])]}" groups="base.group_erp_manager"/>
+                                <field name="picking_type_id" required="1" domain="[('code','in',['internal'])]" attrs="{'readonly' : [('state', 'in', ['open','close'])]}"  />
+                                <field name="work_place_id"/>
+                                <field name="agence_id" groups="base.group_erp_manager"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="infos" name="infos">
+                                <field name="line_ids" attrs="{'readonly' : [('state', 'in', ['open','close'])]}">
+                                    <tree editable="bottom" decoration-warning="qty_to_need &lt; actual_qty"  decoration-success="qty_to_need == actual_qty ">
+                                        <field name="stock_supply_id" invisible="1" />
+                                        <field name="product_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                                        <field name="qty_to_need"/>
+                                        <field name="actual_qty"/>
+                                        <field name="location_src_id"/>
+                                    </tree>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="stock_supply_id"/>
+                                                <field name="product_id"/>
+                                                <field name="location_src_id"/>
+                                            </group>
+                                            <group>
+                                                <field name="qty_to_need" />
+                                                <field name="actual_qty" />
+                                            </group>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                            <page name="other" string="Autre infos">
+                                <group>
+                                    <group>
+                                        <field name="picking_id" readonly="1" />
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez ce projet btp pour suivre automatiquement les événements associés aux tâches et aux problèmes de ce projet." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+      </record>
+
+      <record id="stock_supply_order_views_tree" model="ir.ui.view">
+            <field name="name">stock.supply.order.tree</field>
+            <field name="model">stock.supply.order</field>
+            <field name="arch" type="xml">
+                <tree delete="false" string=">Demande Approvisionnement" decoration-success="state=='done'" decoration-warning="state=='open'">
+                    <field name="code"/>
+                    <field name="responsible_id"/>
+                    <field name="location_src_id"/>
+                    <field name="location_dest_id"/>
+                    <field name="work_place_id"/>
+                    <field name="date_order"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+      </record>
+
+      <record id="stock_supply_order_views_search" model="ir.ui.view">
+            <field name="name">stock.supply.order.search</field>
+            <field name="model">stock.supply.order</field>
+            <field name="arch" type="xml">
+                <search string="Demande Approvisionnement">
+                    <field name="name"  string="Demande Approvisionnement" filter_domain="['|','|','|','|',('name','ilike',self),('location_src_id','ilike',self),('code','ilike',self),('work_place_id','ilike',self),('location_dest_id','ilike',self)]" />
+
+                    <filter
+                        name="draft"
+                        string="Brouillon"
+                        domain="[('state','=', 'draft')]"
+                    />
+                    <filter
+                        name="open"
+                        string="Encours"
+                        domain="[('state','=', 'open')]"
+                    />
+                    <filter
+                        name="done"
+                        string="Terminés"
+                        domain="[('state','=', 'done')]"
+                    />
+                    <filter
+                        name="my_approv"
+                        string="Mes Demandes"
+                        domain="[('responsible_id','=', uid)]"
+                    />
+
+                    <group expand="0" string="Group By">
+                        <filter name="Date" string="Date" domain="[]" context="{'group_by':'date_order'}"/>
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+      </record>
+
+      <record id="stock_supply_order_action" model="ir.actions.act_window">
+            <field name="name">Demande approvisionnement</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.supply.order</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="stock_supply_order_views_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_my_approv':1}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une nouvelle demande d'approvisionnement
+                </p>
+            </field>
+        </record>
+
+      <record id="action_stock_supply_order_views_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="15"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="stock_supply_order_views_tree"/>
+            <field name="act_window_id" ref="stock_supply_order_action"/>
+        </record>
+
+      <record id="action_stock_supply_order_views_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="20"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="stock_supply_order_views_form"/>
+            <field name="act_window_id" ref="stock_supply_order_action"/>
+        </record>
+
+
+        <menuitem id="menu_stock_supply_order"
+            parent="stock.menu_stock_warehouse_mgmt"
+            sequence="50"
+            name="Demande d'approvisionnement"
+            action="stock_supply_order_action"/>
+
+        <menuitem id="pos_stock_supply_order"
+              parent="point_of_sale.menu_point_of_sale"
+              action="stock_supply_order_action"
+              sequence="61"
+              name="Demande d'approvisionnement"/>
+
+<!--        <menuitem id="hotel_stock_supply_order_menu"-->
+<!--            parent="hotel.hotel_management_menu"-->
+<!--            name="Magasin"-->
+<!--            sequence="22"-->
+<!--            action="stock_supply_order_action"-->
+<!--        />-->
+
+<!--       <menuitem id="hotel_stock_supply_order"-->
+<!--            parent="hotel_stock_supply_order_menu"-->
+<!--            sequence="5"-->
+<!--            name="Demande d'approvisionnement"-->
+<!--            action="stock_supply_order_action"/>-->
+
+
+  </data>
+</odoo>

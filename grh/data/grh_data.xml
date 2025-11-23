@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="dep_dg" model="hr.department">
+            <field name="name">Direction Générale</field>
+        </record>
+
+        <record id="dep_1" model="hr.department">
+            <field name="name">Direction Finance</field>
+            <field name="parent_id" ref="dep_dg"/>
+        </record>
+
+        <record id="dep_2" model="hr.department">
+            <field name="name">Direction Comptabilité</field>
+            <field name="parent_id" ref="dep_dg"/>
+        </record>
+
+        <record id="dep_3" model="hr.department">
+            <field name="name">Direction Commerçiale</field>
+            <field name="parent_id" ref="dep_dg"/>
+        </record>
+
+        <record id="dep_4" model="hr.department">
+            <field name="name">Direction Marketing</field>
+            <field name="parent_id" ref="dep_dg"/>
+        </record>
+
+        <record id="dep_5" model="hr.department">
+            <field name="name">Direction Technique</field>
+            <field name="parent_id" ref="dep_dg"/>
+        </record>
+
+        <record id="dep_6" model="hr.department">
+            <field name="name">Direction Informatique</field>
+            <field name="parent_id" ref="dep_dg"/>
+        </record>
+
+        <record id="dep_7" model="hr.department">
+            <field name="name">Direction Administratif</field>
+            <field name="parent_id" ref="dep_dg"/>
+        </record>
+
+    </data>
+</odoo>

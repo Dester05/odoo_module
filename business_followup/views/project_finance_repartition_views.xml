@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        
+        <record id="project_finance_repartition_views_form" model="ir.ui.view">
+            <field name="name">project.finance.repartition.form</field>
+            <field name="model">project.finance.repartition</field>
+            <field name="arch" type="xml">
+                <form delete="false" string="Repartition finance">
+                    <header>
+
+                        <button name="set_done"
+                                invisible="state == 'done'"
+                                string="Validé"
+                                type="object" class="oe_highlight o_expense_submit"
+                                groups="business_followup.group_manager"/>
+
+                        <button name="set_draft"
+                                invisible="state == 'draft'"
+                                string="Set Draft"
+                                type="object" class="btn btn-danger"
+                                groups="base.group_no_one"/>
+                        
+                        <field name="state" readonly="1" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nom de la commission" required="1"  readonly="state in ['done']"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="id" invisible="1" />
+                                <field name="date" required="1" readonly="state in ['done']" />
+                            </group>
+                            <group>
+                                 <field name="project_src_id"  readonly="state in ['done']"  />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="infos" name="infos">
+                                <field name="line_ids" editable="bottom" readonly="state in ['done']" />
+                            </page>
+                            <page>
+                                <field name="business_followup_id"/>
+                            </page>
+
+                        </notebook>
+                        
+                    </sheet>
+                    
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez cette activité " />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <record id="project_finance_repartition_views_tree" model="ir.ui.view">
+            <field name="model">project.finance.repartition</field>
+            <field name="arch" type="xml">
+                <tree string="Repartition finance"  decoration-warning="state == 'draft' " >
+                    <field name="name" />
+                    <field name="date" />
+                    <field name="project_src_id" />
+                    <field name="line_ids" />
+                    <field name="state"  />
+                </tree>
+            </field>
+        </record>
+        
+        <record id="project_finance_repartition_views_search" model="ir.ui.view">
+            <field name="model">project.finance.repartition</field>
+            <field name="arch" type="xml">
+                <search string="Repartition">
+                    <field name="name" filter_domain="['|',('name','ilike',self),('project_src_id','ilike',self)]" string="Repartition"/>
+                    <separator/>
+                   <field name="create_uid"/>
+                    <group expand="0" string="Group By">
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="created_month" string="Creation Date" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <record id="project_finance_repartition_action" model="ir.actions.act_window">
+            <field name="name">Commission</field>
+            <field name="res_model">project.finance.repartition</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="project_finance_repartition_views_search"/>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Clic pour ajouter une nouvelle commission
+              </p><p>
+
+              </p>
+            </field>
+        </record>
+        
+        <record model="ir.actions.act_window.view" id="action_project_finance_repartition_views_form">
+            <field name="act_window_id" ref="project_finance_repartition_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="project_finance_repartition_views_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_project_finance_repartition_views_tree">
+            <field name="act_window_id" ref="project_finance_repartition_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="project_finance_repartition_views_tree"/>
+         </record>
+
+        <menuitem id="menu_project_finance_repartition"
+			parent="menu_business_followup"
+			sequence="10"
+			name="Commission"
+            action="project_finance_repartition_action"
+            groups="business_followup.group_manager"
+        />
+
+<!--        LINES REPARTITIONS-->
+
+        <record id="project_finance_repartition_line_views_form" model="ir.ui.view">
+            <field name="name">project.finance.repartition.line.form</field>
+            <field name="model">project.finance.repartition.line</field>
+            <field name="arch" type="xml">
+                <form string="Ligne de commission">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nom de la commission" required="1" />
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="employee_id"  />
+                                <field name="partner_id" />
+                                <field name="project_execution_rate" />
+                                <field name="project_contributor_rate" />
+                            </group>
+                            <group>
+                                <field name="project_src_id"  />
+                            </group>
+                        </group>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="project_finance_repartition_line_views_tree" model="ir.ui.view">
+            <field name="name">project.finance.repartition.line.tree</field>
+            <field name="model">project.finance.repartition.line</field>
+            <field name="arch" type="xml">
+                <tree string="Commission Line">
+                    <field name="name" />
+                    <field name="employee_id"  />
+                    <field name="partner_id" />
+                    <field name="project_execution_rate" />
+                    <field name="project_contributor_rate" />
+                </tree>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_employee_sanction_form" model="ir.ui.view">
+            <field name="name">hr.employee.sanction.form.grh</field>
+            <field name="model">hr.employee.sanction</field>
+            <field name="arch" type="xml">
+                <form string="Sanction ">
+                    <sheet>
+                        <group name="employee_sanction">
+                            <group>
+                                <field name="nom_faute"/>
+                                <field name="description_faute" />
+                                <field name="date_faute" />
+                                <field name="degre_gravite" />
+                                <field name="commenditaire" />
+
+                            </group>
+                            <group>
+                                <field name="employee_id" />
+                                <field name="type_sanction" />
+                                <field name="cout_sanction" />
+                                <field name="date_sanction" />
+                                <field name="date_validation" />
+                                <field name="personne_validee" />
+                                <field name="consequence_sanction" />
+                            </group>
+                        </group>
+
+                    </sheet>
+                </form>
+           </field>
+        </record>
+         <record id="view_hr_employee_sanction_tree" model="ir.ui.view">
+            <field name="name">hr.employee.sanction.tree.grh</field>
+            <field name="model">hr.employee.sanction</field>
+            <field name="arch" type="xml">
+                <tree string="Liste des Sanctions ">
+                        <field name="employee_id"/>
+                        <field name="nom_faute"/>
+                        <field name="type_sanction" />
+                        <!--<field name="description" />-->
+                        <field name="date_faute" />
+                        <field name="degre_gravite" />
+                        <field name="commenditaire" />
+                        <!--<field name="cout_sanction" />-->
+                        <field name="date_sanction" />
+                        <field name="date_validation" />
+                        <field name="personne_validee" />
+
+
+                </tree>
+           </field>
+        </record>
+        
+        <record id="view_hr_employee_sanction_search" model="ir.ui.view">
+            <field name="model">hr.employee.sanction</field>
+            <field name="arch" type="xml">
+                <search string="Santions">
+                    <field name="nom_faute" filter_domain="['|','|','|',('nom_faute','ilike',self),('employee_id','ilike',self),('type_sanction','ilike',self),('commenditaire','ilike',self)]" string="Sanction"/>
+                    <filter string="Employee" name="employee_id" />
+                    <separator/>
+                   <field name="create_uid"/>
+                    <group expand="0" string="Group By">
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="employee" string="employée" domain="[]" context="{'group_by':'employee_id'}" />
+                        <filter name="created_month" string="Creation Date" domain="[]" context="{'group_by':'create_date'}"/>
+
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="hr_hr_employee_sanction_action" model="ir.actions.act_window">
+            <field name="name">Sanctions</field>
+            <field name="res_model">hr.employee.sanction</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="view_id" eval="view_hr_employee_sanction_search"/>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Clic pour ajouter une sanction
+              </p><p>
+
+              </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_view_hr_employee_sanction_form">
+            <field name="act_window_id" ref="hr_hr_employee_sanction_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_hr_employee_sanction_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_view_hr_employee_sanction_tree">
+            <field name="act_window_id" ref="hr_hr_employee_sanction_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_hr_employee_sanction_tree"/>
+         </record>
+
+
+        <menuitem id="menu_hr_bank_santion"
+            parent="hr.menu_human_resources_configuration"
+            sequence="50"
+            name="Sanctions"
+            action="hr_hr_employee_sanction_action"
+            groups="grh.group_manager"/>
+        
+        
+    </data>
+</odoo>

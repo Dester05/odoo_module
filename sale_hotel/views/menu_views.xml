@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+	    <menuitem id="menu_sale_hotel_root"
+		sequence="10"
+		name="Managment"
+		web_icon="sale_hotel,static/description/icon.png"/>
+		
+		<menuitem id="menu_sale_hotel_gescom"
+			parent="menu_sale_hotel_root"
+			sequence="5"
+			name="GESCOM"/>
+		
+		<menuitem id="menu_sale_hotel_analyse"
+			parent="menu_sale_hotel_root"
+			sequence="10"
+			name="ANALYSES"/>
+
+		<menuitem id="menu_sale_hotel_finance"
+			parent="menu_sale_hotel_root"
+			sequence="15"
+				  groups="sale_hotel.group_financial"
+			name="FINANCES"/>
+
+		<menuitem id="menu_sale_hotel_report"
+			parent="menu_sale_hotel_root"
+			sequence="20"
+			name="RAPPORTS"/>
+
+		<menuitem id="menu_sale_hotel_synchro"
+			parent="menu_sale_hotel_root"
+			sequence="23"
+			name="SYNCHO"/>
+
+<!--		gescom-->
+		<menuitem id="menu_sale_hotel_partner"
+			parent="menu_sale_hotel_gescom"
+			sequence="10"
+			action="contacts.action_contacts"
+			name="Clients"/>
+
+		<menuitem id="menu_sale_hotel_product"
+			parent="menu_sale_hotel_gescom"
+			sequence="15"
+			name="Articles"/>
+
+		<menuitem id="menu_sale_hotel_product_product"
+			parent="menu_sale_hotel_product"
+			sequence="5"
+			action="sale.product_template_action"
+			name="Articles"/>
+
+		<menuitem id="menu_sale_hotel_product_categ"
+			parent="menu_sale_hotel_product"
+			sequence="10"
+			action="product.product_category_action_form"
+			name="Catégorie d'articles"/>
+
+		<menuitem id="menu_sale_hotel_purchase"
+			parent="menu_sale_hotel_gescom"
+			sequence="20"
+			action="purchase.purchase_rfq"
+			name="Achats"/>
+
+		<menuitem id="menu_sale_lgd_pos"
+			parent="menu_sale_hotel_gescom"
+			sequence="21"
+			action="point_of_sale.action_pos_config_kanban"
+			name="Point de Vente"/>
+
+<!--		block analyse-->
+		<menuitem id="menu_sale_hotel_line_cmd"
+			parent="menu_sale_hotel_analyse"
+			sequence="23"
+			groups="sale_hotel.group_manager"
+			name="Lignes Commandes"/>
+
+<!--		block finance-->
+		<menuitem id="menu_sale_hotel_expense"
+			parent="menu_sale_hotel_finance"
+			sequence="25"
+			action="hr_expense.hr_expense_actions_my_all"
+			name="Dépenses"/>
+
+		<menuitem id="menu_sale_hotel_paiement"
+			parent="menu_sale_hotel_finance"
+			sequence="30"
+			action="account.action_account_payments"
+			groups="sale_hotel.group_financial"
+			name="Paiement Client"/>
+
+		<menuitem id="menu_sale_hotel_paiement_four"
+			parent="menu_sale_hotel_finance"
+			sequence="31"
+			action="account.action_account_payments_payable"
+			groups="sale_hotel.group_financial"
+			name="Paiement Fournisseur"/>
+
+		<menuitem id="menu_financial"
+            parent="account.menu_finance"
+            sequence="90"
+				  groups="sale_hotel.group_financial"
+            name="Caisse Hotel"/>
+
+		<menuitem id="menu_sale_hotel_caisse"
+			parent="menu_sale_hotel_finance"
+			sequence="35"
+				  groups="sale_hotel.group_financial"
+			name="Caisse"/>
+
+		<menuitem id="menu_caisse"
+            parent="menu_sale_hotel_caisse"
+            sequence="40"
+            name="Caisse/paiement"
+            action="account.action_account_payments"/>
+
+<!--		block rapport-->
+		<menuitem id="menu_statistic"
+            parent="menu_sale_hotel_report"
+            sequence="50"
+            name="Statistiques"
+            />
+
+<!--		<menuitem id="menu_statistic_sale"-->
+<!--            parent="menu_statistic"-->
+<!--            sequence="10"-->
+<!--            name="Statistique Vente"-->
+<!--            action="statistic_sale_products_action"/>-->
+
+		<menuitem id="menu_report"
+            parent="menu_sale_hotel_report"
+            sequence="55"
+            name="Rapports"
+            />
+
+		<menuitem id="menu_pdf_stock_report"
+            parent="stock.menu_stock_root"
+            sequence="81"
+            name="Pdf Stock Report"
+			groups="sale_hotel.group_officer"
+            />
+
+
+
+    </data>
+</odoo>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_employee_categorie_form" model="ir.ui.view">
+            <field name="name">hr.employee.categorie.form.grh</field>
+            <field name="model">hr.employee.categorie</field>
+            <field name="arch" type="xml">
+                <form string="Catégorie Employée">
+                    <sheet>
+                        <group >
+                            <field name="name"/>
+                        </group>
+                        <group >
+                            <field name="parent_id"/>
+                        </group>
+                    </sheet>
+
+                </form>
+            </field>
+
+
+        </record>
+        <record id="view_hr_employee_categorie_tree" model="ir.ui.view">
+            <field name="name">hr.employee.categorie.tree.grh</field>
+            <field name="model">hr.employee.categorie</field>
+            <field name="arch" type="xml">
+                <tree string="Catégorie Employée">
+
+                    <field name="complete_name"/>
+
+
+                </tree>
+           </field>
+        </record>
+
+    </data>
+</odoo>

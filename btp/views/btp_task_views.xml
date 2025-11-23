@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="btp_task_form" model="ir.ui.view">
+            <field name="name">btp.project.base.task.form</field>
+            <field name="model">btp.project.task</field>
+            <field name="arch" type="xml">
+                <form string="Tâches">
+                    <header>
+                        <button name="set_close"
+                            string="Certifié La Tâche" type="object"
+                            groups="btp.group_manager"
+                                invisible="state not in ['open']"
+                            class="btn btn-success"/>
+
+                        <button name="set_open"
+                            string="Ouvrir La Tâche" type="object"
+                            groups="btp.group_manager"
+                                invisible="state not in ['close']"
+                            class="btn btn-danger"/>
+
+                        <button name="loading_default_resource"
+                                    string="charger ressource par défaut"
+                                    type="object"
+                                        invisible="task_activity == True"
+                                    class="btn btn-default"/>
+
+                        <field name="state" readonly="1" widget="statusbar" />
+                    </header>
+                    <sheet>
+
+                        <widget name="web_ribbon" title="Certifié" bg_color="bg-success" invisible="state in ['open']"  />
+                        <widget name="web_ribbon" title="Non Certifié" bg_color="bg-danger" invisible="state not in ['open']" />
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nom de la tâche" required="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="task_activity" />
+                                <field name="nature" />
+                                <field name="is_macro_activity" />
+                                <field name="uom_id" />
+                                <field name="quantity"   />
+                                <field name="time_unit" invisible="0" />
+                                <field name="id" invisible="1" />
+                            </group>
+                            <group>
+                                <field name="product_id"  context="{'default_name':name,'default_type':'service'}" />
+
+                                <field name="tag_ids" widget="many2many_tags" />
+
+                                <field name="provisional_total_amount"/>
+                                <field name="resource_planned_hours"/>
+                                <field name="resource_planned_days"/>
+                                <field name="sequence"  />
+                                <field name="sequence_chn"  />
+
+                            </group>
+                        </group>
+                        <notebook>
+
+
+                            <page string="Ressources" invisible="task_activity == True">
+                                <field name="resource_ids" >
+                                    <tree editable="bottom">
+                                        <field name="resource_id" required="1" />
+                                        <field name="resource_type" optional="hide" />
+                                        <field name="quantity" />
+                                        <field name="time_unit" />
+                                        <field name="coefficient" invisible="resource_type in ['material','financial'] " />
+                                        <field name="resource_time_prev" invisible="resource_type in ['material','financial']" />
+                                        <field name="uom_time_resource_id" string="UdM" />
+                                        <field name="currency_id" optional="hide"/>
+                                        <field name="price_unit" widget="monetary" options="{'currency_field': 'currency_id'}" />
+
+                                        <field name="total_resource_time_prev" sum="total" />
+                                        <field name="total_amount_prev" sum="total"  />
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <page string="Description">
+                                <field name="description"/>
+                            </page>
+
+                            <page string="Méthodologie d'exécution">
+                                <field name="execution_methode_ids" context="{'default_btp_task_id': id}"/>
+                            </page>
+
+                            <page string="FT">
+                                <field name="fiche_technique_ressource"/>
+                            </page>
+
+                            <page string="Config">
+                                <group>
+                                    <group>
+                                        <field name="uom_id" />
+                                        <field name="currency_id" invisible="1"/>
+                                    </group>
+                                    <group>
+                                         <field name="price_unit" widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                         <field name="uom_time_resource_id" invisible="1" />
+
+                                    </group>
+                                    <group>
+
+                                    </group>
+                                    <group>
+                                        <field name="sequence"  />
+                                        <field name="sequence_chn"  />
+                                    </group>
+                                </group>
+                            </page>
+
+                        </notebook>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="btp_task_tree" model="ir.ui.view">
+            <field name="name">btp.project.base.task.tree</field>
+            <field name="model">btp.project.task</field>
+            <field name="arch" type="xml">
+                    <tree>
+                        <field name="name"/>
+                        <field name="uom_id" />
+                        <field name="price_unit" optional="hide" />
+                        <field name="time_unit" />
+                        <field name="provisional_total_amount" sum="total" />
+                        <field name="resource_planned_hours" sum="total" />
+                        <field name="resource_planned_days" sum="total" />
+                        <field name="nature" />
+                        <field name="sequence_chn" />
+                        <field name="resource_ids" />
+
+                    </tree>
+            </field>
+        </record>
+
+
+        <record id="btp_task_kanban" model="ir.ui.view">
+            <field name="name">btp.base.task.kanban</field>
+            <field name="model">btp.project.task</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="name"/>
+                    <field name="uom_id" />
+                    <field name="price_unit" />
+                    <field name="time_unit" />
+                    <field name="resource_ids" />
+                    <field name="currency_id"/>
+                    <field name="task_activity"/>
+                    <field name="nature" />
+                    <field name="quantity" />
+                    <field name="provisional_total_amount" />
+                    <field name="resource_planned_hours" />
+                    <templates>
+                        <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_vignette">
+                                <field name="name"/><br/>
+                                <div class="oe_kanban_details">
+<!--                                    COÛT UNITAIRE: <field name="price_unit" widget="monetary" options="{'currency_field': 'currency_id'}"  /><br/>-->
+                                    Quantité: <field name="quantity"  /><br/>
+                                    <field name="tag_ids" widget="many2many_tags" /><br/>
+                                    Temps Exec Unitaire: <field name="time_unit"  /><br/>
+                                    Temps planifié(hrs): <field name="resource_planned_hours"  /><br/>
+                                    Coût planifié: <field name="provisional_total_amount" widget="monetary" options="{'currency_field': 'currency_id'}"  /><br/>
+                                </div>
+
+                                <div class="oe_kanban_bottom_rigth">
+                                    unité Tâche: <field name="uom_id"/><br/>
+                                    Nature: <field name="nature" widget="label_selection" options="{'classes': {'task': 'info', 'activity': 'success'}}" /><br/>
+
+                                </div>
+                            </div>
+                        </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="btp_task_filter" model="ir.ui.view">
+            <field name="name">btp.project.base.task.search</field>
+            <field name="model">btp.project.task</field>
+            <field name="arch" type="xml">
+                <search string="Tâche ">
+                    <field name="name" string="Tâches" filter_domain="['|','|','|','|','|','|',('name','ilike',self),('resource_ids','ilike',self),('uom_id','ilike',self),('price_unit','ilike',self),('tag_ids','ilike',self),('sequence_chn','ilike',self),('sequence','ilike',self)]"/>
+                    <field name="name" string="Tâches2" filter_domain="['|','|','|','|','|','|',('name','ilike',self),('resource_ids','ilike',self),('uom_id','ilike',self),('price_unit','ilike',self),('tag_ids','ilike',self),('sequence_chn','ilike',self),('sequence','ilike',self)]"/>
+
+                    <filter string="Activités" name="activity" domain="[('nature', '=','activity')]"/>
+                    <filter string="Tâches" name="task" domain="[('nature', '=','task')]"/>
+
+                    <filter string="Is Import" name="is_import" domain="[('is_import', '=', True)]"/>
+
+                    <field string="Etiquette" name="tag_ids" />
+                    <field string="Chaine Sequence" name="sequence_chn" />
+
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter name="uom" string="Unité" domain="[]" context="{'group_by':'uom_id'}"/>
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="btp_task_base_action" model="ir.actions.act_window">
+            <field name="name">Banque des Tâches </field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">btp.project.task</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" ref="btp_task_filter"/>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_task':1}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une nouvelle tâche dans la banque de tâches.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_btp_task_form">
+            <field name="act_window_id" ref="btp_task_base_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="btp_task_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_btp_task_tree">
+            <field name="act_window_id" ref="btp_task_base_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="btp_task_tree"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_btp_task_kanban">
+            <field name="act_window_id" ref="btp_task_base_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="btp_task_kanban"/>
+        </record>
+
+        <menuitem id="menu_btp_base_task"
+            parent="menu_btp_task_root"
+            sequence="25"
+            name="Banque des Tâches"
+            action="btp_task_base_action"/>
+
+
+
+<!--        TASK LINE-->
+
+        <record id="task_resource_line_form" model="ir.ui.view">
+            <field name="name">task.resource.line.form</field>
+            <field name="model">task.resource.line</field>
+            <field name="arch" type="xml">
+                <form string="Ressources">
+                    <sheet>
+
+                        <group>
+                            <group>
+                                <field name="resource_id" />
+                            </group>
+                            <group>
+                                <field name="btp_task_id" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="infos">
+                                <group>
+                                    <group>
+                                        <field name="quantity" />
+                                        <field name="uom_coast_id" />
+                                        <field name="currency_id" invisible="1"/>
+                                        <field name="price_unit" widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                    </group>
+                                    <group>
+                                        <field name="uom_time_resource_id" invisible="0" />
+                                        <field name="time_unit" />
+                                    </group>
+                                </group>
+                            </page>
+
+                        </notebook>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="task_resource_line_tree" model="ir.ui.view">
+            <field name="name">task.resource.line.tree</field>
+            <field name="model">task.resource.line</field>
+            <field name="arch" type="xml">
+                <tree >
+                        <field name="resource_id" />
+                        <field name="resource_type" optional="hide" />
+                        <field name="quantity" />
+                        <field name="time_unit" />
+                        <field name="coefficient" invisible="resource_type in ['material','financial']"/>
+                        <field name="resource_time_prev" invisible="resource_type in ['material','financial']" />
+                        <field name="uom_time_resource_id" string="UdM" />
+                        <field name="currency_id" optional="hide"/>
+                        <field name="price_unit" widget="monetary" options="{'currency_field': 'currency_id'}" />
+
+                        <field name="total_resource_time_prev" sum="total" />
+                        <field name="total_amount_prev" sum="total"  />
+                    </tree>
+            </field>
+        </record>
+
+
+
+    </data>
+</odoo>
