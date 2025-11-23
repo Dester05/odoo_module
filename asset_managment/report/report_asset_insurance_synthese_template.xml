@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_frenchcheck_list_asset_insurance" model="report.paperformat">
+            <field name="name">French Check list asset insurance</field>
+            <field name="default" eval="True"/>
+<!--             <field name="margin_top">25</field> &lt;!&ndash; definir marge haut entete &ndash;&gt;-->
+<!--             <field name="margin_bottom">20</field> &lt;!&ndash; definir marge bas entete  &ndash;&gt;-->
+<!--             <field name="header_spacing">20</field> &lt;!&ndash; definir hauteur entete  &ndash;&gt;-->
+            <field name="orientation">Landscape</field>
+        </record>
+
+       <report id="list_asset_insurance_synthese_report"
+               model="asset.report.wizard"
+               string="Liste synthese contrat assurance"
+               report_type="qweb-pdf"
+               attachment_use="True"
+               name="asset_managment.list_asset_insurance_synthese_action"
+               file="asset_managment.list_asset_insurance_synthese_action"
+               paperformat="paperformat_frenchcheck_list_asset_insurance"
+               print_report_name="'synthese_sinistre_assurance_%s'"
+
+               />
+
+       <template id="list_asset_insurance_synthese_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="asset_managment.list_asset_insurance_synthese_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  user.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="list_asset_insurance_synthese_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                        <div class="header">
+                            <div class="row">
+                                <div class="col-5 mb4">
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:100px;" alt="Logo"/>
+                                </div>
+                                <div class="col-2 text-left"   name="company_address">
+<!--                                    <span t-field="res_company.street"/><br/>-->
+<!--                                    BP. <span t-field="res_company.zip"/>  <span t-field="res_company.city"/> <br/>-->
+<!--                                    <strong>Tel: </strong> <span t-field="res_company.phone" /><br/>-->
+                                </div>
+                                <div class="col-5 text-right"   name="company_address">
+<!--                                    <br/>-->
+<!--                                    <strong>RC: </strong><span t-field="res_company.company_registry"/><br/>-->
+<!--                                    <strong>N.IU: </strong> <span t-field="res_company.vat" /><br/>-->
+                                    <div align="center" style="border: 1px solid black;padding:10px;" >
+                                        SYNTHESE DES SINISTRES ET INDEMNISATIONS DU <span t-esc="doc.date_start.strftime('%d-%m-%Y')"/> AU <span t-esc="doc.date_close.strftime('%d-%m-%Y')"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div t-if="res_company.logo" class="row zero_min_height">
+                                <div class="col-12">
+                                    <div style="border-bottom: 1px solid black;"/>
+                                </div>
+                            </div>
+                        </div>
+
+                       <div class="page" style="font-family:verdana, serif;font-size:0.75em;">
+                           <table class="table table-bordered">
+                               <tr class="th_color">
+
+                                    <th class="text-center"> N° </th>
+                                    <th class="text-center"> NATURE DU SINISTRE </th>
+                                    <th class="text-center"> DATE SURVENANCE </th>
+                                    <th class="text-center"> PERIODE DE SURVENANCE </th>
+                                    <th class="text-center"> NIVEAU DE LA PROCEDURE</th>
+                                    <th class="text-center"> MONTANT TTC RECOUVRE EN CFA </th>
+                                    <th class="text-center"> DATE RECOUVREMENT </th>
+                                    <th class="text-center"> OBSERVATION </th>
+
+                                </tr>
+                               <t t-set="colspan" t-value="8"/>
+                               <t t-foreach="doc.get_list_synthese_insur_fol()" t-as="line">
+                                   <t t-set="i" t-value="1"/>
+
+                                        <tr class="">
+
+                                                <td class="text-center"><span t-esc="i"/></td>
+
+                                                <td class="text-center"> <span t-esc="line['sinister_nature']"/> </td>
+                                                <td class="text-center"> <span t-esc="line['date_occurence']"/> </td>
+                                                <td class="text-center"> <span t-esc="line['date_period_occurrence']"/> </td>
+                                                <td class="text-center"> <span t-esc="line['procedure_level']"/>  </td>
+                                                <td class="text-center"> <span t-esc="line['amount_ttc_recovered']"/>  </td>
+                                                <td class="text-center"> <span t-esc="line['date_recovered']"/>  </td>
+                                                <td class="text-center"> <span t-esc="line['observation']"/>  </td>
+                                                 <t t-set="i" t-value="i+1"/>
+                                        </tr>
+                                        <tr class="" >
+                                            <td t-att-colspan="colspan" class="text-center"> . </td>
+                                        </tr>
+
+                           </t>
+
+                           </table>
+                       </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+
+   </data>
+</odoo>

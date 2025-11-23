@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+	    <menuitem id="menu_ged_root"
+			sequence="5"
+			name="G.E.D"
+			web_icon="gesdoc,static/img/ged.png"/>
+			<!-- Gestion Documentaire -->
+
+
+		<menuitem id="menu_ged_files"
+			parent="menu_ged_root"
+			sequence="35"
+			name="Documents"/>
+
+
+    </data>
+</odoo>
+

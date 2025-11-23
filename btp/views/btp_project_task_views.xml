@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="btp_project_task_views_form" model="ir.ui.view">
+            <field name="name">btp.project.task.form</field>
+            <field name="model">project.task</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="hr_timesheet.view_task_form2_inherited"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form/header/button[@name='action_assign_to_me']" position="after">
+
+<!--                    attrs="{'invisible': [('state','in',['finished'])] }"-->
+
+                    <button class="btn btn-success" type="action" string="Ajouter Tâches"
+                                name="%(action_btp_task_linl_task)d" context="{'default_project_id':project_id}" icon="fa-tasks">
+                        </button>
+
+                    <button name="compute_sale_amount"
+                                string="calculer" type="object"
+                                groups="base.group_system"
+                                invisible="0"
+                                class="btn btn-info"/>
+
+                        <button name="btp.action_btp_decompte_invoice_wizard"
+                            context="{'id_project': project_id}"
+                            string="générer decompte" type="action"
+                            groups="btp.group_manager"
+                            icon="fa-print"
+                            class="btn btn-default"/>
+
+                </xpath>
+
+                <xpath expr="//div[@name='button_box']" position="inside">
+
+                    <button class="oe_stat_button" type="object" string="Stock Consommation"
+                            name="btp_stock_consumed_action"  >
+                        </button>
+
+                    <button class="oe_stat_button" type="object" string="Activité"
+                            name="action_get_activity_tree_view"  >
+                        </button>
+
+                    <button class="oe_stat_button" type="object" string="Achats"
+                            name="btp_purchase_action"  icon="fa-usd"
+                           >
+                    </button>
+
+
+                    <button class="oe_stat_button" type="object"
+                        name="btp_invoice_action" string="Décompte(s)" >
+                        <field name="invoice_number" /><br/>
+                        <field  name="rate_decompte_advance" widget="progressbar"/>
+                    </button>
+
+
+                </xpath>
+
+
+                <xpath expr="//field[@name='tag_ids']" position="after">
+
+                    <field name="provisional_total_amount" widget="monetary" options="{'currency_field': 'currency_id'}" />
+                    <field name="real_total_amount" widget="monetary" options="{'currency_field': 'currency_id'}" />
+                    <field name="sale_amount" groups="btp.group_manager" widget="monetary" options="{'currency_field': 'currency_id'}" attrs="{'readonly': [('status','not in',['draft'])] }" />
+                </xpath>
+
+                <xpath expr="//field[@name='project_id']" position="after">
+                    <field name="parent_id" domain="[('project_id','=',project_id)]" attrs="{'readonly': [('status','not in',['draft'])] }"/>
+                    <field name="activity_id" domain="[('project_id','=',project_id)]" attrs="{'readonly': [('status','not in',['draft'])] }"/>
+                </xpath>
+
+                <xpath expr="//field[@name='date_deadline']" position="before">
+                    <field name="date_open" />
+                    <field name="status" invisible="1" />
+                </xpath>
+
+                <xpath expr="//field[@name='date_last_stage_update']" position="after">
+                    <field name="task_group_id" groups="btp.group_manager" options="{'no_quick_create':True, 'no_create_edit' : True}" />
+                    <field name="btp_task_id" />
+                    <field name="product_id" context="{'default_name':name,'default_type':'service'}" />
+                    <field name="task_avenant"/>
+                </xpath>
+
+<!--                <xpath expr="//field[@name='partner_phone']" position="after">-->
+                <xpath expr="//field[@name='project_id']" position="after">
+                    <field name="budget_post_id" options="{'no_quick_create':True, 'no_create_edit' : True}"/>
+                    <field name="currency_id" invisible="1" />
+                    <field name="uom_id" attrs="{'readonly': [('status','not in',['draft'])] }" />
+                    <field name="quantity" attrs="{'readonly': [('status','not in',['draft'])] }" />
+                    <field name="task_time_unit" attrs="{'readonly': [('status','not in',['draft'])] }" />
+                    <field name="cumult_time_task" readonly="1" attrs="{'invisible': [('parent_id','=',False)] }" />
+                    <field name="resource_planned_hours" readonly="1" />
+                    <field name="resource_planned_days" readonly="1" />
+                </xpath>
+
+                <xpath expr="//page[1]" position="after">
+
+                    <page string="Suivi Ressources" name="resource_init" >
+
+                        <field name="btp_resource_ids" attrs="{'readonly': [('status','not in',['draft'])] }"   >
+                            <tree editable="bottom" decoration-warning="total_amount_prev == 0 ">
+                                <field name="id" invisible="1" />
+                                <field name="resource_id" />
+                                <field name="resource_type" invisible="1" />
+                                <field name="quantity"  />
+                                <field name="task_unit_time"  />
+                                <field name="coefficient"  />
+<!--                                attrs="{'invisible': [('resource_type', 'in', ['material','financial'])] }"-->
+<!--                                attrs="{'invisible': [('resource_type', 'in', ['material','financial'])] }"-->
+                                <field name="resource_time_prev"  />
+                                <field name="uom_id" />
+                                <field name="price_unit_prev" />
+                                <field name="total_resource_time_prev" sum="total" />
+                                <field name="total_amount_prev" sum="total" />
+                                <field name="task_resource_time" invisible="1" />
+                                <field name="project_id" invisible="1"/>
+<!--                                <field string="Employé(s)" name="task_employe_ids" />  attrs="{'invisible': [('resource_type', 'in', ['user'])] }" -->
+                                <field string="Employé(s)" name="task_employee_number" widget="statinfo" />
+                                <button name="btp_resource_employee_action" type="object" string="Employés" icon="fa-user" context="{'default_btp_resource_id':id}">
+                                    <field string="emp(s)" name="task_employee_number" widget="statinfo" />
+                                </button>
+                                <button name="btp_resource_dao_simulation_action" attrs="{'invisible': [('resource_type', 'in', ['user','financial'])]}" type="object" string="simuler prix" icon="fa-money" context="{'default_btp_resource_id':id}">
+                                </button>
+                                <button name="btp_resource_stock_consumed_action" type="object" attrs="{'invisible': [('resource_type', 'in', ['user','financial'])]}"
+                                    string="Consommation Stock" class="oe_stat_button" icon="fa-trello">
+
+                            </button>
+                            </tree>
+                        </field>
+                    </page>
+
+                    <page string="Consommation Stock" name="consu_stock_res" >
+                        <field name="btp_resource_stock_consumed_ids" readonly="0"
+                        context="{'default_project_id':project_id,'default_activity_id':activity_id,'default_task_id':id}"/>
+                    </page>
+
+                    <page string="Décompte Facture">
+                        <group>
+                            <group>
+                                <field name="account_invoice_id" />
+                            </group>
+                        </group>
+                    </page>
+
+                </xpath>
+            </field>
+        </record>
+
+        <record id="btp_project_task_search_view" model="ir.ui.view">
+            <field name="name">btp.project.task.search</field>
+            <field name="model">project.task</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="project.view_task_search_form"/>
+            <field name="arch" type="xml">
+
+                <field name="name" position="replace">
+                    <field name="name" string="Tâches" filter_domain="['|','|','|','|','|',('partner_id','ilike',self),('name','ilike',self),('user_id','ilike',self),('parent_id','ilike',self),('project_id','ilike',self),('date_deadline','ilike',self)]"/>
+                </field>
+
+
+            </field>
+        </record>
+
+        <record id="btp_tasks_action" model="ir.actions.act_window">
+            <field name="name">Tâches</field>
+            <field name="res_model">project.task</field>
+            <field name="view_mode">kanban,tree,form,calendar,pivot,graph,activity</field>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_project_id': [active_id], 'default_project_id': active_id}</field>
+                <!--'search_default_transit_folder_id': [active_id],'search_default_project_id': [active_id], 'default_transit_folder_id': active_id,'default_project_id': active_id,-->
+            <field name="search_view_id" ref="btp_project_task_search_view"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Click <i>Créer</i> pour commencer une nouvelle tâche.
+                </p><p>
+                    Pour que les choses se passent bien, utilisez les activités et les statuts pour les tâches. <br/>
+                     Discutez en temps réel ou par courrier électronique pour collaborer efficacement.
+                </p>
+            </field>
+        </record>
+
+        <record id="btp_project_task_views_tree" model="ir.ui.view">
+            <field name="name">btp.project.task.form</field>
+            <field name="model">project.task</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="project.view_task_tree2"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='stage_id']" position="after">
+                    <field name="quantity" groups="btp.group_financial"/>
+                    <field name="provisional_total_amount" groups="btp.group_financial"/>
+                    <field name="sale_amount" groups="btp.group_financial" sum="total"/>
+                    <field name="real_total_amount" groups="btp.group_financial" sum="total"/>
+                </xpath>
+            </field>
+        </record>
+
+        <menuitem id="menu_btp_task"
+            parent="menu_btp_task_root"
+            sequence="10"
+            name="Tâches Projet"
+            action="project.action_view_task"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_frenchcheck_list_asset_insurance" model="report.paperformat">
+            <field name="name">French Check list asset insurance</field>
+            <field name="default" eval="True"/>
+<!--             <field name="margin_top">25</field> &lt;!&ndash; definir marge haut entete &ndash;&gt;-->
+<!--             <field name="margin_bottom">20</field> &lt;!&ndash; definir marge bas entete  &ndash;&gt;-->
+<!--             <field name="header_spacing">20</field> &lt;!&ndash; definir hauteur entete  &ndash;&gt;-->
+            <field name="orientation">Landscape</field>
+        </record>
+
+       <report id="fiche_detenteur_report"
+               model="hr.employee"
+               string="Fiche detenteur"
+               report_type="qweb-pdf"
+               attachment_use="True"
+               name="asset_managment.fiche_detenteur_action"
+               file="asset_managment.fiche_detenteur_action"
+               paperformat="paperformat_frenchcheck_list_asset_insurance"
+               print_report_name="'fiche_detenteur_ %s' % (object.name)"
+
+               />
+
+       <template id="fiche_detenteur_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="asset_managment.fiche_detenteur_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  user.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="fiche_detenteur_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                        <div class="header">
+                            <div class="row">
+                                <div class="col-5 mb4">
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:100px;" alt="Logo"/>
+                                </div>
+                                <div class="col-2 text-left"   name="company_address">
+<!--                                    <span t-field="res_company.street"/><br/>-->
+<!--                                    BP. <span t-field="res_company.zip"/>  <span t-field="res_company.city"/> <br/>-->
+<!--                                    <strong>Tel: </strong> <span t-field="res_company.phone" /><br/>-->
+                                </div>
+                                <div class="col-5 text-right"   name="company_address">
+<!--                                    <br/>-->
+<!--                                    <strong>RC: </strong><span t-field="res_company.company_registry"/><br/>-->
+<!--                                    <strong>N.IU: </strong> <span t-field="res_company.vat" /><br/>-->
+                                    <div align="center" style="border: 1px solid black;padding:10px;" >
+                                        FICHE DETENTEUR <span t-esc="doc.name.upper()" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div t-if="res_company.logo" class="row zero_min_height">
+                                <div class="col-12">
+                                    <div style="border-bottom: 1px solid black;"/>
+                                </div>
+                            </div>
+                        </div>
+
+                       <div class="page" style="font-family:verdana, serif;font-size:0.9em;">
+                           <div class="row">
+                               <div class="row col-6">
+                                   <div class="text-left col-4"> Matricule:</div>
+                                    <div align="" class="col-8" style=""><span t-esc="doc.x_matricule" /></div>
+                               </div>
+                               <div class="row col-6">
+                                   <div class="text-left col-4"> Direction:</div>
+                                    <div align="" class="col-8" style=""><span t-esc="doc.department_id.name" /></div>
+                               </div>
+                           </div>
+                           <div class="row">
+                               <div class="row col-6">
+                                   <div class="text-left col-4"> Nom:</div>
+                                    <div align="" class="col-8" style=""><span t-esc="doc.name" /></div>
+                               </div>
+                               <div class="row col-6">
+                                   <div class="text-left col-4"> Service:</div>
+                                   <t t-if="doc.job_id">
+                                        <div align="" class="col-8" style=""><span t-esc="doc.service_id.name" /></div>
+                                    </t>
+                               </div>
+                           </div>
+                           <div class="row">
+                               <div class="row col-6">
+                                   <div class="text-left col-4"> Fonction:</div>
+                                   <t t-if="doc.job_id">
+                                        <div align="" class="col-8" style=""><span t-esc="doc.job_id.name" /></div>
+                                   </t>
+                               </div>
+                               <div class="row col-6">
+                                   <div class="text-left col-4"> Grade:</div>
+                                   <t t-if="doc.x_employee_category">
+                                        <div align="" class="col-8" style=""><span t-esc="doc.x_employee_category.name" /></div>
+                                   </t>
+                               </div>
+                           </div>
+                           <br/>
+                           <table class="table table-bordered">
+                                <tr class="th_color">
+
+                                    <th class="text-center"> N° </th>
+                                    <th class="text-left"> Patrimoine </th>
+                                    <th class="text-left"> Caractéristique et Marque </th>
+                                    <th class="text-center"> Date acquisition </th>
+                                    <th class="text-center"> Qté </th>
+                                    <th class="text-center"> Prix Unitaire </th>
+                                    <th class="text-center"> Immatriculation </th>
+                                    <th class="text-center"> Observation </th>
+
+                                </tr>
+                               <t t-set="i" t-value="1"/>
+                               <t t-foreach="doc.get_data_attribution()" t-as="line">
+
+                                        <tr class="">
+
+                                            <td class="text-center"><span t-esc="i"/></td>
+                                            <td class="text-left"> <span t-esc="line['asset']"/> </td>
+                                            <td class="text-left"> <span t-esc="line['marque']"/> - <span t-esc="line['serial_number']"/> <span t-esc="line['model_number']"/> </td>
+                                            <td class="text-center"> <span t-esc="line['date_attrib']"/> </td>
+                                            <td class="text-left"> <span t-esc="line['qty']"/> </td>
+                                            <td class="text-center"> <span t-esc="doc.separateur_millier(round(line['pu']))"/> </td>
+                                            <td class="text-center"> <span t-esc="line['code']"/> </td>
+                                            <td class="text-center"> . </td>
+
+                                             <t t-set="i" t-value="i+1"/>
+                                        </tr>
+
+                               </t>
+
+                           </table>
+                       </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+
+   </data>
+</odoo>

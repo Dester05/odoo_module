@@ -1,0 +1,857 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record id="btp_site_construction_form" model="ir.ui.view">
+            <field name="name">project.project.form</field>
+            <field name="model">project.project</field>
+            <field name="arch" type="xml">
+                <form string="Projets">
+                <header>
+                    <field name="state" readonly="1" widget="statusbar"/>
+                    <button class="btn btn-success" type="action" string="Ajouter Tâches" attrs="{'invisible': [('state','in',['finished'])] }"
+                            name="%(action_btp_task_linl_task)d" context="{'default_project_id':active_id}" icon="fa-tasks">
+                    </button>
+
+                    <button name="set_end_planning_project"
+                            string="Valider les prévisions" type="object"
+                            groups="btp.group_manager"
+                            states="draft"
+                            class="btn btn-success"/>
+
+                    <button name="set_draft"
+                            string="set draft" type="object"
+                            groups="btp.group_manager"
+                            states="open,suspended,blocked,close,finished"
+                            class="btn btn-default"/>
+
+                    <button name="print_get_budget_monitoring_data"
+                            string="suivi budgetaire" type="object"
+                            groups="btp.group_manager"
+                            class=""/>
+
+                    <button class="btn btn-default"
+                            type="object"
+                            string="générer devis"
+                            groups="btp.group_manager"
+                            attrs="{'invisible': [ '|',('state','not in',['draft']), ('sale_order_id','!=',False)] }"
+                            name="generate_sale_order_project" icon="fa-task">
+                                    </button>
+
+                    <button class="btn btn-default"
+                            type="object"
+                            string="initialiser devis"
+                            attrs="{'invisible': [ ('state','not in',['draft'])] }"
+                            groups="btp.group_manager"
+                                        name="init_sale_order_project" icon="fa-task">
+                                    </button>
+
+                    <button name="compute_sale_amount"
+                                        string="calculer" type="object"
+                                        groups="btp.group_manager"
+                                        states="draft"
+                                        class="btn btn-default"/>
+
+                    <button name="btp.action_btp_decompte_invoice_wizard"
+                            context="{'id_project': id}"
+                            groups="btp.group_manager"
+                            string="générer decompte" type="action"
+                            icon="fa-print"
+                            attrs="{'invisible': [('state','in',['draft'])] }"
+                            class="btn btn-default"/>
+
+                    <button name="update_uuid_code"
+                            string="update token id"
+                            type="object"
+                            groups="base.group_system"
+                            class="btn btn-warning"/>
+
+                    <button name="set_suspend"
+                            string="suspendre" type="object"
+                            groups="btp.group_manager"
+                            states="open"
+                            class="btn btn-default"/>
+
+                    <button name="set_blocked"
+                            string="blocqué" type="object"
+                            groups="btp.group_manager"
+                            states="open,suspended"
+                            class="btn btn-default"/>
+
+                    <button name="set_close"
+                        string="fermé" type="object"
+                        groups="btp.group_manager"
+                        states="open,suspend,blocked"
+                        class="btn btn-default"/>
+
+                    <button name="set_finished"
+                        string="terminé" type="object"
+                        groups="btp.group_manager"
+                        states="open,suspend,blocked,close"
+                        class="btn btn-default"/>
+
+
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box" groups="base.group_user">
+                        <button  class="oe_stat_button" name="action_get_attachment_tree_view" type="object" icon="fa-files-o">
+                            <field string="Documents" name="doc_number" widget="statinfo"/>
+                        </button>
+                        <button class="oe_stat_button" type="object" string="Tâches Ressources"
+                            name="btp_get_task_ressource_view" icon="fa-calendar">
+                        </button>
+
+                        <button class="oe_stat_button" type="object"
+                            name="action_get_activity_tree_view" icon="fa-tasks">
+                            <field string="Activité(s)" name="activity_number" widget="statinfo" />
+                        </button>
+
+                        <button class="oe_stat_button" type="object"
+                            name="action_get_task_child_tree_view" icon="fa-tasks">
+                            <field string="Tâche(s)" name="task_child_number" widget="statinfo"/>
+                        </button>
+
+                        <button class="oe_stat_button" type="object"
+                            name="btp_purchase_action"  icon="fa-usd">
+                            <field string="Achat(s)" name="purchase_number" widget="statinfo"/>
+                        </button>
+
+                        <button class="oe_stat_button" type="object"
+                            name="btp_sale_action"  icon="fa-usd">
+                            <field string="Cotation(s)" name="sale_number" widget="statinfo"/>
+                        </button>
+
+                        <button class="oe_stat_button" type="object"
+                            name="btp_invoice_action" string="Facture(s) Client" >
+                        </button>
+
+                        <button class="oe_stat_button" type="object"
+                                groups="btp.group_manager"
+                                name="btp_invoice_action" string="Facture(s)" >
+                                <field name="invoice_number" /><br/>
+                                <field  name="rate_decompte_advance" widget="progressbar"/>
+                            </button>
+
+                        <button class="oe_stat_button" type="object"
+                                groups="btp.group_manager"
+                                name="action_get_decompte_view"  >
+                                <field name="decompte_count" widget="statinfo" />
+                            </button>
+
+                        <button class="oe_stat_button" type="object"
+                                groups="btp.group_officer"
+                                name="action_get_task_child_tree_view" string="Travaux" ><br/>
+                                <field name="effective_hours_percent" widget="progressbar" />%
+                            </button>
+
+                        <button class="oe_stat_button" type="object"
+                            name="btp_invoice_supplier_action" string="Facture(s) Four" >
+                        </button>
+
+                        <button class="oe_stat_button" type="object"  string="Marché(s)"
+                            name="get_dao_market_action_view"  icon="fa-calendar">
+                        </button>
+
+                        <button class="oe_stat_button" type="object" string="Paiement Intérimaire"
+                            name="action_get_hack_paiement_view"  icon="fa-usd">
+                        </button>
+
+                        <button class="oe_stat_button" type="object" string="Synchronisation serveur"
+                            name="action_get_settings_synchro_view" groups="base.group_system" icon="fa-wrench">
+                        </button>
+
+
+                        <button name="toggle_active" type="object"
+                                    class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button"
+                                    options='{"terminology": "archive"}'/>
+                            </button>
+
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Nom Projet" attrs="{'readonly': [('state','not in',['draft'])] }"/>
+                        </h1>
+                    </div>
+                    <div>
+                        <field name="allow_timesheets" class="oe_inline" string="Autoriser les feuilles de temps"/>
+                        <label for="allow_timesheets"/>
+                    </div>
+                    <field name="id" invisible="1"/>
+                    <field name="active" invisible="1"/>
+
+                    <group >
+                        <group>
+                            <field name="is_synchronized" attrs="{'readonly': [('state','not in',['draft'])] }"/>
+                            <field name="project_programme_id" attrs="{'readonly': [('state','not in',['draft'])] }"/>
+                            <field name="project_type" attrs="{'readonly': [('state','not in',['draft'])] }"/>
+                            <field name="project_nature_id" attrs="{'readonly': [('state','not in',['draft'])] }"/>
+                        </group>
+                        <group>
+                            <field name="is_btp" invisible="1" />
+                            <field name="btp_site_construction_number" readonly="1" />
+                            <field name="financial_type" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                            <field name="funder_partner_id" attrs="{'invisible': [('financial_type','not in',['funder'])] , 'readonly': [('state','not in',['draft'])]  }"  />
+                            <field name="ministry_tutel_id" attrs="{'invisible': [('financial_type','not in',['country_budget'])], 'readonly': [('state','not in',['draft'])]  }"  />
+                            <field name="previsional_duration" invisible="1"/>
+                            <field name="real_duration" invisible="1"/>
+                            <field name="effective_hours_percent" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+
+                        <page name="infos_general" string="Infos général">
+                            <group>
+                                <group>
+                                    <field name="partner_id" domain="[('company_id','=',company_id)]" required="1" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                    <field name="user_id" required="1" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                    <field name="object" placeholder="Objet du projet" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                    <field name="reason_blocking" placeholder="Raison de blocage" attrs="{'invisible': [('state','not in',['blocked'])], 'required': [('state','in',['blocked'])] }" />
+                                    <field name="date_blocking" attrs="{'invisible': [('state','not in',['blocked'])], 'required': [('state','in',['blocked'])] }" />
+                                </group>
+                                <group>
+                                    <field name="date_open" required="1" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                    <field name="date_previsional_close" required="1" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                    <field name="date_close" attrs="{'readonly': [('state','not in',['draft'])] }"/>
+                                    <field name="date_start_execution" attrs="{'readonly': [('state','not in',['draft','open'])] }"/>
+                                    <field name="delay_execution" placeholder="Exp. 10 mois" attrs="{'readonly': [('state','not in',['draft','open'])] }"/>
+                                    <field name="btp_site_construction_number" readonly="1" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                    <field name="analytic_account_id" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                </group>
+                            </group>
+                            <field name="description" placeholder="Description du projet" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                        </page>
+
+
+
+                        <page name="project_partner" string="Partenaire projet">
+                            <group>
+                                <group >
+                                    <field name="architect_id" domain="[('company_id','=',company_id)]" attrs="{'readonly': [('state','not in',['draft'])] }"/>
+                                    <field name="office_studies_id" domain="[('company_id','=',company_id)]" attrs="{'readonly': [('state','not in',['draft'])] }"/>
+                                </group>
+                                <group>
+                                    <field name="office_control_id" domain="[('company_id','=',company_id)]" attrs="{'readonly': [('state','not in',['draft'])] }"/>
+                                    <field name="master_of_work_id" domain="[('company_id','=',company_id)]" attrs="{'readonly': [('state','not in',['draft'])] }"/>
+                                    <field name="project_manager_id" />
+                                </group>
+                            </group>
+                        </page>
+
+
+                        <page string="localisation">
+                            <group>
+                                <group>
+                                    <field name="country_id" />
+                                    <field name="region" />
+                                    <field name="city" />
+                                </group>
+                                <group>
+                                    <field name="departement" />
+                                    <field name="place_of_execution" />
+                                </group>
+                                <group string="Géolocalisation">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <button class="btn btn-info" type="object" string="géolocaliser"
+                                                name="geo_localize" icon="fa-check">
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <field name="latitude" />
+                                    <field name="longitude" />
+                                    <field name="date_localization" />
+                                </group>
+                                <group>
+                                    <field name="partner_locator_id" readonly="1" />
+                                </group>
+
+
+                            </group>
+                        </page>
+
+
+                        <page name="caution" string="Cautions">
+                            <field name="caution_ids" context="{'default_project_id':id}" attrs="{'readonly': [('state','not in',['draft'])] }"/>
+                        </page>
+
+
+                        <page string="Devis/DAO">
+                            <div class="row">
+                                <div class="col-4">
+                                    <label for="sale_order_id"/>
+                                </div>
+                                <div class="col-4">
+                                    <field name="sale_order_id" required="0" attrs="{'readonly': [('state','not in',['draft'])]}"
+                                    context="{'default_partner_id':partner_id,'default_project_id':id}"/>
+                                </div>
+                                <div class="col-4">
+                                    <button class="btn btn-info" groups="btp.group_manager" type="object" string="générer devis"
+                                        attrs="{'invisible': [ '|',('state','not in',['draft']), ('sale_order_id','!=',False)] }"
+                                     name="generate_sale_order_project" icon="fa-task">
+                                    </button>
+                                    <button class="btn btn-info" groups="btp.group_manager" type="object" string="imprimer devis"
+                                        name="print_sale_order_project" icon="fa-task">
+                                    </button>
+                                </div>
+
+                            </div>
+                            <group>
+                                <group>
+                                    <field name="sale_order_id" readonly="1" />
+                                    <field name="appeloffre_id" readonly="0" />
+                                </group>
+                                <group>
+                                        <field name="date_cmd" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                        <field name="amount_ht_cmd" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                        <field name="coef_eloigment" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                </group>
+                                <group string="Marché">
+                                    <field name="dao_market_ids" readonly="1">
+                                        <tree>
+                                            <field name="name" />
+                                            <field name="code" />
+                                            <field name="open_date" />
+                                            <field name="close_date" />
+                                            <field name="amount_ttc"  widget="monetary" sum="total"/>
+                                        </tree>
+                                    </field>
+                                </group>
+
+                            </group>
+                        </page>
+
+
+                        <page string="Suivi Budgetaire">
+                                <div class="row">
+                                    <div class="col-2">
+                                        <label for="analytic_account_id"/>
+                                        <label for="budget_id"/><br/>
+
+                                    </div>
+                                    <div class="col-4">
+                                        <field name="analytic_account_id" attrs="{'readonly': [('state','not in',['draft'])]}"/>
+                                        <field name="budget_id" required="1" attrs="{'readonly': [('state','in',['execution','close'])]}"
+                                        context="{'default_name':'Budget projet '+str(name),'default_date_from':date_open,'default_date_to':date_close,'default_user_id':user_id,'default_company_id':company_id,'state':'validate'}"/>
+                                    </div>
+                                    <div class="col-3">
+                                        <button class="btn btn-info" type="object" groups="btp.group_officer" string="mis à jour montant prévu"
+                                            name="update_amount_previsionnal_budget"
+                                                attrs="{'invisible': [('state','not in',['draft'])] }"
+                                                icon="fa-task">
+                                        </button>
+                                    </div>
+                                     <div class="col-3">
+                                        <button class="btn btn-info" type="object" groups="btp.group_officer" string="mis à jour montant réel"
+                                            name="update_amount_reel_budget" icon="fa-task">
+                                        </button>
+                                    </div>
+                                </div>
+                            <field name="budget_line_ids" attrs="{'readonly': [('state','not in',['draft'])] }" >
+                                <tree string="Budget Lines" default_group_by="category_id"
+                                      decoration-success="is_above_budget and planned_amount &gt; 0"
+                                      decoration-danger="is_above_budget and planned_amount &lt; 0">
+                                    <field name="id" invisible="1"/>
+                                    <field name="general_budget_id"/>
+                                    <field name="analytic_account_id"
+                                           groups="analytic.group_analytic_accounting,enhanced_budget.group_budget_editor,enhanced_budget.group_budget_validator"/>
+<!--widget="monetary"-->
+                                    <field name="budget_line_type" invisible="1"/>
+                                    <field name="date_from" invisible="0" />
+                                    <field name="date_to" invisible="0" />
+                                    <field name="paid_date" groups="base.group_no_one"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="initial_dotation"/>
+                                    <field name="planned_amount" sum="Planned Amount" />
+                                    <field name="practical_amount" sum="Practical Amount" />
+                                    <field name="m_prac_amount" sum="Real Amount" invisible="1" />
+                                    <field name="theoritical_amount" sum="Theoretical Amount" />
+                                    <field name="percentage"  widget="percentage" />
+                                    <field name="is_above_budget" invisible="1"/>
+                                    <button type="object" name="action_open_budget_entries" string="Entries..."
+                                                    icon="fa-arrow-circle-o-right"/>
+                                    <button name="%(enhanced_budget.act_open_budget_consumption_history_by_budget_line_view)d" type="action" string="Consumption Details" icon="fa-pencil-square-o" context="{'budget_line':id}"/>
+                                    <button name="%(enhanced_budget.act_open_budget_line_transfert_outgoing_history_view)d" type="action" string="Outgoing Budget line transfers" icon="fa-pencil-square-o" context="{'budget_line':id}"/>
+                                    <button name="%(enhanced_budget.act_open_budget_line_transfert_incoming_history_view)d" type="action" string="Incoming Budget line transfers" icon="fa-pencil-square-o" context="{'budget_line':id}"/>
+                                    <button name="%(enhanced_budget.act_open_budget_line_extension_history_view)d" type="action" string="Budget line extensions" icon="fa-pencil-square-o" context="{'budget_line':id}"/>
+                                </tree>
+                            </field>
+                        </page>
+
+
+                        <page string="Charge commune" name="resource_init">
+                            <field name="btp_resource_ids"  context="{'default_project_id':id, 'default_is_global_resource_project':True}">
+                                <tree editable="bottom" >
+                                    <field name="id" invisible="1" />
+                                    <field name="resource_id" />
+                                    <field name="resource_type" invisible="1" />
+                                    <field name="rate"  sum="total" invisible="1" />
+                                    <field name="quantity"  />
+<!--                                    attrs="{'invisible': [('resource_type', 'in', ['user'])] }"-->
+                                    <field name="coefficient"   />
+<!--                                    attrs="{'invisible': [('resource_type', 'in', ['material','financial'])] }"-->
+                                    <field name="resource_time_prev" />
+<!--                                    attrs="{'invisible': [('resource_type', 'in', ['material','financial'])] }"-->
+                                    <field name="uom_id" />
+                                    <field name="price_unit_prev" />
+                                    <field name="total_resource_time_prev" sum="total" />
+                                    <field name="total_amount_prev" sum="total" />
+                                    <field name="sale_amount"/>
+                                    <field name="total_sale_amount" sum="total"/>
+                                    <field name="task_resource_time" invisible="1" />
+                                    <field name="is_global_resource_project" invisible="1" />
+                                    <field string="Employé(s)" name="task_employee_number" widget="statinfo" />
+                                    <button name="btp_resource_employee_action" type="object" string="Employés" icon="fa-user" context="{'default_btp_resource_id':id}">
+                                        <field string="emp(s)" name="task_employee_number" widget="statinfo" />
+                                    </button>
+                                    <button name="btp_resource_dao_simulation_action" attrs="{'invisible': [('resource_type', 'in', ['user'])]}" type="object" string="simuler prix" icon="fa-money" context="{'default_btp_resource_id':id}">
+                                    </button>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Fiche de vente"  groups="btp.group_manager">
+                            <div class="row">
+                                <div class="col-6">
+                                    <h3>Frais Généraux/Marge</h3>
+                                    <field name="btp_sale_sheet_ids" attrs="{'readonly': [('state','not in',['draft'] )]}" >
+                                        <form string="Frais Généraux">
+                                            <sheet>
+                                                <group>
+                                                    <group>
+                                                        <field name="resource_id" />
+                                                        <field name="project_id" invisible="1" />
+                                                    </group>
+                                                    <group>
+                                                        <field name="rate"/>
+                                                        <field name="amount"/>
+                                                    </group>
+                                                </group>
+                                            </sheet>
+                                        </form>
+                                        <tree string="Fais Généraux" editable="bottom">
+                                            <field name="resource_id" />
+                                            <field name="rate" sum="total" />
+                                            <field name="amount" sum="total"/>
+                                            <field name="project_id" invisible="1" />
+                                        </tree>
+                                    </field>
+
+                                    <group>
+                                        <field name="fix_cost" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                        <field name="cumul_res_prev_amount" string="Déboursé Sec" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                        <field name="cumul_res_sale_amount" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                    </group>
+
+                                </div>
+                                <div class="col-6">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <button name="compute_sale_amount"
+                                                string="calculer" type="object"
+                                                groups="btp.group_officer"
+                                                attrs="{'invisible': [('state','not in',['draft'])]}"
+                                                class="btn btn-info"/>
+
+                                        </div>
+                                        <div>
+                                            <button name="print_sale_sheet"
+                                                string="imprimer fiche de vente" type="object"
+                                                groups="btp.group_officer"
+                                                class="btn btn-info"/><br/><br/>
+
+                                            <button class="btn btn-info"
+                                                    groups="btp.group_manager"
+                                                    type="object" string="imprimer soumission dao"
+                                                name="print_soumission_dao" icon="fa-print">
+                                            </button>
+
+                                        </div>
+                                    </div>
+                                    <group>
+
+                                        <group string="Marge">
+                                            <field name="margin_rate" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                            <field name="margin_rate_reel" readonly="1" />
+                                        </group>
+
+                                        <group string="Coefficient">
+                                            <field name="coef_margin" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                            <field name="prh" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                            <field name="cumult_time_project" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                        </group>
+
+
+                                    </group>
+                                </div>
+
+                            </div>
+                        </page>
+
+                        <page string="Facture Décompte " groups="btp.group_manager">
+                            <div class="row">
+                                <div class="col-6">
+                                    <group>
+                                    </group>
+                                </div>
+                                <div>
+                                    <label for="amount_decompte_total"/>
+                                    <field name="amount_decompte_total" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                </div>
+
+                            </div>
+                            <field name="account_invoice_ids" readonly="1" />
+                        </page>
+
+                        <page name="works" string="Travaux">
+                            <group>
+                                <group>
+                                    <field name="effective_hours" />
+                                </group>
+                                <group>
+                                    <field name="effective_hours_percent" widget="progressbar" />
+                                </group>
+                            </group>
+                        </page>
+
+
+                        <page name="settings" string="Settings">
+                            <group>
+                                <group>
+                                    <field name="project_group_id" groups="btp.group_officer" attrs="{'readonly': [('state','not in',['draft'])] }" options="{'no_quick_create':True, 'no_create_edit' : True}" />
+                                    <field name="active" invisible="1"/>
+                                    <field name="user_id" string="Project Manager" widget="many2one_avatar_user" attrs="{'readonly':[('active','=',False)]}" domain="[('share', '=', False)]"/>
+                                    <field name="partner_id" string="Customer" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                    <field name="partner_phone" widget="phone"
+                                           attrs="{'invisible': [('partner_id', '=', False)]}"/>
+                                    <field name="partner_email" widget="email"
+                                           attrs="{'invisible': [('partner_id', '=', False)]}"/>
+                                    <div name="alias_def" colspan="2" attrs="{'invisible': [('alias_domain', '=', False)]}">
+                                        <!-- Always display the whole alias in edit mode. It depends in read only -->
+                                        <label for="alias_enabled" class="font-weight-bold" string="Create tasks by sending an email"/>
+                                        <field name="alias_enabled" invisible="1"/>
+                                        <span>
+                                            <span class="font-weight-bold oe_read_only" attrs="{'invisible':  [('alias_name', '=', False)]}">to </span>
+                                            <span class="font-weight-bold oe_edit_only">to </span>
+                                            <field name="alias_name" class="oe_inline"/>
+                                            <span class="oe_read_only" attrs="{'invisible':  [('alias_name', '=', False)]}">@</span>
+                                            <span class="oe_edit_only">@</span>
+                                            <field name="alias_domain"
+                                                   attrs="{'invisible':  [('alias_name', '=', False)]}"
+                                                   class="oe_inline oe_read_only"
+                                                   readonly="1"/>
+                                            <field name="alias_domain"
+                                                   class="oe_inline oe_edit_only"
+                                                   readonly="1"/>
+                                        </span>
+                                    </div>
+                                    <!-- the alias contact must appear when the user start typing and it must disappear
+                                        when the string is deleted. -->
+                                    <field name="alias_contact" class="oe_inline oe_edit_only" string="Accept Emails From"
+                                           attrs="{'invisible': ['|', ('alias_name', '=', ''), ('alias_name', '=', False)]}"/>
+                                </group>
+                                <group>
+                                    <field name="analytic_account_id" domain="['|', ('company_id', '=', company_id), ('company_id', '=', False)]" context="{'default_partner_id': partner_id}" groups="analytic.group_analytic_accounting"/>
+                                    <field name="privacy_visibility" widget="radio"/>
+                                    <field name="allowed_internal_user_ids" widget="many2many_tags" attrs="{'invisible': [('privacy_visibility', '!=', 'followers')]}"/>
+                                    <field name="allowed_portal_user_ids" widget="many2many_tags" options="{'no_create': True}" attrs="{'invisible': [('privacy_visibility', '!=', 'portal')]}"/>
+
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                </group>
+                                <group name="extra_settings">
+                                </group>
+
+                                <group>
+                                    <field name="stock_location_id" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                    <field name="stock_picking_type_receip_id" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                    <field name="stock_picking_type_deliver_id" attrs="{'readonly': [('state','not in',['draft'])] }" />
+                                </group>
+                                <group>
+                                    <field name="project_token_identify" readonly="1" />
+                                </group>
+                            </group>
+                            <div class="row mt16 o_settings_container">
+                                <div id="rating_settings" class="col-lg-6 o_setting_box" groups="project.group_project_rating">
+                                    <div class="o_setting_left_pane">
+                                        <field name="rating_active"/>
+                                    </div>
+                                    <div class="o_setting_right_pane">
+                                        <label for="rating_active" />
+                                        <div class="text-muted">
+                                            Get customer feedback
+                                        </div>
+                                        <div class="mt16" attrs="{'invisible':[('rating_active','==',False)]}">
+                                            <field name="rating_status" widget="radio" />
+                                            <div  attrs="{'required': [('rating_status','=','periodic')], 'invisible': [('rating_status','!=','periodic')]}">
+                                                <label for="rating_status_period"/>
+                                                <field name="rating_status_period"/>
+                                            </div>
+                                            <div class="content-group">
+                                                    <div class="mt8">
+                                                        <button name="%(project.open_task_type_form_domain)d" context="{'project_id':id}" icon="fa-arrow-right" type="action" string="Set a Rating Email Template on Stages" class="btn-link"/>
+                                                    </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 o_setting_box"  id="subtask_settings" groups="project.group_subtask_project">
+                                    <div class="o_setting_left_pane">
+                                        <field name="allow_subtasks" />
+                                    </div>
+                                    <div class="o_setting_right_pane">
+                                        <label for="allow_subtasks" />
+                                        <div class="text-muted">
+                                            Split your tasks to organize your work into sub-milestones
+                                        </div>
+                                        <div class="mt8" attrs="{'invisible': [('allow_subtasks', '=', False)]}">
+                                            <label for="subtask_project_id" />
+                                            <field name="subtask_project_id" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 o_setting_box"  id="recurring_tasks_setting" groups="project.group_project_recurring_tasks">
+                                    <div class="o_setting_left_pane">
+                                        <field name="allow_recurring_tasks" />
+                                    </div>
+                                    <div class="o_setting_right_pane">
+                                        <label for="allow_recurring_tasks" />
+                                        <div class="text-muted">
+                                            Auto-generate tasks for regular activities
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+
+
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" help="Suivez ce projet btp pour suivre automatiquement les événements associés aux tâches et aux problèmes de ce projet." />
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="btp_site_construction_tree" model="ir.ui.view">
+            <field name="name">project.project.tree</field>
+            <field name="model">project.project</field>
+            <field name="arch" type="xml">
+                <tree decoration-bf="message_needaction==True" decoration-muted="active == False" string="Projects">
+                    <field name="sequence" widget="handle"/>
+                    <field name="message_needaction" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                    <field name="name" string="BTP"/>
+                    <field name="btp_site_construction_number"/>
+                    <field name="user_id" string="Responsable"/>
+                    <field name="partner_id" string="Client"/>
+                    <field name="cumult_time_project" />
+                    <field name="effective_hours" />
+                    <field name="effective_hours_percent" />
+                    <field name="cumul_res_sale_amount" sum="total" />
+                    <field name="amount_decompte_total" sum="total" />
+                    <field name="state" />
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="btp_site_construction_kanban">
+            <field name="name">project.project.kanban</field>
+            <field name="model">project.project</field>
+            <field name="arch" type="xml">
+                <kanban class="oe_background_grey o_kanban_dashboard o_project_kanban o_emphasize_colors" >
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="color"/>
+                    <field name="task_count"/>
+                    <field name="task_number"/>
+                    <field name="task_child_number"/>
+                    <field name="label_tasks"/>
+                    <field name="alias_id"/>
+                    <field name="alias_name"/>
+                    <field name="alias_domain"/>
+                    <field name="is_favorite"/>
+                    <field name="rating_status"/>
+                    <field name="analytic_account_id"/>
+                    <field name="allow_timesheets"/>
+                    <field name="allow_forecast"/>
+                    <field name="state"/>
+                    <templates>
+                        <t t-name="kanban-box">
+
+                            <div t-attf-class="#{kanban_color(record.color.raw_value)} oe_kanban_global_click o_has_icon">
+
+                                <div class="o_project_kanban_main">
+                                    <div class="o_kanban_card_content">
+                                        <div class="o_kanban_primary_left">
+                                            <div class="o_primary">
+                                                <span><t t-esc="record.name.value"/></span>
+                                                <span t-if="record.partner_id.value">
+                                                    <strong><t t-esc="record.partner_id.value"/></strong><br/>
+                                                    Projet: <strong><field name="project_type" /><br/></strong>
+                                                    Financement: <strong><field name="financial_type" /><br/></strong>
+                                                    N°: <strong><field name="btp_site_construction_number" /><br/></strong>
+
+                                                </span>
+                                            </div>
+                                            <div t-if="record.alias_name.value and record.alias_domain.value">
+                                                <span><i class="fa fa-envelope" role="img" aria-label="Domain Alias" title="Domain Alias"></i> <t t-esc="record.alias_id.value"/></span>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_card_manage_pane dropdown-menu" groups="project.group_project_manager" role="menu">
+                                        <div class="o_kanban_card_manage_section o_kanban_manage_reports">
+                                            <div role="menuitem">
+                                                <a name="%(portal.portal_share_action)d" type="action">Partage</a>
+                                            </div>
+                                            <div role="menuitem">
+                                                <a type="edit">Modifier</a>
+                                            </div>
+
+                                        </div>
+                                        <div role="menuitem" aria-haspopup="true" class="o_no_padding_kanban_colorpicker">
+                                            <ul class="oe_kanban_colorpicker" data-field="color" role="popup"/>
+                                        </div>
+                                    </div>
+                                    <a class="o_kanban_manage_toggle_button o_left" href="#" groups="project.group_project_manager"><i class="fa fa-ellipsis-v" role="img" aria-label="Manage" title="Manage"/></a>
+                                    <span class="o_right"><field name="is_favorite" widget="boolean_favorite" nolabel="1" force_save="1" /></span>
+                                </div>
+
+                                <div class="o_project_kanban_boxes">
+                                    <div class="o_project_kanban_box">
+                                        <span class="o_value"><t t-esc="record.task_child_number.value"/></span>
+                                        <span class="o_label"><t t-esc="record.label_tasks.value"/></span>
+                                    </div>
+<!--                                    <a t-if="record.analytic_account_id.value" class="o_project_kanban_box o_project_timesheet_box" name="action_view_account_analytic_line" type="object" groups="analytic.group_analytic_accounting">-->
+<!--                                        <div>-->
+<!--                                            <span class="o_label">rentabilité</span>-->
+<!--                                        </div>-->
+<!--                                    </a>-->
+<!--                                    <a t-if="record.allow_timesheets.value" class="o_project_kanban_box o_project_timesheet_box" name="642" type="action" groups="hr_timesheet.group_hr_timesheet_user">-->
+<!--                                        <div>-->
+<!--                                            <span class="o_label">TimeSheet</span>-->
+<!--                                        </div>-->
+<!--                                    </a>-->
+
+                                </div>
+                                <div class="oe_kanban_bottom_rigth">
+                                    <a t-if="record.allow_forecast.value" class="o_project_kanban_box" name="%(project_forecast.project_forecast_action_from_project)d" type="action">
+                                        <div>
+                                            <span class="o_label">Planification</span>
+                                        </div>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="btp_site_construction_filter" model="ir.ui.view">
+            <field name="name">project.project.search</field>
+            <field name="model">project.project</field>
+            <field name="arch" type="xml">
+                <search string="Search BTP">
+                    <field name="name" string="Projet" filter_domain="['|','|','|','|','|','|','|',('partner_id','ilike',self),('name','ilike',self),('btp_site_construction_number','ilike',self),('user_id','ilike',self),('analytic_account_id','ilike',self),('architect_id','ilike',self),('project_nature_id','ilike',self),('date_open','ilike',self)]"/>
+                    <field name="name" string="Projet2" filter_domain="['|','|','|','|','|','|','|',('partner_id','ilike',self),('name','ilike',self),('btp_site_construction_number','ilike',self),('user_id','ilike',self),('analytic_account_id','ilike',self),('architect_id','ilike',self),('project_nature_id','ilike',self),('date_open','ilike',self)]"/>
+                    <field name="name" string="Projet3" filter_domain="['|','|','|','|','|','|','|',('partner_id','ilike',self),('name','ilike',self),('btp_site_construction_number','ilike',self),('user_id','ilike',self),('analytic_account_id','ilike',self),('architect_id','ilike',self),('project_nature_id','ilike',self),('date_open','ilike',self)]"/>
+                    <field name="name" string="Projet4" filter_domain="['|','|','|','|','|','|','|',('partner_id','ilike',self),('name','ilike',self),('btp_site_construction_number','ilike',self),('user_id','ilike',self),('analytic_account_id','ilike',self),('architect_id','ilike',self),('project_nature_id','ilike',self),('date_open','ilike',self)]"/>
+
+                    <filter string="Projet" name="is_btp" domain="[('active','=',True),('is_btp','=',1)]"/>
+                    <filter string="Mes favoris" name="my_projects" domain="[('favorite_user_ids', 'in', uid)]"/>
+                    <separator/>
+                    <filter string="Suivi par moi" name="followed_by_me" domain="[('message_is_follower','=',True)]"/>
+                    <separator/>
+                    <filter string="Archivé" name="inactive" domain="[('active','=',False)]"/>
+                    <field name="user_id" string="Folder Manager"/>
+                    <field name="partner_id" string="Contact" filter_domain="[('partner_id', 'child_of', self)]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Project Manager" name="Manager" context="{'group_by': 'user_id'}"/>
+                        <filter string="Client" name="Partner" context="{'group_by': 'partner_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="btp_site_construction_action" model="ir.actions.act_window">
+            <field name="name">Projets</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">project.project</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" ref="btp_site_construction_filter"/>
+            <field name="domain">[('is_btp','=',True)]</field>
+            <field name="context">{"search_default_is_btp":1,"default_is_btp":1}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter un nouveau .
+                </p>
+            </field>
+        </record>
+
+        <record id="project_project_map" model="ir.ui.view">
+            <field name="name">project.project.map</field>
+            <field name="model">project.project</field>
+            <field name="arch" type="xml">
+                <map res_partner="partner_locator_id" default_order="date_open" routing="true">
+
+                    <field name="name" string="Nom "/>
+                    <field name="user_id" string="Responsable "/>
+                    <field name="cumul_res_sale_amount" string="Montant Projet" />
+                    <field name="previsional_duration" string="Durée prévu" />
+                    <field name="rate_decompte_advance" string="Taux Avancement Décompte" />
+                    <field name="effective_hours_percent" string="Taux Avancement Travaux" />
+                    <field name="project_manager_id" string="Maitre d'oeuvre "/>
+                    <field name="reason_blocking" string="Motif Blocage "/>
+                    <field name="city" string="Ville "/>
+                    <field name="color" string="color"/>
+
+                </map>
+            </field>
+        </record>
+
+
+        <record model="ir.actions.act_window.view" id="action_project_project_map">
+            <field name="act_window_id" ref="btp_site_construction_action"/>
+            <field name="sequence" eval="70"/>
+            <field name="view_mode">map</field>
+            <field name="view_id" ref="project_project_map"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_btp_site_construction_form">
+            <field name="act_window_id" ref="btp_site_construction_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="btp_site_construction_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_btp_site_construction_tree">
+            <field name="act_window_id" ref="btp_site_construction_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="btp_site_construction_tree"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_btp_site_construction_kanban">
+            <field name="act_window_id" ref="btp_site_construction_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="btp_site_construction_kanban"/>
+        </record>
+
+        <menuitem id="menu_transit_folder"
+            parent="menu_btp_root"
+            sequence="5"
+            name="Projets"
+            action="btp_site_construction_action"/>
+
+
+    </data>
+</odoo>

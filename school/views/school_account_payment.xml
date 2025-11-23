@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="school_account_payment_views_form" model="ir.ui.view">
+            <field name="name">account.payment.school.form</field>
+            <field name="model">account.payment</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="payment.view_account_payment_form_inherit_payment"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='payment_transaction_id']" position="after">
+                    <field name="student_student_id"  />
+                </xpath>
+
+                <header>
+                <!--<button name="invoice_print" position="replace">-->
+
+                <button name="button_print_account_payment" string="Imprimer réçu" type="object"  class="btn btn-warning" groups="school.group_school_administration"/>
+
+                    <!--</button>-->
+                </header>
+
+            </field>
+        </record>
+
+        <record id="school_account_payment_views_tree" model="ir.ui.view">
+            <field name="name">account.payment.school.tree</field>
+            <field name="model">account.payment</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="account.view_account_payment_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="student_student_id" />
+                </xpath>
+            </field>
+        </record>
+
+        
+    </data>
+</odoo>

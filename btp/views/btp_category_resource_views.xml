@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="btp_category_resource_form" model="ir.ui.view">
+            <field name="name">resource.category.form</field>
+            <field name="model">resource.category</field>
+            <field name="arch" type="xml">
+                <form string="Categorie Ressource">
+                    <header>
+                    </header>
+                    <sheet>
+                        <label for="name"/>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nom de la Catégorie Ressource"/>
+                            </h1>
+                        </div>
+                        <notebook>
+                            <page string="infos">
+                                <group>
+                                    <group>
+                                        <field name="account_budget_post_id"/>
+                                    </group>
+                                    <group>
+<!--                                        <field name="is_dry_disburse" />-->
+                                        <field name="sequence" />
+                                        <field name="company_id" groups="base.group_multi_company"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="btp_category_resource_tree" model="ir.ui.view">
+            <field name="name">resource.category.tree</field>
+            <field name="model">resource.category</field>
+            <field name="arch" type="xml">
+                <tree string="Categorie Ressources">
+                    <field name="name" />
+                    <field name="account_budget_post_id"/>
+<!--                    <field name="is_dry_disburse" widget="boolean_toggle" />-->
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="btp_category_resource_search" model="ir.ui.view">
+            <field name="name">resource.category.search</field>
+            <field name="model">resource.category</field>
+            <field name="arch" type="xml">
+                <search string="Search cat resource">
+                   <field name="name" string="Resource" filter_domain="['|','|','|','|',('name','ilike',self),('resource_type','ilike',self),('category_id','ilike',self),('product_id','ilike',self), ('partner_id','ilike',self)]"/>
+                   <field name="company_id" groups="base.group_multi_company"/>
+
+                   <group expand="0" string="Group By">
+                        <filter string="Owner" name="create_user" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter string="Company" name="company" domain="[]" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                   </group>
+               </search>
+            </field>
+        </record>
+
+        <record id="btp_category_resource_action" model="ir.actions.act_window">
+            <field name="name">Catégorie Ressources</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">resource.category</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" ref="btp_category_resource_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une catégorie ressource.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_btp_category_resource_form">
+            <field name="act_window_id" ref="btp_category_resource_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="btp_category_resource_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_btp_category_resource_tree">
+            <field name="act_window_id" ref="btp_category_resource_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="btp_category_resource_tree"/>
+        </record>
+
+
+        <menuitem id="menu_btp_category_resource"
+            parent="menu_btp_ressource_root"
+            sequence="10"
+            name="Catégorie Ressources"
+            action="btp_category_resource_action"/>
+
+    </data>
+</odoo>

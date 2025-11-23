@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+        <record id="paperformat_frenchcheck_prod_consumed" model="report.paperformat">
+            <field name="name">French Check Prod Consumed</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Landscape</field>
+        </record>
+
+        <report id="project_prod_consumed_report"
+               model="btp.resource.stock.consumed"
+               string="Suivi Magasin Chantier"
+               report_type="qweb-pdf"
+               attachment_use="True"
+               name="btp.project_prod_consumed_action"
+               file="btp.project_prod_consumed_action"
+               paperformat="paperformat_frenchcheck_prod_consumed"
+               print_report_name="'bilan finance detail projet - %s' % (object.project_id.name)"
+       />
+
+       <template id="project_prod_consumed_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="btp.project_prod_consumed_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  user.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="project_prod_consumed_template" >
+           <t t-foreach="docs" t-as="doc">
+                   <t t-call="web.basic_layout">
+                       <t t-set="doc" t-value="doc.with_context({'lang':user.lang})" />
+                       <div class="header o_boxed_header">
+                            <div class="row mb8">
+                                <div class="col-4">
+                                    <img t-if="res_company.logo" t-att-src="'data:image/png;base64,%s' % to_text(res_company.logo) " style="max-height:55px;" alt="Logo" />
+                                </div>
+                                <div class="col-4">
+<!--                                    <span t-field="res_company.partner_id.name"/><br/>-->
+                                    <span t-field="res_company.partner_id.street"/><br/>
+                                    <span t-field="res_company.partner_id.city"/> &#160; &#160; <span t-field="res_company.zip" /><br/>
+                                    <span t-field="res_company.partner_id.country_id.name"/>
+                                </div>
+                                <div class="col-4">
+                                    <span t-field="res_company.partner_id.phone"/><br/>
+                                    <span t-field="res_company.partner_id.email"/><br/>
+                                    <p t-if="res_company.partner_id.vat"><t t-esc="res_company.country_id.vat_label or 'Tax ID'"/>: <span t-field="res_company.partner_id.vat"/></p>
+
+                                </div>
+                            </div>
+                        </div>
+
+
+                       <div class="page" style="font-family:serif;font-size:1.2em;">
+
+                           <div class="oe_structure"/>
+                           <div align="center">
+                                <h2>CAHIER SUIVI MAGASIN CHANTIER <br/> <span t-field="doc.project_id.name"/> </h2><br/>
+                            </div><br/>
+                           <div>
+                               Responsable Projet: <strong><span t-field="doc.project_id.user_id.name"/></strong><br/>
+                               Client Projet: <strong><span t-field="doc.project_id.partner_id.name"/></strong><br/>
+                               
+                           </div>
+
+                               <br/>
+                               <table class="table table-bordered" >
+                                    <thead>
+                                        <tr class="th_color">
+                                            <th class="text-center"><strong> N° </strong></th>
+                                            <th ><strong> Produit </strong></th>
+                                            <th class="text-center"><strong> Date </strong></th>
+                                            <th width="8%" class="text-center"><strong> Qté Initiale </strong></th>
+                                            <th width="8%" class="text-center"><strong> Qté Livré </strong></th>
+                                            <th width="8%" class="text-center"><strong> Qté Consommé </strong></th>
+                                            <th width="8%" class="text-center"><strong> Qté Restante </strong></th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="doc.get_list_consummed_data()" t-as="l">
+                                        <t t-set="i" t-value="1"/>
+                                         <t t-if=" 'ligne' in l ">
+                                             <t t-foreach="l['ligne']" t-as="value">
+
+                                                 <tr>
+                                                     <td class="text-center"><span t-esc="i"/> </td>
+                                                     <td ><span t-esc="value.get('product')"/> </td>
+                                                     <td class="text-center"><span t-esc="value.get('date')"/> </td>
+                                                     <td class="text-center"><span t-esc="value.get('init_qty')"/> </td>
+                                                     <td class="text-center"><span t-esc="value.get('deliver_qty')"/> </td>
+                                                     <td class="text-center"><span t-esc="value.get('consumed_qty')"/> </td>
+                                                     <td class="text-center"><span t-esc="value.get('rest_qty')"/> </td>
+
+                                                 </tr>
+                                                 <t t-set="i" t-value="i+1"/>
+                                             </t>
+                                         </t>
+
+
+                                    </t>
+
+
+                                    </tbody>
+                               </table>
+
+                       </div>
+
+                   </t>
+           </t>
+       </template>
+
+   </data>
+</odoo>

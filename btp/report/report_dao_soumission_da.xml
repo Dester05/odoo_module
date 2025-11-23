@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+       <record id="paperformat_frenchcheck_soumission" model="report.paperformat">
+            <field name="name">French Check btp soumission</field>
+            <field name="default" eval="True"/>
+             <field name="margin_top">25</field> <!-- definir marge haut entete -->
+             <field name="margin_bottom">18</field> <!-- definir marge bas entete  -->
+             <field name="header_spacing">15</field> <!-- definir hauteur entete  -->
+            <field name="orientation">Portrait</field>
+        </record>
+
+       <report id="btp_soumission_dao"
+               model="project.project"
+               string="Soumission DAO"
+               report_type="qweb-pdf"
+               attachment_use="True"
+               name="btp.btp_soumission_da_action"
+               file="btp.btp_soumission_da_action"
+               print_report_name="'soumission_dao_ %s' % (object.appeloffre_id.name)"
+               menu="False"
+       />
+
+
+       <template id="btp_soumission_da_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="e">
+                    <t t-call="btp.soumission_da_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="soumission_da_template">
+            <t t-foreach="docs" t-as="e">
+			<t t-call="web.basic_layout">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" >-->
+                    <t t-set="e" t-value="e.with_context({'lang':user.lang})" />
+                        <div class="header  first-page">
+                            <br/><br/><br/>
+                             <div style="">
+                                    <h3 align="center"><font style="border: 1px solid black;padding-right:210px;padding-left:210px;"><strong>SOUMISSION</strong></font></h3>
+                                </div>
+<!--                            <div class="row mb8">-->
+<!--                                <div class="col-4">-->
+<!--                                    <img t-if="res_company.logo" t-att-src="'data:image/png;base64,%s' % to_text(res_company.logo) " />-->
+<!--                                </div>-->
+<!--                                <div class="col-4">-->
+<!--                                    <span t-field="res_company.partner_id.name"/><br/>-->
+<!--                                    <span t-field="res_company.partner_id.street"/><br/>-->
+<!--                                    <span t-field="res_company.partner_id.city"/> &#160; &#160; <span t-field="res_company.zip" /><br/>-->
+<!--                                    <span t-field="res_company.partner_id.country_id.name"/>-->
+<!--                                </div>-->
+<!--                                <div class="col-4">-->
+<!--                                    <span t-field="res_company.partner_id.phone"/><br/>-->
+<!--                                    <span t-field="res_company.partner_id.email"/><br/>-->
+<!--                                    <p t-if="res_company.partner_id.vat"><t t-esc="res_company.country_id.vat_label or 'Tax ID'"/>: <span t-field="res_company.partner_id.vat"/></p>-->
+<!--        -->
+<!--                                </div>-->
+<!--        -->
+<!--                            </div>-->
+                        </div>
+                       <div class="page" style="font-family:serif;font-size:1.0em;">
+
+                            <br/>
+                           Date: <span t-esc="e.getNameDate(time.strftime('%Y-%m-%d'))"/>
+                           <p style="line-height:1.2em;text-align:justify;">
+                            Avis d’appel d’offre <span> <strong>N°<span t-field="e.appeloffre_id.name"/></strong></span><br/>
+
+                               À  l’attention de : <strong><span t-field="e.appeloffre_id.partner_id.name"/>,&#160; <span t-field="e.appeloffre_id.partner_id.function"/>
+                               &#160; BP. <span t-field="e.appeloffre_id.partner_id.zip"/> &#160; <span t-field="e.appeloffre_id.partner_id.city"/>&#160;Tel. <span t-field="e.appeloffre_id.partner_id.phone"/>
+                                </strong>
+                                <br/><br/>
+
+                               Nous, soussignés attestons que:<br/>
+                               a) Nous avons examiné le Dossier d'appel d'offres <strong>N° <span t-field="e.appeloffre_id.name"/>, </strong> y compris les additifs
+                               &#160; &#160; et n'avons aucune réserve à leur égard; <br/>
+                               Nous nous engageons à exécuter et achever conformément au Dossier d'appel d'offres et aux spécification techniques et plans approuvés
+                               par l'administration, les travaux ci-après:<br/><br/>
+                               <strong>LOT N°<span t-field="e.appeloffre_id.lot"/>: <span t-field="e.appeloffre_id.description"/> </strong><br/><br/>
+
+                               Le prix total de notre offre, hors rabais offert à l'alinéa (b) ci-après est de : <strong><span t-esc="e.separateur_millier(e.sale_order_id.amount_total,' ')" /></strong>
+                               (<span t-esc="e.intToString(e.sale_order_id.amount_total)" />); <br/>
+                               Ce prix décomposé comme suit:<br/>
+
+                                   &#160; &#160; &#160; &#160; &#160;* <span style="text-decoration:none;font-style: italic;"> Montant Hors Taxe: <strong><span t-esc="e.separateur_millier(e.sale_order_id.get_total_vente(),' ')" />
+                                   (<span t-esc="e.intToString(e.sale_order_id.get_total_vente())" />) </strong> </span><br/>
+
+                                   <t t-foreach="e.sale_order_id.amount_by_group" t-as="amount_by_group">
+                                           &#160; &#160; &#160; &#160; &#160;* <span style="text-decoration:none;font-style: italic;"> <span t-esc="amount_by_group[0]" /> : <strong><span t-esc="e.separateur_millier(amount_by_group[1],' ')" />
+                                           (<span t-esc="e.intToString(amount_by_group[1])" />) </strong> </span><br/>
+
+                                       <br/>
+                                   </t>
+                                    &#160; &#160; &#160; &#160; &#160;* <span style="text-decoration:none;font-style: italic;"> Montant TTC :<strong> <span t-esc="e.separateur_millier(e.sale_order_id.amount_total,' ')" />
+                                   (<span t-esc="e.intToString(e.sale_order_id.amount_total)" />) </strong> </span><br/>
+
+                               b) Les rabais offerts et les modalités d'application des dits rabais sont les suivants:<br/>
+                                <strong><span style="align:center" t-field="e.appeloffre_id.config_dao_id.reduction"/></strong><br/>
+
+                               c) Notre offre demeurera valide pendant une période de <strong><span t-field="e.appeloffre_id.config_dao_id.duration_execution"/> (<span t-esc="e.intToString(e.appeloffre_id.config_dao_id.duration_execution)"/>)</strong> jours à compter de la date limite fixée
+                               pour la remise des offres dans le Dossier d’appel d’offres (DAO); cette offre continuera de nous engager et peut
+                               être acceptée à tout moment avant l’expiration de cette période;<br/><br/>
+
+                               d) Si notre offre est acceptée, nous nous engageons à obtenir une garantie de bonne exécution du Marché d’un montant de % du
+                               montant du marché - sans objet.<br/><br/>
+
+                               e) Il est entendu que la présente offre, et votre acceptation écrite de ladite offre figurant dans la notification d’attribution du Marché que
+                               vous nous adresserez tiendra lieu de contrat entre nous, jusqu’à ce qu’un marché officiel soit établi et signé.<br/><br/>
+
+                               f) Il est entendu par nous que vous n’êtes pas tenus d’accepter l’offre de moindre coût,
+                               ni l’une quelconque des offres que vous pouvez recevoir.<br/><br/>
+
+                                &#160; &#160; &#160; &#160; &#160; Nom <strong> <span t-field="res_company.x_company_dg"/></strong> En tant que: <strong> <span t-field="res_company.x_company_dg.job_title"/></strong><br/>
+                               Dûment habilité à signer l'offre pour et au nom de <strong><span t-field="res_company.name"/></strong> dont le siège social est situé à <span t-field="res_company.street"/>
+                               en Date du <span t-esc="e.getNameDate(time.strftime('%Y-%m-%d'))"/>.
+
+                           </p><br/>
+
+                       </div>
+
+                       <div class="footer">
+                            <hr color="#4682B4" size='1'/>
+                            <div align="center" style="font-family:verdana;text-align:center;font-size:0.8em;">
+                                  <strong><h5 style="font-weight: bold;font-size:0.8em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                                 <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                                 <span t-field="res_company.x_footer_commercial_informations_l3" />
+<!--                                <div class="pull-right"><span class="page"/>/<span class="topage"/></div>-->
+                            </div>
+                        </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+   </data>
+ </odoo>

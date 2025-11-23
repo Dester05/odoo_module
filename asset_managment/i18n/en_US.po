@@ -1,0 +1,917 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* asset_managment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 13.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-06-15 06:47+0000\n"
+"PO-Revision-Date: 2022-06-15 09:07+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.0.1\n"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_kanban
+msgid "<b>Categorie:</b>"
+msgstr "<b>Category:</b>"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_kanban
+msgid "<b>Utilisateur:</b>"
+msgstr "<b>User:</b>"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+msgid "<span class=\"o_stat_text\">Disponible</span>"
+msgstr "<span class=\"o_stat_text\">Available</span>"
+
+#. module: asset_managment
+#: model:ir.model.fields.selection,name:asset_managment.selection__asset_managment__status__to_revise
+msgid "A reviser"
+msgstr "To review"
+
+#. module: asset_managment
+#: model:ir.model.fields,help:asset_managment.field_asset_managment__type
+msgid ""
+"A storable product is a product for which you manage stock. The Inventory "
+"app has to be installed.\n"
+"A consumable product is a product for which stock is not managed.\n"
+"A service is a non-material product you provide."
+msgstr ""
+"A storable product is a product for which you manage stock. The Inventory "
+"app has to be installed.\n"
+"A consumable product is a product for which stock is not managed.\n"
+"A service is a non-material product you provide."
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__access_warning
+msgid "Access warning"
+msgstr "Access warning"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__purchase_order_id
+#, python-format
+msgid "Achat"
+msgstr "Purchase"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__message_needaction
+msgid "Action Needed"
+msgstr "Action Needed"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__active
+msgid "Active"
+msgstr "Active"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__activity_ids
+msgid "Activities"
+msgstr "Activities"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Activity Exception Decoration"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__activity_state
+msgid "Activity State"
+msgstr "Activity State"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+msgid "Ajouter une configuration"
+msgstr "Add a config"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+msgid "Archived"
+msgstr "Archived"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_search
+msgid "Archivé"
+msgstr "Archivé"
+
+#. module: asset_managment
+#: model:ir.model,name:asset_managment.model_account_asset
+msgid "Asset/Revenue Recognition"
+msgstr "Asset/Revenue Recognition"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__message_attachment_count
+msgid "Attachment Count"
+msgstr "Attachment Count"
+
+#. module: asset_managment
+#: model:ir.model.fields.selection,name:asset_managment.selection__asset_managment__status__to_scrap
+msgid "Au rebut"
+msgstr "discarded"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_search
+msgid "Categorie"
+msgstr "Category"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__category_id
+#, python-format
+msgid "Catégorie"
+msgstr "Category"
+
+#. module: asset_managment
+#: model:ir.actions.act_window,name:asset_managment.asset_managment_category_action
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_category_form
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_category_search
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_category_tree
+msgid "Catégorie Matériel"
+msgstr "Category Material"
+
+#. module: asset_managment
+#: model:ir.ui.menu,name:asset_managment.menu_asset_managment_category
+msgid "Catégorie Matériels"
+msgstr "Category Materials"
+
+#. module: asset_managment
+#: model_terms:ir.actions.act_window,help:asset_managment.asset_managment_category_action
+msgid "Clic pour ajouter un Catégorie Matériel"
+msgstr "Click to add a Material Category"
+
+#. module: asset_managment
+#: model_terms:ir.actions.act_window,help:asset_managment.asset_managment_action
+msgid "Clic pour ajouter un Patrimoine"
+msgstr "Click to add a Heritage"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__code
+#, python-format
+msgid "Code"
+msgstr "Code"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+msgid "Comptabilité"
+msgstr "Accounting"
+
+#. module: asset_managment
+#: model:ir.ui.menu,name:asset_managment.menu_setting_root
+msgid "Configuration"
+msgstr "Configuration"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__color
+#, python-format
+msgid "Couleur"
+msgstr "Color"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__create_uid
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_category__create_uid
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_tag__create_uid
+msgid "Created by"
+msgstr "Created by"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__create_date
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_category__create_date
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_tag__create_date
+msgid "Created on"
+msgstr "Created on"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_category_search
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_search
+msgid "Creation Month"
+msgstr "Creation Month"
+
+#. module: asset_managment
+#: model:ir.model.fields,help:asset_managment.field_asset_managment__access_url
+msgid "Customer Portal URL"
+msgstr "Customer Portal URL"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__acquisition_date
+#, python-format
+msgid "Date d'acquisition"
+msgstr "Acquisition date"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__scrap_date
+#, python-format
+msgid "Date de mise au rebut"
+msgstr "Disposal date"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__commissioning_date
+#, python-format
+msgid "Date de mise en service"
+msgstr "Date of commissioning"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__date_mouvement
+#, python-format
+msgid "Date mouvement"
+msgstr "Date movement"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__configuration
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__description
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+#, python-format
+msgid "Description"
+msgstr "Description"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__destination
+#, python-format
+msgid "Destination"
+msgstr "Destination"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__display_name
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_category__display_name
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_tag__display_name
+msgid "Display Name"
+msgstr "Display Name"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__qty_available
+#, python-format
+msgid "Disponible"
+msgstr "Available"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_kanban
+msgid "Disponible:"
+msgstr "Available:"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__doc_number
+#, python-format
+msgid "Doc Number"
+msgstr "Doc Number"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+msgid "Documents"
+msgstr "Documents"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_kanban
+msgid "Dropdown menu"
+msgstr "Dropdown menu"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__holder_partner_id
+#, python-format
+msgid "Détenteur"
+msgstr "Holder"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__holder_id
+#, python-format
+msgid "Employé Détenteur"
+msgstr "Employee Owner"
+
+#. module: asset_managment
+#: model:ir.model.fields.selection,name:asset_managment.selection__asset_managment__status__good
+msgid "En marche"
+msgstr "Working"
+
+#. module: asset_managment
+#: model:ir.model.fields.selection,name:asset_managment.selection__asset_managment__status__bad
+msgid "En panne/Défectueux"
+msgstr "Broken/Defective"
+
+#. module: asset_managment
+#: model:ir.model.fields.selection,name:asset_managment.selection__asset_managment__status__under_reparation
+msgid "En réparation"
+msgstr "Under reparation"
+
+#. module: asset_managment
+#: model:ir.model.fields.selection,name:asset_managment.selection__asset_managment__mouvement__in
+msgid "Entrée"
+msgstr "Entry"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__equipment_id
+#, python-format
+msgid "Equipment"
+msgstr "Equipment"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__tag_ids
+#, python-format
+msgid "Etiquette"
+msgstr "Label"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__message_follower_ids
+msgid "Followers"
+msgstr "Followers"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__message_channel_ids
+msgid "Followers (Channels)"
+msgstr "Followers (Channels)"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Followers (Partners)"
+
+#. module: asset_managment
+#: model:ir.module.category,name:asset_managment.asset_group_category
+#: model:ir.ui.menu,name:asset_managment.menu_asset_managment_root
+msgid "Gestion Patrimoine"
+msgstr "Asset Managment"
+
+#. module: asset_managment
+#: model:ir.module.category,description:asset_managment.asset_group_category
+msgid "Gestion Patrimoine par Myrabilys"
+msgstr "Asset Managment By Myrabilys"
+
+#. module: asset_managment
+#: model:ir.model,name:asset_managment.model_asset_managment
+msgid "Gestion patrimoine"
+msgstr "Asset Managment"
+
+#. module: asset_managment
+#: model:ir.model,name:asset_managment.model_asset_managment_category
+msgid "Gestion patrimoine Category"
+msgstr "Asset Managment Category"
+
+#. module: asset_managment
+#: model:res.groups,name:asset_managment.group_manager
+msgid "Gestionnaire"
+msgstr "Manager"
+
+#. module: asset_managment
+#: model:res.groups,comment:asset_managment.group_manager
+msgid "Gestionnaire "
+msgstr "Manager"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_category_search
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_search
+msgid "Group By"
+msgstr "Group By"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__id
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_category__id
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_tag__id
+msgid "ID"
+msgstr "ID"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__activity_exception_icon
+msgid "Icon"
+msgstr "Icon"
+
+#. module: asset_managment
+#: model:ir.model.fields,help:asset_managment.field_asset_managment__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icon to indicate an exception activity."
+
+#. module: asset_managment
+#: model:ir.model.fields,help:asset_managment.field_asset_managment__message_needaction
+#: model:ir.model.fields,help:asset_managment.field_asset_managment__message_unread
+msgid "If checked, new messages require your attention."
+msgstr "If checked, new messages require your attention."
+
+#. module: asset_managment
+#: model:ir.model.fields,help:asset_managment.field_asset_managment__message_has_error
+#: model:ir.model.fields,help:asset_managment.field_asset_managment__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "If checked, some messages have a delivery error."
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__image_1920
+msgid "Image"
+msgstr "Image"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__image_1024
+msgid "Image 1024"
+msgstr "Image 1024"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__image_128
+msgid "Image 128"
+msgstr "Image 128"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__image_256
+msgid "Image 256"
+msgstr "Image 256"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__image_512
+msgid "Image 512"
+msgstr "Image 512"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__immatriculation
+#, python-format
+msgid "Immatriculation"
+msgstr "Registration"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+msgid "Immobilisation"
+msgstr "immobilization"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__message_is_follower
+msgid "Is Follower"
+msgstr "Is Follower"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_account_asset__is_import
+msgid "Is Import"
+msgstr "Is Import"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment____last_update
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_category____last_update
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_tag____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__write_uid
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_category__write_uid
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_tag__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__write_date
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_category__write_date
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_tag__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__latitude
+#, python-format
+msgid "Latitude"
+msgstr "Latitude"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_tag__name
+#, python-format
+msgid "Libellé"
+msgstr "Wording"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__place_now
+#, python-format
+msgid "Lieu Actuel"
+msgstr "Current Place"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+msgid "Localisation"
+msgstr "Localisation"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__longitude
+#, python-format
+msgid "Longitude"
+msgstr "Longitude"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__message_main_attachment_id
+msgid "Main Attachment"
+msgstr ""
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+msgid "Maintenance"
+msgstr "Maintenance"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__mark
+#, python-format
+msgid "Marque"
+msgstr "Mark"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__material_token
+#, python-format
+msgid "Material token"
+msgstr "Material token"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_search
+msgid "Materiel"
+msgstr "Materiel"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__product_id
+#, python-format
+msgid "Matériel"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__message_has_error
+msgid "Message Delivery error"
+msgstr "Message Delivery error"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_kanban
+msgid "Modifier..."
+msgstr "Edit..."
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__model_number
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_search
+#, python-format
+msgid "Modèle"
+msgstr "Model"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+msgid "Modèle/Serie"
+msgstr "Model/Serial"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__mouvement
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+#, python-format
+msgid "Mouvement"
+msgstr "Mouvement"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__maintenance_count
+#, python-format
+msgid "Nb Maintenance"
+msgstr "Nb Maintenance"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__name
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_category__name
+#, python-format
+msgid "Nom"
+msgstr "Name"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_category__complete_name
+#, python-format
+msgid "Nom Complet"
+msgstr "Complet Name"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model.fields,help:asset_managment.field_asset_managment__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model.fields,help:asset_managment.field_asset_managment__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model.fields,help:asset_managment.field_asset_managment__message_unread_counter
+msgid "Number of unread messages"
+msgstr ""
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__serial_number
+#, python-format
+msgid "Numéro de serie"
+msgstr "Serial number"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/account_asset.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_account_asset__piece_number
+#, python-format
+msgid "N° Piece"
+msgstr ""
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/account_asset.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_account_asset__observation
+#, python-format
+msgid "Observation"
+msgstr ""
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__origin
+#, python-format
+msgid "Origine"
+msgstr "Origin"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_category_search
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_search
+msgid "Owner"
+msgstr ""
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+msgid "Parc Matériels"
+msgstr "Material Parc"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_category__parent_id
+#, python-format
+msgid "Parent"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.actions.act_window,name:asset_managment.asset_managment_action
+#: model:ir.ui.menu,name:asset_managment.menu_asset_managment
+#: model:ir.ui.menu,name:asset_managment.menu_patrimoine_root
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_search
+msgid "Patrimoine"
+msgstr "patrimony"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/account_asset.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_account_asset__asset_managment_id
+#, python-format
+msgid "Patrimoine lié"
+msgstr "patrimony link"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_search
+msgid "Patrimoine2"
+msgstr "patrimony2"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__country_id
+#, python-format
+msgid "Pays"
+msgstr "Country"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__is_maintenance
+#, python-format
+msgid "Peut être maintenue"
+msgstr "Can be maintained"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__access_url
+msgid "Portal Access URL"
+msgstr ""
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/account_asset.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_account_asset__partner_id
+#, python-format
+msgid "Propriétaire"
+msgstr "Owner"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__quantity
+#, python-format
+msgid "Quantité"
+msgstr "Quantity"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__account_asset_ref
+#, python-format
+msgid "Ref Immobilisation"
+msgstr "Ref Immobilization"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+msgid "Renseigné une configuration du materiel"
+msgstr "Entered a hardware configuration"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/account_asset.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_account_asset__ref
+#, python-format
+msgid "Réference"
+msgstr "Reference"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+msgid "Référence Interne"
+msgstr "Internal Reference"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__access_token
+msgid "Security Token"
+msgstr ""
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__company_id
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_category__company_id
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment_tag__company_id
+#, python-format
+msgid "Société"
+msgstr "Company"
+
+#. module: asset_managment
+#: model:ir.model.fields.selection,name:asset_managment.selection__asset_managment__mouvement__out
+msgid "Sortie"
+msgstr "Exit"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__status
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_search
+#, python-format
+msgid "Status"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model.fields,help:asset_managment.field_asset_managment__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+msgid "Suivez les événements associés."
+msgstr "Track related events."
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_kanban
+msgid "Supprimer"
+msgstr "Delete"
+
+#. module: asset_managment
+#: model:ir.model.fields.selection,name:asset_managment.selection__asset_managment__mouvement__inplace
+msgid "Sur lieu"
+msgstr "On site"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__type
+msgid "Type Produit"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model.fields,help:asset_managment.field_asset_managment__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__message_unread
+msgid "Unread Messages"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr ""
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__user_id
+#: model:res.groups,name:asset_managment.group_user
+#, python-format
+msgid "Utilisateur"
+msgstr "User"
+
+#. module: asset_managment
+#: model:res.groups,comment:asset_managment.group_user
+msgid "Utilisateur "
+msgstr "User"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_mag_account_assert_views_tree
+msgid "Valeur residuelle/amortissable"
+msgstr "Residual/depreciable value"
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__city
+#, python-format
+msgid "Ville"
+msgstr "City"
+
+#. module: asset_managment
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model.fields,help:asset_managment.field_asset_managment__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: asset_managment
+#: model:ir.model,name:asset_managment.model_asset_managment_tag
+msgid "asset.managment.tag"
+msgstr ""
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_mag_account_assert_views_form
+msgid "confirmer les ecritures passés"
+msgstr "confirm post past entries"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+msgid "géolocaliser"
+msgstr "geolocate"
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_kanban
+msgid "image"
+msgstr ""
+
+#. module: asset_managment
+#: model_terms:ir.ui.view,arch_db:asset_managment.asset_managment_form
+msgid "infos"
+msgstr ""
+
+#. module: asset_managment
+#: code:addons/asset_managment/models/patrimoine.py:0
+#: model:ir.model.fields,field_description:asset_managment.field_asset_managment__link_map
+#, python-format
+msgid "lien map"
+msgstr "Map link"

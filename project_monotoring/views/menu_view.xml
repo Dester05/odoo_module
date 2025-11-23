@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+	    <menuitem id="menu_monotoring_root"
+		sequence="46"
+		name="Business Monitoring"
+		web_icon="project_monotoring,static/description/icon.png"/>
+
+
+		<menuitem id="menu_monotoring_periodic"
+            parent="menu_monotoring_root"
+            sequence="12"
+            name="Historiques Périodique"/>
+
+    </data>
+</odoo>

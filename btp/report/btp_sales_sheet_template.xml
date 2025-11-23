@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_french_btp_sale_sheet" model="report.paperformat">
+            <field name="name">French Check btp sale sheet</field>
+            <field name="default" eval="True"/>
+            <field name="margin_top">15</field> <!-- definir marge haut entete -->
+            <field name="margin_bottom">20</field> <!-- definir marge bas entete  -->
+            <field name="header_spacing">10</field> <!-- definir hauteur entete  -->
+            <field name="orientation">Portrait</field>
+        </record>
+
+       <report id="btp_sale_sheet_report"
+               model="project.project"
+               string="fiche vente"
+               report_type="qweb-pdf"
+               attachment_use="True"
+               name="btp.btp_sales_sheet_action"
+               file="btp.btp_sales_sheet_action"
+               paperformat="paperformat_french_btp_sale_sheet"
+               print_report_name="'fiche vente - %s' % (object.name)"
+       />
+
+       <template id="btp_sales_sheet_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="btp.btp_sales_sheet_template" t-lang="doc.partner_id.lang"/> <!-- doc.partner_id.lang  user.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="btp_sales_sheet_template">
+           <t t-foreach="docs" t-as="doc">
+            <t t-call="web.basic_layout">
+                <t t-set="doc" t-value="doc.with_context({'lang':doc.partner_id.lang})" />
+                    <div class="header first-page">
+                        <div class="row" width="90%" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+                            <div class="col-3">
+
+                            </div>
+                            <div class="col-6" style="font-size:1.3em;font-weight:bold;text-align:center;">
+                                FICHE DE VENTE
+                            </div>
+                            <div class="col-3">
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="page o_report_layout_background" style="font-family:'Times New Roman',Times,serif;font-size:0.9em;">
+                        <br/>
+                        <table class="table table-bordered table-condensed" style="border: 3px double black;">
+                            <tr>
+                                <td>
+                                    <div class="row">
+                                        <div width="30%" class="col-3 text-center">
+                                            <strong>
+                                                <span t-field="doc.company_id.name"/><br/>
+                                                BP:&amp;nbsp;&amp;nbsp; <span t-field="doc.company_id.zip"/>&amp;nbsp;&amp;nbsp;<span t-field="doc.company_id.city"/><br/>
+                                            </strong>
+                                        </div>
+                                        <div class="col-6" width="40%">
+                                            <strong>Projet:&amp;nbsp;&amp;nbsp;</strong><span t-field="doc.name"/><br/>
+                                            <strong>Objet:&amp;nbsp;&amp;nbsp;</strong><span t-field="doc.object"/>
+                                        </div>
+                                        <div width="30%" class="col-3">
+                                            Interloc: &amp;nbsp;&amp;nbsp; <span t-field="doc.user_id.name"/><br/>
+                                            Edité le:&amp;nbsp;&amp;nbsp; <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/><br/>
+                                            N° Devis: <span t-esc="(doc.sale_order_id.name or '')"/>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-bordered" style="border: 3px double black;">
+                            <tbody>
+
+                                <t t-foreach="doc.get_sale_sheet_frais_generaux_data()" t-as="data">
+                                    <t t-if=" 'bloc_cat_frais' in data ">
+                                         <t t-foreach="data['bloc_cat_frais']" t-as="block">
+                                             <t t-if=" 'ligne' in block ">
+                                                <t t-foreach="block['ligne']" t-as="line">
+                                                    <tr>
+                                                        <td class="text-left" style="padding-left: 15px; border-bottom: 1px solid white;"><span t-esc="line.get('ressource')" /></td>
+                                                        <td class="text-center" style=" border-bottom: 1px solid white;" ><span t-esc="line.get('taux_frais')" /></td>
+                                                        <td class="text-center" style=" border-bottom: 1px solid white;">%</td>
+                                                        <td class="text-right" style=" border-bottom: 1px solid white;"></td>
+                                                        <td class="text-right" style=" border-bottom: 1px solid white;"><span t-esc="doc.separateur_millier_with_vide(line.get('budget_prev'),' ')" /></td>
+
+                                                        <td colspan="3" class="text-center" style=" border-bottom: 1px solid white;"></td>
+
+                                                    </tr>
+                                                </t>
+                                            </t>
+
+                                             <t t-if=" 'ligne_total_res' in block ">
+                                                <t t-foreach="block['ligne_total_res']" t-as="line">
+                                                    <tr class="tr_s_total">
+                                                        <td class="text-left">MARGE BRUTE</td>
+                                                        <td class="text-center"><span t-esc="line.get('total_taux_frais')" /></td>
+                                                        <td class="text-center"></td>
+                                                        <td class="text-center"></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier_with_vide(line.get('total_budget_prev'),' ')" /></td>
+                                                        <td colspan="2" class="text-center"><strong>K =  <span t-field="doc.coef_margin" /></strong></td>
+                                                        <td class="text-center"> %PR </td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+
+
+                                         </t>
+                                    </t>
+
+                                </t>
+
+                                <t t-foreach="doc.get_sale_sheet_data()" t-as="data">
+                                    <t t-if=" 'bloc_cat_ressource' in data ">
+                                        <t t-foreach="data['bloc_cat_ressource']" t-as="block">
+
+                                            <tr>
+                                                <td colspan="5"><strong><span t-esc="block.get('name_cat')" /></strong></td>
+                                                <td class="text-center" colspan=""><strong>Nb res</strong></td>
+                                                <td class="text-center" colspan=""><strong>Nb jrs</strong></td>
+                                                <td class="text-center" colspan=""><strong></strong></td>
+                                            </tr>
+
+
+                                            <t t-if=" 'ligne' in block ">
+                                                <t t-foreach="block['ligne']" t-as="line">
+                                                    <t t-if="line.get('line_display') == 'on' ">
+                                                        <tr>
+                                                            <td class="text-left" style="padding-left: 15px; border-bottom: 1px solid white;"><span t-esc="line.get('ressource')" /></td>
+                                                            <td class="text-center" style=" border-bottom: 1px solid white;" ><span t-esc="line.get('qty_prev')" /></td>
+                                                            <td class="text-center" style=" border-bottom: 1px solid white;">x</td>
+                                                            <td class="text-right" style=" border-bottom: 1px solid white;"><span t-esc="doc.separateur_millier_with_vide(line.get('pu_prev'),' ')" /></td>
+                                                            <td class="text-right" style=" border-bottom: 1px solid white;"><span t-esc="doc.separateur_millier_with_vide(line.get('budget_prev'),' ')" /></td>
+                                                            <td class="text-center" style=" border-bottom: 1px solid white;"><span t-esc="doc.separateur_millier_with_vide(line.get('nb_res'),' ')" /></td>
+                                                            <td class="text-center" style=" border-bottom: 1px solid white;"><span t-esc="doc.separateur_millier_with_vide(line.get('nb_jours'),' ')" /></td>
+                                                            <td class="text-center" style=" border-bottom: 1px solid white;"><span t-esc="doc.separateur_millier_with_vide(line.get('pourcent_pr'),' ')" /></td>
+                                                        </tr>
+                                                    </t>
+                                                </t>
+
+                                            </t>
+                                            <t t-if=" 'ligne_total_res' in block ">
+                                                <t t-foreach="block['ligne_total_res']" t-as="line">
+                                                    <tr class="tr_s_total">
+                                                        <td class="text-left"><span t-esc="line.get('name')" /></td>
+                                                        <td class="text-center"><span t-esc="line.get('total_som_qte')" /></td>
+                                                        <td class="text-center"></td>
+                                                        <td class="text-center"></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier_with_vide(line.get('total_budget_prev'),' ')" /></td>
+                                                        <td class="text-center"></td>
+                                                        <td class="text-center"></td>
+                                                        <td class="text-center"><span t-esc="line.get('pourcent_pr')" /></td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+
+
+                                        </t>
+                                    </t>
+                                    <t t-if=" 'ligne_total_global' in data ">
+                                        <t t-foreach="data['ligne_total_global']" t-as="line">
+                                            <tr class="">
+                                                <td class="text-center">PRH: <span t-field="doc.prh" /></td>
+                                                <td colspan="7" class="text-center">
+                                                    <strong>TOTAL DEBOURSE &#160; &#160; &#160;&#160; &#160; &#160;&#160; &#160; &#160; <span t-esc="doc.separateur_millier_with_vide(line.get('global_total_debourser'),' ')" /> <span t-field="doc.currency_id.symbol" /></strong><br/>
+                                                    <strong>PRIX DE VENTE HT &#160; &#160; &#160;&#160; &#160; &#160;&#160; &#160; &#160;  <span t-esc="doc.separateur_millier_with_vide(line.get('global_total_vente_ht'),' ')" /> <span t-field="doc.currency_id.symbol" /></strong><br/>
+                                                </td>
+
+                                            </tr>
+                                        </t>
+                                    </t>
+
+
+                                </t>
+                                <tr>
+                                    <td colspan="8">
+                                        <div>Observations:</div><br/><br/>
+
+                                        <div>Note Interlocuteur</div><br/>
+
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table table-bordered" style="border: 3px double black;">
+                            <tr style="font-size: 0.8em;" >
+                                <td width="25%" class="text-center">
+                                    <strong>Visa Bureau d'études</strong><br/><br/><br/><br/>
+                                </td>
+                                <td width="25%" class="text-center">
+                                    <strong>Visa Chef de Service</strong>
+                                </td>
+                                <td width="25%" class="text-center">
+                                    <strong>Visa Directeur technique</strong>
+                                </td>
+                                <td width="25%" class="text-center">
+                                    <strong>Visa Direction</strong>
+                                </td>
+                            </tr>
+                        </table>
+
+                    </div>
+
+                <div class="footer">
+                    <hr color="#4682B4" size='1'/>
+                    <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                          <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                         <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                         <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                    </div>
+		        </div>
+
+            </t>
+           </t>
+       </template>
+
+
+
+
+
+
+   </data>
+</odoo>

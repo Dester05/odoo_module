@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_french_btp_budget_monit" model="report.paperformat">
+            <field name="name">French Check btp budget moni</field>
+            <field name="default" eval="True"/>
+            <field name="margin_top">15</field> <!-- definir marge haut entete -->
+            <field name="margin_bottom">20</field> <!-- definir marge bas entete  -->
+            <field name="header_spacing">10</field> <!-- definir hauteur entete  -->
+            <field name="orientation">Portrait</field>
+        </record>
+
+       <report id="btp_budget_monitoring_report"
+               model="project.project"
+               string="suivi budgetaire"
+               report_type="qweb-pdf"
+               attachment_use="True"
+               name="btp.btp_budget_monitoring_action"
+               file="btp.btp_budget_monitoring_action"
+               paperformat="paperformat_french_btp_budget_monit"
+               print_report_name="'suivi budgetaire - %s' % (object.name)"
+       />
+
+       <template id="btp_budget_monitoring_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="btp.btp_budget_monitoring_template" t-lang="doc.partner_id.lang"/> <!-- doc.partner_id.lang  user.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="btp_budget_monitoring_template">
+           <t t-foreach="docs" t-as="doc">
+            <t t-call="web.basic_layout">
+                <t t-set="doc" t-value="doc.with_context({'lang':doc.partner_id.lang})" />
+                <div class="header first-page">
+                    <div class="row" style="font-size:0.8em;">
+                        <div class="col-3">
+                            Tel: &amp;nbsp;&amp;nbsp;<span t-field="doc.company_id.phone"/>
+                        </div>
+                        <div class="col-6" style="font-size:1.3em;font-weight:bold;text-align:center;">
+                            SUIVI BUDGETAIRE
+                        </div>
+                        <div class="col-3">
+                            Edité le:&amp;nbsp;&amp;nbsp; <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/><br/>
+                            N° Devis: <span t-esc="(doc.sale_order_id.name or '')"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page " style="font-family:'Times New Roman',Times,serif;font-size:0.8em;">
+                    <div class="oe_structure"/>
+                    <div class="row" width="90%" style="border-radius: 25px; border: 1px solid black;padding:10px;">
+                        <div class="col-7">
+                            <strong>Responsable Affaire: &amp;nbsp;&amp;nbsp; <span t-field="doc.user_id.name"/> </strong><br/>
+<!--                            N° Affaire: <br/>  o_report_layout_background -->
+                            Projet: &amp;nbsp;&amp;nbsp; <span t-field="doc.name"/><br/>
+                            Compte Analytique: &amp;nbsp;&amp;nbsp; <span t-field="doc.analytic_account_id.name"/>
+                        </div>
+                        <div class="col-5 text-right">
+                            <br/>
+                            Date Ouverture: &amp;nbsp;&amp;nbsp;<t t-if="doc.date_open"> <span t-esc="doc.date_open.strftime('%d-%m-%Y')"/></t><br/>
+                            Date Fermeture: &amp;nbsp;&amp;nbsp;<t t-if="doc.date_close"> <span t-esc="doc.date_close.strftime('%d-%m-%Y')"/></t>
+
+                        </div>
+                    </div>
+                    <br/>
+                    <table class="table table-bordered table-condensed">
+                        <thead class="th">
+                            <th class="text-center">Intitulé</th>
+                            <th class="text-center">Qté</th>
+                            <th width="13%" class="text-center">Prix</th>
+                            <th width="14%" class="text-center">Budget</th>
+                            <th width="14%" class="text-center">Réalisation</th>
+                            <th width="14%" class="text-center">Ecart</th>
+                            <th width="6%" class="text-center">%</th>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="doc.get_budget_monitoring_data()" t-as="data">
+                                <t t-if=" 'bloc_cat_ressource' in data ">
+                                    <t t-foreach="data['bloc_cat_ressource']" t-as="block">
+                                        <tr>
+                                            <td colspan="7"><strong><span t-esc="block.get('name_cat')" /></strong></td>
+                                        </tr>
+                                        <t t-if=" 'ligne' in block ">
+                                            <t t-foreach="block['ligne']" t-as="line">
+                                                <tr>
+                                                    <td class="text-left" style="padding-left: 15px; border-bottom: 1px solid white;"><span t-esc="line.get('ressource')" /></td>
+                                                    <td class="text-center" style="border-bottom: 1px solid white;"><span t-esc="line.get('qty_prev')" /></td>
+                                                    <td class="text-right" style="border-bottom: 1px solid white;"><span t-esc="doc.separateur_millier(line.get('pu_prev'),' ')" /></td>
+                                                    <td class="text-right" style="border-bottom: 1px solid white;"><span t-esc="doc.separateur_millier(line.get('budget_prev'),' ')" /></td>
+                                                    <td class="text-right" style="border-bottom: 1px solid white;"><span t-esc="doc.separateur_millier(line.get('budget_reel'),' ')" /></td>
+                                                    <td class="text-right" style="border-bottom: 1px solid white;"><span t-esc="doc.separateur_millier(line.get('ecart'),' ')" /></td>
+                                                    <td class="text-center" style="border-bottom: 1px solid white;"><span t-esc="doc.separateur_millier(line.get('taux_reel'),' ')" /></td>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                        <t t-if=" 'ligne_total_res' in block ">
+                                            <t t-foreach="block['ligne_total_res']" t-as="line">
+                                                <tr class="tr_s_total">
+                                                    <td class="text-left"><span t-esc="line.get('name')" /></td>
+                                                    <td class="text-right"><span t-esc="line.get('total_som_qte')" /></td>
+                                                    <td class="text-center"></td>
+                                                    <td class="text-right"><span t-esc="doc.separateur_millier(line.get('total_budget_prev'),' ')" /></td>
+                                                    <td class="text-right"><span t-esc="doc.separateur_millier(line.get('total_budget_reel'),' ')" /></td>
+                                                    <td class="text-right"><span t-esc="doc.separateur_millier(line.get('total_ecart'),' ')" /></td>
+                                                    <td class="text-center"></td>
+                                                </tr>
+                                            </t>
+                                        </t>
+
+                                    </t>
+                                </t>
+                                <t t-if=" 'ligne_total_global' in data ">
+                                    <t t-foreach="data['ligne_total_global']" t-as="line">
+                                        <tr class="tr_total">
+                                            <td class="text-left"><span t-esc="line.get('name')" /></td>
+                                            <td class="text-right"><span t-esc="doc.separateur_millier(line.get('global_total_som_qte'),' ')" /></td>
+                                            <td class="text-center"></td>
+                                            <td class="text-right"><span t-esc="doc.separateur_millier(line.get('global_total_budget_prev'),' ')" /></td>
+                                            <td class="text-right"><span t-esc="doc.separateur_millier(line.get('global_total_budget_reel'),' ')" /></td>
+                                            <td class="text-right"><span t-esc="doc.separateur_millier(line.get('global_total_ecart'),' ')" /></td>
+                                            <td class="text-center"></td>
+                                        </tr>
+                                    </t>
+                                </t>
+
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <div class="oe_structure"/>
+
+                </div>
+
+                <div class="footer">
+                    <hr color="#4682B4" size='1'/>
+                    <div align="center" style="font-family:verdana;text-align:center;font-size:0.8em;">
+                          <strong><h5 style="font-weight: bold;font-size:0.8em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                         <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                         <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                    </div>
+		        </div>
+
+            </t>
+           </t>
+       </template>
+
+   </data>
+</odoo>

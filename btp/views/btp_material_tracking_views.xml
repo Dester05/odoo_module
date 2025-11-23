@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="project_material_tracking_form" model="ir.ui.view">
+            <field name="name">project.material.tracking.form</field>
+            <field name="model">material.tracking</field>
+            <field name="arch" type="xml">
+                <form string="Suivi Matériel">
+                     <header>
+                        <field name="status" options="{'clickable': '0'}" widget="statusbar" />
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" groups="base.group_user">
+
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="product_id"  required="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="mouvement"/>
+                                <field name="place_now" attrs="{'invisible': [('mouvement','in',['in','out'])] }"/>
+                            </group>
+                            <group>
+                                <field name="project_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="infos" name="infos">
+                                <group>
+                                    <group>
+                                        <field name="date_mouvement"/>
+                                        <field name="quantity"/>
+                                    </group>
+                                    <group>
+                                        <field name="origin"/>
+                                        <field name="destination"/>
+                                    </group>
+
+                                </group>
+                                <group>
+                                        <group>
+                                            <field name="latitude"/>
+                                            <field name="longitude"/>
+                                        </group>
+                                        <group>
+                                            <field name="company_id" groups="base.group_multi_company"/>
+                                        </group>
+                                    </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="project_material_tracking_tree" model="ir.ui.view">
+            <field name="name">material.tracking</field>
+            <field name="model">material.tracking</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="product_id"/>
+                    <field name="project_id"/>
+                    <field name="mouvement"/>
+                    <field name="quantity"/>
+                    <field name="origin"/>
+                    <field name="destination"/>
+
+                </tree>
+            </field>
+        </record>
+
+        <record id="project_material_tracking_search" model="ir.ui.view">
+            <field name="model">material.tracking</field>
+            <field name="arch" type="xml">
+                <search string="Suivi materiél">
+                    <field name="product_id" filter_domain="['|','|','|','|',('product_id','ilike',self),('project_id','ilike',self), ('origin','ilike',self),('destination','ilike',self),('quantity','ilike',self)]" string="Suivi materiel"/>
+                    <filter string="Projet" name="project_id" />
+                    <filter string="Materiel" name="product_id" />
+                    <separator/>
+                   <field name="create_uid"/>
+                    <group expand="0" string="Group By">
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="project" string="Project" domain="[]" context="{'group_by':'project_id'}" />
+                        <filter name="Materiel" string="Project" domain="[]" context="{'group_by':'product_id'}" />
+                        <filter name="month_created" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="project_material_tracking_action" model="ir.actions.act_window">
+            <field name="name">Suivi Matériel</field>
+            <field name="res_model">material.tracking</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="project_material_tracking_search"/>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Clic pour ajouter un suivi materiel
+              </p><p>
+
+              </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_material_tracking_form">
+            <field name="act_window_id" ref="project_material_tracking_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="project_material_tracking_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_project_material_tracking_tree">
+            <field name="act_window_id" ref="project_material_tracking_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="project_material_tracking_tree"/>
+        </record>
+
+        <menuitem id="menu_project_material_tracking"
+            parent="btp.menu_btp_configuration_root"
+            sequence="105"
+            name="Suivi Matériel"
+            action="project_material_tracking_action"/>
+
+
+    </data>
+
+</odoo>

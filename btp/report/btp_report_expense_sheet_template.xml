@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+       <report id="btp_expense_sheet_report"
+               model="hr.expense.sheet"
+               string="réçu dépense"
+               report_type="qweb-pdf"
+               attachment_use="True"
+               name="btp.btp_expens_sheet_action"
+               file="btp.btp_expens_sheet_action"
+               print_report_name="'reçu depense - %s' % (object.employee_id.name)"
+       />
+
+        <template id="btp_expens_sheet_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="btp.btp_expens_sheet_template" t-lang="user.lang"/>
+                </t>
+            </t>
+        </template>
+
+       <template id="btp_expens_sheet_template" >
+           <t t-foreach="docs" t-as="doc">
+               <t t-call="web.basic_layout">
+                    <div class="header o_boxed_header">
+                        <div class="row mb8">
+                            <div class="col-6">
+                                <img t-if="res_company.logo" t-att-src="'data:image/png;base64,%s' % to_text(res_company.logo) " />
+                            </div>
+                            <div class="col-6 text-right mb4">
+                                <h4 class="mt0" t-field="res_company.report_header"/>
+                                <div name="company_address" class="mb4">
+                                    <span class="company_address" t-field="res_company.partner_id"
+                                        t-options='{"widget": "contact", "fields": ["address", "name", "phone","mobile"], "no_marker": true}'/>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                   <div class="page" style="font-family:verdana;">
+                        <div class="oe_structure"/>
+
+                       <h2>
+                           <div align="center">
+                               <strong>&amp;nbsp;DECAISSEMENT&amp;nbsp;N°&amp;nbsp;<span t-field="doc.code"/></strong>
+                               <img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', doc.code, 600, 100)" style="width:150px;height:15px;"/>
+                           </div>
+
+                       </h2>
+
+                       <div class="row mt32 mb32" id="informations">
+
+                            <div  class="col-6">
+                                Fait le, <span t-esc="doc.getNameDate(doc.date_expense.strftime('%Y-%m-%d'))"/><br/>
+                                Nom Receveur : <strong><span t-field="doc.employee_id.name"/></strong><br/>
+                            </div>
+
+                        </div>
+
+                        <table class="table table-condensed">
+
+                            <tr class="t_boody" style="font-size:18px;">
+                                    <td align="left">Code</td>
+                                    <td align="center">Designation</td>
+                                    <td class="text-right">Montant</td>
+                            </tr>
+                            <tbody>
+                                <t t-foreach="doc.expense_line_ids" t-as="line">
+                                    <tr>
+                                        <td align="left"><span t-esc="line.id"/></td>
+                                        <td align="center"><span t-esc="line.name" /></td>
+                                        <td align="center" class="text-right"><span t-esc="doc.separateur_millier(line.total_amount,' ')"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+
+                       <div class="row" name="total">
+                            <div class="col-6 pull-right">
+                                <table class="table table-condensed">
+
+                                    <tr class="border-black active">
+                                        <td><strong>Total</strong></td>
+                                        <td class="text-right">
+                                            <span t-esc="doc.separateur_millier(doc.total_amount,' ')" />
+                                        </td>
+                                    </tr>
+
+                                </table>
+                            </div>
+                        </div>
+                       <p t-if="doc.amount_ttc_letter">
+                           la somme de : <strong><b><span t-field="doc.amount_ttc_letter" /></b></strong>
+                        </p>
+                       <div class="row">
+                           <div class="col-4">
+                               <font><u>Signature</u></font>
+                           </div>
+                           <div class="col-1">
+
+                           </div>
+                           <div class="col-7">
+                                Montant reçu :<span t-esc="doc.separateur_millier(doc.total_amount,' ')" />
+                           </div>
+
+                       </div>
+                        <div class="oe_structure"/>
+
+                   </div>
+
+                   <!--__________________________________________________________________________________________ -->
+                    <br/><br/><br/>
+                   <div align="center">_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ </div>
+                    <br/><br/>
+
+                   <div class="o_boxed_header">
+                       <div class="row mb8">
+                            <div class="col-6">
+                                <img t-if="res_company.logo" t-att-src="'data:image/png;base64,%s' % to_text(res_company.logo) " />
+                            </div>
+                            <div class="col-6 text-right mb4">
+                                <h4 class="mt0" t-field="res_company.report_header"/>
+                                <div name="company_address" class="mb4">
+                                    <span class="company_address" t-field="res_company.partner_id"
+                                        t-options='{"widget": "contact", "fields": ["address", "name", "phone","mobile"], "no_marker": true}'/>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                   <div class="page" style="font-family:verdana;">
+                        <div class="oe_structure"/>
+
+                       <h2>
+                           <div align="center">
+                               <strong>&amp;nbsp;DECAISSEMENT&amp;nbsp;N°&amp;nbsp;<span t-field="doc.code"/></strong>
+                               <img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', doc.code, 600, 100)" style="width:150px;height:15px;"/>
+                           </div>
+
+                       </h2>
+
+                       <div class="row mt32 mb32" id="informations">
+
+                            <div class="col-6">
+                                Fait le, <span t-esc="doc.getNameDate(doc.date_expense.strftime('%Y-%m-%d'))"/><br/>
+                                Nom Receveur : <strong><span t-field="doc.employee_id.name"/></strong><br/>
+
+                            </div>
+
+
+                        </div>
+
+                        <table class="table table-condensed">
+
+                            <tr class="t_boody" style="font-size:18px;">
+                                    <td align="left">Code</td>
+                                    <td align="center">Designation</td>
+                                    <td class="text-right">Montant</td>
+                            </tr>
+                            <tbody>
+                                <t t-foreach="doc.expense_line_ids" t-as="line">
+                                    <tr>
+                                        <td align="left"><span t-esc="line.id"/></td>
+                                        <td align="center"><span t-esc="line.name" /></td>
+                                        <td align="center" class="text-right"><span t-esc="doc.separateur_millier(line.total_amount,' ')"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+
+                       <div class="row" name="total">
+                            <div class="col-6 pull-right">
+                                <table class="table table-condensed">
+
+                                    <tr class="border-black active">
+                                        <td><strong>Total</strong></td>
+                                        <td class="text-right">
+                                            <span t-esc="doc.separateur_millier(doc.total_amount,' ')" />
+                                        </td>
+                                    </tr>
+
+                                </table>
+                            </div>
+                        </div>
+                       <p t-if="doc.amount_ttc_letter">
+                           la somme de : <strong><b><span t-field="doc.amount_ttc_letter" /></b></strong>
+                        </p>
+                       <div class="row">
+                           <div class="col-4">
+                               <font><u>Signature</u></font>
+                           </div>
+                           <div class="col-1">
+
+                           </div>
+                           <div class="col-7">
+                                Montant reçu :<span t-esc="doc.separateur_millier(doc.total_amount,' ')" />
+                           </div>
+
+                       </div>
+                        <div class="oe_structure"/>
+
+                   </div>
+                    <!--t-options='{"widget": "monetary", "currency_field": doc.currency_id}'-->
+               </t>
+           </t>
+       </template>
+
+   </data>
+</odoo>

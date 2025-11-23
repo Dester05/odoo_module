@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="project_activity_monotoring_form" model="ir.ui.view">
+            <field name="name">project.activity.monitoring.form</field>
+            <field name="model">project.activity.monotoring</field>
+            <field name="arch" type="xml">
+                <form create="false" update="false" string="BTP Activity Monitoring">
+                    <header>
+                        <field name="state"  widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" groups="base.group_user">
+
+                            <button class="oe_stat_button" type="object" string="Périodique Activité"
+                                name="action_activity_periodic_historique_tree_view" icon="fa-tasks">
+                            </button>
+
+                            <button class="oe_stat_button" type="object" string="Historique(s)"
+                                name="action_get_activity_historique_tree_view" icon="fa-tasks">
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nom Activité"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="id" invisible="1" />
+                                <field name="project_monotoring_id"/>
+                                <field name="project_number" invisible="1"/>
+                                <field name="id_project" invisible=""/>
+                                <field name="parent_id" domain="[('id','!=',id)]"  />
+                                <field name="task_planned_hours" />
+                                <field name="task_planned_days" />
+                            </group>
+                            <group>
+                                <field name="project_manager_id" />
+                                <field name="date_open" />
+                                <field name="date_close" />
+                                <field name="effective_hours" />
+                                <field name="effective_hours_percent" widget="progressbar" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="description" string="Description">
+                                <field name="description" />
+                                <field name="currency_id" invisible="1"/>
+                            </page>
+                            <page string="Décompte/Avancement" name="decompte">
+                                <group>
+                                    <group>
+                                        <field name="amount_decompte_total" />
+                                        <field name="rate_decompte_advance" />
+                                        <field name="rate_decompte_rest" />
+                                    </group>
+                                    <group>
+                                        <field name="effective_hours" />
+                                        <field name="effective_hours_percent" widget="progressbar" />
+                                    </group>
+                                    <group>
+                                    <field name="amount_decompte_advance" widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                    <field name="amount_decompte_advance_submit" widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                    <field name="amount_decompte_advance_payed" widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                    <field name="date_last_payment_decompte" />
+                                </group>
+                                </group>
+                            </page>
+
+                            <page name="settings" string="Configuration">
+                            <group>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                            <group>
+                                <field name="sequence" />
+                                <field name="activity_token_identify" readonly="1" />
+                            </group>
+                        </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="project_activity_monotoring_tree" model="ir.ui.view">
+            <field name="name">project.activity.monitoring.tree</field>
+            <field name="model">project.activity.monotoring</field>
+            <field name="arch" type="xml">
+                <tree create="false"  string="Activités">
+                    <field name="project_monotoring_id" />
+                    <field name="name"/>
+                    <field name="date_open"/>
+                    <field name="date_close"/>
+                    <field name="amount_decompte_total"/>
+                    <field name="amount_decompte_advance_submit"/>
+                    <field name="amount_decompte_advance_payed"/>
+                    <field name="rate_decompte_advance"/>
+                    <field name="task_planned_hours" />
+                    <field name="effective_hours" />
+                    <field name="effective_hours_percent" />
+                    <field name="is_control_validated" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="project_activity_monotoring_kanban" model="ir.ui.view">
+            <field name="name">project.activity.monotoring.kanban</field>
+            <field name="model">project.activity.monotoring</field>
+            <field name="arch" type="xml">
+                <kanban create="false">
+                    <field name="name"/>
+                    <field name="project_monotoring_id" />
+                    <field name="task_planned_hours" />
+                    <field name="effective_hours" />
+                    <field name="state" />
+                    <field name="rate_decompte_advance" />
+                    <templates>
+                        <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_project_kanban_main">
+                                <div class="oe_kanban_vignette">
+                                    <strong><field name="name"/></strong><br/>
+                                    <div class="oe_kanban_details">
+                                        Heure planifiée: <field name="task_planned_hours"  /><br/>
+                                    </div>
+                                    <div class="oe_kanban_bottom_rigth">
+                                        Etat: <field name="state" widget="label_selection" options="{'classes': {'open': 'info', 'execution': 'success', 'close': 'danger'}}" /><br/>
+                                    </div>
+                                    <div class="oe_kanban_bottom_left">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="o_project_kanban_boxes">
+                            <div class="o_project_kanban_box">
+                                <span class="o_label">Décompte(s)</span>
+                                <span class="o_value"><t t-esc="record.rate_decompte_advance.value"/>%</span>
+                            </div>
+                        </div>
+
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+
+        <record id="project_activity_monotoring_search" model="ir.ui.view">
+            <field name="name">project.activity.monotoring.search</field>
+            <field name="model">project.activity.monotoring</field>
+            <field name="arch" type="xml">
+                <search string="Activités ">
+                    <field name="name" string="Activité" filter_domain="['|','|','|','|',('name','ilike',self),('project_monotoring_id','ilike',self),('partner_id','ilike',self),('effective_hours','ilike',self), ('state','ilike',self)]"/>
+                    <field name="name" string="Activité 2" filter_domain="['|','|','|','|',('name','ilike',self),('project_monotoring_id','ilike',self),('partner_id','ilike',self),('effective_hours','ilike',self), ('state','ilike',self)]"/>
+
+                    <filter string="En cours" name="open" domain="[('state', '=','open')]"/>
+                    <filter string="En Execution" name="open" domain="[('state', '=','execution')]"/>
+                    <filter string="Fermé" name="close" domain="[('state', '=','close')]"/>
+
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter name="state" string="Etat" domain="[]" context="{'group_by':'state'}"/>
+                        <filter name="project_monotoring" string="Projet" domain="[]" context="{'group_by':'project_monotoring_id'}"/>
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="project_activity_monotoring_action" model="ir.actions.act_window">
+            <field name="name">Activités </field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">project.activity.monotoring</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" ref="project_activity_monotoring_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_project_monotoring':1}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une nouvelle activité.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_activity_monotoring_form">
+            <field name="act_window_id" ref="project_activity_monotoring_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="project_activity_monotoring_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_activity_monotoring_tree">
+            <field name="act_window_id" ref="project_activity_monotoring_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="project_activity_monotoring_tree"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_activity_monotoring_kanban">
+            <field name="act_window_id" ref="project_activity_monotoring_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="project_activity_monotoring_kanban"/>
+        </record>
+
+
+        <menuitem id="menu_project_activity_monotoring"
+            parent="menu_monotoring_root"
+            sequence="10"
+            name="Activités"
+            action="project_activity_monotoring_action"/>
+
+
+    </data>
+</odoo>

@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_exam_result_card_form" model="ir.ui.view">
+        <field name="name">exam.result.card.form</field>
+        <field name="model">exam.result.card</field>
+        <field name="arch" type="xml">
+            <form string="Relevet de Note" create="false" duplicate="false" update="false">
+                <header>
+                    <button name="set_done"
+                            class="oe_stat_button fa fa-check"
+                            string="set done" states="draft,open"
+                            type="object"
+                            groups="school.group_school_administration,school.group_school_teacher"/>
+
+                    <button name="set_open"
+                            class="btn-danger"
+                            string="set Open" states="done"
+                            type="object"
+                            groups="school.group_school_administration,school.group_school_teacher"/>
+
+                    <button name="button_print_bulletin_note_sequence"
+                            class="btn-info"
+                            string="Imprimer bulletin Sequence"
+                            type="object"
+                            attrs="{'invisible': [('type_sequence','=',False)]}"
+                            groups="school.group_school_administration,school.group_school_teacher"/>
+
+                    <button name="button_print_bulletin_note_sequence_primary"
+                            class="btn-info"
+                            string="Imprimer bulletin Sequence primaire"
+                            type="object"
+                            attrs="{'invisible': [('type_sequence','=',False)]}"
+                            groups="school.group_school_administration,school.group_school_teacher"/>
+
+                    <button name="button_print_bulletin_note_trimestre"
+                            class="btn-info"
+                            string="Imprimer bulletin Trimestre"
+                            type="object"
+                            attrs="{'invisible': [('type_sequence','!=',False)]}"
+                            groups="school.group_school_administration,school.group_school_teacher"/>
+
+
+                     <field name="state" widget="statusbar"  readonly="1" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" required="1" placeholder="Nom bulletin" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="student_id" required="1"  />
+                            <field name="standard_id" required="1"  />
+                            <field name="exam_id"  />
+                            <field name="exam_result_id"  />
+                            <field name="grade_system" widget="selection"  />
+                        </group>
+                        <group>
+                            <field name="school_id" required="1" widget="selection" placeholder="école" />
+                            <field name="academic_year_id" required="1" widget="selection" placeholder="année academique" />
+                            <field name="trimestre_section" />
+                            <field name="semestre_section" />
+                            <field name="type_sequence" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="infos" string="Infos">
+                            <group >
+                                <group attrs="{'readonly': [('state','=','done')]}" string="Moyenne Elève">
+                                    <field name="student_sequencial_average"/>
+                                    <field name="student_quarterly_average"/>
+                                    <field name="student_annual_average"/>
+                                </group>
+                                <group attrs="{'readonly': [('state','=','done')]}" string="Rang Elève">
+                                    <field name="student_sequencial_rank"/>
+                                    <field name="student_quarterly_rank"/>
+                                    <field name="student_annual_rank"/>
+                                </group>
+                                <group attrs="{'readonly': [('state','=','done')]}" string="Moyenne de la Classe">
+                                    <field name="standard_sequencial_average"/>
+                                    <field name="standard_quarterly_average"/>
+                                    <field name="standard_annual_average"/>
+                                </group>
+                                <group attrs="{'readonly': [('state','=','done')]}" string="Rang de la Classe">
+                                    <field name="standard_sequencial_rank"/>
+                                    <field name="standard_quarterly_rank"/>
+                                    <field name="standard_annual_average"/>
+                                </group>
+                                <group attrs="{'readonly': [('state','=','done')]}">
+                                    <field name="min_average" />
+                                    <field name="max_average" />
+                                </group>
+                                <group attrs="{'readonly': [('state','=','done')]}">
+                                    <field name="decision"/>
+                                    <field name="discipline_decision"/>
+                                </group>
+                            </group>
+
+                        </page>
+                        <page name="standards_sequence" string="Note des Matières Sequence">
+                            <field name="result_ids" />
+                        </page>
+                        <page name="standards_trimestre" string="Note des Matières Trimestre">
+                            <field name="result_trimestre_ids" />
+                        </page>
+                        <page name="discipline" string="Discipline">
+                            <group>
+                                <group attrs="{'readonly': [('state','=','done')]}">
+                                    <field name="total_absence" />
+                                    <field name="total_absence_justify" />
+                                    <field name="total_retard" />
+                                    <field name="total_retain" />
+                                </group>
+                                <group attrs="{'readonly': [('state','=','done')]}">
+                                    <field name="total_retard_justify"/>
+                                    <field name="total_warning"/>
+                                    <field name="total_blame"/>
+                                    <field name="total_exclusion"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page name="work" string="Travail">
+                            <group>
+                                <group attrs="{'readonly': [('state','=','done')]}">
+                                    <field name="roll_of_honor" />
+                                    <field name="encouragement" />
+                                    <field name="congratulations" />
+
+                                </group>
+                                <group attrs="{'readonly': [('state','=','done')]}">
+                                    <field name="warning" />
+                                    <field name="blame"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés à cet element" />
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_exam_result_card_tree" model="ir.ui.view">
+        <field name="name">exam.result.card.tree</field>
+        <field name="model">exam.result.card</field>
+        <field name="arch" type="xml">
+            <tree create="false" duplicate="false" string="Relevet de Note" decoration-danger="decision=='echec'" decoration-success="decision=='admis'">
+                <field name="name" />
+                <field name="student_id" />
+                <field name="standard_id" />
+                <field name="exam_id" />
+                <field name="academic_year_id" />
+                <field name="student_sequencial_average" />
+                <field name="student_sequencial_rank" />
+                <field name="decision" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_exam_result_card_trim_tree" model="ir.ui.view">
+        <field name="name">exam.result.card.tree</field>
+        <field name="model">exam.result.card</field>
+        <field name="arch" type="xml">
+            <tree create="false" duplicate="false" string="Relevet de Note" decoration-danger="decision=='echec'" decoration-success="decision=='admis'">
+                <field name="name" />
+                <field name="student_id" />
+                <field name="standard_id" />
+                <field name="exam_id" />
+                <field name="academic_year_id" />
+                <field name="student_quarterly_average" />
+                <field name="student_quarterly_rank" />
+                <field name="decision" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_exam_result_card_search" model="ir.ui.view">
+        <field name="name">exam.result.card.search</field>
+        <field name="model">exam.result.card</field>
+        <field name="arch" type="xml">
+            <search string="Relevet/Bulletin de Note">
+                <group col="10" colspan="4">
+                    <field name="name" />
+                    <field name="student_id" />
+                    <field name="exam_id" />
+                    <field name="standard_id" />
+                    <field name="school_id" />
+                    <field name="type_sequence" />
+                    <field name="trimestre_section" />
+                    <separator/>
+                    <filter name="trimestre" string="Trimestre"  domain="[('trimestre_section','in', ['trimestre_1','trimestre_2','trimestre_3']),('type_sequence','=',False)]"/>
+                    <filter name="sequence" string="Sequence"  domain="[('type_sequence','!=',False)]"/>
+                    <filter name="trimestre_section1" string="Trimestre 1"  domain="[('trimestre_section','in', ['trimestre_1']),('type_sequence','=',False)]"/>
+                    <filter name="trimestre_section2" string="Trimestre 2"  domain="[('trimestre_section','in', ['trimestre_2']),('type_sequence','=',False)]"/>
+                    <filter name="trimestre_section3" string="Trimestre 3"  domain="[('trimestre_section','in', ['trimestre_3']),('type_sequence','=',False)]"/>
+                    <separator/>
+                    <filter name="type_sequence1" string="Sequence 1"  domain="[('type_sequence','in', ['sequence_1'])]"/>
+                    <filter name="type_sequence2" string="Sequence 2"  domain="[('type_sequence','in', ['sequence_1'])]"/>
+                    <filter name="type_sequence3" string="Sequence 3"  domain="[('type_sequence','in', ['sequence_1'])]"/>
+                    <filter name="type_sequence4" string="Sequence 3"  domain="[('type_sequence','in', ['sequence_1'])]"/>
+                    <filter name="type_sequence5" string="Sequence 3"  domain="[('type_sequence','in', ['sequence_1'])]"/>
+                    <filter name="type_sequence6" string="Sequence 3"  domain="[('type_sequence','in', ['sequence_1'])]"/>
+
+                </group>
+                <newline />
+                <group expand="0" string="Group By..." colspan="12" col="10">
+                    <filter name="type_sequence" string="Sequence" help="By Sequence" context="{'group_by':'type_sequence'}" />
+                    <filter name="trimestre_section" string="Trimestre" help="By Trimestre" context="{'group_by':'trimestre_section'}" />
+                    <filter name="student" string="Student" help="By Student" context="{'group_by':'student_id'}" />
+                    <filter name="exam" string="Exam" help="By Exam" context="{'group_by':'exam_id'}" />
+                    <filter name="school" string="School" help="By School" context="{'group_by':'school_id'}" />
+                    <filter name="class" string="Class" help="By Class" context="{'group_by':'standard_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_exam_result_card_form" model="ir.actions.act_window">
+        <field name="name">Relevé de Note</field>
+        <field name="res_model">exam.result.card</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('type_sequence','!=',False)]</field>
+        <field name="context">{'search_default_sequence': 1}</field>
+        <field name="view_id" eval="False"/>
+        <field name="search_view_id" ref="view_exam_result_card_search"/>
+    </record>
+
+
+    <record id="action_exam_result_card_trim_form" model="ir.actions.act_window">
+        <field name="name">Relevé de Note</field>
+        <field name="res_model">exam.result.card</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('trimestre_section','in', ['trimestre_1','trimestre_2','trimestre_3']),('type_sequence','=',False)]</field>
+        <field name="context">{'search_default_trimestre': 1}</field>
+        <field name="view_id" eval="False"/>
+        <field name="search_view_id" ref="view_exam_result_card_search"/>
+    </record>
+
+    <record model="ir.actions.act_window.view" id="action_view_exam_result_card_form">
+            <field name="act_window_id" ref="action_exam_result_card_trim_form"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_exam_result_card_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_view_exam_result_card_trim_tree">
+            <field name="act_window_id" ref="action_exam_result_card_trim_form"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_exam_result_card_trim_tree"/>
+        </record>
+
+    <menuitem id="menu_exam_result_card_form"
+              sequence="120"
+              name="Relevé de Note Sequentiel"
+              parent="menu_exam"
+              action="action_exam_result_card_form" />
+
+    <menuitem id="menu_exam_result_card_trim_form"
+              sequence="122"
+              name="Relevé de Note Trimestre"
+              parent="menu_exam"
+              action="action_exam_result_card_trim_form" />
+
+
+
+</odoo>

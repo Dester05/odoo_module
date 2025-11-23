@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="btp_hack_paiement_form" model="ir.ui.view">
+            <field name="name">hr.hack.payment.form</field>
+            <field name="model">hr.hack.payment</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="myrapayroll.hr_hack_payment_form"/>
+            <field name="arch" type="xml">
+                    <xpath expr="//form/sheet/div[1]" position="before">
+                        <group attrs="{'readonly': [ ('state','in', ['open','done'])] }">
+                            <field name="project_id" required="1" options="{'no_quick_create':True, 'no_create_edit' : True}"  />
+                        </group>
+
+
+                        <div class="oe_title" attrs="{'readonly': [ ('state','in', ['open','done'])] }">
+                            <h1>
+                                <field name="task_resource_employee_id" domain="[('project_id','=',project_id)]" />
+                            </h1>
+                        </div>
+                    </xpath>
+
+                    <xpath expr="//field[@name='purchase_id']" position="after">
+                        <field name="budget_post_id" />
+                        <field name="analytic_tag_ids" widget="many2many_tags"  />
+                    </xpath>
+            </field>
+        </record>
+
+        <record id="btp_hack_paiement_list_form" model="ir.ui.view">
+            <field name="name">hr.hack.payment.list.form</field>
+            <field name="model">hr.hack.payment.list</field>
+            <field name="inherit_id" ref="myrapayroll.hr_hack_payment_list_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='date_paiement']" position="after">
+                    <field name="project_id" />
+                </xpath>
+            </field>
+        </record>
+
+        <menuitem id="menu_btp_hack_paiement"
+            parent="btp.menu_btp_configuration_root"
+            sequence="85"
+            name="Paiement Intérimaire"
+            action="myrapayroll.hr_hack_payment_action"
+            groups="btp.group_manager"/>
+
+<!--        LISTE PAIEMENT TACHERON-->
+
+        <menuitem id="menu_btp_hack_paiement_list"
+            parent="btp.menu_btp_configuration_root"
+            sequence="90"
+            name="Liste Paiement Intérimaire"
+            action="myrapayroll.hr_hack_payment_list_action"
+            groups="btp.group_manager"/>
+
+
+    </data>
+</odoo>

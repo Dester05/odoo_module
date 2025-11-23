@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- trial balance templates -->
+        <template id="template_dashboad_table_header" inherit_id="account_reports.main_table_header" primary="True">
+            <xpath expr="//thead//tr[hasclass('o_account_report_column_header')]" position="before">
+                <tr>
+                    <th t-att-class="'o_account_report_column_header'" colspan="9"/>
+                    <th t-att-class="'o_account_report_column_header text-center'" colspan="2">Projet</th>
+
+                    <th t-att-class="'o_account_report_column_header text-center'" colspan="4"><t t-esc="context.get('project_name')"/></th>
+                </tr>
+            </xpath>
+        </template>
+
+        <template id="line_template_dashboad_report">
+            <t t-foreach="lines['lines']" t-as="line">
+                <t t-if=" 'bloc_cat_ressource' in line ">
+
+                    <t t-foreach="line['bloc_cat_ressource']" t-as="ligne_cat">
+                        <tr>
+                            <td><span t-esc="ligne_cat.get('categorie')" /></td>
+                            <td><span t-esc="ligne_cat.get('ressource')" /></td>
+                            <td><span t-esc="ligne_cat.get('qty_prev')" /></td>
+                        </tr>
+                    </t>
+
+                </t>
+            </t>
+        </template>
+
+
+        <menuitem id="menu_btp_dashboad"
+				parent="menu_btp_configuration_root"
+				sequence="45"
+                action="btp.action_btp_dashbord"
+				name="BTP Dashboad"/>
+    </data>
+</odoo>

@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="asset_running_form" model="ir.ui.view">
+            <field name="name">asset.running.form</field>
+            <field name="model">asset.running</field>
+            <field name="arch" type="xml">
+                <form create="false" duplicate="false" string="Les Encours">
+                    <header>
+                        <button name="set_open" type="object"
+                                string="Valider"
+                                class="btn btn-success"
+                                states="draft,suspend"/>
+
+                        <button name="set_suspend" type="object"
+                                string="Suspendre"
+                                class="btn btn-warning"
+                                states="open"/>
+
+                        <button name="set_cancel" type="object"
+                                string="Annuler"
+                                class="btn btn-danger"
+                                states="open,suspend,draft"/>
+
+                        <button name="set_draft" type="object"
+                                string="set draft"
+                                class="btn btn-default"
+                                groups="base.group_erp_manager"
+                                states="open,suspend,cancel"/>
+
+
+                        <button name="asset_managment.asset_running_payment_wizard_action"
+                                 string="Enregistrer un paiement" type="action"
+                                 states="open"
+                                 context="{'default_partner_id': partner_id, 'partner_id': partner_id, 'asset_running': id, 'default_asset_running': id }"
+                                 groups="account.group_account_user"
+                                 class="btn btn-success"/>
+
+                        <button name="generate_move_line_acquisition"
+                                string="génerer l'écritures d'acquisition"
+                            type="object"
+                            class="btn btn-success"
+                            states="draft,open"
+                            groups="account.group_account_user"/>
+
+
+                        <field name="state" options="{'clickable': '0'}" widget="statusbar" />
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" groups="base.group_user">
+
+
+                            <button  class="oe_stat_button"
+                                     name="get_action_move_acquisition_tree_view"
+                                     type="object" icon="fa-files-o">
+                                <field string="Nb Piece(s)" name="nb_move_acquisition" widget="statinfo"/>
+                            </button>
+
+                            <button  class="oe_stat_button"
+                                     name="action_get_attachment_tree_view"
+                                     type="object" icon="fa-files-o">
+                                <field string="Documents" name="doc_number" widget="statinfo"/>
+                            </button>
+
+
+                            <button name="toggle_active" type="object"
+                                    class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button"
+                                       options='{"terminology": "archive"}'/>
+                            </button>
+
+                        </div>
+
+                        <field name="id" invisible="True"/>
+
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Intitulé de l'encours" attrs="{'readonly': [('state','in',['paid','open'])] }" required="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" attrs="{'readonly': [('state','in',['paid','open'])] }"/>
+                                <field name="user_id"  readonly="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" attrs="{'readonly': [('state','in',['paid','open'])] }"/>
+                                <field name="date_open" required="1"/>
+                                <field name="categ_id" />
+                                <field name="minister_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                                <field name="direction_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                                <field name="delegation_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                                <field name="sector_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" domain="[('is_parent','=',False)]"/>
+                                <field name="antenna_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" domain="[('is_parent','=',False)]"/>
+
+
+                            </group>
+                            <group>
+                                <field name="asset_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" attrs="{'readonly': [('state','in',['approved','close'])] }"/>
+                                <field name="category_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" attrs="{'readonly': [('state','in',['approved','close'])] }"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="date_close"/>
+                                <field name="original_value"/>
+                                <field name="cumul_payment"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Descriptin" name="description">
+                                <group>
+                                    <group>
+                                        <field name="description"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <group>
+                                        <field name="new_original_value"/>
+                                        <field name="move_acquisition_id" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Liste paiements" name="payments">
+                                <field name="payment_ids" readonly="1">
+                                </field>
+                            </page>
+                            <page string="Facture Vente" name="invoice_cession" groups="base.group_no_one">
+                                <field name="invoice_cession_id" domain="[('type','in',['out_invoice','out_refund'])]" ></field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="asset_running_tree" model="ir.ui.view">
+            <field name="name">asset.running.tree</field>
+            <field name="model">asset.running</field>
+            <field name="arch" type="xml">
+                <tree   string="Les Encours" decoration-info="state == 'open'" decoration-success="state == 'paid'"  decoration-danger="state == 'cancel'" decoration-warning="state == 'suspend'">
+                    <field name="name"/>
+                    <field name="user_id"/>
+                    <field name="partner_id"/>
+                    <field name="date_open"/>
+                    <field name="date_close"/>
+                    <field name="original_value" sum="total"/>
+                    <field name="new_original_value" sum="total"/>
+                    <field name="state"/>
+
+                </tree>
+            </field>
+        </record>
+
+        <record id="asset_running_search" model="ir.ui.view">
+            <field name="model">asset.running</field>
+            <field name="arch" type="xml">
+                <search string="Les Encours">
+                    <field name="name" filter_domain="['|','|','|','|',('name','ilike',self),('user_id','ilike',self), ('partner_id','ilike',self),('description','ilike',self),('date_open','ilike',self)]" string="Les Encours"/>
+                    <field name="name" filter_domain="['|','|','|','|',('name','ilike',self),('user_id','ilike',self), ('partner_id','ilike',self),('description','ilike',self),('date_open','ilike',self)]" string="Les Ecours"/>
+
+                    <separator/>
+                    <field name="create_uid"/>
+                    <filter string="Archivé" name="inactive" domain="[('active','=',False)]"/>
+
+                    <group expand="0" string="Group By">
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="category_id" string="Categorie" domain="[]" context="{'group_by':'category_id'}" />
+                        <filter name="partner_id" string="Partenaire" domain="[]" context="{'group_by':'partner_id'}" />
+                        <filter name="status" string="Etat" domain="[]" context="{'group_by':'state'}" />
+                        <filter name="user_id" string="Utilisateur" domain="[]" context="{'group_by':'user_id'}" />
+                        <filter name="month_created" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="asset_running_action" model="ir.actions.act_window">
+            <field name="name">Les Encours</field>
+            <field name="res_model">asset.running</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_category_id': 1}</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="asset_running_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Clic pour ajouter un encours
+                </p><p>
+            </p>
+            </field>
+        </record>
+
+
+
+        <record model="ir.actions.act_window.view" id="action_asset_running_form">
+            <field name="act_window_id" ref="asset_running_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="asset_running_form"/>
+        </record>
+
+
+        <record model="ir.actions.act_window.view" id="action_asset_running_tree">
+            <field name="act_window_id" ref="asset_running_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="asset_running_tree"/>
+        </record>
+
+
+        <menuitem id="menu_asset_running"
+                  parent="asset_managment.menu_asset_managment_root"
+                  sequence="10"
+                  name="Les Encours"
+                  action="asset_running_action"/>
+
+    
+
+    
+    </data>
+</odoo>

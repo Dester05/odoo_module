@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="project_activity_historised_form" model="ir.ui.view">
+            <field name="name">project.activity.historised.form</field>
+            <field name="model">project.activity.historised</field>
+            <field name="arch" type="xml">
+                <form create="false" update="false" string="BTP Activity Monotoring historique">
+                    <header>
+                        <field name="state"  widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nom Activité"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="id" invisible="1" />
+                                <field name="project_monotoring_id"/>
+                                <field name="activity_monotoring_id"/>
+                                <field name="project_number" invisible="1"/>
+                                <field name="id_project" invisible=""/>
+
+                                <field name="task_planned_hours" />
+                                <field name="task_planned_days" />
+                            </group>
+                            <group>
+                                <field name="project_manager_id" />
+                                <field name="date_open" />
+                                <field name="date_close" />
+                                <field name="effective_hours_percent" widget="progressbar" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="description" string="Description">
+                                <field name="description" />
+                            </page>
+                            <page string="Décompte/Avancement" name="decompte">
+                                <group>
+                                    <group>
+                                        <field name="amount_decompte_total" />
+                                        <field name="rate_decompte_advance" />
+                                        <field name="rate_decompte_rest" />
+                                    </group>
+                                    <group>
+                                        <field name="effective_hours" />
+                                        <field name="effective_hours_percent" widget="progressbar" />
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page name="settings" string="Configuration">
+                                <group>
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                </group>
+                                <group>
+                                    <field name="sequence" />
+                                    <field name="activity_token_identify" readonly="1" />
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="project_activity_historised_tree" model="ir.ui.view">
+            <field name="name">project.activity.historised.tree</field>
+            <field name="model">project.activity.historised</field>
+            <field name="arch" type="xml">
+                <tree create="false"  string="Activités">
+                    <field name="activity_monotoring_id" />
+                    <field name="date_open"/>
+                    <field name="date_close"/>
+                    <field name="duration"/>
+                    <field name="amount_decompte_total"/>
+                    <field name="rate_decompte_advance"/>
+                    <field name="effective_hours" />
+                    <field name="effective_hours_percent" />
+                    <field name="is_control_validated" />
+                    <field name="state" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="project_activity_historised_search" model="ir.ui.view">
+            <field name="name">project.activity.historised.search</field>
+            <field name="model">project.activity.historised</field>
+            <field name="arch" type="xml">
+                <search string="Activités ">
+                    <field name="name" string="Activité" filter_domain="['|','|','|','|',('name','ilike',self),('project_monotoring_id','ilike',self),('partner_id','ilike',self),('effective_hours','ilike',self), ('activity_monotoring_id','ilike',self)]"/>
+                    <field name="name" string="Activité 2" filter_domain="['|','|','|','|',('name','ilike',self),('project_monotoring_id','ilike',self),('partner_id','ilike',self),('effective_hours','ilike',self), ('activity_monotoring_id','ilike',self)]"/>
+
+                    <filter string="En cours" name="open" domain="[('state', '=','open')]"/>
+                    <filter string="En Execution" name="open" domain="[('state', '=','execution')]"/>
+                    <filter string="Fermé" name="close" domain="[('state', '=','close')]"/>
+
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter name="state" string="Etat" domain="[]" context="{'group_by':'state'}"/>
+                        <filter name="project_monotoring" string="Projet" domain="[]" context="{'group_by':'project_monotoring_id'}"/>
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="project_activity_historised_graph" model="ir.ui.view">
+            <field name="name">project.activity.historised.graph</field>
+            <field name="model">project.activity.historised</field>
+            <field name="arch" type="xml">
+                <graph string="Historique Projet">
+                    <field name="project_monotoring_id"/>
+                    <field name="effective_hours_percent" type="measure" />
+                </graph>
+            </field>
+        </record>
+
+        <record id="project_activity_historised_pivot" model="ir.ui.view">
+            <field name="name">project.activity.historised.pivot</field>
+            <field name="model">project.activity.historised</field>
+            <field name="arch" type="xml">
+                <pivot string="Historique Projet">
+                    <field name="project_monotoring_id" />
+                    <field name="date_last_update" type="row"/>
+                    <field name="effective_hours_percent" type="measure" />
+                </pivot>
+            </field>
+        </record>
+
+
+        <record id="project_activity_historised_action" model="ir.actions.act_window">
+            <field name="name">Historique Activités </field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">project.activity.historised</field>
+            <field name="view_mode">tree,form,graph,pivot</field>
+            <field name="view_id" ref="project_activity_historised_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une nouvelle activité.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_activity_historised_tree">
+            <field name="act_window_id" ref="project_activity_historised_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="project_activity_historised_tree"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_activity_historised_form">
+            <field name="act_window_id" ref="project_activity_historised_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="project_activity_historised_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_activity_historised_graph">
+            <field name="act_window_id" ref="project_activity_historised_action"/>
+            <field name="sequence" eval="70"/>
+            <field name="view_mode">graph</field>
+            <field name="view_id" ref="project_activity_historised_graph"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_activity_historised_pivot">
+            <field name="act_window_id" ref="project_activity_historised_action"/>
+            <field name="sequence" eval="80"/>
+            <field name="view_mode">pivot</field>
+            <field name="view_id" ref="project_activity_historised_pivot"/>
+        </record>
+
+
+        <menuitem id="menu_project_activity_historised"
+            parent="menu_monotoring_root"
+            sequence="25"
+            name="Historiques Activités"
+            action="project_activity_historised_action"/>
+
+
+
+
+    </data>
+</odoo>

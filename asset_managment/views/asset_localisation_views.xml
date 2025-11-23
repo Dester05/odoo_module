@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record id="asset_place_direction_form" model="ir.ui.view">
+            <field name="name">asset.place.direction.form</field>
+            <field name="model">asset.place.direction</field>
+            <field name="arch" type="xml">
+                <form string="direction">
+                    <header>
+
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" groups="base.group_user">
+
+                        </div>
+                        <field name="id" invisible="True"/>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Direction"  required="1"/>
+                            </h1>
+                        </div>
+                        <group >
+                            <field name="code" required="1"/>
+                        </group>
+                        <group >
+                            <field name="city"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+
+
+        </record>
+        <record id="asset_place_direction_tree" model="ir.ui.view">
+            <field name="name">asset.place.direction.tree</field>
+            <field name="model">asset.place.direction</field>
+            <field name="arch" type="xml">
+                <tree string="direction" >
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="city"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="asset_place_direction_search" model="ir.ui.view">
+            <field name="model">asset.place.direction</field>
+            <field name="arch" type="xml">
+                <search string="direction">
+                    <field name="name" filter_domain="['|',('name','ilike',self),('code','ilike',self)]" string="direction"/>
+                    <separator/>
+                    <field name="create_uid"/>
+                    <group expand="0" string="Group By">
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="month_created" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="asset_place_direction_action" model="ir.actions.act_window">
+            <field name="name">Direction</field>
+            <field name="res_model">asset.place.direction</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="search_view_id" ref="asset_place_direction_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Clic pour ajouter une Délégation
+                </p><p>
+            </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_place_direction_form">
+            <field name="act_window_id" ref="asset_place_direction_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="asset_place_direction_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_place_direction_tree">
+            <field name="act_window_id" ref="asset_place_direction_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="asset_place_direction_tree"/>
+        </record>
+
+
+        <menuitem id="menu_asset_place_direction"
+                  parent="asset_managment.menu_setting_root"
+                  sequence="18"
+                  name="Directions"
+                  action="asset_place_direction_action"/>
+
+<!--        DELEGATION-->
+
+        <record id="asset_place_delegation_form" model="ir.ui.view">
+            <field name="name">asset.place.delegation.form</field>
+            <field name="model">asset.place.delegation</field>
+            <field name="arch" type="xml">
+                <form string="Delegation">
+                    <header>
+
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" groups="base.group_user">
+
+                        </div>
+                        <field name="id" invisible="True"/>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Délégation"  required="1"/>
+                            </h1>
+                        </div>
+                        <group >
+                            <field name="code" required="1"/>
+                        </group>
+                        <group >
+                            <field name="direction_id" required="1"  options="{'no_open': True,'no_quick_create': True,'no_create_edit' : True }"/>
+                            <field name="city"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+
+
+        </record>
+        <record id="asset_place_delegation_tree" model="ir.ui.view">
+            <field name="name">asset.place.delegation.tree</field>
+            <field name="model">asset.place.delegation</field>
+            <field name="arch" type="xml">
+                <tree string="Delegation" >
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="city"/>
+                    <field name="direction_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="asset_place_delegation_search" model="ir.ui.view">
+            <field name="model">asset.place.delegation</field>
+            <field name="arch" type="xml">
+                <search string="Delegation">
+                    <field name="name" filter_domain="['|',('name','ilike',self),('code','ilike',self)]" string="Delegation"/>
+                    <separator/>
+                    <field name="create_uid"/>
+                    <group expand="0" string="Group By">
+                        <filter name="direction_id" string="Direction" domain="[]" context="{'group_by':'direction_id'}"/>
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="month_created" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="asset_place_delegation_action" model="ir.actions.act_window">
+            <field name="name">Délégations</field>
+            <field name="res_model">asset.place.delegation</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="search_view_id" ref="asset_place_delegation_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Clic pour ajouter une Délégation
+                </p><p>
+            </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_place_delegation_form">
+            <field name="act_window_id" ref="asset_place_delegation_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="asset_place_delegation_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_place_delegation_tree">
+            <field name="act_window_id" ref="asset_place_delegation_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="asset_place_delegation_tree"/>
+        </record>
+
+
+        <menuitem id="menu_asset_place_delegation"
+                  parent="asset_managment.menu_setting_root"
+                  sequence="19"
+                  name="Délégations"
+                  action="asset_place_delegation_action"/>
+        
+<!--        SECTEUR-->
+
+        <record id="asset_place_sector_form" model="ir.ui.view">
+            <field name="name">asset.place.sector.form</field>
+            <field name="model">asset.place.sector</field>
+            <field name="arch" type="xml">
+                <form string="sector">
+                    <header>
+
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" groups="base.group_user">
+
+                        </div>
+                        <field name="id" invisible="True"/>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Sector"  required="1"/>
+                            </h1>
+                        </div>
+                        <group >
+                            <field name="code" required="0"/>
+                        </group>
+                        <group >
+                            <field name="direction_id" required="1"  options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                            <field name="delegation_id" required="1"  options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                            <field name="analytic_account_id"  options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                            <field name="city"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+
+
+        </record>
+        <record id="asset_place_sector_tree" model="ir.ui.view">
+            <field name="name">asset.place.sector.tree</field>
+            <field name="model">asset.place.sector</field>
+            <field name="arch" type="xml">
+                <tree string="sector" >
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="city"/>
+                    <field name="direction_id"/>
+                    <field name="delegation_id"/>
+                    <field name="analytic_account_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="asset_place_sector_search" model="ir.ui.view">
+            <field name="model">asset.place.sector</field>
+            <field name="arch" type="xml">
+                <search string="sector">
+                    <field name="name" filter_domain="['|',('name','ilike',self),('code','ilike',self)]" string="sector"/>
+                    <separator/>
+                    <field name="create_uid"/>
+                    <group expand="0" string="Group By">
+                        <filter name="direction_id" string="Direction" domain="[]" context="{'group_by':'direction_id'}"/>
+                        <filter name="delegation_id" string="Delegation" domain="[]" context="{'group_by':'delegation_id'}"/>
+                        <filter name="analytic_account_id" string="Compte Analytique" domain="[]" context="{'group_by':'analytic_account_id'}"/>
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="month_created" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="asset_place_sector_action" model="ir.actions.act_window">
+            <field name="name">Secteurs</field>
+            <field name="res_model">asset.place.sector</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="search_view_id" ref="asset_place_sector_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Clic pour ajouter un secteur
+                </p><p>
+            </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_place_sector_form">
+            <field name="act_window_id" ref="asset_place_sector_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="asset_place_sector_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_place_sector_tree">
+            <field name="act_window_id" ref="asset_place_sector_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="asset_place_sector_tree"/>
+        </record>
+
+
+        <menuitem id="menu_asset_place_sector"
+                  parent="asset_managment.menu_setting_root"
+                  sequence="20"
+                  name="Secteurs"
+                  action="asset_place_sector_action"/>
+
+<!--        ANTENNA-->
+
+        <record id="asset_place_antenna_form" model="ir.ui.view">
+            <field name="name">asset.place.antenna.form</field>
+            <field name="model">asset.place.antenna</field>
+            <field name="arch" type="xml">
+                <form string="antenna">
+                    <header>
+
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" groups="base.group_user">
+
+                        </div>
+                        <field name="id" invisible="True"/>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="antenna"  required="1"/>
+                            </h1>
+                        </div>
+                        <group >
+                            <field name="code" required="0"/>
+                            <field name="sector_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                        </group>
+                        <group >
+                            <field name="direction_id" required="1" options="{'no_open': True,'no_quick_create': True,'no_create_edit' : True}"/>
+                            <field name="delegation_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                            <field name="analytic_account_id"  options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                            <field name="city"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+
+
+        </record>
+        <record id="asset_place_antenna_tree" model="ir.ui.view">
+            <field name="name">asset.place.antenna.tree</field>
+            <field name="model">asset.place.antenna</field>
+            <field name="arch" type="xml">
+                <tree string="antenna" >
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="city"/>
+                    <field name="direction_id"/>
+                    <field name="delegation_id"/>
+                    <field name="sector_id"/>
+                    <field name="analytic_account_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="asset_place_antenna_search" model="ir.ui.view">
+            <field name="model">asset.place.antenna</field>
+            <field name="arch" type="xml">
+                <search string="antenna">
+                    <field name="name" filter_domain="['|',('name','ilike',self),('code','ilike',self)]" string="antenna"/>
+                    <separator/>
+                    <field name="create_uid"/>
+                    <group expand="0" string="Group By">
+                        <filter name="direction_id" string="Direction" domain="[]" context="{'group_by':'direction_id'}"/>
+                        <filter name="delegation_id" string="Delegation" domain="[]" context="{'group_by':'delegation_id'}"/>
+                        <filter name="analytic_account_id" string="Compte Analytique" domain="[]" context="{'group_by':'analytic_account_id'}"/>
+                        <filter name="sector_id" string="Secteur" domain="[]" context="{'group_by':'sector_id'}"/>
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="month_created" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="asset_place_antenna_action" model="ir.actions.act_window">
+            <field name="name">Antennes</field>
+            <field name="res_model">asset.place.antenna</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="search_view_id" ref="asset_place_antenna_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Clic pour ajouter une antenne
+                </p><p>
+            </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_place_antenna_form">
+            <field name="act_window_id" ref="asset_place_antenna_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="asset_place_antenna_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_place_antenna_tree">
+            <field name="act_window_id" ref="asset_place_antenna_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="asset_place_antenna_tree"/>
+        </record>
+
+
+        <menuitem id="menu_asset_place_antenna"
+                  parent="asset_managment.menu_setting_root"
+                  sequence="21"
+                  name="Antennes"
+                  action="asset_place_antenna_action"/>
+
+    </data>
+</odoo>

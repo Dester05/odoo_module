@@ -1,0 +1,96 @@
+<odoo>
+    <!--Form view for room hs wizard -->
+    <record id="view_exam_result_card_trimestre_wizard" model="ir.ui.view">
+        <field name="name">exam.result.card.wizard.form</field>
+        <field name="model">exam.result.card.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bulletin de Note Trimestre">
+                <field name="id" invisible="1"/>
+                <div class="oe_title">
+                    <h1>Générer Bulletin de Note Trimestriel</h1>
+                </div>
+                <group>
+                    <group>
+                        <field name="academic_year_id" options="{&quot;no_create&quot;: True}" required="1" />
+                        <field name="trimestre_section" required="1" />
+
+                    </group>
+                    <group>
+                        <field name="standard_id" domain="[('academic_year_id','=',academic_year_id)]" required="1" options="{&quot;no_create&quot;: True}" />
+                        <field name="student_id" options="{&quot;no_create&quot;: True}" />
+                    </group>
+                </group>
+
+                <footer>
+
+                    <button
+                            name="generate_bulletin_student_all_trimestre_1"
+                            string="generer all bulletin trimestre 1"
+                            type="object"
+                            class="btn btn-info"
+                            attrs="{'invisible':[('trimestre_section','not in',['trimestre_1'])]}"
+                    />
+
+                    <button
+                        name="generate_bulletin_student_one_trimestre_1"
+                        string="generer bulletin trimestre 1"
+                        type="object"
+                        class="btn btn-success"
+                        attrs="{'invisible':[('trimestre_section','not in',['trimestre_1'])]}"
+                    />
+
+
+
+                    <button
+                        name="generate_bulletin_student_one_trimestre_2"
+                        string="generer bulletin trimestre 2"
+                        type="object"
+                        class="btn btn-success"
+                        attrs="{'invisible':[('trimestre_section','not in',['trimestre_2'])]}"
+                    />
+
+                    <button
+                        name="generate_bulletin_student_all_trimestre_2"
+                        string="generer all bulletin trimestre 2"
+                        type="object"
+                        class="btn btn-info"
+                        attrs="{'invisible':[('trimestre_section','not in',['trimestre_2'])]}"
+                    />
+
+                    <button
+                        name="generate_bulletin_student_one_trimestre_3"
+                        string="generer bulletin trimestre 3"
+                        type="object"
+                        class="btn btn-success"
+                        attrs="{'invisible':[('trimestre_section','not in',['trimestre_3'])]}"
+                    />
+
+                    <button
+                        name="generate_bulletin_student_all_trimestre_3"
+                        string="generer all bulletin trimestre 3"
+                        type="object"
+                        class="btn btn-info"
+                        attrs="{'invisible':[('trimestre_section','not in',['trimestre_3'])]}"
+                    />
+
+                    <button
+                        string="Quit"
+                        icon="fa-close"
+                        class="btn btn-danger"
+                        special="cancel"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <!--Action for report wizard -->
+    <record id="exam_result_card_trimestre_wizard_action" model="ir.actions.act_window">
+        <field name="name">Bulletin de Notes Trimestriels</field>
+        <field name="res_model">exam.result.card.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_exam_result_card_trimestre_wizard"/>
+        <field name="target">new</field>
+    </record>
+
+
+</odoo>

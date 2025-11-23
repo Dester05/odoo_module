@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="asset_attribution_form" model="ir.ui.view">
+            <field name="name">asset.attribution.form</field>
+            <field name="model">asset.attribution</field>
+            <field name="arch" type="xml">
+                <form string="Attribution">
+                    <header>
+                        <button name="action_notification" type="object"
+                                string="Notifier le Validateur"
+                                class="btn btn-warning"
+                                states="draft"/>
+
+                        <button name="action_validated" type="object"
+                                string="Valider l'attribution"
+                                class="btn btn-success"
+                                groups="asset_managment.group_attribution_asset"
+                                states="draft"/>
+
+                        <button name="action_cancel" type="object"
+                                string="Annuler l'attribution"
+                                class="btn btn-danger"
+                                groups="asset_managment.group_attribution_asset"
+                                states="validated"/>
+
+                        <button name="action_draft" type="object"
+                                string="Set Draft"
+                                class="btn btn-danger"
+                                groups="base.group_no_one"
+                                states="validated"/>
+
+
+                        <button name="generate_ref_immo" type="object"
+                                string="Generer code immo"
+                                class="btn btn-default"
+                                groups="base.group_erp_manager"
+                                states="validated"/>
+
+                        <button name="print_fiche_detenteur"
+                                class="btn btn-primary"
+                                type="object"
+                                string="Imprimer fiche detenteur" />
+
+                        <button name="print_fiche_attribution"
+                                class="btn btn-primary"
+                                type="object"
+                                string="Imprimer fiche attribution"
+                                attrs="{'invisible': [('type','in',['re_attribution'])] }"
+
+                        />
+
+                        <button name="print_fiche_re_attribution"
+                                class="btn btn-primary"
+                                type="object"
+                                string="Imprimer fiche re-attribution"
+                                attrs="{'invisible': [('type','in',['attribution'])] }"
+
+                        />
+
+                        <field name="state" options="{'clickable': '0'}" widget="statusbar" />
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" groups="base.group_user">
+
+
+                            <button  class="oe_stat_button"
+                                     name="action_get_attachment_tree_view"
+                                     type="object" icon="fa-files-o">
+                                <field string="Documents" name="doc_number" widget="statinfo"/>
+                            </button>
+
+                            <button name="toggle_active" type="object"
+                                    class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button"
+                                       options='{"terminology": "archive"}'/>
+                            </button>
+
+                        </div>
+
+                        <field name="id" invisible="True"/>
+
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Descriptif attribution"  required="1" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="id" invisible="1"/>
+                                <field name="type"  required="1" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                                <field name="code" readonly="1" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                                <field name="employee_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                                <field name="responsible_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                                <field name="user_id"  readonly="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                                <field name="last_attribution_id"  attrs="{'readonly': [('state','in',['validated'])], 'required': [('type','in',['re_attribution'])] }"/>
+                                <field name="picking_id"  readonly="1" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                            </group>
+                            <group>
+                                <field name="asset_id" required="1" options="{'no_quick_create': True, 'no_create_edit' : True}" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                                <field name="quantity" required="1" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                                <field name="quantity_rest" readonly="1" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                                <field name="date" required="1" attrs="{'readonly': [('state','in',['validated'])] }"/>
+
+                                <field name="minister_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" required="1" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                                <field name="department_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" required="1" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                                <field name="service_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" required="1" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                                <field name="request_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                                <field name="document_id" domain="[('res_id','=',id)]" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                                <field name="location_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" attrs="{'readonly': [('state','in',['validated'])] }"/>
+                                <field name="company_id" groups="base.group_multi_company" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Ancien Patrimoine à remplacer" name="old_asset">
+                                <field name="old_asset_ids" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+                            </page>
+                        </notebook>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="asset_attribution_tree" model="ir.ui.view">
+            <field name="name">asset.attribution.tree</field>
+            <field name="model">asset.attribution</field>
+            <field name="arch" type="xml">
+                <tree string="Attribution" decoration-success="state == 'validated'"  decoration-danger="state == 'cancel'" decoration-warning="state == 'draft'">
+                    <field name="name"/>
+                    <field name="asset_id"/>
+                    <field name="quantity"/>
+                    <field name="quantity_rest"/>
+                    <field name="employee_id"/>
+                    <field name="responsible_id"/>
+                    <field name="department_id"/>
+                    <field name="service_id"/>
+                    <field name="date"/>
+                    <field name="type"/>
+                    <field name="state"/>
+
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="asset_attribution_kanban" model="ir.ui.view">
+        <field name="name">asset.attribution.kanban</field>
+        <field name="model">asset.attribution</field>
+        <field name="arch" type="xml">
+        <kanban>
+            <field name="name"/>
+            <field name="asset_id"/>
+            <field name="employee_id"/>
+            <field name="responsible_id"/>
+            <field name="department_id"/>
+            <field name="date"/>
+            <field name="state"/>
+                <templates>
+
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_card oe_kanban_global_click oe_semantic_html_override">
+
+                            <div class="o_dropdown_kanban dropdown">
+
+                                <a role="button" class="dropdown-toggle o-no-caret btn" data-toggle="dropdown" data-display="static" href="#" aria-label="Dropdown menu" title="Dropdown menu">
+                                    <span class="fa fa-ellipsis-v"/>
+                                </a>
+                                <div class="dropdown-menu" role="menu">
+                                    <t t-if="widget.editable"><a role="menuitem" type="edit" class="dropdown-item">Modifier...</a></t>
+                                    <t t-if="widget.deletable"><a role="menuitem" type="delete" class="dropdown-item">Supprimer</a></t>
+
+                                </div>
+                            </div>
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top">
+                                    <b class="o_kanban_record_title"><field name="name"/></b><br/>
+
+                                </div>
+                                Détenteur: <field name="employee_id"/><br/>
+                                Patrimoine: <field name="asset_id"/><br/>
+                                Code: <field name="code"/><br/>
+
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+
+                                          <field name="state" widget="label_selection" options="{'classes': {'draft': 'info','validated': 'success','cancel': 'danger'}}"/>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="oe_clear"></div>
+                        </div>
+                    </t>
+
+                </templates>
+            </kanban>
+        </field>
+        </record>
+
+        <record id="asset_attribution_search" model="ir.ui.view">
+            <field name="model">asset.attribution</field>
+            <field name="arch" type="xml">
+                <search string="Attribution">
+                    <field name="name" filter_domain="['|','|','|','|',('name','ilike',self),('user_id','ilike',self), ('responsible_id','ilike',self),('department_id','ilike',self),('employee_id','ilike',self)]" string="Attribution"/>
+                    <field name="name" filter_domain="['|','|','|','|',('name','ilike',self),('user_id','ilike',self), ('responsible_id','ilike',self),('department_id','ilike',self),('employee_id','ilike',self)]" string="Attribution2"/>
+
+                    <separator/>
+                    <field name="create_uid"/>
+                    <filter string="Archivé" name="inactive" domain="[('active','=',False)]"/>
+
+                    <group expand="0" string="Group By">
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="department_id" string="Departement" domain="[]" context="{'group_by':'department_id'}" />
+                        <filter name="status" string="Status" domain="[]" context="{'group_by':'state'}" />
+                        <filter name="user_id" string="Utilisateur" domain="[]" context="{'group_by':'user_id'}" />
+                        <filter name="employee_id" string="Detenteur" domain="[]" context="{'group_by':'employee_id'}" />
+                        <filter name="responsible_id" string="Responsable" domain="[]" context="{'group_by':'responsible_id'}" />
+                        <filter name="month_created" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="asset_attribution_action" model="ir.actions.act_window">
+            <field name="name">Attributions</field>
+            <field name="res_model">asset.attribution</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="asset_attribution_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Clic pour ajouter une Attribution
+                </p><p>
+            </p>
+            </field>
+        </record>
+
+
+        <record model="ir.actions.act_window.view" id="action_asset_attribution_form">
+            <field name="act_window_id" ref="asset_attribution_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="asset_attribution_form"/>
+        </record>
+
+
+        <record model="ir.actions.act_window.view" id="action_asset_attribution_tree">
+            <field name="act_window_id" ref="asset_attribution_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="asset_attribution_tree"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_attribution_kanban">
+            <field name="act_window_id" ref="asset_attribution_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="asset_attribution_kanban"/>
+        </record>
+
+
+        <menuitem id="menu_asset_attribution"
+                  parent="asset_managment.menu_asset_managment_root"
+                  sequence="7"
+                  name="Attributions"
+                  groups="asset_managment.group_maintenance_asset,asset_managment.group_dg,asset_managment.group_comptable"
+                  action="asset_attribution_action"/>
+
+    
+
+    
+    </data>
+</odoo>

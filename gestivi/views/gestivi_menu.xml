@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+	    <menuitem id="menu_gestivi_root"
+		sequence="20"
+		name="GESTIVI"
+		web_icon="gestivi,static/description/icon.png"/>
+
+
+    </data>
+</odoo>

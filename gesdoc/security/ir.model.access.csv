@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_gesdoc,gesdoc.documents.user,base.model_ir_attachment,gesdoc.group_user,1,1,1,0
+access_ir_cron,gesdoc.ir_cron.user,base.model_ir_cron,gesdoc.group_user,1,1,1,0

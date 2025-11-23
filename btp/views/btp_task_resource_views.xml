@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="btp_task_resource_form" model="ir.ui.view">
+            <field name="name">btp.task.resource.form</field>
+            <field name="model">btp.task.resource</field>
+            <field name="arch" type="xml">
+                <form string="Tâches">
+                    <header>
+                        <field name="state" readonly="1" widget="statusbar"/>
+                    </header>
+                    <field name="id" invisible="1" />
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="btp_resource_stock_consumed_action" type="object"
+                                    string="Consommation Stock" class="oe_stat_button" icon="fa-trello">
+
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="resource_id" />
+                                <field name="category_id" />
+                                <field name="resource_type" />
+                            </group>
+                            <group>
+                                <field name="project_id" />
+                                <field name="activity_id" />
+                                <field name="task_id" />
+                                <field name="task_resource_time" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="infos">
+                                <group>
+                                    <group>
+                                        <field name="quantity" attrs="{'invisible': [('resource_type', 'in', ['user'])] }" />
+                                        <field name="coefficient" attrs="{'invisible': [('resource_type', 'in', ['material','financial'])] }" />
+                                        <field name="price_unit_prev" />
+                                        <field name="price_unit_reel" invisible="0" />
+                                        <field name="rate" />
+                                    </group>
+                                    <group>
+                                        <field name="uom_id" />
+                                        <field name="resource_time_prev"  />
+                                        <field name="total_amount_prev" />
+                                        <field name="resource_time_reel"  />
+                                        <field name="total_amount_reel" />
+
+<!--                                        attrs="{'invisible': [('resource_type', 'in', ['material'])]}"-->
+                                    </group>
+                                    <group>
+                                        <field name="resource_effective_hours" />
+                                        <field name="calendar_id" />
+                                    </group>
+                                    <group>
+                                        <field name="total_resource_time_prev" />
+                                        <field name="total_resource_time_reel" />
+                                        <field name="sale_amount" />
+                                        <field name="total_sale_amount"/>
+                                        <field name="company_id" groups="base.group_multi_company"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Ressource Employées">
+                                <field name="task_employe_ids" context="{'default_btp_resource_id':id,'default_task_id': task_id,'default_price_unit':price_unit_prev}" />
+                            </page>
+                            <page string="Consommation stock" attrs="{'invisible': [('resource_type', 'in', ['user'])] }">
+                                <field name="btp_resource_stock_consumed_ids" />
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="btp_task_resource_tree" model="ir.ui.view">
+            <field name="name">btp.task.resource.tree</field>
+            <field name="model">btp.task.resource</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="project_id" />
+                    <field name="category_id" />
+                    <field name="resource_id" />
+                    <field name="resource_type" invisible="1" />
+                    <field name="quantity" />
+                    <field name="coefficient" />
+                    <field name="rate" />
+                    <field name="resource_time_prev"  />
+                    <field name="uom_id" />
+                    <field name="price_unit_prev" />
+                    <field name="total_resource_time_prev" sum="total" />
+                    <field name="total_amount_prev" sum="total"/>
+
+                    <field name="resource_time_reel"  />
+                    <field name="price_unit_reel" />
+                    <field name="total_resource_time_reel" sum="total" />
+                    <field name="total_amount_reel" sum="total"/>
+
+<!--                    <field name="sale_amount"/>-->
+<!--                    <field name="total_sale_amount" sum="total"/>-->
+
+                    <field name="resource_effective_hours" sum="total" />
+                    <field name="calendar_id" />
+                    <field name="color" invisible="1" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="btp_task_resource_kanban" model="ir.ui.view">
+            <field name="name">btp.task.resource.kanban</field>
+            <field name="model">btp.task.resource</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="activity_id" />
+                    <field name="task_id" />
+                    <field name="resource_id" />
+                    <field name="project_id" />
+                    <field name="category_id" />
+                    <field name="resource_type" />
+                    <field name="coefficient" />
+                    <field name="price_unit_prev" />
+                    <field name="price_unit_reel" />
+                    <field name="uom_id" />
+                    <field name="total_amount_prev" />
+                    <field name="total_amount_reel" />
+                    <field name="calendar_id" />
+                    <field name="state" />
+                    <field name="color" />
+                    <templates>
+                        <t t-name="kanban-box">
+                        <div t-attf-class="#{kanban_color(record.color.raw_value)} oe_kanban_global_click o_has_icon">
+                            <div class="oe_kanban_global_click">
+                                <div class="oe_kanban_vignette">
+                                    ACTIVITE: <field name="activity_id"/><br/>
+                                    TACHE: <field name="task_id"/><br/>
+                                    <div class="oe_kanban_details">
+                                        RESSOURCE: <field name="resource_id"/><br/>
+                                        COEFFICIENT: <field name="coefficient"/><br/>
+                                        PRIX UNITAIRE PREV: <field name="price_unit_prev" widget="monetary" options="{'currency_field': 'currency_id'}"  /><br/>
+                                    </div>
+
+                                    <div class="oe_kanban_bottom_rigth">
+                                        TOTAL PREV: <field name="total_amount_prev" widget="monetary" options="{'currency_field': 'currency_id'}"/><br/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+      </record>
+
+       <record id="btp_task_resource_filter" model="ir.ui.view">
+            <field name="name">btp.task.resource.search</field>
+            <field name="model">btp.task.resource</field>
+            <field name="arch" type="xml">
+                <search string="ressource Tache">
+                    <field name="resource_id" string="ressource" filter_domain="['|','|','|',('resource_id','ilike',self),('task_id','ilike',self),('state','ilike',self),('price_unit_prev','ilike',self)]"/>
+                    <field name="category_id" />
+                    <field name="resource_type" />
+                    <field name="project_id" />
+                    <field name="activity_id" />
+                    <filter string="Encours" name="encours" domain="[('state','=','open')]"/>
+                    <filter string="Suspendus" name="suspend" domain="[('state','=','suspend')]"/>
+                    <filter string="Terminés" name="finished" domain="[('state','=','finished')]"/>
+
+                    <separator/>
+
+                    <group expand="0" string="Group By">
+                        <filter name="project" string="Projet" domain="[]" context="{'group_by':'project_id'}"/>
+                        <filter name="activity" string="Activité" domain="[]" context="{'group_by':'activity_id'}"/>
+                        <filter name="category" string="Categories" domain="[]" context="{'group_by':'category_id'}"/>
+                        <filter name="resource" string="Ressource" domain="[]" context="{'group_by':'resource_id'}"/>
+                        <filter name="type" string="Type Ressource" domain="[]" context="{'group_by':'resource_type'}"/>
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="btp_task_resource_action" model="ir.actions.act_window">
+            <field name="name">Taches Ressources</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">btp.task.resource</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" ref="btp_task_resource_filter"/>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_project':1,'search_default_category':1,'search_default_resource':1,'search_default_type':1}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une ressource sur une tâche.
+                </p>
+            </field>
+        </record>
+
+        <record id="btp_task_resource_action_f" model="ir.actions.act_window">
+            <field name="name">Taches Ressources</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">btp.task.resource</field>
+            <field name="view_mode">form</field>
+            <field name="target">inline</field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_btp_task_resource_form">
+            <field name="act_window_id" ref="btp_task_resource_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="btp_task_resource_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_btp_task_resource_kanban">
+            <field name="act_window_id" ref="btp_task_resource_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="btp_task_resource_kanban"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_btp_task_resource_tree">
+            <field name="act_window_id" ref="btp_task_resource_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="btp_task_resource_tree"/>
+        </record>
+
+        <menuitem id="menu_btp_task_resource"
+            parent="menu_btp_ressource_root"
+            sequence="15"
+            name="Tâche Ressource"
+            action="btp_task_resource_action"/>
+
+
+<!--        RESOURCE EMPLOYEE-->
+
+
+        <record id="btp_task_resource_employee_form" model="ir.ui.view">
+            <field name="name">btp.task.resource.employee.form</field>
+            <field name="model">btp.task.resource.employee</field>
+            <field name="arch" type="xml">
+                <form string="Employé Ressource">
+                    <sheet>
+                        <div class="oe_title">
+                        <label for="employee_id" class="oe_edit_only"/>
+                        <h1>
+                            <field name="employee_id" required="1" />
+                        </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="task_id" readonly="1" />
+                            </group>
+                            <group>
+                                 <field name="btp_resource_id" readonly="1" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="infos">
+                                <group>
+                                    <group>
+                                         <field name="currency_id" invisible="1" />
+                                         <field name="price_unit" widget="monetary" options="{'currency_field': 'currency_id'}"  />
+                                    </group>
+                                    <group>
+                                        <field name="uom_id" />
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="btp_task_resource_employee_tree" model="ir.ui.view">
+            <field name="name">btp.task.resource.employee.tree</field>
+            <field name="model">btp.task.resource.employee</field>
+            <field name="arch" type="xml">
+                <tree string="Employé Ressource">
+                    <field name="task_id" />
+                    <field name="btp_resource_id" />
+                    <field name="employee_id" />
+                    <field name="uom_id" />
+                    <field name="price_unit" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="btp_task_resource_employee_kanban" model="ir.ui.view">
+            <field name="name">btp.task.resource.employee.kanban</field>
+            <field name="model">btp.task.resource.employee</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="task_id" />
+                    <field name="btp_resource_id" />
+                    <field name="employee_id" />
+                    <field name="uom_id" />
+                    <field name="price_unit" />
+                    <field name="currency_id" />
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="oe_kanban_vignette">
+                                    TACHE: <field name="task_id"/><br/>
+                                    <div class="oe_kanban_details">
+                                        EMPLOYEE: <field name="employee_id"/><br/>
+                                        RESSOURCE: <field name="btp_resource_id"/><br/>
+
+                                    </div>
+                                    <div class="oe_kanban_bottom_rigth">
+                                        COÛT UNITAIRE: <field name="price_unit" widget="monetary" options="{'currency_field': 'currency_id'}"  />/<field name="uom_id"/><br/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+      </record>
+
+        <record id="btp_task_resource_employee_filter" model="ir.ui.view">
+            <field name="name">btp.task.resource.employee.search</field>
+            <field name="model">btp.task.resource.employee</field>
+            <field name="arch" type="xml">
+                <search string="Employé Ressource">
+                    <field name="employee_id" string="employee" filter_domain="['|','|','|',('employee_id','ilike',self),('uom_id','ilike',self),('price_unit','ilike',self)]"/>
+                    <field name="task_id" />
+                    <field name="btp_resource_id" />
+                    <field name="project_id" />
+
+                    <separator/>
+
+                    <group expand="0" string="Group By">
+                        <filter name="task" string="Tâches" domain="[]" context="{'group_by':'task_id'}"/>
+                        <filter name="project" string="Projet" domain="[]" context="{'group_by':'project_id'}"/>
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="btp_task_resource_employee_action" model="ir.actions.act_window">
+            <field name="name">Employée Ressources</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">btp.task.resource.employee</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" ref="btp_task_resource_employee_filter"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter un employé de la ressource sur une tâche.
+                </p>
+            </field>
+        </record>
+
+
+        <record model="ir.actions.act_window.view" id="action_btp_task_resource_employee_form">
+            <field name="act_window_id" ref="btp_task_resource_employee_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="btp_task_resource_employee_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_btp_task_resource_employee_tree">
+            <field name="act_window_id" ref="btp_task_resource_employee_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="btp_task_resource_employee_tree"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_btp_task_resource_employee_kanban">
+            <field name="act_window_id" ref="btp_task_resource_employee_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="btp_task_resource_employee_kanban"/>
+        </record>
+
+
+        <menuitem id="menu_btp_task_resource_employee"
+            parent="menu_btp_configuration_root"
+            sequence="15"
+            name="Employées sur Ressource"
+            action="btp_task_resource_employee_action"/>
+
+
+    </data>
+</odoo>

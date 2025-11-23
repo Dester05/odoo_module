@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="btp_caution_form" model="ir.ui.view">
+            <field name="name">btp.caution.form</field>
+            <field name="model">btp.caution</field>
+            <field name="arch" type="xml">
+                <form string="Caution">
+                    <header>
+
+                        <button name="create_invoice_caution"
+                                type="object" string="Créer une facture"
+                                class="oe_highlight o_expense_sheet_pay"
+                                attrs="{'invisible': ['|', ('type_caution', 'in', ['doc_consigne']),('account_move_id', '!=', False)] }"
+                                groups="btp.group_financial"/>
+
+                        <button name="%(btp.caution_register_payment_wizard_action)d"
+                                type="action" string="Enregistrer un paiement"
+                                class="oe_highlight o_expense_sheet_pay"
+                                attrs="{'invisible': [ '|', ('type_caution', 'in', ['doc_consigne']), ('account_move_id', '=', False)] }"
+                                context="{'default_amount': amount}"
+                                groups="btp.group_financial"/>
+
+
+
+                        <field name="state" options="{'clickable': '1'}" widget="statusbar"/>
+                    </header>
+                    <sheet>
+
+                        <div class="oe_button_box" name="button_box" groups="base.group_user">
+                            <button  class="oe_stat_button" name="action_get_attachment_tree_view" type="object" icon="fa-files-o">
+                                <field string="Documents" name="doc_number" widget="statinfo"/>
+                            </button>
+
+
+                        </div>
+
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" required="1" placeholder="Nom caution"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="type_caution" widget="radio" options="{'horizontal': true}" required="1"/>
+                            </group>
+                            <group>
+
+                            </group>
+                            <group>
+                                <field name="project_id" readonly="1"  />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="infos" string="Infos">
+                                <group>
+                                    <group string="infos caution" >
+                                        <field name="nature_document" attrs="{'invisible': [ ('type_caution', 'not in', ['doc_consigne'])] }"/>
+                                        <field name="document_name" attrs="{'invisible': [ ('type_caution', 'not in', ['doc_consigne'])] }"/>
+                                        <field name="document_number" attrs="{'invisible': [ ('type_caution', 'not in', ['doc_consigne'])] }"/>
+                                        <field name="date_caution"/>
+                                    </group>
+                                    <group string="Taux Caution">
+                                        <field name="rate" attrs="{'required': [ ('type_caution', 'in', ['retenu_decompte'])] }"/>
+                                        <field name="amount" attrs="{'required': [ ('type_caution', 'in', ['retenu_decompte'])] }" />
+                                        <field name="rate_plafond"/>
+                                        <field name="amount_plafond"/>
+                                        <field name="amount_total_untaxed" readonly="1"  />
+                                    </group>
+                                    <group string="Zone Date " attrs="{'invisible': [ ('type_caution', 'not in', ['doc_consigne'])] }">
+                                        <field name="effective_date" attrs="{'required': [ ('type_caution', 'in', ['doc_consigne'])] }"/>
+                                        <field name="duration" attrs="{'required': [ ('type_caution', 'in', ['doc_consigne'])] }"/>
+                                        <field name="close_date"/>
+                                        <field name="reminder_date"/>
+                                    </group>
+                                    <group>
+                                        <field name="description"/>
+                                        <field name="amount_cumul" readonly="1"  />
+                                        <field name="account_move_id" readonly="1" attrs="{'invisible': [ ('type_caution', 'in', ['doc_consigne'])] }"  />
+                                        <field name="account_payment_id" readonly="1" attrs="{'invisible': [ ('type_caution', 'in', ['doc_consigne'])] }"  />
+                                    </group>
+                                </group>
+
+                            </page>
+                            <page name="other" string="autre infos">
+
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="btp_caution_tree" model="ir.ui.view">
+            <field name="name">btp.caution.form</field>
+            <field name="model">btp.caution</field>
+            <field name="arch" type="xml">
+                <tree string="Caution">
+                    <field name="name"/>
+                    <field name="type_caution"/>
+                    <field name="document_name" attrs="{'invisible': [ ('type_caution', 'in', ['retenu_decompte'])] }"/>
+                    <field name="rate" string="Taux"/>
+                    <field name="amount"/>
+                    <field name="effective_date" attrs="{'invisible': [ ('type_caution', 'in', ['retenu_decompte'])] }"/>
+                    <field name="duration" attrs="{'invisible': [ ('type_caution', 'in', ['retenu_decompte'])] }"/>
+                    <field name="account_payment_id" attrs="{'invisible': [ ('type_caution', 'in', ['doc_consigne'])] }"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="btp_caution_search" model="ir.ui.view">
+            <field name="name">btp.caution.search</field>
+            <field name="model">btp.caution</field>
+            <field name="arch" type="xml">
+                <search string="Caution">
+
+                   <field name="name" string="Caution" filter_domain="['|','|','|','|',('name','ilike',self),('type_caution','ilike',self),('nature_document','ilike',self),('project_id','ilike',self), ('description','ilike',self)]"/>
+                   <field name="type_caution"/>
+                   <field name="nature_document"/>
+                   <field name="company_id" groups="base.group_multi_company"/>
+                   <filter string="Retenu sur decompte" name="impacte_decompte" domain="[('type_caution','=','retenu_decompte')]"/>
+                   <filter string="Document consigné" name="doc_consigne" domain="[('type_caution','=','doc_consigne')]"/>
+                   <group expand="0" string="Group By">
+                        <filter string="Type caution" name="type_caution" domain="[]" context="{'group_by':'type_caution'}"/>
+                        <filter string="Company" name="company" domain="[]" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                   </group>
+               </search>
+            </field>
+        </record>
+
+        <record id="btp_caution_action" model="ir.actions.act_window">
+            <field name="name">Caution</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">btp.caution</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="btp_caution_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une nouvelle caution.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_btp_caution_form">
+            <field name="act_window_id" ref="btp_caution_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="btp_caution_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_btp_caution_tree">
+            <field name="act_window_id" ref="btp_caution_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="btp_caution_tree"/>
+        </record>
+
+<!--        <menuitem id="menu_btp_caution"-->
+<!--            parent="menu_btp_configuration_root"-->
+<!--            sequence="53"-->
+<!--            name="Caution"-->
+<!--            action="btp_caution_action"/>-->
+
+
+
+    </data>
+</odoo>

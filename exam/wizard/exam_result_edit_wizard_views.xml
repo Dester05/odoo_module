@@ -1,0 +1,57 @@
+<odoo>
+    <!--Form view for room hs wizard -->
+    <record id="view_exam_result_edit_wizard" model="ir.ui.view">
+        <field name="name">exam.result.edit.wizard.form</field>
+        <field name="model">exam.result.card.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Saisie de Note">
+                <field name="id" invisible="1"/>
+                <div class="oe_title">
+                    <h1>Lancer une Saisie de Note</h1>
+                </div>
+                <group>
+                    <group>
+                        <field name="academic_year_id" options="{&quot;no_create&quot;: True}" required="1" />
+                        <field name="standard_id" domain="[('academic_year_id','=',academic_year_id)]" required="1" options="{&quot;no_create&quot;: True}" />
+                        <field name="subject_id" required="1" options="{&quot;no_create&quot;: True}" />
+                    </group>
+                    <group>
+                        <field name="exam_id" required="1" options="{&quot;no_create&quot;: True}" />
+                        <field name="student_id" options="{&quot;no_create&quot;: True}" />
+                    </group>
+                </group>
+
+                <footer>
+
+                    <button
+                        name="launch_views_tree_edit_exam_result"
+                        string="Saisir les Notes"
+                        type="object"
+                        class="btn btn-success"
+                    />
+
+
+                    <button
+                        string="Quit"
+                        icon="fa-close"
+                        class="btn btn-danger"
+                        special="cancel"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <!--Action for report wizard -->
+    <record id="exam_result_edit_wizard_action" model="ir.actions.act_window">
+        <field name="name">Saisie de Notes</field>
+        <field name="res_model">exam.result.card.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_exam_result_edit_wizard"/>
+        <field name="target">new</field>
+    </record>
+
+
+
+
+
+</odoo>

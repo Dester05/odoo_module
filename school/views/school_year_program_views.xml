@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_school_year_program_form" model="ir.ui.view">
+        <field name="name">school.year.program.form</field>
+        <field name="model">school.year.program</field>
+        <field name="arch" type="xml">
+            <form string="Programme de cours">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" required="1" placeholder="Name" />
+                            <field name="school_id" required="1" widget="selection" placeholder="école" />
+                            <field name="standard_id" required="1" widget="selection" placeholder="classe" />
+                        </group>
+                        <group>
+                            <field name="academic_year_id" required="1" widget="selection" placeholder="année academique" />
+                            <field name="subject_id" required="1" widget="selection" placeholder="année academique" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="program" string="Ligne de programme">
+                            <field name="lines_ids" >
+                                <tree string="Programme" editable="bottom">
+                                    <field name="chapter" />
+                                    <field name="lesson" />
+                                    <field name="content" />
+                                    <field name="school_program_id" invisible="1" />
+                                </tree>
+                                <form string="Programme">
+                                    <group>
+                                        <group>
+                                            <field name="name" />
+                                            <field name="chapter" />
+                                            <field name="lesson" />
+                                        </group>
+                                        <group>
+                                            <field name="content" />
+                                            <field name="school_program_id" />
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés à cet element" />
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_year_program_tree" model="ir.ui.view">
+        <field name="name">school.year.program.tree</field>
+        <field name="model">school.year.program</field>
+        <field name="arch" type="xml">
+            <tree string="Programme Cours">
+                <field name="name" />
+                <field name="standard_id" />
+                <field name="subject_id" />
+                <field name="academic_year_id" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_school_year_program_search" model="ir.ui.view">
+        <field name="name">school.year.program.search</field>
+        <field name="model">school.year.program</field>
+        <field name="arch" type="xml">
+            <search string="Information Classe Standard ">
+                <group col="10" colspan="4">
+                    <field name="name" />
+                    <field name="subject_id" />
+                    <field name="standard_id" />
+                    <field name="school_id" />
+                </group>
+                <newline />
+                <group expand="0" string="Group By..." colspan="12" col="10">
+                    <filter name="school" string="School" help="By School" context="{'group_by':'school_id'}" />
+                    <filter name="class" string="Class" help="By Class" context="{'group_by':'standard_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_year_program_form" model="ir.actions.act_window">
+        <field name="name">Programme de cours</field>
+        <field name="res_model">school.year.program</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_school_year_program_form" sequence="33" name="Programme de Cours" parent="menu_school_standard_form" action="action_school_year_program_form" />
+
+
+<!--    COURSE PROGRAM-->
+
+    <record id="view_course_program_followup_form" model="ir.ui.view">
+        <field name="name">course.program.followup.form</field>
+        <field name="model">course.program.followup</field>
+        <field name="arch" type="xml">
+            <form string="Suivi Programme de cours">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" required="1" placeholder="Name" />
+                            <field name="teacher_id" required="1" widget="selection" placeholder="enseignant" />
+                            <field name="school_program_id" required="1" widget="selection" placeholder="programme" />
+                        </group>
+                        <group>
+                            <field name="subject_id" required="1" widget="selection" placeholder="Matiere" />
+                            <field name="standard_id" required="1" widget="selection" placeholder="classe" />
+                            <field name="date" required="1" widget="date"  />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="program" string="Suivi de programme">
+                            <field name="lines_ids" >
+                                <tree string="Suivi Programme" editable="bottom">
+                                    <field name="school_year_program_line_id" />
+                                    <field name="chapter" />
+                                    <field name="lesson" />
+                                    <field name="content" />
+                                    <field name="date" />
+                                    <field name="date_day" />
+                                    <field name="cours_program_id" invisible="1"/>
+                                </tree>
+                                <form string="Suivi Programme">
+                                    <group>
+                                        <group>
+                                            <field name="school_year_program_line_id" />
+                                            <field name="chapter" />
+                                            <field name="lesson" />
+                                        </group>
+                                        <group>
+                                            <field name="date" />
+                                            <field name="date_day" />
+                                            <field name="content" />
+                                            <field name="cours_program_id" />
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés à cet element" />
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_course_program_followup_tree" model="ir.ui.view">
+        <field name="name">course.program.followup.tree</field>
+        <field name="model">course.program.followup</field>
+        <field name="arch" type="xml">
+            <tree string="Suivi Programme Cours">
+                <field name="name" />
+                <field name="teacher_id" />
+                <field name="standard_id" />
+                <field name="subject_id" />
+                <field name="date" />
+                <field name="school_program_id" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_course_program_followup_search" model="ir.ui.view">
+        <field name="name">course.program.followup.search</field>
+        <field name="model">course.program.followup</field>
+        <field name="arch" type="xml">
+            <search string="Suivi Programme de cours " >
+                <group col="10" colspan="4">
+                    <field name="name" />
+                    <field name="subject_id" />
+                    <field name="standard_id" />
+                    <field name="school_program_id" />
+                </group>
+                <newline />
+                <group expand="0" string="Group By..." colspan="12" col="10">
+                    <filter name="school" string="School" help="By School" context="{'group_by':'school_program_id'}" />
+                    <filter name="class" string="Class" help="By Classe" context="{'group_by':'standard_id'}" />
+                    <filter name="subject" string="Matière" help="By Matiere" context="{'group_by':'subject_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_course_program_followup_form" model="ir.actions.act_window">
+        <field name="name">Suivi Programme de cours</field>
+        <field name="res_model">course.program.followup</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_course_program_followup_form" sequence="35" name="Cahier de Texte" parent="menu_school_standard_form" action="action_course_program_followup_form" />
+
+</odoo>

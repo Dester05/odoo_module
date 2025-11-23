@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+         <!--Surcharge sale form-->
+        <record id="btp_sale_order_views_form" model="ir.ui.view">
+	    <field name="name">btp.sale.order.form</field>
+	    <field name="model">sale.order</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+				    <field name="project_id" attrs="{'readonly': [('state','in',['done','cancel'])]}"  />
+                    <field name="sale_number" attrs="{'invisible': [('state','in', ['draft'])]}" />
+                </xpath>
+
+                <xpath expr="//field[@name='validity_date']" position="before">
+                    <field name="date_order" required="1"  />
+                </xpath>
+
+                 <xpath expr="//field[@name='note']" position="after">
+                    <field name="amount_ttc_letter" placeholder="Montant Net à payer en lettre" />
+                </xpath>
+
+                <xpath expr="//field[@name='date_order']" position="attributes">
+                    <attribute name="string">Date Devis</attribute>
+                </xpath>
+
+<!--                <xpath expr="//form/header/button[@states='draft']" position="replace">-->
+<!--                    <button name="button_print_quotation"  string="Imprimer devis" type="object" states="draft" class="btn-primary o_sale_print"/>-->
+<!--                </xpath>-->
+
+<!--                <xpath expr="//form/header/button[@states='sent,sale']" position="replace">-->
+<!--                    <button name="button_print_quotation" string="Imprimer commande" type="object" states="sent,sale" class="o_sale_print"/>-->
+<!--                </xpath>-->
+
+                <xpath expr="//form/header/button[@name='action_cancel']" position="after">
+                    <button name="button_print_quotation"  string="Imprimer devis" type="object" states="draft" class="btn-primary o_sale_print"/>
+                </xpath>
+
+
+                <xpath expr="//form/header/button[@name='action_cancel']" position="after">
+                    <button name="button_print_quotation" string="Imprimer commande" type="object" states="sent,sale" class="o_sale_print"/>
+                </xpath>
+
+                <xpath expr="//field[@name='order_line']/form/group/group/field[@name='tax_id']" position="before">
+					<field name="budget_post_id" options="{'no_create': True,'no_open': True}" groups="enhanced_budget.group_budget_consumer,enhanced_budget.group_budget_validator"/>
+					<field name="budget_line_id" invisible="1"/>
+				</xpath>
+
+            </field>
+        </record>
+    </data>
+</odoo>

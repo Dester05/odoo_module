@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="ticket_invitation_form" model="ir.ui.view">
+            <field name="name">ticket.invitation.form</field>
+            <field name="model">ticket.invitation</field>
+            <field name="arch" type="xml">
+                <form string="Invitation">
+                    <header>
+
+                        <button name="generate_qr_code"
+                                type="object" string="Générer QR code"
+                                class="btn btn-success"
+                                groups="gestivi.group_manager"/>
+
+                        <button name="button_print_invitation"
+                                type="object" string="Imprimer"
+                                class="btn btn-success"
+                                groups="gestivi.group_manager"/>
+
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" required="1" placeholder="N° Invitation"/>
+                            </h1>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="partner_id" required="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="code" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="date" required="1"/>
+                                <field name="type"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="infos" string="Informations">
+                                <group>
+                                  <group>
+                                      <field name="country_id"/>
+                                      <field name="city"/>
+                                      <field name="street"/>
+                                      <field name="table"/>
+                                      <field name="qr_code" widget='image' class="oe_avatar"/>
+                                      <field name="qr_code_url"/>
+                                  </group>
+                                  <group>
+                                      <field name="chaise"/>
+                                      <field name="salle"/>
+                                      <field name="latitude"/>
+                                      <field name="longitude"/>
+                                      <field name="lien_localisation"/>
+                                      <field name="resume"/>
+                                  </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez cette activité btp pour suivre automatiquement les événements associés aux tâches et aux problèmes de ce projet." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="ticket_invitation_tree" model="ir.ui.view">
+            <field name="name">ticket.invitation.tree</field>
+            <field name="model">ticket.invitation</field>
+            <field name="arch" type="xml">
+                <tree string="Invitation">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="type"/>
+                    <field name="partner_id"/>
+                    <field name="table"/>
+                    <field name="salle"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ticket_invitation_kanban" model="ir.ui.view">
+            <field name="name">ticket.invitation.kanban</field>
+            <field name="model">ticket.invitation</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="name"/>
+                    <field name="code" />
+                    <field name="partner_id" />
+                    <field name="date" />
+                    <field name="table" />
+                    <field name="salle" />
+                    <field name="type" />
+                    <field name="street" />
+                    <templates>
+                        <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_project_kanban_main">
+                                <div class="oe_kanban_vignette">
+                                    <strong><field name="name"/></strong><br/>
+                                    Invitation N°: <field name="code"/><br/>
+                                    Invité: <field name="partner_id"/><br/>
+                                    <div class="oe_kanban_details">
+                                        Date: <field name="date"/><br/>
+                                        Adresse: <field name="street"  /><br/>
+                                    </div>
+                                    <div class="oe_kanban_bottom_rigth">
+                                        Type: <field name="type" widget="label_selection" options="{'classes': {'single': 'warning', 'couple': 'success'}}" /><br/>
+                                    </div>
+                                    <div class="oe_kanban_bottom_left">
+                                    Table: <field name="table"/><br/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="ticket_invitation_search" model="ir.ui.view">
+            <field name="name">ticket.invitation.search</field>
+            <field name="model">ticket.invitation</field>
+            <field name="arch" type="xml">
+                <search string="Invitation ">
+                    <field name="name" string="Invitation" filter_domain="['|','|','|','|',('name','ilike',self),('partner_id','ilike',self),('code','ilike',self),('salle','ilike',self), ('street','ilike',self)]"/>
+                    <field name="name" string="Invitation 2" filter_domain="['|','|','|','|',('name','ilike',self),('partner_id','ilike',self),('code','ilike',self),('salle','ilike',self), ('street','ilike',self)]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter name="type" string="Type" domain="[]" context="{'group_by':'type'}"/>
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="ticket_invitation_action" model="ir.actions.act_window">
+            <field name="name">Invitations </field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">ticket.invitation</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" ref="ticket_invitation_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une nouvelle invitation.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_ticket_invitation_form">
+            <field name="act_window_id" ref="ticket_invitation_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="ticket_invitation_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_ticket_invitation_tree">
+            <field name="act_window_id" ref="ticket_invitation_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="ticket_invitation_tree"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_ticket_invitation_kanban">
+            <field name="act_window_id" ref="ticket_invitation_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="ticket_invitation_kanban"/>
+        </record>
+
+        <menuitem id="menu_ticket_invitation"
+            parent="menu_gestivi_root"
+            sequence="5"
+            name="Invitation"
+            action="ticket_invitation_action"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data >
+
+        <record id="btp_group_category" model="ir.module.category">
+            <field name="name">BTP</field>
+            <field name="description">BTP par Myrabilys</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="btp.group_user" model="res.groups">
+            <field name="name">Simple Utilisateur</field>
+            <field name="comment">Utilisateur </field>
+            <field name="category_id" ref="btp_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="btp.group_officer" model="res.groups">
+            <field name="name">Utilisateur</field>
+            <field name="comment">Gestionnaire btp niveau 1</field>
+            <field name="category_id" ref="btp_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('btp.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="btp.group_manager" model="res.groups">
+            <field name="name">Gestionnaire</field>
+            <field name="comment">Gestionnaire btp niveau 2 </field>
+            <field name="category_id" ref="btp_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('btp.group_officer'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="btp.group_financial" model="res.groups">
+            <field name="name">Gestionnaire Fond</field>
+            <field name="comment">Gestionnaire fond btp</field>
+            <field name="category_id" ref="btp_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('btp.group_officer'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="btp.group_dg" model="res.groups">
+            <field name="name">Gérant Statutaire (DG)</field>
+            <field name="comment">Direction Générale Société</field>
+            <field name="category_id" ref="btp_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('btp.group_manager'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="project_multi_rule" model="ir.rule">
+            <field name="name">Project multi rule</field>
+            <field name="model_id" ref="model_project_project"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('groups_list','in',user.compute_group_users()),('groups_list','=',False)]</field>
+        </record>
+
+        <record id="activity_multi_rule" model="ir.rule">
+            <field name="name">Activity multi rule</field>
+            <field name="model_id" ref="model_project_activity"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('groups_list','in',user.compute_group_users()),('groups_list','=',False)]</field>
+        </record>
+
+        <record id="task_multi_rule" model="ir.rule">
+            <field name="name">Task multi rule</field>
+            <field name="model_id" ref="model_project_task"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('groups_list','in',user.compute_group_users()),('groups_list','=',False)]</field>
+        </record>
+
+    </data>
+
+</odoo>

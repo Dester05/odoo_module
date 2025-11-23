@@ -1,0 +1,734 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--Category budgetaire-->
+        <record id="cat_budg_fg" model="category.budget.post">
+            <field name="name">FRAIS GENERAUX</field>
+        </record>
+
+        <record id="cat_budg_materials" model="category.budget.post">
+            <field name="name">MATERIELS</field>
+        </record>
+
+        <record id="cat_budg_moc" model="category.budget.post">
+            <field name="name">MAIN D'OEUVRE DE CHANTIER</field>
+        </record>
+
+        <record id="cat_budg_sc" model="category.budget.post">
+            <field name="name">SUPERVISION DE CHANTIER</field>
+        </record>
+
+        <record id="cat_budg_loc" model="category.budget.post">
+            <field name="name">LOCATION ENGINS</field>
+        </record>
+
+        <record id="cat_budg_vih" model="category.budget.post">
+            <field name="name">VEHICULES</field>
+        </record>
+
+        <record id="cat_budg_four" model="category.budget.post">
+            <field name="name">FOURNITURES</field>
+        </record>
+
+        <record id="cat_budg_stt" model="category.budget.post">
+            <field name="name">SOUS-TRAITANCE</field>
+        </record>
+
+        <record id="cat_budg_divers" model="category.budget.post">
+            <field name="name">DIVERS</field>
+        </record>
+
+        <record id="cat_budg_fed" model="category.budget.post">
+            <field name="name">FRAIS D'ETUDE</field>
+        </record>
+
+        <!--        ACCOUNT ANALYTIC TAGS -->
+
+        <record id="analytic_tags_fg" model="account.analytic.tag">
+            <field name="name">Frais Généraux</field>
+        </record>
+        <record id="analytic_tags_ff" model="account.analytic.tag">
+            <field name="name">Frais Financiers</field>
+        </record>
+        <record id="analytic_tags_man" model="account.analytic.tag">
+            <field name="name">Mainoeuvre</field>
+        </record>
+        <record id="analytic_tags_oq" model="account.analytic.tag">
+            <field name="name">Ouvriers Qualifiés</field>
+        </record>
+        <record id="analytic_tags_tq" model="account.analytic.tag">
+            <field name="name">Techniciens Qualifiés</field>
+        </record>
+        <record id="analytic_tags_mod" model="account.analytic.tag">
+            <field name="name">Main d'Oeuvre Déplacée</field>
+        </record>
+        <record id="analytic_tags_ier" model="account.analytic.tag">
+            <field name="name">Installation/essai/repli</field>
+        </record>
+        <record id="analytic_tags_chau" model="account.analytic.tag">
+            <field name="name">Chauffeur</field>
+        </record>
+        <record id="analytic_tags_cds" model="account.analytic.tag">
+            <field name="name">Chef de service</field>
+        </record>
+        <record id="analytic_tags_cdt1" model="account.analytic.tag">
+            <field name="name">Conducteur de travaux</field>
+        </record>
+        <record id="analytic_tags_cdt2" model="account.analytic.tag">
+            <field name="name">Conducteur de travaux 2</field>
+        </record>
+        <record id="analytic_tags_veh" model="account.analytic.tag">
+            <field name="name">Véhicules</field>
+        </record>
+        <record id="analytic_tags_lec" model="account.analytic.tag">
+            <field name="name">Location Engins/Cantonnemant</field>
+        </record>
+        <record id="analytic_tags_lms" model="account.analytic.tag">
+            <field name="name">Location Magasin sur site</field>
+        </record>
+        <record id="analytic_tags_four" model="account.analytic.tag">
+            <field name="name">Fournitures globales</field>
+        </record>
+        <record id="analytic_tags_stt" model="account.analytic.tag">
+            <field name="name">Sous Traitance</field>
+        </record>
+        <record id="analytic_tags_ete" model="account.analytic.tag">
+            <field name="name">Etude d'execution</field>
+        </record>
+        <record id="analytic_tags_etp" model="account.analytic.tag">
+            <field name="name">Etude de prix</field>
+        </record>
+        <record id="analytic_tags_ftr" model="account.analytic.tag">
+            <field name="name">Frais tirage</field>
+        </record>
+        <record id="analytic_tags_out" model="account.analytic.tag">
+            <field name="name">Outillage</field>
+        </record>
+        <record id="analytic_tags_pdc" model="account.analytic.tag">
+            <field name="name">Prime de chantier</field>
+        </record>
+        <record id="analytic_tags_ba" model="account.analytic.tag">
+            <field name="name">Billet d'avion</field>
+        </record>
+        <record id="analytic_tags_fhb" model="account.analytic.tag">
+            <field name="name">Frais hebergement</field>
+        </record>
+        <record id="analytic_tags_divers" model="account.analytic.tag">
+            <field name="name">Divers</field>
+        </record>
+        <record id="analytic_tags_cout_fixe" model="account.analytic.tag">
+            <field name="name">Coût fixe</field>
+        </record>
+
+        <!--Poste budgetaire-->
+
+        <record id="account_budg_post_fg" model="account.budget.post">
+            <field name="name">Frais Généraux</field>
+            <field name="code_budgetaire">60110000</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="btp.cat_budg_fg"/>
+            <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+        </record>
+
+        <!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_fg')] )]" />-->
+<!--            <field name="add_account_ids" search="[('code','=like','6011%')]"/>-->
+
+
+        <record id="account_budg_post_ff" model="account.budget.post">
+            <field name="name">Frais Financiers</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_fg"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_ff')] )]"  />-->
+            <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_man" model="account.budget.post">
+            <field name="name">Mainoeuvre</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_moc"/>
+<!--            <field name="analytic_tag_ids"  eval="[(6, 0, [ref('analytic_tags_man')] )]" />-->
+            <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_ouvq" model="account.budget.post">
+            <field name="name">Ouvriers Qualifiés</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_moc"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_oq')] )]" />-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_techq" model="account.budget.post">
+            <field name="name">Techniciens Qualifiés</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_moc"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_tq')] )]" />-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_mod" model="account.budget.post">
+            <field name="name">Main d'Oeuvre Déplacée</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_moc"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_mod')] )]" />-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_ier" model="account.budget.post">
+            <field name="name">Installation/essai/repli</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_moc"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_ier')] )]" />-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_chau" model="account.budget.post">
+            <field name="name">Chauffeur</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_moc"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_chau')] )]" />-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+
+        <record id="account_budg_post_cds" model="account.budget.post">
+            <field name="name">Chef de service</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_sc"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_cds')] )]" />-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_cdt" model="account.budget.post">
+            <field name="name">Conducteur de travaux</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_sc"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_cdt1')] )]" />-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_cdt2" model="account.budget.post">
+            <field name="name">Conducteur de travaux 2</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_sc"/>
+<!--            <field name="analytic_tag_ids"  eval="[(6, 0, [ref('analytic_tags_cdt2')] )]" />-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_vih" model="account.budget.post">
+            <field name="name">Véhicules</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_vih"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_veh')] )]" />-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_loc" model="account.budget.post">
+            <field name="name">Location Engins/Cantonnemant</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_loc"/>
+<!--            <field name="analytic_tag_ids"  eval="[(6, 0, [ref('analytic_tags_lec')] )]"/>-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_loc_mag_sit" model="account.budget.post">
+            <field name="name">Location Magasin sur site</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_loc"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_lms')] )]" />-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_fou" model="account.budget.post">
+            <field name="name">Fournitures globales</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_four"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_four')] )]" />-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+
+        <record id="account_budg_post_stt" model="account.budget.post">
+            <field name="name">Sous Traitance</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_stt"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_stt')] )]" />-->
+            <field name="add_account_ids"  search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_et_exe" model="account.budget.post">
+            <field name="name">Etude d'execution</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_fed"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_ete')] )]" />-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_et_prix" model="account.budget.post">
+            <field name="name">Etude de prix</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_fed"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_etp')] )]" />-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_f_tir" model="account.budget.post">
+            <field name="name">Frais tirage</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_fed"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_ftr')] )]"/>-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_out" model="account.budget.post">
+            <field name="name">Outillage</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_divers"/>
+<!--            <field name="analytic_tag_ids"  eval="[(6, 0, [ref('analytic_tags_out')] )]"/>-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_prim_ch" model="account.budget.post">
+            <field name="name">Prime de chantier</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_divers"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_pdc')] )]"/>-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_bil_avion" model="account.budget.post">
+            <field name="name">Billet d'avion</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_divers"/>
+<!--            <field name="analytic_tag_ids"  eval="[(6, 0, [ref('analytic_tags_ba')] )]"/>-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_fr_he" model="account.budget.post">
+            <field name="name">Frais hebergement</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_divers"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_fhb')] )]" />-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <record id="account_budg_post_diver" model="account.budget.post">
+            <field name="name">Divers</field>
+            <field name="budget_position_type">expense</field>
+            <field name="category_id" ref="cat_budg_divers"/>
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_divers')] )]" />-->
+                        <field name="add_account_ids" search="[('code','=like','6011%')]"/>
+            <!--            <field name="income_account_id" search="[('code','=like','7011%')]"/>-->
+        </record>
+
+        <!-- Data resource category -->
+        <record id="btp_resource_cat_fg" model="resource.category">
+            <field name="name">Frais généraux</field>
+        </record>
+        <record id="btp_resource_cat_mc" model="resource.category">
+            <field name="name">Main d'oeuvre chantier</field>
+        </record>
+        <record id="btp_resource_cat_sc" model="resource.category">
+            <field name="name">Supervision de chantier</field>
+        </record>
+        <record id="btp_resource_cat_vh" model="resource.category">
+            <field name="name">Véhicules</field>
+        </record>
+        <record id="btp_resource_cat_le" model="resource.category">
+            <field name="name">Location engins</field>
+        </record>
+        <record id="btp_resource_cat_fo" model="resource.category">
+            <field name="name">Fournitures</field>
+        </record>
+        <record id="btp_resource_cat_st" model="resource.category">
+            <field name="name">Sous Traitance</field>
+        </record>
+        <record id="btp_resource_cat_fe" model="resource.category">
+            <field name="name">Frais d'étude</field>
+        </record>
+        <record id="btp_resource_cat_di" model="resource.category">
+            <field name="name">Divers</field>
+        </record>
+        <record id="btp_resource_cat_fix_cost" model="resource.category">
+            <field name="name">Coût fixe</field>
+        </record>
+        <record id="btp_resource_cat_orther" model="resource.category">
+            <field name="name">Autres</field>
+        </record>
+
+
+        <!--        RESSOURCES-->
+
+        <record id="resource_ouvrier" model="resource.resource">
+            <field name="name">Ouvrier</field>
+            <field name="resource_type">user</field>
+            <field name="category_id" ref="btp_resource_cat_mc"/>
+            <field name="uom_id" ref="uom.product_uom_hour" />
+            <field name="uom_2_id" ref="uom.product_uom_day" />
+            <field name="account_budget_post_id" ref="account_budg_post_ouvq" />
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_oq')] )]" />-->
+            <field name="price_unit">4500</field>
+            <field name="price_unit2">36000</field>
+            <field name="coefficient">0.50</field>
+        </record>
+
+        <record id="resource_manoeuvre" model="resource.resource">
+            <field name="name">Manœuvre</field>
+            <field name="resource_type">user</field>
+            <field name="category_id" ref="btp_resource_cat_mc"/>
+            <field name="uom_id" ref="uom.product_uom_hour"/>
+            <field name="uom_2_id" ref="uom.product_uom_day" />
+            <field name="account_budget_post_id" ref="account_budg_post_man" />
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_man')] )]" />-->
+            <field name="price_unit">2500</field>
+            <field name="price_unit2">20000</field>
+            <field name="coefficient">0.33</field>
+        </record>
+
+        <record id="resource_technicien" model="resource.resource">
+            <field name="name">Technicien</field>
+            <field name="resource_type">user</field>
+            <field name="category_id" ref="btp_resource_cat_mc"/>
+            <field name="uom_id" ref="uom.product_uom_hour"/>
+            <field name="uom_2_id" ref="uom.product_uom_day" />
+            <field name="account_budget_post_id" ref="account_budg_post_techq" />
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_tq')] )]" />-->
+            <field name="price_unit">7000</field>
+            <field name="price_unit2">56000</field>
+            <field name="coefficient">0.17</field>
+        </record>
+
+        <record id="resource_cds" model="resource.resource">
+            <field name="name">Chef de service</field>
+            <field name="resource_type">user</field>
+            <field name="category_id" ref="btp_resource_cat_sc"/>
+            <field name="uom_id" ref="uom.product_uom_hour"/>
+            <field name="uom_2_id" ref="uom.product_uom_day"/>
+            <field name="account_budget_post_id" ref="account_budg_post_cds" />
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_cds')] )]" />-->
+            <field name="price_unit">9500</field>
+            <field name="price_unit2">76000</field>
+            <field name="coefficient">1</field>
+        </record>
+
+        <record id="resource_chauffeur" model="resource.resource">
+            <field name="name">Chauffeurs</field>
+            <field name="resource_type">user</field>
+            <field name="category_id" ref="btp_resource_cat_mc"/>
+            <field name="uom_id" ref="uom.product_uom_hour"/>
+            <field name="uom_2_id" ref="uom.product_uom_day"/>
+            <field name="account_budget_post_id" ref="account_budg_post_chau" />
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_chau')] )]" />-->
+            <field name="price_unit">3000</field>
+            <field name="price_unit2">24000</field>
+            <field name="coefficient">1</field>
+        </record>
+
+        <record id="resource_fg" model="resource.resource">
+            <field name="name">Frais généraux</field>
+            <field name="resource_type">financial</field>
+            <field name="category_id" ref="btp_resource_cat_fg"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_2_id" ref="uom.product_uom_unit"/>
+            <field name="account_budget_post_id" ref="account_budg_post_fg" />
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_fg')] )]" />-->
+            <field name="price_unit">1</field>
+            <field name="price_unit2">1</field>
+            <field name="coefficient">1</field>
+        </record>
+
+        <record id="resource_ff" model="resource.resource">
+            <field name="name">Frais financier</field>
+            <field name="resource_type">financial</field>
+            <field name="category_id" ref="btp_resource_cat_fg"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_2_id" ref="uom.product_uom_unit"/>
+            <field name="account_budget_post_id" ref="account_budg_post_ff" />
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_ff')] )]" />-->
+            <field name="price_unit">1</field>
+            <field name="price_unit2">1</field>
+            <field name="coefficient">1</field>
+        </record>
+
+
+        <record id="resource_ctf_activite" model="resource.resource">
+            <field name="name">Charge commune activité</field>
+            <field name="resource_type">financial</field>
+            <field name="category_id" ref="btp_resource_cat_fix_cost"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_2_id" ref="uom.product_uom_unit"/>
+            <field name="account_budget_post_id" ref="account_budg_post_diver" />
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_cout_fixe')] )]" />-->
+            <field name="price_unit">1</field>
+            <field name="price_unit2">1</field>
+            <field name="coefficient">1</field>
+
+        </record>
+
+        <record id="resource_sous_traitance" model="resource.resource">
+            <field name="name">Sous traitance</field>
+            <field name="resource_type">financial</field>
+            <field name="category_id" ref="btp_resource_cat_st"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_2_id" ref="uom.product_uom_unit"/>
+            <field name="account_budget_post_id" ref="account_budg_post_stt" />
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_stt')] )]" />-->
+            <field name="price_unit">1</field>
+            <field name="price_unit2">1</field>
+            <field name="coefficient">1</field>
+
+        </record>
+
+        <record id="resource_vehicule" model="resource.resource">
+            <field name="name">véhicule</field>
+            <field name="resource_type">material</field>
+            <field name="category_id" ref="btp_resource_cat_vh"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_2_id" ref="uom.product_uom_unit"/>
+            <field name="account_budget_post_id" ref="account_budg_post_vih" />
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_veh')] )]" />-->
+            <field name="price_unit">1</field>
+            <field name="price_unit2">1</field>
+            <field name="coefficient">1</field>
+
+        </record>
+
+        <record id="resource_location_engin" model="resource.resource">
+            <field name="name">Location engin</field>
+            <field name="resource_type">material</field>
+            <field name="category_id" ref="btp_resource_cat_le"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_2_id" ref="uom.product_uom_unit"/>
+            <field name="account_budget_post_id" ref="account_budg_post_loc" />
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_lec')] )]" />-->
+            <field name="price_unit">1</field>
+            <field name="price_unit2">1</field>
+            <field name="coefficient">1</field>
+
+        </record>
+
+        <record id="resource_fourniture" model="resource.resource">
+            <field name="name">fourniture</field>
+            <field name="resource_type">material</field>
+            <field name="category_id" ref="btp_resource_cat_fo"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_2_id" ref="uom.product_uom_unit"/>
+            <field name="account_budget_post_id" ref="account_budg_post_fou" />
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_four')] )]" />-->
+            <field name="price_unit">1</field>
+            <field name="price_unit2">1</field>
+            <field name="coefficient">1</field>
+        </record>
+
+        <record id="resource_ctf_project" model="resource.resource">
+            <field name="name">Charge commune  projet</field>
+            <field name="resource_type">financial</field>
+            <field name="category_id" ref="btp_resource_cat_fix_cost"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_2_id" ref="uom.product_uom_unit"/>
+            <field name="account_budget_post_id" ref="account_budg_post_diver" />
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_cout_fixe')] )]" />-->
+            <field name="price_unit">1</field>
+            <field name="price_unit2">1</field>
+            <field name="coefficient">1</field>
+        </record>
+
+
+        <record id="resource_mge_net" model="resource.resource">
+            <field name="name">Marge nette</field>
+            <field name="resource_type">financial</field>
+            <field name="category_id" ref="btp_resource_cat_fg"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_2_id" ref="uom.product_uom_unit"/>
+            <field name="account_budget_post_id" ref="account_budg_post_fg" />
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_fg')] )]" />-->
+            <field name="price_unit">1</field>
+            <field name="price_unit2">1</field>
+            <field name="coefficient">1</field>
+        </record>
+
+        <record id="resource_frais_eloigment" model="resource.resource">
+            <field name="name">Frais Eloignement</field>
+            <field name="resource_type">financial</field>
+            <field name="category_id" ref="btp_resource_cat_fg"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_2_id" ref="uom.product_uom_unit"/>
+            <field name="account_budget_post_id" ref="account_budg_post_fg" />
+<!--            <field name="analytic_tag_ids" eval="[(6, 0, [ref('analytic_tags_fg')] )]" />-->
+            <field name="price_unit">1</field>
+            <field name="price_unit2">1</field>
+            <field name="coefficient">1</field>
+        </record>
+
+<!--        UNITE DE MESURE-->
+
+        <record id="product_uom_minute" model="uom.uom">
+            <field name="name">Minute(s)</field>
+            <field name="category_id" ref="uom.uom_categ_wtime" />
+            <field name="factor" eval="480.0"/>
+            <field name="uom_type">smaller</field>
+        </record>
+
+        <record id="product_product_fixed_cost" model="product.template">
+            <field name="name">Expenses</field>
+            <field name="list_price">0.0</field>
+            <field name="standard_price">1.0</field>
+            <field name="type">service</field>
+            <field name="default_code">EXP_GEN</field>
+            <field name="categ_id" ref="product.cat_expense"/>
+            <field name="can_be_expensed" eval="True"/>
+        </record>
+
+<!--        RPODUCT RETENUS DECOMPTE-->
+
+        <record id="product_product_ret1" model="product.product">
+            <field name="name">Retenus</field>
+            <field name="list_price">0.0</field>
+            <field name="standard_price">1.0</field>
+            <field name="type">service</field>
+            <field name="default_code">RET1</field>
+            <field name="categ_id" ref="product.cat_expense"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="can_be_expensed" eval="False"/>
+        </record>
+
+        <record id="product_product_ret2" model="product.product">
+            <field name="name">Retenus 2</field>
+            <field name="list_price">0.0</field>
+            <field name="standard_price">1.0</field>
+            <field name="type">service</field>
+            <field name="default_code">RET2</field>
+            <field name="categ_id" ref="product.cat_expense"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="can_be_expensed" eval="False"/>
+        </record>
+        <record id="product_product_ret3" model="product.product">
+            <field name="name">Retenus</field>
+            <field name="list_price">0.0</field>
+            <field name="standard_price">1.0</field>
+            <field name="type">service</field>
+            <field name="default_code">RET3</field>
+            <field name="categ_id" ref="product.cat_expense"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="can_be_expensed" eval="False"/>
+        </record>
+        <record id="product_product_ret4" model="product.product">
+            <field name="name">Retenus</field>
+            <field name="list_price">0.0</field>
+            <field name="standard_price">1.0</field>
+            <field name="type">service</field>
+            <field name="default_code">RET4</field>
+            <field name="categ_id" ref="product.cat_expense"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="can_be_expensed" eval="False"/>
+        </record>
+        <record id="product_product_ret5" model="product.product">
+            <field name="name">Retenus</field>
+            <field name="list_price">0.0</field>
+            <field name="standard_price">1.0</field>
+            <field name="type">service</field>
+            <field name="default_code">RET5</field>
+            <field name="categ_id" ref="product.cat_expense"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="can_be_expensed" eval="False"/>
+        </record>
+        <record id="product_product_ret6" model="product.product">
+            <field name="name">Retenus</field>
+            <field name="list_price">0.0</field>
+            <field name="standard_price">1.0</field>
+            <field name="type">service</field>
+            <field name="default_code">RET6</field>
+            <field name="categ_id" ref="product.cat_expense"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="can_be_expensed" eval="False"/>
+        </record>
+        <record id="product_product_ret7" model="product.product">
+            <field name="name">Retenus</field>
+            <field name="list_price">0.0</field>
+            <field name="standard_price">1.0</field>
+            <field name="type">service</field>
+            <field name="default_code">RET7</field>
+            <field name="categ_id" ref="product.cat_expense"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="can_be_expensed" eval="False"/>
+        </record>
+        <record id="product_product_ret8" model="product.product">
+            <field name="name">Retenus</field>
+            <field name="list_price">0.0</field>
+            <field name="standard_price">1.0</field>
+            <field name="type">service</field>
+            <field name="default_code">RET8</field>
+            <field name="categ_id" ref="product.cat_expense"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="can_be_expensed" eval="False"/>
+        </record>
+        <record id="product_product_ret9" model="product.product">
+            <field name="name">Retenus</field>
+            <field name="list_price">0.0</field>
+            <field name="standard_price">1.0</field>
+            <field name="type">service</field>
+            <field name="default_code">RET9</field>
+            <field name="categ_id" ref="product.cat_expense"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="can_be_expensed" eval="False"/>
+        </record>
+
+        <record id="product_product_decompte" model="product.product">
+            <field name="name">Decompte</field>
+            <field name="list_price">0.0</field>
+            <field name="standard_price">1.0</field>
+            <field name="type">service</field>
+            <field name="default_code">DCPTE</field>
+            <field name="categ_id" ref="product.cat_expense"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="can_be_expensed" eval="False"/>
+        </record>
+
+        <record id="product_product_caution" model="product.product">
+            <field name="name">Caution</field>
+            <field name="list_price">0.0</field>
+            <field name="standard_price">1.0</field>
+            <field name="type">service</field>
+            <field name="default_code">CAU</field>
+            <field name="categ_id" ref="product.cat_expense"/>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="can_be_expensed" eval="False"/>
+        </record>
+
+
+
+    </data>
+</odoo>

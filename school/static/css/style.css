@@ -1,0 +1,80 @@
+
+
+
+.th_color{
+   background-color: #AEB6BF;; /* #AEB6BF;*/
+   font-size:13px;
+   font-weight: normal;
+   color: black;
+}
+
+.td_color{
+   background-color: #87ff14;
+   font-size:13px;
+   font-weight: bold;
+}
+
+.tr_s_total{
+    font-size:13px;
+    font-weight: bold;
+    background-color: #D5D8DC;
+    }
+
+.td_net_color{
+   background-color: #AEB6BF; /* #AEB6BF; */
+   font-size:15px;
+   font-weight: bold;
+   color: black;
+}
+
+.td_net_bilan{
+   background-color: #1ABC9C;
+   font-size:15px;
+   font-weight: bold;
+   color: white;
+}
+
+.text-center{
+    text-align: center;
+}
+
+.table > thead > tr > th {
+    border-bottom: 3px solid black;
+    padding : 2px;
+}
+
+.table > tbody > tr > td {
+    padding : 1px;
+    border-bottom: 1px solid black;
+}
+
+.tab > tbody > tr > td {
+    padding : 1px;
+    border:1px solid black;
+}
+
+.case_tr{
+    border: 1px solid #000;
+    margin:1px;
+    padding:4px;
+    width:15px;
+}
+
+
+.rotate {
+  transform: rotate(-90deg);
+  /* Legacy vendor prefixes that you probably don't need... */
+  /* Safari */
+  -webkit-transform: rotate(-90deg);
+ /* Firefox */
+  -moz-transform: rotate(-90deg);
+  /* IE */
+  -ms-transform: rotate(-90deg);
+  /* Opera */
+  -o-transform: rotate(-90deg);
+  /* Internet Explorer */
+  filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=3);
+
+}
+
+

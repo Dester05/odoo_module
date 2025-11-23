@@ -1,0 +1,58 @@
+<odoo>
+    <!--Form view for room hs wizard -->
+    <record id="view_report_daily_attendance_wizard" model="ir.ui.view">
+        <field name="name">report.daily.attendance.wizard.form</field>
+        <field name="model">report.daily.attendance.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Rapport sur presence">
+                <group>
+                    <group>
+                        <field name="year_id" />
+                        <field name="standard_id" />
+                        <field name="stud_id" />
+                    </group>
+                    <group>
+                        <field name="date_from" />
+                        <field name="date_to" />
+                    </group>
+                </group>
+
+                <footer>
+
+                    <button
+                        name="button_print_daily_attendance_periodic"
+                        string="Imprimer feuille de presence"
+                        type="object"
+                        class="oe_highlight"
+                    />
+
+                    <button
+                        string="Quit"
+                        icon="fa-close"
+                        class="btn btn-primary"
+                        special="cancel"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <!--Action for folio report wizard -->
+    <record id="report_daily_attendance_wizard_action" model="ir.actions.act_window">
+        <field name="name">Rapport sur presence</field>
+        <field name="res_model">report.daily.attendance.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_report_daily_attendance_wizard"/>
+        <field name="target">new</field>
+    </record>
+
+
+    <menuitem id="menu_report_daily_attendance_wizard"
+            parent="menu_attendance"
+            sequence="100"
+            name="Rapport sur presence"
+            groups="school.group_school_teacher,school.group_school_parent,school.group_school_administration"
+            action="report_daily_attendance_wizard_action"/>
+
+
+
+</odoo>

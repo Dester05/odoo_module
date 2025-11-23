@@ -1,0 +1,212 @@
+<?xml version="1.0"?>
+<odoo>
+    <data noupdate="1">
+        <record id="product_category_fee" model="product.category">
+            <field name="parent_id" ref="product.product_category_all"/>
+            <field name="name">FRAIS SCOLAIRE</field>
+        </record>
+
+        <record id="prod_frais_tr1" model="product.product">
+            <field name="name">frais première tranche </field>
+            <field name="type">service</field>
+            <field name="default_code">FRTR1</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="categ_id" ref="product_category_fee" />
+        </record>
+
+        <record id="prod_frais_tr2" model="product.product">
+            <field name="name">frais deuxième tranche </field>
+            <field name="type">service</field>
+            <field name="default_code">FRTR2</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="categ_id" ref="product_category_fee" />
+        </record>
+
+        <record id="prod_frais_tr3" model="product.product">
+            <field name="name">frais troisième tranche </field>
+            <field name="type">service</field>
+            <field name="default_code">FRTR3</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="categ_id" ref="product_category_fee" />
+        </record>
+
+        <record id="prod_frais_tenu_sco" model="product.product">
+            <field name="name">frais tenus scolaire </field>
+            <field name="type">service</field>
+            <field name="default_code">FR-TENSCO</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="categ_id" ref="product_category_fee" />
+        </record>
+        <record id="prod_frais_tenu_sport" model="product.product">
+            <field name="name">frais tenus sport </field>
+            <field name="type">service</field>
+            <field name="default_code">FR-TENEPS</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="categ_id" ref="product_category_fee" />
+        </record>
+        <record id="prod_frais_informatique" model="product.product">
+            <field name="name">frais informatique </field>
+            <field name="type">service</field>
+            <field name="default_code">FR-INFO</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="categ_id" ref="product_category_fee" />
+        </record>
+
+        <record id="prod_frais_ape" model="product.product">
+            <field name="name">frais APE </field>
+            <field name="type">service</field>
+            <field name="default_code">FR-APE</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="categ_id" ref="product_category_fee" />
+        </record>
+
+<!--        FRAIS SCOLAIRE ZONE-->
+
+        <record id="frais_det_sco_tr_1" model="school.fee.detail">
+            <field name="name">frais scolaire tranche 1 </field>
+            <field name="code">FRAIS-SCO-TR1</field>
+            <field name="begin_date">2020-10-01</field>
+            <field name="end_date">2020-11-30</field>
+            <field name="fee_detail_value">0</field>
+            <field name="priority_order_payment">1</field>
+            <field name="product_id" ref="school.prod_frais_tr1"/>
+        </record>
+
+        <record id="frais_det_sco_tr_2" model="school.fee.detail">
+            <field name="name">frais scolaire tranche 2 </field>
+            <field name="code">FRAIS-SCO-TR2</field>
+            <field name="begin_date">2020-12-01</field>
+            <field name="end_date">2020-12-30</field>
+            <field name="fee_detail_value">0</field>
+            <field name="priority_order_payment">1</field>
+            <field name="product_id" ref="school.prod_frais_tr2"/>
+        </record>
+
+        <record id="frais_det_sco_tr_3" model="school.fee.detail">
+            <field name="name">frais scolaire tranche 3 </field>
+            <field name="code">FRAIS-SCO-TR3</field>
+            <field name="begin_date">2021-01-01</field>
+            <field name="end_date">2021-02-28</field>
+            <field name="fee_detail_value">0</field>
+            <field name="priority_order_payment">1</field>
+            <field name="product_id" ref="school.prod_frais_tr3"/>
+        </record>
+
+        <record id="frais_det_ape" model="school.fee.detail">
+            <field name="name">frais APE </field>
+            <field name="code">FRAIS-APE</field>
+            <field name="begin_date">2020-10-01</field>
+            <field name="end_date">2021-02-28</field>
+            <field name="fee_detail_value">0</field>
+            <field name="priority_order_payment">4</field>
+            <field name="product_id" ref="school.prod_frais_ape"/>
+        </record>
+
+        <record id="frais_det_tenus_sco" model="school.fee.detail">
+            <field name="name">frais Tenus Scolaire </field>
+            <field name="code">FRAIS-APE</field>
+            <field name="begin_date">2020-10-01</field>
+            <field name="end_date">2021-02-28</field>
+            <field name="fee_detail_value">0</field>
+            <field name="priority_order_payment">5</field>
+            <field name="product_id" ref="school.prod_frais_tenu_sco"/>
+        </record>
+
+        <record id="frais_det_tenus_eps" model="school.fee.detail">
+            <field name="name">frais Tenus EPS </field>
+            <field name="code">FRAIS-APE</field>
+            <field name="begin_date">2020-10-01</field>
+            <field name="end_date">2021-02-28</field>
+            <field name="fee_detail_value">0</field>
+            <field name="priority_order_payment">6</field>
+            <field name="product_id" ref="school.prod_frais_tenu_sport"/>
+        </record>
+
+        <record id="frais_det_informatique" model="school.fee.detail">
+            <field name="name">frais informatique </field>
+            <field name="code">FRAIS-INFO</field>
+            <field name="begin_date">2020-10-01</field>
+            <field name="end_date">2021-02-28</field>
+            <field name="fee_detail_value">0</field>
+            <field name="product_id" ref="school.prod_frais_informatique"/>
+        </record>
+
+
+        <record id="frais_sco" model="school.fee">
+            <field name="name">frais scolaire </field>
+            <field name="code">FRAIS-SCO</field>
+            <field name="begin_date">2020-10-01</field>
+            <field name="end_date">2021-09-30</field>
+            <field name="fee_type">enrollment</field>
+            <field name="total_fee_amount">0</field>
+            <field name="is_mandatory" eval="True"/>
+            <field name="fee_details_ids" eval="[(4, ref('school.frais_det_sco_tr_1')),(4, ref('school.frais_det_sco_tr_2')),(4, ref('school.frais_det_sco_tr_3')) ]"/>
+        </record>
+
+        <record id="frais_ape" model="school.fee">
+            <field name="name">frais APE </field>
+            <field name="code">FRAIS-APE</field>
+            <field name="begin_date">2020-10-01</field>
+            <field name="end_date">2021-09-30</field>
+            <field name="fee_type">ape</field>
+            <field name="total_fee_amount">0</field>
+            <field name="is_mandatory" eval="False"/>
+            <field name="fee_details_ids" eval="[(4, ref('school.frais_det_ape'))]"/>
+        </record>
+
+        <record id="frais_tenus_sco" model="school.fee">
+            <field name="name">frais Tenus Scolaire </field>
+            <field name="code">FRAIS-TENSCO</field>
+            <field name="begin_date">2020-10-01</field>
+            <field name="end_date">2021-09-30</field>
+            <field name="fee_type">school_tenus</field>
+            <field name="total_fee_amount">0</field>
+            <field name="is_mandatory" eval="True"/>
+            <field name="fee_details_ids" eval="[(4, ref('school.frais_det_tenus_sco'))]"/>
+        </record>
+
+        <record id="frais_tenus_eps" model="school.fee">
+            <field name="name">frais Tenus EPS </field>
+            <field name="code">FRAIS-TENEPS</field>
+            <field name="begin_date">2020-10-01</field>
+            <field name="end_date">2021-09-30</field>
+            <field name="fee_type">sport_tenus</field>
+            <field name="total_fee_amount">0</field>
+            <field name="is_mandatory" eval="False"/>
+            <field name="fee_details_ids" eval="[(4, ref('school.frais_det_tenus_eps'))]"/>
+        </record>
+
+        <record id="frais_informatique" model="school.fee">
+            <field name="name">frais informatique </field>
+            <field name="code">FRAIS-INFOS</field>
+            <field name="begin_date">2020-10-01</field>
+            <field name="end_date">2021-09-30</field>
+            <field name="fee_type">other</field>
+            <field name="total_fee_amount">0</field>
+            <field name="is_mandatory" eval="False"/>
+            <field name="fee_details_ids" eval="[(4, ref('school.frais_det_informatique'))]"/>
+        </record>
+
+    </data>
+</odoo>

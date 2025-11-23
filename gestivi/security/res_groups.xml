@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Optionnel: On n'est pas obligé d'indiquer la catégorie du groupe-->
+        <record id="gestivi_group_category" model="ir.module.category">
+            <field name="name">Gestivi </field>
+            <field name="description">gestivi by Dester</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="gestivi.group_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="comment">Utilisateur</field>
+            <field name="category_id" ref="gestivi_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="gestivi.group_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="comment">Gestionnaire</field>
+            <field name="category_id" ref="gestivi_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('gestivi.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+    </data>
+</odoo>

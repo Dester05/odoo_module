@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="seq_gestivi_num" model="ir.sequence">
+            <field name="name">gestivi number</field>
+            <field name="code">gestivi.code.number</field>
+            <field name="prefix">T.INV.%(y)s</field>
+            <field name="padding">6</field>
+        </record>
+
+    </data>
+</odoo>

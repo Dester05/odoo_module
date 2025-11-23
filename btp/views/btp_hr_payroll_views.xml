@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <menuitem id="menu_hr_down_payment"
+            parent="btp.menu_btp_configuration_root"
+            sequence="80"
+            name="Liste Acompte sur Salaire"
+            action="myrapayroll.hr_down_payment_list_action"
+            groups="grh.group_manager"/>
+
+    </data>
+</odoo>

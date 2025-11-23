@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <report
+                id="report_asset_asset_qr_code"
+                string="liste reference patrimoine"
+                model="asset.managment"
+                report_type="qweb-pdf"
+                name="asset_managment.template_report_asset_asset_qrcode"
+                file="asset_managment.template_report_asset_asset_qrcode"
+                print_report_name="'liste_reference_patrimoine'"
+                menu="False"
+        />
+
+        <template id="template_report_asset_asset_qrcode">
+            <t t-call="web.basic_layout">
+                <div class="page">
+                    <t t-foreach="docs" t-as="template">
+                        <t t-foreach="template.get_patrimoine_reference()" t-as="asset">
+                            <t t-call="asset_managment.template_patrimoinetemplatelabel_inherit">
+                                <t t-set="asset" t-value="asset"/>
+                            </t>
+                        </t>
+                    </t>
+                </div>
+            </t>
+        </template>
+
+
+        <template id="template_patrimoinetemplatelabel_inherit">
+            <div style="width: 16%; display: inline-table; height: 5rem;">
+                <table class="table table-bordered mb-0" style="border: 1px solid black;">
+                    <tr>
+                        <th class="table-active text-center" style="height: 2rem;font-size:0.8em;">
+                            <strong t-esc="asset.name.lower()"/>
+                        </th>
+                    </tr>
+                    <tr>
+                        <td class="text-center align-middle" style="height: 3rem;">
+                            <t t-if="asset.account_asset_ref">
+                                <img t-if="asset.qr_code_url" t-att-src="'data:image/png;base64,%s' % to_text(asset.qr_code_url)" style="height:120px;width=120px" />
+                                <img alt="Barcode" t-if="len(asset.account_asset_ref) == 13" t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('EAN13', quote_plus(asset.account_asset_ref or ''), 600, 150)" style="width:100%;height:2rem;"/>
+                                <img alt="Barcode" t-elif="len(asset.account_asset_ref) == 8" t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('EAN8', quote_plus(asset.account_asset_ref or ''), 600, 150)" style="width:100%;height:2rem;"/>
+                                <img alt="Barcode" t-else="" t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', quote_plus(asset.account_asset_ref or ''), 600, 150)" style="width:100%;height:2rem"/>
+                                <span t-field="asset.account_asset_ref"/>
+                            </t>
+                            <t t-else=""><span class="text-muted">No barcode available</span></t>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </template>
+
+
+
+    </data>
+</odoo>

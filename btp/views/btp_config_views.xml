@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+       <menuitem id="menu_btp_config"
+            parent="menu_btp_configuration_root"
+            sequence="5"
+            name="Unités de mesures"
+            action="uom.product_uom_form_action"/>
+
+    </data>
+</odoo>

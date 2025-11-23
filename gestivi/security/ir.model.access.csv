@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_ticket_invitation_user,ticket.invitation.user,model_ticket_invitation,gestivi.group_user,1,1,1,0
+
+access_ticket_invitation_manager,ticket.invitation.manager,model_ticket_invitation,gestivi.group_manager,1,1,1,1
+

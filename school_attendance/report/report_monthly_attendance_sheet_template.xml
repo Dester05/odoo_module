@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+       <record id="paperformat_frenchcheck_attendance_sheet" model="report.paperformat">
+            <field name="name">French Check attendance_sheet</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Landscape</field>
+        </record>
+
+       <report id="attendance_sheet_report"
+               model="attendance.sheet"
+               string="feuille presence mensuelle all élève"
+               report_type="qweb-pdf"
+               attachment_use="True"
+               name="school_attendance.attendance_sheet_action"
+               file="school_attendance.attendance_sheet_action"
+               paperformat="paperformat_frenchcheck_attendance_sheet"
+               print_report_name="'feuille_presence_mensuel_mois_ %s' % (object.name)"
+       />
+
+        <template id="attendance_sheet_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="school_attendance.attendance_sheet_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  user.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="attendance_sheet_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col-4" style="text-align:center;" >
+                                <font style="font-size:0.8em;text-align:center;">
+                                    REPUBLIQUE DU CAMEROUN <br/>
+                                    *******<br/>
+                                    REGION<t t-if="doc.standard_id.school_id.x_region" > <span t-esc="doc.standard_id.school_id.x_region.upper()"/> </t><br/>
+                                    *******<br/>
+                                    DEPARTEMENT<t t-if="doc.standard_id.school_id.x_region" > <span t-esc="doc.standard_id.school_id.x_departement.upper()"/></t><br/>
+                                </font>
+                            </div>
+                            <div class="col-4" >
+                                <img t-if="doc.standard_id.school_id.logo" t-att-src="image_data_uri(doc.standard_id.school_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+                            <div class="col-4" style="text-align:center;" >
+                                <font style="font-size:0.8em;text-align:center;">
+                                    ETABLISSEMENT <br/>
+                                    <span t-esc="doc.standard_id.school_id.name"/><br/>
+                                    ANNEE SCOLAIRE <br/>
+                                    <span t-esc="doc.standard_id.academic_year_id.name"/> <br/>
+                                    CLASSE <span t-esc="doc.standard_id.name"/>
+                                </font>
+                            </div>
+
+                        </div>
+                        <div t-if="doc.standard_id.school_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div >
+                        <h4 align="center">
+                            <font style="border-bottom: 1px solid black;"><strong> LISTE DE PRESENCE MENSUELLE CLASSE DE <span t-esc="doc.standard_id.name.upper()" /></strong></font><br/>
+                        </h4>
+                    </div><br/>
+                    <div class="row">
+                        <div class="col-6">
+                            MOIS DE:  <span t-esc="doc.name" />
+                        </div>
+
+                    </div>
+                    <div class="page" style="font-family:Georgia, serif;font-size:0.9em;">
+
+                        <table class="table table-bordered table-striped tab">
+                            <thead>
+                                <tr class="th_color">
+                                    <th  class="text-center">N°</th>
+                                    <th  class="text-left"> Nom &amp; Prénom</th>
+                                    <th  class="text-center"> 1</th>
+                                    <th  class="text-center"> 2</th>
+                                    <th  class="text-center"> 3</th>
+                                    <th  class="text-center"> 4</th>
+                                    <th  class="text-center"> 5</th>
+                                    <th  class="text-center"> 6</th>
+                                    <th  class="text-center"> 7</th>
+                                    <th  class="text-center"> 8</th>
+                                    <th  class="text-center"> 9</th>
+                                    <th  class="text-center"> 10</th>
+                                    <th  class="text-center"> 11</th>
+                                    <th  class="text-center"> 12</th>
+                                    <th  class="text-center"> 13</th>
+                                    <th  class="text-center"> 14</th>
+                                    <th  class="text-center"> 15</th>
+                                    <th  class="text-center"> 16</th>
+                                    <th  class="text-center"> 17</th>
+                                    <th  class="text-center"> 18</th>
+                                    <th  class="text-center"> 19</th>
+                                    <th  class="text-center"> 20</th>
+                                    <th  class="text-center"> 21</th>
+                                    <th  class="text-center"> 22</th>
+                                    <th  class="text-center"> 23</th>
+                                    <th  class="text-center"> 24</th>
+                                    <th  class="text-center"> 25</th>
+                                    <th  class="text-center"> 26</th>
+                                    <th  class="text-center"> 27</th>
+                                    <th  class="text-center"> 28</th>
+                                    <th  class="text-center"> 29</th>
+                                    <th  class="text-center"> 30</th>
+                                    <th  class="text-center"> 31</th>
+                                    <th  class="text-center"> Taux</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="i" t-value="1"/>
+                                <t t-foreach="doc.attendance_ids" t-as="l">
+                                    <tr>
+                                        <td align="center"><span t-esc="l.roll_no" /></td>
+                                        <td align="left"><span t-field="l.name" /> </td>
+                                        <t t-if="l.one">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.two">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.two">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.one">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.three">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.three">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.four">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.four">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.five">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.five">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.six">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.six">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.seven">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.seven">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.eight">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.eight">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.nine">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.nine">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.ten">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.ten">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.one_1">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.one_1">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.one_2">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.one_2">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.one_3">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.one_3">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.one_4">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.one_4">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.one_5">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.one_5">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.one_6">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.one_6">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.one_7">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.one_7">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.one_8">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.one_8">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.one_9">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.one_9">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.one_0">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.one_0">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.two_1">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.two_1">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.two_2">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.two_2">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.two_3">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.two_3">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.two_4">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.two_4">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.two_5">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.two_5">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.two_6">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.two_6">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.two_7">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.two_7">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.two_8">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.two_8">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.two_9">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.two_9">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.two_0">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.two_0">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <t t-if="l.three_1">
+                                            <td align="center" style="background-color:#82E0AA">
+                                                p
+                                            </td>
+                                        </t>
+                                        <t t-else="l.three_1">
+                                            <td align="center" style="background-color:#EC7063">
+                                                A
+                                            </td>
+                                        </t>
+
+                                        <td>
+                                            <span t-esc="round(l.percentage,2)" />%
+                                        </td>
+
+                                        <t t-set="i" t-value="i+1"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <div class="row">
+                            <div class="col-6">
+
+                            </div>
+                            <div class="col-6" >
+                                Fait à <strong><span t-field="res_company.city"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong><br/>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                   <div class="footer">
+                        <hr color="#4682B4" size='1'/>
+                        <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                              <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                             <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                             <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                        </div>
+                   </div>
+                </t>
+            </t>
+       </template>
+
+
+   </data>
+</odoo>

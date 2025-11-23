@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="act_employee_from_service" model="ir.actions.act_window">
+            <field name="name">Employees</field>
+            <field name="res_model">hr.employee</field>
+            <field name="view_mode">kanban,form,tree</field>
+            <field name="search_view_id" ref="hr.view_employee_filter"/>
+            <field name="context">{
+                "searchpanel_default_service_id": active_id,
+                "default_service_id": active_id}
+            </field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Ajouter un nouveau employé
+              </p><p>
+                With just a quick glance on the Odoo employee screen, you
+                can easily find all the information you need for each person;
+                contact data, job position, availability, etc.
+              </p>
+            </field>
+        </record>
+
+<!--        INHERIT HR DEPARTMENT-->
+        <record id="asset_department_views_form" model="ir.ui.view">
+            <field name="name">hr.department.form</field>
+            <field name="model">hr.department</field>
+            <field name="inherit_id" ref="hr.view_department_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='manager_id']" position="after">
+                    <field name="code" required="1" />
+                </xpath>
+            </field>
+        </record>
+
+<!--        INHERIT HR EMPLOYEE -->
+        <record id="asset_employee_views_form" model="ir.ui.view">
+            <field name="name">hr.employee.form</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form/header/button[2]" position="after">
+                    <button name="print_fiche_detenteur"
+                                class="btn btn-primary"
+                                type="object"
+                                string="Imprimer fiche detenteur"
+
+                        />
+                </xpath>
+
+                <xpath expr="//field[@name='department_id']" position="after">
+                    <field name="service_id" />
+                    <field name="code_user" />
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="view_service_form" model="ir.ui.view">
+            <field name="name">hr.service.form</field>
+            <field name="model">hr.service</field>
+            <field name="arch" type="xml">
+                <form string="service">
+                    <sheet>
+                        <widget name="web_ribbon" title="Archived" bg_color="bg-danger" attrs="{'invisible': [('active', '=', True)]}"/>
+                        <field name="active" invisible="1"/>
+                        <group col="4">
+                            <field name="name" required="1"/>
+                            <field name="manager_id"/>
+                            <field name="parent_id"/>
+                            <field name="code" required="1"/>
+                            <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_service_tree" model="ir.ui.view">
+            <field name="name">hr.service.tree</field>
+            <field name="model">hr.service</field>
+            <field name="arch" type="xml">
+                <tree string="Companies">
+                    <field name="display_name"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="manager_id"/>
+                    <field name="parent_id"/>
+                    <field name="code"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_service_filter" model="ir.ui.view">
+            <field name="name">hr.service.search</field>
+            <field name="model">hr.service</field>
+            <field name="arch" type="xml">
+                <search string="services">
+                    <field name="name" string="service"/>
+                    <field name="manager_id" />
+                    <filter string="Unread Messages" name="message_needaction" domain="[('message_needaction','=',True)]"/>
+                    <separator/>
+                    <filter string="Archived" name="inactive" domain="[('active','=',False)]"/>
+                </search>
+             </field>
+        </record>
+
+        <record id="hr_service_view_kanban" model="ir.ui.view" >
+            <field name="name">hr.service.kanban</field>
+            <field name="model">hr.service</field>
+            <field name="arch" type="xml">
+                <kanban class="oe_background_grey o_kanban_dashboard o_hr_kanban">
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="manager_id"/>
+                    <field name="color"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="#{!selection_mode ? kanban_color(record.color.raw_value) : ''}">
+                                <div t-attf-class="o_kanban_card_header">
+                                    <div class="o_kanban_card_header_title">
+                                        <div class="o_primary"><field name="name"/></div>
+                                        <div class="o_secondary"><field name="company_id" groups="base.group_multi_company"/></div>
+                                    </div>
+                                    <div class="o_kanban_manage_button_section" t-if="!selection_mode">
+                                        <a class="o_kanban_manage_toggle_button" href="#"><i class="fa fa-ellipsis-v" role="img" aria-label="Manage" title="Manage"/></a>
+                                    </div>
+                                </div>
+                                <div class="container o_kanban_card_content" t-if="!selection_mode">
+                                    <div class="row">
+                                        <div class="col-6 o_kanban_primary_left">
+                                            <button class="btn btn-primary" name="%(act_employee_from_service)d" type="action">Employees</button>
+                                        </div>
+                                        <div class="col-6 o_kanban_primary_right">
+                                        </div>
+                                    </div>
+                                </div><div class="container o_kanban_card_manage_pane dropdown-menu" role="menu">
+                                    <div class="row">
+                                        <div role="menuitem" class="col-4 o_kanban_card_manage_section o_kanban_manage_to_do">
+                                            <div class="o_kanban_card_manage_title">
+                                                <span>A Faire</span>
+                                            </div>
+                                        </div>
+                                        <div role="menuitem" class="col-4 o_kanban_card_manage_section o_kanban_manage_to_approve">
+                                            <div class="o_kanban_card_manage_title">
+                                                <span>A Approuver</span>
+                                            </div>
+                                        </div>
+                                        <div role="menuitem" class="col-4 o_kanban_card_manage_section o_kanban_manage_reports">
+                                            <div class="o_kanban_card_manage_title">
+                                                <span>Rapports</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div t-if="widget.editable" class="o_kanban_card_manage_settings row">
+                                        <div role="menuitem" aria-haspopup="true" class="col-8">
+                                            <ul class="oe_kanban_colorpicker" data-field="color" role="menu"/>
+                                        </div>
+                                        <div class="col-4 text-right">
+                                            <a role="menuitem" type="edit">Configuration</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="open_module_tree_service" model="ir.actions.act_window">
+            <field name="name">services</field>
+            <field name="res_model">hr.service</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="search_view_id" ref="view_service_filter"/>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Créer un nouveau service
+              </p><p>
+                Odoo's service structure is used to manage all documents
+                related to employees by services: expenses, timesheets,
+                leaves, recruitments, etc.
+              </p>
+            </field>
+        </record>
+
+
+    </data>
+
+    <menuitem
+                id="menu_hr_service_tree"
+                action="open_module_tree_service"
+                parent="hr.menu_human_resources_configuration"
+                sequence="3"
+                groups="hr.group_hr_user"/>
+
+
+    <menuitem
+                id="asset_menu_hr_employee_user"
+                name="Employés"
+                action="hr.open_view_employee_list_my"
+                parent="menu_setting_root"
+                sequence="16"/>
+
+
+    <menuitem
+                id="asset_menu_hr_department_tree"
+                action="hr.open_module_tree_department"
+                parent="menu_setting_root"
+                sequence="17"
+                name="Départements"
+                groups="hr.group_hr_user"/>
+
+    <menuitem
+                id="asset_menu_hr_service_tree"
+                action="open_module_tree_service"
+                parent="menu_setting_root"
+                sequence="18"
+                name="Services"
+                groups="hr.group_hr_user"/>
+
+
+</odoo>

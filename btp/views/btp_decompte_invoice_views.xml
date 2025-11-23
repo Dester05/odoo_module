@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--Surcharge invoice form-->
+        <record id="decompte_invoice_form" model="ir.ui.view">
+	    <field name="name">decompte.invoice.proj.form</field>
+	    <field name="model">decompte.invoice</field>
+        <field name="arch" type="xml">
+            <form string="Facture Décompte">
+                <header>
+                        <button name="button_validated"
+                                string="Valider" type="object"
+                                groups="btp.group_manager"
+                                states="draft"
+                                class="btn btn-success"/>
+
+                        <button name="action_create_decompte_invoice"
+                                string="générer facture décompte" type="object"
+                                groups="btp.group_manager"
+                                states="open"
+                                class="btn btn-success"/>
+
+<!--                        <button name="action_create_decompte_invoice_global"-->
+<!--                                string="générer facture décompte global" type="object"-->
+<!--                                groups="btp.group_manager"-->
+<!--                                states="open"-->
+<!--                                class="btn btn-info"-->
+<!--                                invisible="0"-->
+<!--                        />-->
+
+                        <button name="button_print_decompte_invoice"
+                                string="Imprimer décompte"
+                                type="object"
+                                class="btn btn-warning"
+                                groups="base.group_user"/>
+
+                        <button name="set_closed"
+                                string="cloturer" type="object"
+                                groups="btp.group_manager"
+                                states="open"
+                                class="btn btn-danger"/>
+
+                        <button name="set_draft"
+                                    string="set draft" type="object"
+                                    groups="base.group_system"
+                                    states="open,close"
+                                    class="btn btn-default"/>
+
+                        <button name="update_qty_advance"
+                                string="" type="object"
+                                icon="fa-rotate-left"
+                                states="draft,open"
+                                groups="btp.group_officer"
+                                class="btn btn-success"/>
+
+                        <field name="state" widget="statusbar"  />
+                </header>
+                <sheet>
+
+                    <div class="oe_button_box" name="button_box" groups="base.group_user">
+
+                        <button class="oe_stat_button" type="object"
+                            name="btp_invoice_action" icon="fa-usd"  >
+                            <field name="invoice_count" widget="statinfo" />
+                        </button>
+                    </div>
+
+                    <div>
+                        <h1 class="mt0">
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <field name="type" invisible="1"/>
+                    <group>
+                        <group>
+                            <field string="Client" name="partner_id"
+                              widget="res_partner_many2one"
+                              />
+                            <field name="project_id" />
+
+<!--                            context="{'default_customer': 0, 'search_default_supplier': 1, 'default_supplier': 1, 'default_is_company': True, 'show_vat': True}"-->
+<!--                              domain="[('supplier', '=', True)]"-->
+
+                        </group>
+                        <group>
+                            <field name="origin" readonly="1" attrs="{'invisible': [('origin', '=', False)]}"/>
+                            <field name="date_decompte" options="{'datepicker': {'warn_future': true}}"/>
+                            <field name="currency_id" options="{'no_create': True, 'no_open': True}" groups="base.group_multi_currency"/>
+                            <field name="company_currency_id" invisible="1"/>
+                            <field name="decompte_number" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Ligne décompte">
+                            <field nolabel="1"
+                                widget="section_and_note_one2many"
+                                context="{'type': type, 'journal_id': journal_id, 'default_invoice_id': id}"
+                                name="decompte_invoice_line_ids">
+
+                            </field>
+<!--                             mode="tree,kanban"-->
+                            <group>
+                                <group class="oe_subtotal_footer oe_right">
+                                    <field name="amount_untaxed"/>
+                                    <field name="amount_advance_actual"/>
+                                    <field name="amount_tax"/>
+                                    <field name="amount_advance_actual_total" class="oe_subtotal_footer_separator"/>
+                                    <field name="amount_total" class="oe_subtotal_footer_separator"/>
+
+                                    <field name="residual" class="oe_subtotal_footer_separator" attrs="{'invisible': [('state', '=', 'draft')]}"/>
+                                    <field name="reconciled" invisible="1"/>
+                                </group>
+                            </group>
+                            <div>
+                                <field name="comment" placeholder="Additional notes..."/>
+                            </div>
+                        </page>
+                        <page name="invoice" string="Devis/Facture">
+                            <group>
+                                <group>
+                                    <field name="sale_order_id" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="account_invoice_ids" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page name="retenu" string="Retenus">
+                            <div class="row">
+                                <div class="col-4">
+
+                                </div>
+                                <div class="col-4">
+
+                                </div>
+                                <div class="col-4">
+                                    <button class="btn btn-info" groups="btp.group_manager" type="object" string="charger les retenus"
+                                        name="add_line_retenus_invoice" icon="fa-task">
+                                    </button>
+
+                                </div>
+
+                            </div>
+                            <group>
+                                <field name="decompte_retenus_ids" >
+                                    <tree>
+                                        <field name="name" />
+                                        <field name="date" />
+                                        <field name="amount" sum="total" />
+                                    </tree>
+                                    <form>
+                                        <sheet>
+                                            <div>
+                                                <h1 class="mt0">
+                                                    <field name="name"/>
+                                                </h1>
+                                            </div>
+                                            <group>
+                                                <group>
+                                                    <field name="amount"/>
+                                                    <field name="date"/>
+                                                </group>
+                                                <group>
+                                                    <field name="description"/>
+                                                    <field name="product_id" readonly="1"/>
+                                                    <field name="caution_id" readonly="1" groups="base.group_system" />
+                                                </group>
+                                            </group>
+                                        </sheet>
+                                    </form>
+                                </field>
+                            </group>
+                        </page>
+                        <page string="Autres infos" name="other_info">
+                            <group>
+                                <group>
+                                    <field name="user_id" string="Decompte Representative"/>
+                                    <field name="journal_id" groups="account.group_account_user" options="{'no_create': True}"/>
+                                    <field domain="[('company_id', '=', company_id), ('internal_type', '=', 'payable'), ('deprecated', '=', False)]"
+                                name="account_id" groups="account.group_account_user"/>
+                                    <field name="date_decompte" groups="account.group_account_user"/>
+                                    <field name="name"/>
+                                </group>
+                                <group>
+                                    <field name="move_id" groups="account.group_account_user" attrs="{'invisible': [('move_id', '=', False)]}"/>
+                                    <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+
+            </form>
+        </field>
+        </record>
+
+        <record id="decompte_invoice_tree" model="ir.ui.view">
+            <field name="name">decompte.account.invoice.tree</field>
+            <field name="model">decompte.invoice</field>
+            <field name="arch" type="xml">
+                <tree decoration-info="state == 'draft'" decoration-muted="state == 'cancel'" decoration-success="state == 'close'" string="Invoice">
+                    <field name="partner_id" groups="base.group_user" string="Customer"/>
+                    <field name="date_decompte"/>
+                    <field name="decompte_number"/>
+                    <field name="name"  invisible="1"/>
+                    <field name="journal_id" invisible="1"/>
+                    <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                    <field name="user_id"/>
+                    <field name="amount_untaxed" string="Tax Excluded" sum="Total"/>
+                    <field name="amount_tax" sum="Total"/>
+                    <field name="amount_total_signed" string="Total" sum="Total"/>
+                    <field name="amount_advance_actual_total" string="Total Avance" sum="Total"/>
+<!--                    <field name="residual_signed" string="Amount Due" sum="Amount Due"/>-->
+                    <field name="currency_id" invisible="1"/>
+                    <field name="company_currency_id" invisible="1"/>
+                    <field name="state"/>
+                    <field name="type" invisible="context.get('type',True)"/>
+                </tree>
+            </field>
+        </record>
+
+
+        <record id="decompte_invoice_kanban" model="ir.ui.view" >
+            <field name="name">decompte.invoice.kanban</field>
+            <field name="model">decompte.invoice</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <field name="decompte_number"/>
+                    <field name="partner_id"/>
+                    <field name="amount_total_signed"/>
+                    <field name="amount_advance_actual_total"/>
+                    <field name="amount_total"/>
+                    <field name="date_decompte"/>
+                    <field name="state"/>
+                    <field name="currency_id"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title"><span><t t-esc="record.partner_id.value"/></span></strong>
+                                    </div>
+
+                                    <strong><field name="amount_advance_actual_total" widget="monetary"/></strong>
+
+                                </div>
+
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left text-muted">
+                                        <span><t t-esc="record.decompte_number.value"/> <t t-esc="record.date_decompte.value"/></span>
+                                        Total: <strong><field name="amount_total" widget="monetary"/></strong><br/>
+
+                                    </div>
+
+                                    <div class="oe_kanban_bottom_right">
+                                        <span class="float-right text-right">
+                                            <field name="state" widget="label_selection" options="{'classes': {'draft': 'default', 'cancel': 'default', 'none': 'danger', 'open': 'warning',
+                                            'paid': 'success'}}"/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="decompte_invoice_search" model="ir.ui.view">
+            <field name="name">decompte.invoice.search</field>
+            <field name="model">decompte.invoice</field>
+            <field name="arch" type="xml">
+                <search string="Décomptes ">
+                    <field name="name" string="Décompte" filter_domain="['|','|','|',('name','ilike',self),('project_id','ilike',self),('sale_order_id','ilike',self), ('partner_id','ilike',self)]"/>
+
+                    <filter string="En cours" name="open" domain="[('state', '=','open')]"/>
+                    <filter string="Fermé" name="close" domain="[('state', '=','close')]"/>
+
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter name="state" string="Etat" domain="[]" context="{'group_by':'state'}"/>
+                        <filter name="project" string="Projet" domain="[]" context="{'group_by':'project_id'}"/>
+                        <filter name="partner" string="Partenaire" domain="[]" context="{'group_by':'partner_id'}"/>
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="decompte_invoice_action" model="ir.actions.act_window">
+            <field name="name">Décompte </field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">decompte.invoice</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" ref="decompte_invoice_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une nouvelle décompte.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_decompte_invoice_form">
+            <field name="act_window_id" ref="decompte_invoice_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="decompte_invoice_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_btp_project_activity_tree">
+            <field name="act_window_id" ref="btp_project_activity_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="btp_project_activity_tree"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_decompte_invoice_kanban">
+            <field name="act_window_id" ref="decompte_invoice_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="decompte_invoice_kanban"/>
+        </record>
+
+        <menuitem id="menu_decompte_invoice"
+            parent="menu_btp_configuration_root"
+            sequence="34"
+            name="Décomptes"
+            groups="btp.group_dg"
+            action="decompte_invoice_action"/>
+
+
+<!--        DECOMPTE INVOICE LINE-->
+
+
+
+        <record id="decompte_invoice_line_tree" model="ir.ui.view" >
+            <field name="name">decompte.invoice.line.tree</field>
+            <field name="model">decompte.invoice.line</field>
+            <field name="arch" type="xml">
+                <tree string="Ligne décompte" editable="bottom" decoration-warning="quantity == (advance_prec_qty + advance_actual_qty) and quantity != 0 "  decoration-success="quantity == advance_cumul_qty and quantity != 0 "  decoration-danger="quantity &lt; advance_cumul_qty or quantity &lt; (advance_prec_qty + advance_actual_qty) "  >
+
+
+                    <field name="sequence" widget="handle"/>
+                    <field name="product_id" domain="[('sale_ok','=',True)]"/>
+                    <field name="name" widget="section_and_note_text"/>
+                    <field name="display_type" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field
+                        name="account_id"
+                        groups="account.group_account_user"
+                        invisible="1"
+                        domain="[('company_id', '=', parent.company_id), ('internal_type', '=', 'other'), ('deprecated', '=', False)]"
+                        attrs="{'required': [('display_type', '=', False)]}"
+                    />
+
+                    <field name="quantity" string="Qty" />
+                    <field name="uom_id" groups="uom.group_uom"/>
+                    <field name="price_unit" readonly="1"/>
+                    <field name="discount" />
+                    <field name="decompte_invoice_line_tax_ids" widget="many2many_tags" options="{'no_create': True}" context="{'type':parent.type, 'tree_view_ref': 'account.account_tax_view_tree', 'search_view_ref': 'account.account_tax_view_search'}"
+                        domain="[('type_tax_use','=','sale'),('company_id', '=', parent.company_id)]"/>
+
+                    <field name="price_subtotal" string="S.Total"/>
+
+                    <field name="advance_prec_qty" readonly="1" />
+                    <field name="advance_actual_qty" />
+                    <field name="advance_cumul_qty" readonly="1" />
+                    <field name="advance_prec_amount" />
+                    <field name="advance_actual_amount" />
+                    <field name="advance_cumul_amount" />
+
+                    <field name="currency_id" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="decompte_invoice_line_form" model="ir.ui.view" >
+            <field name="name">decompte.invoice.line.form</field>
+            <field name="model">decompte.invoice.line</field>
+            <field name="arch" type="xml">
+                <form>
+                    <field name="display_type" invisible="1"/>
+                    <field name="sequence" invisible="1"/>
+                    <group attrs="{'invisible': [('display_type', '!=', False)]}">
+                        <group>
+                            <field name="product_id"
+                                  readonly="1"/>
+                            <label for="quantity"/>
+                            <div>
+                                <field name="quantity" class="oe_inline" readonly="1" />
+                                <field name="uom_id" class="oe_inline" groups="uom.group_uom"/>
+                            </div>
+                            <field name="price_unit" readonly="1"/>
+                            <field name="advance_prec_qty" readonly="0"/>
+                            <field name="advance_actual_qty" />
+                            <field name="advance_cumul_qty" readonly="1"/>
+                            <field name="discount" />
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="project_id" />
+                            <field name="activity_id" />
+                            <field name="task_id" />
+                            <field name="advance_prec_amount" readonly="1"/>
+                            <field name="advance_actual_amount" />
+                            <field name="advance_cumul_amount" readonly="1"/>
+                            <field name="account_id" groups="account.group_account_user"/>
+                            <field name="decompte_invoice_line_tax_ids" context="{'type':parent.type}" domain="[('type_tax_use','!=','none'),('company_id', '=', parent.company_id)]" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="sale_line_id" readonly="1" />
+                        </group>
+                    </group>
+                    <label for="name" string="Description" attrs="{'invisible': [('display_type', '!=', False)]}"/>
+                    <label for="name" string="Section" attrs="{'invisible': [('display_type', '!=', 'line_section')]}"/>
+                    <label for="name" string="Note" attrs="{'invisible': [('display_type', '!=', 'line_note')]}"/>
+                    <field name="name"/>
+                </form>
+            </field>
+        </record>
+
+
+
+    </data>
+</odoo>
+

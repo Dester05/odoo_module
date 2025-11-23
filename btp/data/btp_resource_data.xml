@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Data resource category -->
+        <record id="btp_resource_cat_fg" model="resource.category">
+            <field name="name">Frais généraux</field>
+        </record>
+        <record id="btp_resource_cat_mc" model="resource.category">
+            <field name="name">Main d'oeuvre chantier</field>
+        </record>
+        <record id="btp_resource_cat_sc" model="resource.category">
+            <field name="name">Supervision de chantier</field>
+        </record>
+        <record id="btp_resource_cat_vh" model="resource.category">
+            <field name="name">Véhicule</field>
+        </record>
+        <record id="btp_resource_cat_le" model="resource.category">
+            <field name="name">Location engins</field>
+        </record>
+        <record id="btp_resource_cat_fo" model="resource.category">
+            <field name="name">Fournitures</field>
+        </record>
+        <record id="btp_resource_cat_st" model="resource.category">
+            <field name="name">Sous Traitance</field>
+        </record>
+        <record id="btp_resource_cat_fe" model="resource.category">
+            <field name="name">Frais d'étude</field>
+        </record>
+        <record id="btp_resource_cat_di" model="resource.category">
+            <field name="name">Divers</field>
+        </record>
+
+    </data>
+</odoo>

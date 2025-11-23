@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+       <record id="paperformat_frenchcheck_bulletin_trim" model="report.paperformat">
+            <field name="name">French Check bulletin_note</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+       <report id="examen_result_card_trim_report"
+               model="exam.result.card"
+               string="bulletin note trimestre "
+               report_type="qweb-pdf"
+               attachment_use="True"
+               name="exam.examen_result_card_trim_action"
+               file="exam.examen_result_card_trim_action"
+               paperformat="paperformat_frenchcheck_bulletin_trim"
+               print_report_name="'bulletin_%s' % (object.name)"
+       />
+
+        <template id="examen_result_card_trim_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="exam.examen_result_card_trim_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  user.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="examen_result_card_trim_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col-4" style="text-align:center;" >
+                                <font style="font-size:0.8em;text-align:center;">
+                                    <t t-if="doc.school_id.supervising_ministry" > <span t-esc="doc.school_id.supervising_ministry.upper()"/> </t><br/>
+
+                                    <t t-if="doc.school_id.regional_delegation" > <span t-esc="doc.school_id.regional_delegation.upper()"/> </t><br/>
+
+                                    <t t-if="doc.school_id.department_delegation" > <span t-esc="doc.school_id.department_delegation.upper()"/> </t>
+
+                                </font>
+                            </div>
+                            <div class="col-4 text-center" >
+                                <img t-if="doc.standard_id.school_id.logo" t-att-src="image_data_uri(doc.standard_id.school_id.logo)" style="max-height:35px;" alt="Logo"/><br/>
+                                <span t-esc="doc.standard_id.school_id.name"/><br/>
+                                <span t-esc="doc.standard_id.school_id.motto"/><br/>
+                            </div>
+                            <div class="col-4" style="text-align:center;" >
+                                <font style="font-size:0.8em;text-align:center;">
+                                    REPUBLIQUE DU CAMEROUN <br/>
+                                     ***********<br/>
+                                    Paix - Travail - Patrie<br/>
+                                     ***********
+                                </font>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+                    <div class="page o_school_layout_background">
+
+                    <div class="row"><br/>
+                        <div style="font-size:0.9em;" class="col-8">
+                            <table class="table table-bordered table-striped">
+                                <tr>
+                                    <td>NOM DE L'ÉLÈVE : </td><td><strong> <span style="color:black;font-size:1em;" t-esc="doc.student_id.name.upper()" /></strong></td>
+                                </tr>
+                                <tr>
+                                    <td>MATRICULE:</td><td><strong> <span style="color:black;font-size:1em;" t-esc="doc.student_id.student_code.upper()" /></strong></td>
+                                </tr>
+                                <tr>
+                                    <td>DATE/LIEU NAIS:</td><td><strong> <span style="color:black;font-size:1em;" t-esc="doc.student_id.date_of_birth.strftime('%d-%m-%Y')" /> à <span style="color:black;font-size:1em;" t-esc="doc.student_id.place_of_birth" /></strong></td>
+                                </tr>
+                                <tr>
+                                    <td> ENSEIGNANT TITULAIRE:</td> <td> <strong> <span t-esc="doc.standard_id.user_id.name" /> </strong></td>
+                                </tr>
+                            </table>
+
+                        </div>
+                        <div style="font-size:0.8em;" class="col-4">
+                            <table class="table table-bordered table-striped">
+                                <tr>
+                                    <td>Année Scolaire:</td><td><strong> <span t-esc="doc.standard_id.academic_year_id.name" /> </strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Classe:</td><td><strong> <span t-esc="doc.standard_id.name" /> </strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Effectif:</td><td><strong> <span t-esc="doc.standard_id.total_students" /> </strong></td>
+                                </tr>
+                            </table>
+
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <div class="col-4">
+                            <img t-if="doc.qr_code_url" t-att-src="image_data_uri(doc.qr_code_url)" style="max-height:130px;color:#597781;" alt="QR"/>
+                        </div>
+                        <div align="center" class="col-4">
+                            <span align="center" class="text-center"><br/>
+                                <h3>RELEVE DE NOTES <span t-esc="doc.get_trimestre().upper()" /></h3>
+                            </span>
+                            Trimestre: <span t-esc="doc.get_trimestre().upper()" /><br/>
+                            Cycle: <span t-esc="doc.standard_id.medium_id.name" />
+                        </div>
+                        <div align="right" class="col-4"  >
+                            <img t-if="doc.student_id.photo" t-att-src="image_data_uri(doc.student_id.photo)" style="max-height:150px;border:1px solid black;" alt="Photo"/><br/>
+                        </div>
+                    </div><br/>
+                    <div class="" style="font-family:verdana, serif;font-size:0.9em;">
+                        <t t-set="total_all" t-value="0"/>
+                        <t t-set="total_coef_all" t-value="0"/>
+                        <table class="table table-bordered table-striped tab">
+                            <thead>
+                                <tr class="th_color">
+                                    <th  class="text-left">MATIÈRES</th>
+                                    <t t-if="doc.trimestre_section == 'trimestre_1' ">
+                                        <th  class="text-center"> Seq 1</th>
+                                        <th  class="text-center"> Seq 2</th>
+                                    </t>
+                                    <t t-if="doc.trimestre_section == 'trimestre_2' ">
+                                        <th  class="text-center"> Seq 3</th>
+                                        <th  class="text-center"> Seq 4</th>
+                                    </t>
+
+                                    <t t-if="doc.trimestre_section == 'trimestre_3' ">
+                                        <th  class="text-center"> Seq 5</th>
+                                        <th  class="text-center"> Seq 6</th>
+                                    </t>
+
+                                    <th  class="text-center"> N.Trim </th>
+                                    <th  class="text-center"> Coef</th>
+                                    <th  class="text-center"> Total </th>
+                                    <th  class="text-center"> MENTION </th>
+                                    <th  class="text-left"> Observation </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="total" t-value="0"/>
+                                <t t-set="total_all" t-value="0"/>
+                                <t t-set="total_coef" t-value="0"/>
+                                <t t-set="total_coef_all" t-value="0"/>
+                                <t t-foreach="doc.get_data_subject_trimestre()" t-as="l">
+
+                                    <t t-if="l['section'] == 'group_1' ">
+                                        <tr>
+                                            <td><span t-esc="l['subject']" />(<span style="font-size:0.7em;" t-esc="l['teacher']" />) </td>
+                                            <td  class="text-center"><span t-esc="l['note_1']" /> </td>
+                                            <td  class="text-center"><span t-esc="l['note_2']" /> </td>
+                                            <td  class="text-center"><span t-esc="l['note_trim']" /> </td>
+                                            <td  class="text-center"><span t-esc="l['weightage']" /> </td>
+                                            <td  class="text-center"><span t-esc="l['total']" /> </td>
+                                            <td  class="text-center"><span t-esc="doc.get_grade_trimestre(doc.grade_system, l['note_trim'])" /> </td>
+                                            <td><span t-esc="l['observation']" /> </td>
+                                            <t t-set="total" t-value="total+ l['total']"/>
+                                            <t t-set="total_coef" t-value="total_coef+ l['weightage']"/>
+                                            <t t-set="total_all" t-value="total_all+ l['total']"/>
+                                            <t t-set="total_coef_all" t-value="total_coef_all+ l['weightage']"/>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <tr class="tr_s_total">
+                                        <td colspan="4">Total Section Scientifique </td>
+                                        <td class="text-center"><span t-esc="total_coef" /></td>
+                                        <td class="text-center"><span t-esc="total" /></td>
+                                        <td colspan="2">.</td>
+                                </tr>
+
+                                 <tr>
+                                    <td colspan="8"> .</td>
+                                </tr>
+
+                                <t t-set="total" t-value="0"/>
+                                <t t-set="total_coef" t-value="0"/>
+                                <t t-foreach="doc.get_data_subject_trimestre()" t-as="l">
+
+                                    <t t-if="l['section'] == 'group_2' ">
+                                        <tr>
+                                            <td><span t-esc="l['subject']" />(<span style="font-size:0.7em;" t-esc="l['teacher']" />) </td>
+                                            <td  class="text-center"><span t-esc="l['note_1']" />  </td>
+                                            <td  class="text-center"><span t-esc="l['note_2']" /> </td>
+                                            <td  class="text-center"><span t-esc="l['note_trim']" /> </td>
+                                            <td  class="text-center"><span t-esc="l['weightage']" /> </td>
+                                            <td  class="text-center"><span t-esc="l['total']" /> </td>
+                                            <td  class="text-center"><span t-esc="doc.get_grade_trimestre(doc.grade_system, l['note_trim'])" /> </td>
+                                            <td><span t-esc="l['observation']" /> </td>
+                                            <t t-set="total" t-value="total+ l['total']"/>
+                                            <t t-set="total_coef" t-value="total_coef+ l['weightage']"/>
+                                            <t t-set="total_all" t-value="total_all+ l['total']"/>
+                                            <t t-set="total_coef_all" t-value="total_coef_all+ l['weightage']"/>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <tr class="tr_s_total">
+                                        <td colspan="4">Total Section Litteraire </td>
+                                        <td class="text-center"><span t-esc="total_coef" /></td>
+                                        <td class="text-center"><span t-esc="total" /></td>
+                                        <td colspan="2">.</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="8"> .</td>
+                                </tr>
+                                <t t-set="total" t-value="0"/>
+                                <t t-set="total_coef" t-value="0"/>
+                                <t t-foreach="doc.get_data_subject_trimestre()" t-as="l">
+
+                                    <t t-if="l['section'] == 'group_3' ">
+                                        <tr>
+                                            <td><span t-esc="l['subject']" />(<span style="font-size:0.7em;" t-esc="l['teacher']" />) </td>
+                                            <td  class="text-center"><span t-esc="l['note_1']" /> </td>
+                                            <td  class="text-center"><span t-esc="l['note_2']" /> </td>
+                                            <td  class="text-center"><span t-esc="l['note_trim']" /> </td>
+                                            <td  class="text-center"><span t-esc="l['weightage']" /> </td>
+                                            <td  class="text-center"><span t-esc="l['total']" /> </td>
+                                            <td  class="text-center"><span t-esc="doc.get_grade_trimestre(doc.grade_system, l['note_trim'])" /> </td>
+                                            <td><span t-esc="l['observation']" /> </td>
+                                            <t t-set="total" t-value="total+ l['total']"/>
+                                            <t t-set="total_coef" t-value="total_coef+ l['weightage']"/>
+                                            <t t-set="total_all" t-value="total_all+ l['total']"/>
+                                            <t t-set="total_coef_all" t-value="total_coef_all+ l['weightage']"/>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <tr class="tr_s_total">
+                                        <td colspan="4">Total Section Autre  </td>
+                                        <td class="text-center"><span t-esc="total_coef" /></td>
+                                        <td class="text-center"><span t-esc="total" /></td>
+                                        <td colspan="2">.</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="8"> .</td>
+                                </tr>
+                                <tr class="tr_s_total">
+                                        <td colspan="4">Total Général </td>
+                                        <td class="text-center"><span t-esc="total_coef_all" /></td>
+                                        <td class="text-center"><span t-esc="total_all" /></td>
+                                        <td colspan="2">.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <br/>
+                        <div class="row">
+                            <div class="col-4">
+                                <span style="background-color:#AEB6BF;color:green;">Elève</span>
+                                <div style="border:1px solid black;" >
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div  class="col-9">Moyenne Elève:</div><div class="col-3"><span style="font-weight:bold;" t-esc="round(doc.student_quarterly_average,2)" /></div>
+                                    </div>
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div class="col-9">Rang Elève:</div><div class="col-3"><span style="font-weight:bold;" t-esc="doc.get_rank_letter(doc.student_quarterly_rank)" /></div>
+                                    </div>
+                                </div>
+                                <span style="background-color:#AEB6BF;color:green;">Classe</span>
+                                <div style="border:1px solid black;" >
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div  class="col-9">Moyenne la plus faible:</div><div class="col-3"><span style="font-weight:bold;" t-esc="round(doc.min_average,2)" /></div>
+                                    </div>
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div  class="col-9">Moyenne la plus forte:</div><div class="col-3"><span style="font-weight:bold;" t-esc="round(doc.max_average,2)" /></div>
+                                    </div>
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div class="col-9">Moyenne Générale:</div><div class="col-3"><span style="font-weight:bold;" t-esc="round(doc.standard_quarterly_average,2)" /></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div  class="col-4">
+                                <span style="background-color:#AEB6BF;color:green;">Discipline</span>
+                                <div style="border:1px solid black;">
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div class="col-9">Absences(h):</div><div class="col-3"><span t-esc="doc.total_absence" /></div>
+                                    </div>
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div class="col-9">Absences justifiées (h):</div><div class="col-3"><span t-esc="doc.total_absence_justify" /></div>
+                                    </div>
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div class="col-9">Retards (h):</div><div class="col-3"><span t-esc="doc.total_retard" /></div>
+                                    </div>
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div class="col-9">Retards justifiées (h):</div><div class="col-3"><span t-esc="doc.total_retard_justify" /></div>
+                                    </div>
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div class="col-9">Retenus (h):</div><div class="col-3"><span t-esc="doc.total_retain" /></div>
+                                    </div>
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div class="col-9">Avertissement:</div><div class="col-3"><span t-esc="doc.total_warning" /></div>
+                                    </div>
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div class="col-9">Blames:</div><div class="col-3"><span t-esc="doc.total_blame" /></div>
+                                    </div>
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div class="col-9">Exclusions (j):</div><div class="col-3"><span t-esc="doc.total_exclusion" /></div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div  class="col-4">
+                                <span style="background-color:#AEB6BF;color:green;">Travail</span>
+                                <div style="border:1px solid black;">
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div class="col-9">Tableau d'honneur:</div><div class="col-3"><t t-if="doc.roll_of_honor"><input type="checkbox" checked="True" /> </t></div>
+                                    </div>
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div class="col-9">Encouragement:</div><div class="col-3"><t t-if="doc.encouragement"><input type="checkbox" checked="True" /> </t></div>
+                                    </div>
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div class="col-9">Félicitation:</div><div class="col-3"><t t-if="doc.congratulations"><input type="checkbox" checked="True" /> </t></div>
+                                    </div>
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div class="col-9">Avertissement:</div><div class="col-3"><t t-if="doc.warning"><input type="checkbox" checked="True" /> </t></div>
+                                    </div>
+                                    <div style="padding-left:5px;mrgin:5px;" class="row">
+                                        <div class="col-9">Blame:</div><div class="col-3"><t t-if="doc.blame"><input type="checkbox" checked="True" /> </t></div>
+                                    </div>
+                                </div>
+                                <div  class="col-12 text-center">
+                                    <br/>
+                                    ECA
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6">
+                                Signature du parent:
+                            </div>
+                            <div class="col-6" >
+                                Fait à <strong><span t-esc="doc.school_id.city"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong><br/>
+
+                            </div>
+                        </div>
+
+                    </div>
+                   </div>
+                   <div class="footer">
+                        <hr color="#4682B4" size='1'/>
+<!--                        <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">-->
+<!--                              <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>-->
+<!--                             <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>-->
+<!--                             <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>-->
+<!--                        </div>-->
+                   </div>
+                </t>
+            </t>
+       </template>
+
+
+   </data>
+</odoo>

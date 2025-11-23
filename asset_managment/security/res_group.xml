@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data >
+
+        <record id="asset_group_category" model="ir.module.category">
+            <field name="name">Gestion Patrimoine</field>
+            <field name="description">Gestion Patrimoine par Myrabilys</field>
+            <field name="sequence">21</field>
+        </record>
+
+        <record id="asset_managment.group_user" model="res.groups">
+            <field name="name">Utilisateur</field>
+            <field name="comment">Utilisateur </field>
+            <field name="category_id" ref="asset_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="asset_managment.group_manager" model="res.groups">
+            <field name="name">Gestionnaire</field>
+            <field name="comment">Gestionnaire </field>
+            <field name="category_id" ref="asset_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('asset_managment.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="asset_managment.group_dg" model="res.groups">
+            <field name="name">Group DG</field>
+            <field name="comment">Gestionnaire DG/DRD </field>
+            <field name="category_id" ref="asset_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('asset_managment.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="asset_managment.group_request_need" model="res.groups">
+            <field name="name">Approbateur Besoin</field>
+            <field name="comment">Approbateur Besoin </field>
+            <field name="category_id" ref="asset_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('asset_managment.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="asset_managment.group_attribution_asset" model="res.groups">
+            <field name="name">Validateur Attribution</field>
+            <field name="comment"> Validateur attribution  </field>
+            <field name="category_id" ref="asset_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('asset_managment.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="asset_managment.group_insurance_asset" model="res.groups">
+            <field name="name">Assurance</field>
+            <field name="comment"> Gestionnaire Assurance  </field>
+            <field name="category_id" ref="asset_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('asset_managment.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="asset_managment.group_maintenance_asset" model="res.groups">
+            <field name="name">Maintenance</field>
+            <field name="comment"> Gestionnaire Maintenance  </field>
+            <field name="category_id" ref="asset_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('asset_managment.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="asset_managment.group_purchase_validate" model="res.groups">
+            <field name="name">Validateur d'Achat</field>
+            <field name="comment"> Validateur d'Achat  </field>
+            <field name="category_id" ref="asset_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('asset_managment.group_user')),
+            (4, ref('account.group_account_invoice')),
+            (4, ref('purchase.group_purchase_manager')),
+            (4, ref('gesdoc.group_user')),
+            (4, ref('stock.group_stock_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="asset_managment.group_stock_asset" model="res.groups">
+            <field name="name">Gestionnaire de Stock</field>
+            <field name="comment"> Gestionnaire de Stock </field>
+            <field name="category_id" ref="asset_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('asset_managment.group_user')),
+            (4, ref('purchase.group_purchase_manager')),
+            (4, ref('gesdoc.group_user')),
+            (4, ref('stock.group_stock_manager'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="asset_managment.group_comptable" model="res.groups">
+            <field name="name">Comptable </field>
+            <field name="comment">Comptable </field>
+            <field name="category_id" ref="asset_group_category"/>
+            <field eval="[(4, ref('asset_managment.group_manager')),
+              (4, ref('account.group_account_manager')),
+              (4, ref('purchase.group_purchase_user')),
+              (4, ref('hr.group_hr_manager')),
+              (4, ref('gesdoc.group_user')),
+              (4, ref('hr_expense.group_hr_expense_manager')),
+              ]" name="implied_ids"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+    </data>
+</odoo>

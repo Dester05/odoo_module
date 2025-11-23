@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="btp_dao_views_form" model="ir.ui.view">
+            <field name="name">btp.dao.appeloffre.form</field>
+            <field name="model">dao.appeloffre</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="appeldoffre.dao_appel_offre_views_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button class="oe_stat_button" type="object" string="BTP Chantier"
+                            name="btp_site_construction_action"  icon="fa-task" attrs="{'invisible':[('is_win', '!=', True)] }" >
+                    </button>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="btp_dao_simulationcost_views_form" model="ir.ui.view">
+            <field name="name">btp.dao.simulationcost.form</field>
+            <field name="model">dao.simulationcost</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="appeldoffre.dao_simulationcost_views_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='type_simulation']" position="after">
+                    <field name="btp_resource_id"  />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

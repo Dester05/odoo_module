@@ -1,0 +1,181 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+        <record id="school_fee_form" model="ir.ui.view">
+			<field name="name">School fee</field>
+			<field name="model">school.fee</field>
+			<field name="arch" type="xml">
+				<form name="school_fee_form" string="Frais Scolaire">
+                    <!--<header>
+						<button string="Generate fee quotations" name="generate_fee_quotations" type="object" class="oe_highlight" />
+						<button string="Generate fee invoices" name="generate_fee_invoices" type="object" class="oe_highlight" />
+					</header>-->
+                    <sheet>
+                        <group name="school_fee_details" String="fee details">
+                            <group>
+                                <field name="is_template" invisible="1"/>
+                                <field name="name"/>
+                                <field name="code" required="1"/>
+                                <field name="begin_date" widget="date"/>
+                                <field name="end_date" widget="date"/>
+                                <field name="fee_type"/>
+                                <field name="sex" widget="radio" options="{'horizontal':True}"/>
+                                <field name="for_worker"/>
+                                <field name="for_teacher_child"/>
+                            </group>
+                            <group>
+                                <field name="for_scholar"/>
+                                <field name="social_class"/>
+                                <field name="health_condition"/>
+                                <field name="nationality"/>
+                                <field name="total_fee_amount"/>
+                                <field name="fee_details_in_perc"/>
+                                <field name="is_mandatory"/>
+                                <field name="reliquat" invisible="1"/>
+                                <field name="academic_year_id" options="{'no_create': True}" required="0" invisible="0"/>
+                                <field name="class_standard_ids" widget="many2many_tags"  />
+                            </group>
+                        </group>
+                        <notebook name="school_fee_additional_infos">
+                            <page string="Détails frais" name="fee_details">
+								 <field name="fee_details_ids" context="{'default_fee_details_in_perc':fee_details_in_perc,'default_fee':active_id,'default_sale_ok':True,'default_purchase_ok':False,'default_is_school_fees':True, 'default_reliquat':reliquat,'default_fee_detail_value':reliquat,'default_type':'service'}"/>
+                            </page>
+						</notebook>
+                    </sheet>
+					<div class="oe_chatter">
+						<field name="message_follower_ids" widget="mail_followers" />
+						<field name="message_ids" widget="mail_thread" />
+					</div>
+				</form>
+			</field>
+		</record>
+
+		<record id="school_fee_tree" model="ir.ui.view">
+			<field name="name">School fee tree</field>
+			<field name="model">school.fee</field>
+			<field name="arch" type="xml">
+				<tree name="school_fee_tree" string="Frais Scolaire">
+					<field name="code"/>
+					<field name="name"/>
+                    <field name="begin_date"/>
+                    <field name="fee_type"/>
+                    <field name="sex"/>
+                    <field name="social_class"/>
+                    <field name="health_condition"/>
+                    <field name="total_fee_amount"/>
+                    <field name="is_mandatory"/>
+                    <field name="academic_year_id"/>
+				</tree>
+			</field>
+		</record>
+
+        <record id="school_fee_search" model="ir.ui.view">
+            <field name="name">School fee filter</field>
+            <field name="model">school.fee</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Frais scolaire" filter_domain="['|','|','|',('name','ilike',self),('academic_year_id','ilike',self),('code','ilike',self),('fee_type','ilike',self)]"/>
+                    <field name="code"/>
+                    <field name="academic_year_id"/>
+                    <field name="fee_type"/>
+                    <field name="sex"/>
+                    <field name="social_class"/>
+                    <field name="health_condition"/>
+                    <!--<filter name="current_session_fees" string="For current school session" domain="[('session','=',current_school_session)]"/>-->
+                </search>
+            </field>
+        </record>
+
+		<record model="ir.actions.act_window" id="act_open_school_fee_view">
+		    <field name="name">Frais Scolaire</field>
+		    <field name="type">ir.actions.act_window</field>
+		    <field name="res_model">school.fee</field>
+		    <field name="view_mode">tree,form</field>
+		    <field name="domain">[]</field>
+            <field name="context">{'default_is_template':True}</field>
+		    <!--<field name="context">{'search_default_current_session_fees':True}</field> ('is_template','=',True) -->
+            <field name="search_view_id" ref="school_fee_search"/>
+		    <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter un nouveau modèle de frais
+                </p>
+		    </field>
+		</record>
+
+		<record model="ir.actions.act_window.view" id="act_open_school_fee_view_tree">
+		    <field name="act_window_id" ref="act_open_school_fee_view"/>
+		    <field name="sequence" eval="10"/>
+		    <field name="view_mode">tree</field>
+		    <field name="view_id" ref="school_fee_tree"/>
+		</record>
+
+		<record model="ir.actions.act_window.view" id="act_open_school_fee_view_form">
+		    <field name="act_window_id" ref="act_open_school_fee_view"/>
+		    <field name="sequence" eval="20"/>
+		    <field name="view_mode">form</field>
+		    <field name="view_id" ref="school_fee_form"/>
+		</record>
+
+		<menuitem id="menu_school_fee"
+		    sequence="3"
+            parent="menu_fee"
+		    action="act_open_school_fee_view"
+		    name="Modèle de frais"/>
+
+
+<!--        LIGNE DETAILS DE FRAIS-->
+
+        <record id="school_fee_detail_form" model="ir.ui.view">
+			<field name="name">School fee details form</field>
+			<field name="model">school.fee.detail</field>
+			<field name="arch" type="xml">
+				<form name="school_fee_detail_form" string="Détail Frais Scolaire">
+                    <sheet>
+                        <group name="school_fee_details" String="détail des frais">
+                            <group>
+                                <field name="name"/>
+                                <field name="is_template"/>
+                                <field name="code" required="1"/>
+                                <field name="product_id" required="1"/>
+                                <field name="begin_date" widget="date"/>
+                                <field name="end_date" widget="date"/>
+                                <field name="fee_detail_value"/>
+                                <field name="priority_order_payment" required="1" placeholder="Indiqué l'ordre de paiement"/>
+
+                            </group>
+                            <group>
+                                <field name="fullname"/>
+                                <field name="fee"/>
+                                <field name="reliquat"/>
+                                <field name="fee_details_in_perc"/>
+                                <field name="duplicate_from"/>
+                                <field name="academic_year_id" options="{'no_create': True}" required="0" invisible="0"/>
+
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="school_fee_detail_tree" model="ir.ui.view">
+			<field name="name">School fee details tree</field>
+			<field name="model">school.fee.detail</field>
+			<field name="arch" type="xml">
+                <tree string="Détail frais scolaire">
+                    <field name="name"/>
+                    <field name="product_id" string="frais produit" />
+                    <field name="begin_date"/>
+                    <field name="end_date"/>
+                    <field name="fee_detail_value" sum="total"/>
+                    <field name="fee"/>
+                    <field name="priority_order_payment" string="Ordre de paiement" />
+
+                </tree>
+            </field>
+        </record>
+
+	</data>
+</odoo>

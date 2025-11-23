@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="project_project_monotoring_form" model="ir.ui.view">
+            <field name="name">project.project.monitoring.form</field>
+            <field name="model">project.project.monotoring</field>
+            <field name="arch" type="xml">
+                <form create="false" update="false" string="BTP Monitoring">
+                    <header>
+                        <field name="state"  widget="statusbar"/>
+                    </header>
+
+                    <sheet>
+                    <div class="oe_button_box" name="button_box" groups="base.group_user">
+                        <button class="oe_stat_button" type="object"
+                            name="action_get_activity_tree_view" icon="fa-tasks">
+                            <field string="Activité(s)" name="activity_number" widget="statinfo" />
+                        </button>
+
+                        <button class="oe_stat_button" type="object" string="Périodique Projet"
+                            name="action_project_periodic_historique_tree_view" icon="fa-tasks">
+                        </button>
+
+                        <button class="oe_stat_button" type="object" string="Périodique Activité"
+                            name="action_activity_periodic_historique_tree_view" icon="fa-tasks">
+                        </button>
+
+                        <button class="oe_stat_button" type="object" string="Historique(s)"
+                            name="action_get_project_historique_tree_view" icon="fa-tasks">
+                        </button>
+
+                        <button class="oe_stat_button" type="object"
+                            name="btp_invoice_action" string="Décompte(s)" ><br/>
+                            <field  name="rate_decompte_advance" widget="progressbar"/>
+                        </button>
+
+                        <button class="oe_stat_button" type="object"
+                            name="btp_invoice_action" string="Travaux" ><br/>
+                            <field  name="effective_hours_percent" widget="progressbar"/>
+                        </button>
+
+                        <button  class="oe_stat_button" name="action_get_attachment_tree_view" type="object" icon="fa-files-o">
+                            <field string="Documents" name="doc_number" widget="statinfo"/>
+                        </button>
+                        <button name="toggle_active" type="object"
+                                    class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button"
+                                    options='{"terminology": "archive"}'/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Nom Projet"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="project_programme_id" />
+                            <field name="project_type" />
+                            <field name="project_nature_id" />
+
+                        </group>
+                        <group>
+
+                            <field name="btp_site_construction_number" readonly="1" />
+                            <div class="row" style="font-size:1.2em;color:#2B788B;margin-left:8px;">
+                                <label for="btp_site_construction_number"/>
+                                <field name="btp_site_construction_number" readonly="1" />
+                            </div>
+                            <field name="financial_type" />
+                            <field name="funder_partner_id" attrs="{'invisible': [('financial_type','not in',['funder'])] }"  />
+                            <field name="ministry_tutel_id" attrs="{'invisible': [('financial_type','not in',['country_budget'])] }"  />
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="infos général" name="general_infos">
+                            <group>
+                                <group>
+                                    <field name="partner_id" domain="[('company_id','=',company_id)]" required="1"/>
+                                    <field name="responsible_id" required="1"/>
+                                    <field name="object" placeholder="Objet du projet" />
+                                    <field name="reason_blocking" placeholder="Raison de blocage" attrs="{'invisible': [('state','not in',['blocked'])] }" />
+                                    <field name="date_blocking" attrs="{'invisible': [('state','not in',['blocked'])]}" />
+                                </group>
+                                <group>
+                                    <field name="date_open" required="1" />
+                                    <field name="date_previsional_close" required="1" />
+                                    <field name="date_close" />
+                                    <field name="previsional_duration" />
+                                    <field name="real_duration" />
+                                    <field name="btp_site_construction_number" readonly="1" />
+                                </group>
+                                <group>
+
+                                </group>
+                                <group>
+                                    <field name="currency_id" invisible="1" />
+                                </group>
+                            </group>
+                        </page>
+
+                        <page name="dao" string="DAO/Marché">
+                            <group>
+                                <group>
+                                    <field name="dao_number" />
+                                    <field name="sale_order_number" />
+                                    <field name="date_cmd" />
+                                </group>
+                                <group>
+                                    <field name="market_number" />
+                                    <field name="initial_amount_market" widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                    <field name="avenant_amount_market" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page name="project_partner" string="Partenaire projet">
+                            <group>
+                                <group>
+                                    <field name="architect_id" domain="[('company_id','=',company_id)]"/>
+                                    <field name="office_studies_id" domain="[('company_id','=',company_id)]"/>
+                                </group>
+                                <group>
+                                    <field name="office_control_id" domain="[('company_id','=',company_id)]"/>
+                                    <field name="master_of_work_id" domain="[('company_id','=',company_id)]"/>
+                                    <field name="project_manager_id" />
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="localisation">
+                            <group readonly="1">
+                                <group>
+                                    <field name="country_id" />
+                                    <field name="region" />
+                                    <field name="city" />
+                                </group>
+                                <group>
+                                    <field name="departement" />
+                                    <field name="place_of_execution" />
+                                </group>
+                                <group string="Géolocalisation">
+                                    <div class="row">
+
+                                        <div class="col-12">
+                                            <button class="btn btn-default" type="object" string="géolocaliser"
+                                                name="geo_localize" icon="fa-check">
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+                                    <field name="latitude" />
+                                    <field name="longitude" />
+                                    <field name="date_localization" />
+                                </group>
+                                <group>
+                                    <field name="partner_locator_id" readonly="1" />
+                                </group>
+                            </group>
+                        </page>
+
+                        <page name="caution" string="Cautions">
+                            <group>
+                                <group string="Caution de Soumission">
+                                    <field name="soumission_deposit_rate" />
+                                    <field name="soumission_deposit"  widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                    <field name="soumission_deposit_start_date" />
+                                    <field name="soumission_deposit_end_date" />
+                                </group>
+
+                                <group string="Avance Caution">
+                                    <field name="advance_deposit_rate" />
+                                    <field name="advance_deposit"  widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                    <field name="advance_deposit_start_date" />
+                                    <field name="advance_deposit_end_date" />
+                                </group>
+
+                                <group string="Caution de Garanti">
+                                    <field name="guarantee_deposit_rate" />
+                                    <field name="guarantee_deposit"  widget="monetary" options="{'currency_field': 'currency_id'}" />
+
+                                </group>
+                                <group string="Caution de Garanti">
+                                    <field name="guarantee_deposit_start_date" />
+                                    <field name="guarantee_deposit_end_date" />
+                                    <field name="currency_id" invisible="0"/>
+                                </group>
+                            </group>
+
+                        </page>
+                        <page name="decompte" string="Décompte Facture">
+                            <group>
+                                <group>
+
+                                    <field  name="rate_decompte_advance" widget="progressbar"/>
+                                    <field  name="rate_decompte_rest"/>
+                                </group>
+                                <group>
+                                    <field name="effective_hours_percent" widget="progressbar" />
+                                </group>
+                                <group>
+                                    <field name="amount_decompte_advance" widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                    <field name="amount_decompte_advance_submit" widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                    <field name="amount_decompte_advance_payed" widget="monetary" options="{'currency_field': 'currency_id'}" />
+                                    <field name="date_last_payment_decompte" />
+                                </group>
+                            </group>
+                        </page>
+
+                        <page name="settings" string="Configuration">
+                            <group>
+                                <field name="project_monot_group_id" groups="project_monotoring.group_officer" options="{'no_quick_create':True, 'no_create_edit' : True}" />
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                            <group>
+                                <field name="sequence" />
+                                <field name="project_token_identifiy" readonly="1" />
+                            </group>
+                        </page>
+
+                    </notebook>
+
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez ce projet btp pour suivre automatiquement les événements associés aux tâches et aux problèmes de ce projet." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="project_project_monotoring_tree" model="ir.ui.view">
+            <field name="name">project.project.monitoring.tree</field>
+            <field name="model">project.project.monotoring</field>
+            <field name="arch" type="xml">
+                <tree create="false"  string="Projects" decoration-danger="state == 'stop'">
+                    <field name="sequence" widget="handle"/>
+                    <field name="active" invisible="1"/>
+                    <field name="name" string="BTP"/>
+                    <field name="btp_site_construction_number"/>
+                    <field name="responsible_id" string="Responsable"/>
+                    <field name="partner_id" string="Client"/>
+                    <field name="cumult_time_project" />
+                    <field name="effective_hours" />
+                    <field name="effective_hours_percent" />
+                    <field name="cumul_res_sale_amount" sum="total" />
+                    <field name="amount_decompte_total" sum="total" />
+                    <field name="state" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="project_project_monotoring_kanban" model="ir.ui.view">
+            <field name="name">project.project.monitoring.kanban</field>
+            <field name="model">project.project.monotoring</field>
+            <field name="arch" type="xml">
+                <kanban create="false" class="oe_background_grey o_kanban_dashboard o_project_kanban o_emphasize_colors" >
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="color"/>
+                    <field name="project_manager_id"/>
+                    <field name="rate_decompte_advance"/>
+                    <field name="effective_hours_percent"/>
+                    <field name="state"/>
+                    <templates>
+                        <t t-name="kanban-box">
+
+                            <div t-attf-class="#{kanban_color(record.color.raw_value)} oe_kanban_global_click o_has_icon">
+
+                                <div class="o_project_kanban_main">
+                                    <div class="o_kanban_card_content">
+                                        <div class="o_kanban_primary_left">
+                                            <div class="o_primary">
+                                                <span><t t-esc="record.name.value"/></span>
+                                                <span t-if="record.project_manager_id.value">
+                                                    Client: <strong><t t-esc="record.partner_id.value"/></strong><br/>
+                                                    MOE: <strong><t t-esc="record.project_manager_id.value"/></strong><br/>
+                                                    Type Projet: <strong><field name="project_type" /><br/></strong>
+                                                    Financement: <strong><field name="financial_type" /><br/></strong>
+
+                                                </span>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_card_manage_pane dropdown-menu" groups="project_monotoring.group_manager" role="menu">
+                                        <div class="o_kanban_card_manage_section o_kanban_manage_reports">
+
+                                            <div role="menuitem">
+                                                <a type="edit">Ouvrir</a>
+                                            </div>
+
+                                        </div>
+                                        <div role="menuitem" aria-haspopup="true" class="o_no_padding_kanban_colorpicker">
+                                            <ul class="oe_kanban_colorpicker" data-field="color" role="popup"/>
+                                        </div>
+                                    </div>
+                                    <a class="o_kanban_manage_toggle_button o_left" href="#" groups="project_monotoring.group_manager"><i class="fa fa-ellipsis-v" role="img" aria-label="Gestionaire" title="Gestionaire"/></a>
+                                </div>
+
+                                <div class="o_project_kanban_boxes">
+                                    <div class="o_project_kanban_box">
+                                        <span class="o_label">Travaux</span>
+                                        <span class="o_value"><t t-esc="record.effective_hours_percent.value"/>%</span>
+
+                                        <span>   -   </span>
+
+                                        <span class="o_label">Décompte</span>
+                                        <span class="o_value"><t t-esc="record.rate_decompte_advance.value"/>%</span>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="project_project_monotoring_map" model="ir.ui.view">
+            <field name="name">project.project.monitoring.map</field>
+            <field name="model">project.project.monotoring</field>
+            <field name="arch" type="xml">
+                <map res_partner="partner_locator_id" default_order="date_synchronization" routing="true">
+                    <marker-popup>
+                        <field name="name" string="Projet "/>
+                        <field name="responsible_id" string="Responsable "/>
+                        <field name="responsible_phone_chn" string="Télephone "/>
+                        <field name="project_manager_id" string="Maitre d'oeuvre "/>
+                        <field name="city" string="Ville "/>
+                        <field name="chn_separator" string="----------" />
+<!--                        <field name="cumul_res_sale_amount_chn" string="Montant Projet" />-->
+                        <field name="initial_amount_market_chn" string="Coût du projet "/>
+                        <field name="amount_decompte_total_chn" string="Déjà payé" />
+<!--                        <field name="rate_decompte_advance_chn" string="Soit" />-->
+                        <field name="rate_amount_decompte_total_chn" string="Soit" />
+                        <field name="date_last_payment_decompte_chn" string="Date dernier reglèment" />
+                        <field name="chn_separator" string="----------" />
+
+                        <field name="previsional_duration_chn" string="Durée prévu" />
+                        <field name="date_open_chn" string="Date début" />
+                        <field name="date_previsional_close_chn" string="Date fin prévu" />
+                        <field name="consommed_duration_chn" string="Durée Consommée "/>
+                        <field name="effective_hours_percent_chn" string="Travaux Réalisés" />
+                        <field name="chn_separator" string="----------" />
+
+                        <field name="state_chn" string="Situation "/>
+                        <field name="reason_blocking" string="Motif Blocage "/>
+                        <field name="chn_separator" string="----------" />
+
+                        <field name="write_date_chn" string="Mise à jour" />
+                        <field name="color" string="color"/>
+                    </marker-popup>
+                </map>
+            </field>
+        </record>
+
+
+        <record id="project_project_monotoring_graph" model="ir.ui.view">
+            <field name="name">project.project.monitoring.graph</field>
+            <field name="model">project.project.monotoring</field>
+            <field name="arch" type="xml">
+                <graph string="Projet Monitoring">
+                    <field name="name"/>
+                    <field name="cumul_res_sale_amount" type="measure" />
+                </graph>
+            </field>
+        </record>
+
+        <record id="project_project_monotoring_pivot" model="ir.ui.view">
+            <field name="name">project.project.monitoring.pivot</field>
+            <field name="model">project.project.monotoring</field>
+            <field name="arch" type="xml">
+                <pivot string="Projet Monitoring">
+                    <field name="name"/>
+                    <field name="date_synchronization" type="row"/>
+                    <field name="cumul_res_sale_amount" type="measure" />
+                </pivot>
+            </field>
+        </record>
+
+
+        <record id="project_project_monotoring_search" model="ir.ui.view">
+            <field name="name">project.project.monitoring.search</field>
+            <field name="model">project.project.monotoring</field>
+            <field name="arch" type="xml">
+                <search string="Search BTP Monitoring">
+                    <field name="name" string="Projet" filter_domain="['|','|','|','|',('project_manager_id','ilike',self),('name','ilike',self),('btp_site_construction_number','ilike',self),('project_nature_id','ilike',self),('date_open','ilike',self)]"/>
+                    <field name="name" string="Projet2" filter_domain="['|','|','|','|',('project_manager_id','ilike',self),('name','ilike',self),('btp_site_construction_number','ilike',self),('project_nature_id','ilike',self),('date_open','ilike',self)]"/>
+                    <field name="name" string="Projet3" filter_domain="['|','|','|','|',('project_manager_id','ilike',self),('name','ilike',self),('btp_site_construction_number','ilike',self),('project_nature_id','ilike',self),('date_open','ilike',self)]"/>
+
+                    <separator/>
+                    <filter string="Archivé" name="inactive" domain="[('active','=',False)]"/>
+                    <field name="responsible_id" string="Folder Manager"/>
+                    <field name="partner_id" string="Contact" filter_domain="[('partner_id', 'child_of', self)]"/>
+                    <field name="project_manager_id" string="MOE" filter_domain="[('project_manager_id', 'child_of', self)]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="MOE" name="project_manager_id" context="{'group_by': 'project_manager_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="project_project_monotoring_action" model="ir.actions.act_window">
+            <field name="name">Business Monitoring</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">project.project.monotoring</field>
+            <field name="view_mode">kanban,tree,map,form,graph,pivot,activity</field>
+            <field name="view_id" ref="project_project_monotoring_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter un monitoring Business .
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_project_monotoring_kanban">
+            <field name="act_window_id" ref="project_project_monotoring_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="project_project_monotoring_kanban"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_project_monotoring_tree">
+            <field name="act_window_id" ref="project_project_monotoring_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="project_project_monotoring_tree"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_project_monotoring_form">
+            <field name="act_window_id" ref="project_project_monotoring_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="project_project_monotoring_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_project_monotoring_map">
+            <field name="act_window_id" ref="project_project_monotoring_action"/>
+            <field name="sequence" eval="70"/>
+            <field name="view_mode">map</field>
+            <field name="view_id" ref="project_project_monotoring_map"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_project_monotoring_graph">
+            <field name="act_window_id" ref="project_project_monotoring_action"/>
+            <field name="sequence" eval="80"/>
+            <field name="view_mode">graph</field>
+            <field name="view_id" ref="project_project_monotoring_graph"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_project_project_monotoring_pivot">
+            <field name="act_window_id" ref="project_project_monotoring_action"/>
+            <field name="sequence" eval="90"/>
+            <field name="view_mode">pivot</field>
+            <field name="view_id" ref="project_project_monotoring_pivot"/>
+        </record>
+
+
+        <menuitem id="menu_project_project_monotoring"
+            parent="menu_monotoring_root"
+            sequence="5"
+            name="Projets"
+            action="project_project_monotoring_action"/>
+
+
+
+
+    </data>
+</odoo>

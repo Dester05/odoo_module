@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_course_program_followup_ems" sequence="35" name="Cahier de Texte" parent="menu_attendance" action="school.action_course_program_followup_form" />
+
+
+</odoo>

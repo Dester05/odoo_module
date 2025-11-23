@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+       <record id="paperformat_frenchcheck_daily_attendance_month" model="report.paperformat">
+            <field name="name">French Check attendance daily month</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+       <report id="daily_attendance_month_report"
+               model="report.daily.attendance.wizard"
+               string="feuille presence mensuelle all élève"
+               report_type="qweb-pdf"
+               attachment_use="True"
+               name="school_attendance.daily_attendance_month_action"
+               file="school_attendance.daily_attendance_month_action"
+               paperformat="paperformat_frenchcheck_daily_attendance_month"
+               print_report_name="'feuille_presence_periodic_ %s' % (object.standard_id.name)"
+       />
+
+        <template id="daily_attendance_month_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="school_attendance.attendance_sheet_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  user.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="attendance_sheet_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                        <div class="row">
+                            <div class="col-4" style="text-align:center;" >
+                                <font style="font-size:0.8em;text-align:center;">
+                                    REPUBLIQUE DU CAMEROUN <br/>
+                                    *******<br/>
+                                    REGION<t t-if="doc.standard_id.school_id.x_region" > <span t-esc="doc.standard_id.school_id.x_region.upper()"/> </t><br/>
+                                    *******<br/>
+                                    DEPARTEMENT<t t-if="doc.standard_id.school_id.x_region" > <span t-esc="doc.standard_id.school_id.x_departement.upper()"/></t><br/>
+                                </font>
+                            </div>
+                            <div class="col-4" >
+                                <img t-if="doc.standard_id.school_id.logo" t-att-src="image_data_uri(doc.standard_id.school_id.logo)" style="max-height:55px;" alt="Logo"/>
+                            </div>
+                            <div class="col-4" style="text-align:center;" >
+                                <font style="font-size:0.8em;text-align:center;">
+                                    ETABLISSEMENT <br/>
+                                    <span t-esc="doc.standard_id.school_id.name"/><br/>
+                                    ANNEE SCOLAIRE <br/>
+                                    <span t-esc="doc.standard_id.academic_year_id.name"/> <br/>
+                                    CLASSE <span t-esc="doc.standard_id.name"/>
+                                </font>
+                            </div>
+
+                        </div>
+                        <div t-if="doc.standard_id.school_id.logo" class="row zero_min_height">
+                            <div class="col-12">
+                                <div style="border-bottom: 1px solid black;"/>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div >
+                        <h4 align="center">
+                            <font style="border-bottom: 1px solid black;"><strong> FEUILLE DE PRESENCE PERIODIQUE CLASSE DE <span t-esc="doc.standard_id.name.upper()" /></strong></font><br/>
+                        </h4>
+                    </div><br/>
+                    <div class="row">
+                        <div class="col-6">
+
+                        </div>
+
+                    </div>
+                    <div class="page" style="font-family:Georgia, serif;font-size:0.9em;">
+                        <t t-foreach="doc.print_daily_attendance_periodic()" t-as="data">
+                             <div class="row">
+                                <div class="col-6">
+                                  <span t-esc="data['date']" />
+                                </div>
+                                <div class="col-6">
+                                    MATIERE: <strong> <span t-esc="data['subject']" /> </strong>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    PERIODE DE:  <span t-esc="data['periode']" />
+                                </div>
+                                <div class="col-6">
+                                    ENSEIGNANT: <strong> <span t-esc="data['teacher']" /> </strong>
+                                </div>
+                            </div>
+
+                            <table class="table table-bordered table-striped tab">
+                                <thead>
+                                    <tr class="th_color">
+                                        <tr class="th_color">
+                                            <th  class="text-center">N°</th>
+                                            <th  class="text-left"> Nom &amp; Prénom</th>
+                                            <th  class="text-center"> Status</th>
+
+                                        </tr>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="i" t-value="1"/>
+                                    <t t-foreach="data['ligne']" t-as="l">
+                                         <tr>
+                                            <td align="center"><span t-esc="l['roll']" /></td>
+                                            <td align="left"><span t-esc="l['student']" /> </td>
+                                            <t t-if="l['is_present']">
+                                                <td align="center" style="background-color:#82E0AA">
+                                                    Présent
+                                                </td>
+                                            </t>
+                                            <t t-else="l['is_absent']">
+                                                <td align="center" style="background-color:#EC7063">
+                                                    Absent
+                                                </td>
+                                            </t>
+
+                                            <t t-set="i" t-value="i+1"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+
+                            <br/>
+
+                        </t>
+
+
+
+                        <div class="row">
+                            <div class="col-6">
+
+                            </div>
+                            <div class="col-6" >
+                                Fait à <strong><span t-field="res_company.city"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong><br/>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                   <div class="footer">
+                        <hr color="#4682B4" size='1'/>
+                        <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                              <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                             <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                             <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                        </div>
+                   </div>
+                </t>
+            </t>
+       </template>
+
+
+   </data>
+</odoo>

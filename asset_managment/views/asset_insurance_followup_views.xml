@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record id="asset_insurance_followup_form" model="ir.ui.view">
+            <field name="name">asset.insurance.followup.form</field>
+            <field name="model">asset.insurance.followup</field>
+            <field name="arch" type="xml">
+                <form string="Suivi Assurance">
+                    <header>
+                        </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" groups="base.group_user">
+
+                            <button  class="oe_stat_button"
+                                     name="action_get_attachment_tree_view"
+                                     type="object" icon="fa-files-o">
+                                <field string="Documents" name="doc_number" widget="statinfo"/>
+                            </button>
+
+                            <button name="toggle_active" type="object"
+                                    class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button"
+                                       options='{"terminology": "archive"}'/>
+                            </button>
+
+                        </div>
+
+                        <field name="id" invisible="True"/>
+
+                        <div class="oe_title">
+                            <label for="sinister_nature"/>
+                            <h1>
+                                <field name="sinister_nature" placeholder="Nature du sinistre" required="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="insurance_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                                <field name="asset_ids"  widget="many2many_tags" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                                <field name="employee_ids"  widget="many2many_tags" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                                <field name="date_occurence" required="1" />
+                                <field name="date_period_occurrence"  />
+                                <field name="date_period_declaration" />
+                            </group>
+                            <group>
+                                <field name="procedure_level" required="1" />
+                                <field name="amount_ttc_recovered"/>
+                                <field name="date_recovered"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Observation" name="observation">
+                                <field name="observation"/>
+                            </page>
+
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="asset_insurance_followup_tree" model="ir.ui.view">
+            <field name="name">asset.insurance.followup.tree</field>
+            <field name="model">asset.insurance.followup</field>
+            <field name="arch" type="xml">
+                <tree string="Suivi Assurance" >
+                    <field name="sinister_nature"/>
+                    <field name="insurance_id"/>
+                    <field name="date_period_occurrence"/>
+                    <field name="date_period_declaration"/>
+                    <field name="procedure_level"/>
+                    <field name="amount_ttc_recovered"/>
+                    <field name="date_recovered"/>
+                    <field name="observation"/>
+
+                </tree>
+            </field>
+        </record>
+
+        <record id="asset_insurance_followup_search" model="ir.ui.view">
+            <field name="model">asset.insurance.followup</field>
+            <field name="arch" type="xml">
+                <search string="Suivi Assurance">
+                    <field name="sinister_nature" filter_domain="['|','|','|','|',('sinister_nature','ilike',self),('procedure_level','ilike',self), ('insurance_id','ilike',self),('observation','ilike',self),('date_recovered','ilike',self)]" string="Suivi Assurance"/>
+                    <field name="sinister_nature" filter_domain="['|','|','|','|',('sinister_nature','ilike',self),('procedure_level','ilike',self), ('insurance_id','ilike',self),('observation','ilike',self),('date_recovered','ilike',self)]" string="Suivi Assurance"/>
+
+                    <separator/>
+                    <field name="create_uid"/>
+                    <filter string="Archivé" name="inactive" domain="[('active','=',False)]"/>
+
+                    <group expand="0" string="Group By">
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="insurance_id" string="Assurance" domain="[]" context="{'group_by':'insurance_id'}" />
+                        <filter name="month_created" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="asset_insurance_followup_action" model="ir.actions.act_window">
+            <field name="name">Suivi Assurance</field>
+            <field name="res_model">asset.insurance.followup</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="asset_insurance_followup_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Clic pour ajouter un suivi assurance
+                </p><p>
+            </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_insurance_followup">
+            <field name="act_window_id" ref="asset_insurance_followup_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="asset_insurance_followup_form"/>
+        </record>
+
+
+        <record model="ir.actions.act_window.view" id="action_asset_insurance_followup_tree">
+            <field name="act_window_id" ref="asset_insurance_followup_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="asset_insurance_followup_tree"/>
+        </record>
+
+
+        <menuitem id="menu_asset_insurance_followup"
+                  parent="asset_managment.menu_asset_insurance_item_root"
+                  sequence="10"
+                  name="Suivi Assurance"
+                  groups="asset_managment.group_maintenance_asset,asset_managment.group_dg,asset_managment.group_comptable"
+                  action="asset_insurance_followup_action"/>
+
+
+    </data>
+</odoo>

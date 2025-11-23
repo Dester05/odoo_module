@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="sale_hotel_product_template_form" model="ir.ui.view">
+            <field name="name">sale_hotel.product.template.form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+
+            <xpath expr="/form/header" position="inside">
+
+                    <button name="update_default_code_product"
+                            string="update reference"
+                            type="object" class="btn btn-default"
+                            groups="base.group_erp_manager"/>
+
+                   <button name="update_default_code_product_all"
+                            string="update reference all"
+                            type="object" class="btn btn-default"
+                            groups="base.group_erp_manager"/>
+
+                    <button name="set_type_product"
+                            string="set_type_product"
+                            type="object" class="btn-default"
+                            groups="base.group_no_one"/>
+
+                    <button name="update_name_product"
+                            string="update name"
+                            type="object" class="btn-default"
+                            groups="base.group_no_one"/>
+
+                    <button name="set_product_tax_null"
+                            string="set tax null"
+                            type="object" class="btn-default"
+                            groups="base.group_no_one"/>
+
+
+            </xpath>
+
+
+
+            </field>
+        </record>
+
+
+
+        <!--PARTIE CATEGORIE PRODUCT-->
+
+        <record id="asset_product_category_form" model="ir.ui.view">
+            <field name="name">asset.product.category.form</field>
+            <field name="model">product.category</field>
+            <field name="inherit_id" ref="product.product_category_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="x_code" />
+                </xpath>
+                 <xpath expr="//field[@name='property_cost_method']" position="after">
+                     <field name="code_insert" readonly="1"/>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="product_category_search_asset" model="ir.ui.view">
+            <field name="name">product.category.asset.search</field>
+            <field name="model">product.category</field>
+            <field name="priority" eval="18"/>
+            <field name="inherit_id" ref="product.product_category_search_view"/>
+            <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="x_code" />
+                <field name="sequence" />
+           </xpath>
+            </field>
+        </record>
+
+
+
+
+
+        <record id="sale_hotel_product_product_form" model="ir.ui.view">
+            <field name="name">sale_hotel.product.product.form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_only_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_update_quantity_on_hand']" position="replace">
+                    <button string="Mettre la quantité à jour" type="object"
+                            groups="base.group_system"
+                            name="action_update_quantity_on_hand"
+                            attrs="{'invisible': [('type', '!=', 'product')]}"/>
+                </xpath>
+
+                <xpath expr="//button[@name='%(stock.action_product_replenish)d']" position="replace">
+                    <button string="Réapprovisionner" type="action"
+                            name="%(stock.action_product_replenish)d"
+                            context="{'default_product_id': id}"
+                            groups="base.group_system"
+                            attrs="{'invisible': [('type', '!=', 'product')]}"/>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

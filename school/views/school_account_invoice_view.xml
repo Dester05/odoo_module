@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--Surcharge invoice form-->
+        <record id="school_account_invoice_views_form" model="ir.ui.view">
+	    <field name="name">account.invoice.school.form</field>
+	    <field name="model">account.invoice</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="account.invoice_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='comment']" position="before">
+                    <field name="amount_ttc_letter" placeholder="Montant Net à payer en lettre" />
+                </xpath>
+
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="student_student_id" />
+                    <field name="discount_student_aply" invisible="1" />
+                </xpath>
+
+                <xpath expr="//field[@name='payment_term_id']" position="after">
+                    <field name="priority_order_payment" />
+                </xpath>
+
+                <header>
+                <!--<button name="invoice_print" position="replace">-->
+
+                <button name="put_remise"
+                            attrs="{'invisible': [('discount_student_aply', '=', True)]}"
+                            type="object"
+                            string="inserrer remise"
+                            icon="fa-money"
+                        />
+                <button name="button_print_payment_invoice" string="Imprimer réçu facture" type="object"  class="btn btn-warning" groups="school.group_school_administration"/>
+
+                    <!--</button>-->
+                </header>
+
+
+            </field>
+        </record>
+
+        <record id="school_account_custom_invoice_views_form" model="ir.ui.view">
+	    <field name="name">account.invoice.school.sup.form</field>
+	    <field name="model">account.invoice</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="account.invoice_supplier_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="student_student_id" />
+                    <field name="discount_student_aply" invisible="1" />
+                </xpath>
+                <header>
+                <!--<button name="invoice_print" position="replace">-->
+
+                <button name="put_remise"
+                            attrs="{'invisible': [('discount_student_aply', '=', True)]}"
+                            type="object"
+                            string="inserrer remise"
+                            icon="fa-money"
+                        />
+                <button name="button_print_payment_invoice" string="Imprimer réçu facture" type="object"  class="btn btn-warning" groups="school.group_school_administration"/>
+
+                    <!--</button>-->
+                </header>
+
+            </field>
+        </record>
+
+
+        <record id="school_account_invoice_views_tree" model="ir.ui.view">
+	    <field name="name">account.invoice.school.tree</field>
+	    <field name="model">account.invoice</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="account.invoice_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="after">
+                    <field name="student_student_id" string="Student" />
+                    <field name="priority_order_payment" string="Ordre de paiment" />
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

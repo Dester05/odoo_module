@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="btp_project_task_template_form" model="ir.ui.view">
+            <field name="name">btp.project.task.template.form</field>
+            <field name="model">btp.project.task.template</field>
+            <field name="arch" type="xml">
+                <form string="Tâches Template">
+                    <sheet>
+
+                        <group>
+                            <group>
+                                <field name="subtask" />
+                                <field name="btp_task_parent_id" domain="[('task_activity','=',True)]" attrs="{'invisible': [('subtask', '=', False)], 'required': [('subtask', '=', True)]  }" />
+                            </group>
+                            <group>
+
+                            </group>
+                        </group>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nom du template" required="1"/>
+                            </h1>
+                        </div>
+                        <notebook>
+                            <page string="Tâches">
+                                <field name="btp_task_ids" domain="[('task_activity','=',False)]" />
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="btp_project_task_template_tree" model="ir.ui.view">
+            <field name="name">btp.project.task.template.tree</field>
+            <field name="model">btp.project.task.template</field>
+            <field name="arch" type="xml">
+                    <tree>
+                        <field name="name"/>
+                        <field name="btp_task_parent_id" />
+                        <field name="btp_task_ids" />
+                    </tree>
+            </field>
+        </record>
+
+
+        <record id="btp_project_task_template_kanban" model="ir.ui.view">
+            <field name="name">btp.project.task.template.tree</field>
+            <field name="model">btp.project.task.template</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="name"/>
+                    <field name="btp_task_parent_id" />
+                    <field name="btp_task_ids" />
+                    <templates>
+                        <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_vignette">
+                                <field name="name"/><br/>
+                                <div class="oe_kanban_details">
+
+                                </div>
+
+                                <div class="oe_kanban_bottom_rigth">
+                                    <field name="btp_task_count"/>&#160;&#160; Tâches<br/>
+                                </div>
+                            </div>
+                        </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+
+        <record id="btp_project_task_template_filter" model="ir.ui.view">
+            <field name="name">btp.project.task.template.search</field>
+            <field name="model">btp.project.task.template</field>
+            <field name="arch" type="xml">
+                <search string="Tâche ">
+                    <field name="name" string="TacheTemplate" filter_domain="['|','|',('name','ilike',self),('btp_task_parent_id','ilike',self),('btp_task_ids','ilike',self)]"/>
+
+                    <separator/>
+
+                    <group expand="0" string="Group By">
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+
+        <record id="btp_project_task_template_action" model="ir.actions.act_window">
+            <field name="name">Modèle de Taches </field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">btp.project.task.template</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" ref="btp_project_task_template_filter"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une nouvelle template tâche.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_btp_project_task_template_form">
+            <field name="act_window_id" ref="btp_project_task_template_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="btp_project_task_template_form"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_btp_project_task_template_tree">
+            <field name="act_window_id" ref="btp_project_task_template_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="btp_project_task_template_tree"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_btp_project_task_template_kanban">
+            <field name="act_window_id" ref="btp_project_task_template_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="btp_project_task_template_kanban"/>
+        </record>
+
+        <menuitem id="menu_btp_project_task_template"
+            parent="menu_btp_task_root"
+            sequence="30"
+            name="Tâches Hiérachisées"
+            action="btp_project_task_template_action"/>
+
+
+    </data>
+</odoo>
