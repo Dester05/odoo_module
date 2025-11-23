@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <report id="attestation_revenu"
+               model="hr.employee"
+               string="Attestation de revenu"
+               report_type="qweb-pdf"
+               name="grh.attestation_revenu_action"
+               file="grh.attestation_revenu_action"
+               print_report_name="'Attestation_de_revenu - %s' % (object.name)"
+       />
+
+
+       <template id="attestation_revenu_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="e">
+                    <t t-call="grh.attestation_revenu_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  -->
+                </t>
+            </t>
+        </template>
+       <template id="attestation_revenu_template">
+            <t t-foreach="docs" t-as="e">
+                <t t-call="web.basic_layout">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" >-->
+                    <t t-set="e" t-value="e.with_context({'lang':user.lang})" />
+                       <div class="header">
+                           <div class="row">
+                               <div class="col-6" style="font-family:Comic Sans Ms;">
+                               <h4 style="text-align:center">
+                                   ASSOCIATION POUR LA PROMOTION<BR/>
+                               DES ÉCOLES PUBLIQUES CONVENTIONNÉES
+                               </h4>
+                               <h5 style="text-align:center;font-size:1em;">
+                               Association à but non lucratif <br/> Régie par la loi 35/62 du 10 décembre 1962<br/>
+                               Enregistrée sous le n° 146/MISPID/SG/ZER du 07/04/2011<br/> B.P. 3945 LIBREVILLE(GABON)
+                               </h5>
+                               </div>
+                               <div class="col-6">
+
+                               </div>
+
+                           </div>
+                       </div>
+                       <div class="page" style="font-family:Comic Sans Ms;margin:10px;font-size:1.4em;">
+                           <br/>
+
+                               <strong><h3 align="center" style="text-decoration:underline;"><font style="border-bottom: 1px double black;">ATTESTATION DE REVENU</font></h3></strong><br/><br/><br/><br/><br/>
+
+
+                           <p style="line-height:1.6em">
+                               &#160; &#160; &#160; &#160; &#160;L'Association pour la Promotion des Ecoles Publiques Conventionnées (A.P.E.P.C), représentée par son Président, Monsieur <span t-field="res_company.x_company_dg" />, atteste que  <strong><span t-esc="e._compute_titre_employee()" />  <span t-field="e.name"/>, <span t-field="e.job_id.name"/> - matricule <span t-esc="e._get_matricule_enseignant()" /></strong>
+                               exerce ses fonctions à l'Ecole Publique Conventionnée <t t-if="e._test_debut_chaine_voyelle(e.department_id.x_city) == False">de</t> <t t-if="e._test_debut_chaine_voyelle(e.department_id.x_city) == True">d'</t><span t-field="e.department_id.x_city"/>
+                               depuis le  <span t-esc="e._compute_date_debut()"/>.<br/>
+                               &#160; &#160; &#160; &#160; &#160;<span t-esc="e._compute_pronom_perso()" /> perçoit une indemnité mensuelle de l'APEPC d'un montant de <span t-field="e.contract_id.x_indemnite_percue"/> FCFA (<span t-field="e.contract_id.x_amount_in_letter"/>)
+                               versé sur son compte bancaire n° <span t-field="e.bank_account_id.acc_number"/>, domicilié à l'agence <span t-field="e.bank_account_id.bank_id.name"/> <t t-if="e._test_debut_chaine_voyelle(e.bank_account_id.bank_id.city) == False">de</t> <t t-if="e._test_debut_chaine_voyelle(e.bank_account_id.bank_id.city) == True">d'</t><span t-field="e.bank_account_id.bank_id.city"/>.<br/><br/>
+
+                               &#160; &#160; &#160; &#160; &#160;En foi de quoi, la présente attestation lui est délivrée pour servir et valoir ce que de droit./-<br/>
+
+                               </p><br/><br/>
+                           <div>
+                               <div class="col-md-4"></div><div class="col-md-3"></div>
+                                    <div class="col-md-5">
+                                       <div style="font-family:Comic Sans Ms;margin:10px;">
+                                            Fait à <span t-field="e.company_id.city"/>, Le <span t-esc="time.strftime('%d/%m/%Y')"/>.
+                                       <br/><br/>
+
+
+                                        </div>
+                                    </div>
+                           </div>
+                           <div>
+                               <div class="col-md-4"></div><div class="col-md-4"></div>
+                                    <div class="col-md-4"><br/><br/>
+                                        <br/><font style=""><strong>Le président <br/><br/>
+                                        <span t-field="res_company.x_company_dg" /> <br/>
+                                    </strong></font>
+
+                                    </div>
+
+                           </div>
+                       </div>
+
+                       <div class="footer ">
+                           <hr />
+                           <div align="center" style="font-family:Comic Sans Ms;text-align:center;font-size:1em;">
+                             Association pour la Promotion des EPC(APEPC) BP. 3945 - Libreville Gabon - Tél: (+241) 01 76 37 48/Fax (+241) 01 76 30 11<br/>
+                               Email: <font style="text-decoration:underline;color:blue;">secretariat.apepc@apepc.org</font>
+                            </div>
+                       </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+   </data>
+ </odoo>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+        <record id="ged_view_ir_attachment_form" model="ir.ui.view">
+            <field name="name">ir.attachment.inherit.form.ged</field>
+            <field name="model">ir.attachment</field>
+            <field name="inherit_id" ref="base.view_attachment_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='type']" position="after">
+                     <field name="emplacement"/>
+                </xpath>
+                <xpath expr="//sheet/group/group[3]" position="after">
+                    <group>
+                        <field name="is_expired" />
+                        <field name="expired_date" attrs="{'required':[('is_expired', '=', True)] }"  />
+                        <field name="reminder_date" attrs="{'required':[('is_expired', '=', True)] }" />
+                        <field name="rappel_warning" attrs="{'required':[('is_expired', '=', True)] }" />
+                        <field name="document_nature" groups="documents.group_documents_manager"  />
+                    </group>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="base.action_attachment">
+              <field name="domain">['|','|',('mimetype','ilike','image'),('mimetype','ilike','application'),
+                ('mimetype','ilike','text/plain'),('res_id','!=',0),
+                ('res_model','not in',['ir.ui.view', 'Country', 'ir.ui.menu', 'Contact','ir.module.module','wherehouse.move.file.loading']),
+                ('create_uid','not in',[3,5,4])]</field>
+            <field name="context">{'default_res_model':'res.users', 'default_res_id':uid}</field>
+
+        </record>
+
+
+        <menuitem id="ged_attachment_document"
+            parent="documents.dashboard"
+            sequence="5"
+            name="Documents"
+            action="documents.document_action" />
+
+        <menuitem id="ged_attachment_files"
+            parent="documents.dashboard"
+            sequence="10"
+            name="Fichiers"
+            action="base.action_attachment" />
+
+
+</odoo>

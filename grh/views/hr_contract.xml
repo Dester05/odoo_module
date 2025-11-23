@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_contract_inherit_form" model="ir.ui.view">
+            <field name="name">hr.contract.view.form.inherit.grh</field>
+            <field name="model">hr.contract</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+            <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='information']" position="after">
+                <page string="SANCTIONS" name="sanctions">
+                        <field name="x_sanction_ids" />
+                </page>
+            </xpath>
+
+            <xpath expr="//page[@name='sanctions']" position="after">
+                <page string="DEPARTS" name="depart">
+                    <group name="depart">
+                        <group >
+                            <field name="x_motif_depart" />
+                            <field name="x_date_depart" />
+                            <field name="x_date_debut_preavis" />
+                            <field name="x_date_fin_preavis" />
+                        </group>
+                        <group >
+                            <field name="x_solde_tout_compte" />
+                            <field name="x_avance_solde_tout_compte" />
+                            <field name="x_reste_solde_tout_compte" />
+                            <field name="x_indemnite" />
+                        </group>
+                    </group>
+
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='depart']" position="after">
+                <page string="AUTORISATION IND TRAVAIL" name="autorisation_ind_work">
+                    <group name="autorisation_ind_work">
+                        <group >
+                            <field name="x_numero_autorisation_ind_work" />
+                            <field name="x_date_autorisation_ind_work" />
+
+                        </group>
+                        <group>
+                            <field name="x_duree_autorisation_ind_work" />
+                            <field name="x_signataire_autorisation_ind" />
+                        </group>
+
+                    </group>
+
+                </page>
+            </xpath>
+
+            <xpath expr="//field[@name='job_id']" position="after">
+                <field name="x_nature_id" />
+            </xpath>
+
+            <xpath expr="//page[@name='information']" position="after">
+                <page name="primes" string="PRIMES &amp; INDEMNITES">
+                        <field name="x_contract_line_ids" context="{'contract_c_id':active_id}" />
+                </page>
+
+            </xpath>
+            <xpath expr="//field[@name='wage']" position="before">
+                <field name="x_is_salaried" invisible="1"/>
+
+                <field name="x_indemnite_percue" widget="monetary" attrs="{'invisible': [('x_is_salaried','==', True)]}" />
+
+            </xpath>
+
+             <xpath expr="//group[@name='notes_group']" position="after">
+                <group name="prolongation_essay">
+                <field name="x_is_prolonged" />
+                <field name="x_motif_prolongation" attrs="{'invisible': [('x_is_prolonged','!=', True)]}" />
+                <label for="x_new_trial_date_start" string="Nouvelle durée "/>
+                <div>
+                    <field name="x_new_trial_date_start" class="oe_inline" attrs="{'invisible': [('x_is_prolonged','!=', True)]}" />-<field name="x_new_trial_date_end" class="oe_inline" attrs="{'invisible': [('x_is_prolonged','!=', True)]}" />
+                </div>
+                <field name="x_trial_appreciation" attrs="{'invisible': [('x_is_prolonged','!=', True)]}" />
+                <field name="x_name_user_decided" attrs="{'invisible': [('x_is_prolonged','!=', True)]}" />
+                 </group>
+            </xpath>
+
+            <xpath expr="//field[@name='wage']" position="attributes">
+                    <attribute name="string">Salaire brut </attribute>
+            </xpath>
+
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

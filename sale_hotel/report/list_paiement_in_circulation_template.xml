@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_paiement_circut" model="report.paperformat">
+            <field name="name">French Check report paiement circut</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report id="paiement_circut_report"-->
+<!--               model="sale.report.wizard"-->
+<!--               string="liste paiement en circulation"-->
+<!--               report_type="qweb-html"-->
+<!--               attachment_use="True"-->
+<!--               name="sale_hotel.paiement_circut_action"-->
+<!--               file="sale_hotel.paiement_circut_action"-->
+<!--               paperformat="paperformat_report_paiement_circut"-->
+<!--               print_report_name="'liste_paiement_circulation_%s' % (object.company_id.name)"-->
+<!--               menu="False"-->
+<!--               />-->
+
+<!--       <template id="paiement_circut_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="sale_hotel.paiement_circut_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="paiement_circut_report" model="ir.actions.report">
+            <field name="name">liste paiement en circulation</field>
+            <field name="model">sale.report.wizard</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">sale_hotel.paiement_circut_template</field>
+            <field name="report_file">sale_hotel.paiement_circut_template</field>
+            <field name="paperformat_id" ref="sale_hotel.paperformat_report_paiement_circut"/>
+            <field name="print_report_name">'liste_paiement_circulation_%s' % (object.company_id.name)</field>
+            <field name="binding_model_id" ref="model_sale_report_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="paiement_circut_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                           <div class="row">
+                               <div class="col-xs-6" style="font-family:Verdana, Arial, Helvetica, sans-serif;">
+                                    <strong><span t-field="doc.company_id.name"/></strong>
+                                    <strong>Tel: <span t-field="doc.company_id.phone"/></strong>
+                               </div>
+                               <div class="col-xs-6">
+
+                               </div>
+                           </div>
+                            <div style="">
+                                <h2 align="center"><font style="border-bottom: 1px solid black;"><strong>LISTE PAIEMENT EN CIRCULATION</strong></font></h2>
+                            </div>
+
+                       </div>
+                       <div class="page" style="font-family:Verdana, Arial, Helvetica, sans-serif;font-size:0.8em;">
+                           <br/>
+
+                                Partenaire: <strong><span t-esc="doc.report_data_json_to_list()[0].get('partner_name')"></span></strong><br/>
+                                MOIS ENCOURS: <strong><span t-esc="doc.get_month()"/></strong><br/>
+                               <table class="table table-bordered tab">
+                                <thead class="tr_s_total">
+                                    <th class="left">Partenaire</th>
+                                    <th class="left">Type</th>
+                                    <th class="left">Paiement</th>
+                                    <t t-if="doc.report_data_json_to_list()[0].get('partner_type') == 'one'">
+                                        <th class="left">Date</th>
+                                    </t>
+                                    <th width="10%" class="text-right"> Dépot en circulation   </th>
+
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.report_data_json_to_list()" t-as="data">
+                                        <t t-if="data['partner_type'] == 'one'">
+                                            <t t-foreach="data['list_payment_circulation']" t-as="dd">
+                                                <t t-if=" 'ligne' in dd ">
+                                                    <t t-foreach="dd['ligne']" t-as="l">
+                                                        <tr >
+                                                            <td align="left"><span t-esc="l['partner']" /></td>
+                                                            <td align="left"><span t-esc="l['partner_type']" /></td>
+                                                            <td align="left"><span t-esc="l['paiement']" /></td>
+                                                            <td align="left"><span t-esc="l['date']" /></td>
+                                                            <td align="right"><span t-esc="doc.separateur_millier(l['montant'],' ' )" /></td>
+
+                                                       </tr>
+                                                    </t>
+                                                </t>
+                                            </t>
+                                            <tr class="tr_s_total tr_total ">
+
+                                                <td colspan="4" align="center"> TOTAL</td>
+                                                <td align="right"><span t-esc="doc.separateur_millier(data['list_payment_circulation'][0].get('total'),' ' )"  /></td>
+
+                                            </tr>
+                                        </t>
+
+                                        <t t-if="data['partner_type'] == 'all'">
+                                            <t t-foreach="data['list']" t-as="l">
+
+                                                <tr >
+                                                    <td align="left"><span t-esc="l.get('partner')" /></td>
+                                                    <td align="left"><span t-esc="l.get('partner_type')" /></td>
+                                                    <td align="left"><span t-esc="l.get('paiement')" /></td>
+                                                    <td align="right"><span t-esc="doc.separateur_millier(l.get('solde_in_circut'),' ' )" /></td>
+
+                                               </tr>
+                                            </t>
+                                            <tr class="tr_s_total tr_total ">
+
+                                                <td colspan="3" align="center"> TOTAL</td>
+                                                <td align="right"><span t-esc="doc.separateur_millier(data['total'],' ' )"  /></td>
+
+                                            </tr>
+                                        </t>
+
+                                    </t>
+                                </tbody>
+                               </table>
+
+
+                            <div  class="row">
+                               <div class="col-7"></div>
+                                <div class="col-5" >
+                                        Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong>
+                                    </div>
+                       </div>
+                       </div>
+
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+   </data>
+ </odoo>

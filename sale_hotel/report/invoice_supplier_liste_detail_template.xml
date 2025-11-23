@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_invoice_list" model="report.paperformat">
+            <field name="name">French Check report invoice list</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Landscape</field>
+        </record>
+
+<!--       <report id="invoice_supplier_list_detail_report"-->
+<!--               model="sale.report.wizard"-->
+<!--               string="facture fournisseur"-->
+<!--               report_type="qweb-html"-->
+<!--               attachment_use="True"-->
+<!--               name="sale_hotel.invoice_supplier_list_detail_action"-->
+<!--               file="sale_hotel.invoice_supplier_list_detail_action"-->
+<!--               paperformat="paperformat_report_invoice_list"-->
+<!--               print_report_name="'creance_facture_four_%s' % (object.company_id.name)"-->
+<!--               menu="False"-->
+<!--               />-->
+
+<!--       <template id="invoice_supplier_list_detail_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="sale_hotel.invoice_supplier_list_detail_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="invoice_supplier_list_detail_report" model="ir.actions.report">
+            <field name="name">facture fournisseur</field>
+            <field name="model">sale.report.wizard</field>
+            <field name="report_type">qweb-html</field>
+            <field name="report_name">sale_hotel.invoice_supplier_list_detail_template</field>
+            <field name="report_file">sale_hotel.invoice_supplier_list_detail_template</field>
+            <field name="paperformat_id" ref="sale_hotel.paperformat_report_invoice_list"/>
+            <field name="print_report_name">'creance_facture_four_%s' % (object.company_id.name)</field>
+            <field name="binding_model_id" ref="model_sale_report_wizard"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="invoice_supplier_list_detail_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                        <div class="header">
+                            <div class="row">
+                                <div class="col- 3 mb4">
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:55px;" alt="Logo"/>
+                                </div>
+        <!--                        <div class="col-4 text-right" style="margin-top:22px;" t-field="res_company.report_header" name="moto"/>-->
+                                <div class="col-4 text-left"   name="company_address">
+                                    <span t-field="res_company.street"/><br/>
+<!--                                    BP. <span t-field="res_company.zip"/>  <span t-field="res_company.city"/> <br/>-->
+<!--                                    <strong>Tel: </strong> <span t-field="res_company.phone" /><br/>-->
+                                </div>
+                                <div class="col-5 text-right"   name="company_address">
+                                    <br/>
+<!--                                    <strong>RC: </strong><span t-field="res_company.company_registry"/><br/>-->
+<!--                                    <strong>N.IU: </strong> <span t-field="res_company.vat" /><br/>-->
+
+<!--                                    <div t-if="doc.work_place_id">-->
+<!--                                        <strong>AGENCE-LIEU: </strong> <span t-esc="doc.work_place_id.name.upper()" />-->
+<!--                                    </div>-->
+
+                                </div>
+                            </div>
+                            <div t-if="res_company.logo" class="row zero_min_height">
+                                <div class="col-12">
+                                    <div style="border-bottom: 1px solid black;"/>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div >
+                            <h2 align="center"><font style="border-bottom: 1px solid black;"><strong>CREANCE - FACTURE FOURNISSEUR</strong></font></h2>
+                        </div>
+
+                       <div class="page" style="font-family:Verdana, Arial, Helvetica, sans-serif;font-size:0.8em;">
+                           <br/>
+                                Partenaire: <strong><span t-esc="doc.report_data_json_to_list()[0].get('partner_name')"></span></strong><br/>
+                                MOIS ENCOURS: <strong><span t-esc="doc.get_month()"/></strong>
+                                INTERVALE: <strong><span t-esc="doc.date_in.strftime('%d-%m-%Y')"/> - <span t-esc="doc.date_off.strftime('%d-%m-%Y')"/></strong>
+
+                                <span class="text-right" style="font-size:0.7em;">
+                                  <strong> NB: Solde positif est une dette fournisseur et négatif est une dette entreprise </strong>
+                               </span>
+                                <br/>
+                               <table class="table table-bordered tab">
+                                <thead class="tr_s_total">
+                                    <th width="9%" class="center">Date</th>
+                                    <th class="center">Partenaire </th>
+                                    <th class="center">Fournisseur </th>
+                                    <th class="center">Libellé </th>
+                                    <th class="center">
+                                        Type
+                                    </th>
+                                    <th width="9%" class="right"> Montant.Vente</th>
+                                    <th width="9%" class="right"> Total.facture</th>
+                                    <th width="9%" class="right"> Avance</th>
+                                    <th width="9%" class="right"> Reste/Solde</th>
+                                    <th width="9%" class="right"> Deposit</th>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.report_data_json_to_list()" t-as="data">
+                                        <t t-if=" 'list' in data ">
+                                            <t t-foreach="data['list']" t-as="l">
+
+                                                <tr >
+                                                    <td align="center"><span t-esc="l['date']" /></td>
+                                                    <td align="left"><span t-esc="l['partner']" /></td>
+                                                    <td align="left"><span t-esc="l['partner_folio']" /></td>
+                                                    <td align="center"><span t-esc="l['facture']" /></td>
+                                                    <td align="center">
+                                                        <span t-esc="l['type']" />
+                                                    </td>
+                                                    <td align="right"><span t-esc="doc.separateur_millier(l['total_vente'],' ' )" /></td>
+                                                    <td align="right"><span t-esc="doc.separateur_millier(l['total'],' ' )" /></td>
+                                                    <td align="right"><span t-esc="doc.separateur_millier(l['avance'],' ' )" /></td>
+                                                    <t t-if="l['reste'] &gt; 0">
+                                                        <td style="background-color:pink;" align="right"><span t-esc="doc.separateur_millier(l['reste'],' ' )" /></td>
+                                                    </t>
+                                                    <t t-if="l['reste'] == 0">
+                                                        <td align="right"><span t-esc="doc.separateur_millier(l['reste'],' ' )" /></td>
+                                                    </t>
+                                                    <td align="right"><span t-esc="doc.separateur_millier(l['paiement'],' ' )" /></td>
+
+                                                </tr>
+
+                                            </t>
+                                            <tr class="tr_s_total tr_total ">
+                                                <td colspan="5" align="center"> Total</td>
+                                                <td align="right"><span t-esc="doc.separateur_millier(data['somme_vente'],' ' )" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier(data['somme_total'],' ' )" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier(data['somme_avance'],' ' )" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier(data['somme_reste'],' ' )" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier(data['depot'],' ' )" /></td>
+                                            </tr>
+
+<!--                                            <tr class="tr_s_total tr_total ">-->
+<!--                                                <td colspan="5" align="left"> DEPOT EN CIRCULATION</td>-->
+<!--                                                <td align="right"><strong><span t-esc="doc.separateur_millier(data['depot'],' ' )"  /></strong></td>-->
+<!--                                            </tr>-->
+
+                                            <t t-if="doc.report_data_json_to_list()[0].get('partner_type') == 'one' ">
+                                                <tr class="tr_s_total tr_total ">
+                                                    <td colspan="8" align="left"> SOLDE</td>
+                                                    <td align="right"><strong><span t-esc="doc.separateur_millier(data['solde'],' ' )"  /></strong></td>
+                                                </tr>
+                                            </t>
+                                        </t>
+
+
+                                    </t>
+
+                                </tbody>
+                               </table>
+
+                            <br/><br/>
+                            <div  class="row">
+                               <div class="col-7" >
+                               </div>
+                                <div class="col-5" >
+                                        Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong>
+                                    </div>
+                            </div>
+                       </div>
+                       <div class="footer ">
+                            <hr color="black"/>
+                            <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                                <span t-field="res_company.name"/>&#160; &#160;<span t-field="res_company.street"/>&#160; &#160;<span t-field="res_company.phone"/>
+                                <div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                            </div>
+
+                       </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+   </data>
+ </odoo>

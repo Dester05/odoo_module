@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Expense-related subtypes for messaging / Chatter -->
+        <record id="mt_project_approved" model="mail.message.subtype">
+            <field name="name">Hotel Notification</field>
+            <field name="res_model">project.project</field>
+            <field name="default" eval="True"/>
+            <field name="description">Notification sur projet</field>
+        </record>
+
+        <!-- Email Templates -->
+        <template id="hotel_purchase_approbation_template">
+            <p>La demande d'achat  <t t-esc="purchase_name"/>  vous a été soumis pour approbation</p>
+            <ul class="o_timeline_tracking_value_list">
+                <li>Date : <t t-esc="date"/></li>
+                <li>Projet : <t t-esc="project"/></li>
+                <li>Demandeur/Utilisateur : <t t-esc="user"/></li>
+            </ul>
+        </template>
+
+        <template id="stock_supply_order_template">
+            <p> <t t-esc="demandeur"/> a soumis une demande d'approvisionnement à votre attention: </p>
+            <ul class="o_timeline_tracking_value_list">
+                <li>Depot Source : <t t-esc="depot_source"/></li>
+                <li>Depot Destination : <t t-esc="depot_dest"/></li>
+                <li>Date : <t t-esc="date"/></li>
+                <li>Merci </li>
+            </ul>
+        </template>
+
+    </data>
+</odoo>

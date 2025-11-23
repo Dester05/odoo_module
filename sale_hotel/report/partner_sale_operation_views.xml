@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+       <record id="paperformat_report_sale_detail" model="report.paperformat">
+            <field name="name">French Check report sale detail</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Landscape</field>
+        </record>
+
+<!--       <report id="partner_sale_order_detail"-->
+<!--               model="sale.order"-->
+<!--               string="fiche vente detail client"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="sale_hotel.product_stat_benef_action"-->
+<!--               file="sale_hotel.product_stat_benef_action"-->
+<!--               paperformat="paperformat_report_prod_stat"-->
+<!--               print_report_name="'Statistique benefice produit - %s' % (object.company_id.name)"-->
+<!--               menu="False"-->
+<!--               />-->
+
+<!--       <template id="product_stat_benef_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="sale_hotel.product_stat_benef_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+<!--       -->
+
+       <record id="partner_sale_order_detail" model="ir.actions.report">
+            <field name="name">fiche vente detail client</field>
+            <field name="model">sale.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sale_hotel.product_stat_benef_template</field>
+            <field name="report_file">sale_hotel.product_stat_benef_template</field>
+            <field name="paperformat_id" ref="sale_hotel.paperformat_report_sale_detail"/>
+            <field name="print_report_name">'Statistique benefice produit - %s' % (object.company_id.name)</field>
+            <field name="binding_model_id" ref="model_sale_order"/>
+            <field name="binding_type">report</field>
+        </record>
+
+
+
+
+
+
+
+
+
+<!--       <report id="partner_fiche_vente"-->
+<!--               model="sale.order"-->
+<!--               string="fiche vente detail client "-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="sale_hotel.partner_detail_vente_action"-->
+<!--               />-->
+
+       <record id="paperformat_frenchcheck_s" model="report.paperformat">
+            <field name="name">French Check</field>
+            <field name="default" eval="True"/>
+            <field name="orientation" >Landscape</field>
+        </record>
+
+<!--       <record id="partner_fiche_vente" model="ir.actions.report.xml">-->
+<!--               <field name="paperformat_id" ref="paperformat_frenchcheck_s" />-->
+<!--               <field name="name">fiche client</field>-->
+<!--               <field name="model">res.partner</field>-->
+<!--               <field name="template_name">sale_hotel.partner_fiche_vente_action</field>-->
+<!--       </record>-->
+
+<!--       <template id="partner_fiche_vente_action">-->
+<!--			<t t-call="report.html_container">-->
+<!--				<t t-foreach="docs" t-as="e">-->
+<!--			    		<t t-call="sale_hotel.partner_fiche_vente_template" t-lang="e.user_id.lang"/>-->
+<!--				</t>-->
+<!--			</t>-->
+<!--		</template>-->
+
+       <record id="partner_fiche_vente" model="ir.actions.report">
+            <field name="name">fiche vente detail client</field>
+            <field name="model">sale.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sale_hotel.partner_fiche_vente_template</field>
+            <field name="report_file">sale_hotel.partner_fiche_vente_template</field>
+            <field name="paperformat_id" ref="sale_hotel.paperformat_frenchcheck_s"/>
+            <field name="print_report_name">'fiche vente detail client'</field>
+            <field name="binding_model_id" ref="model_sale_order"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="sale_hotel.partner_fiche_vente_template">
+            <t t-call="report.html_container">
+                <t t-foreach="docs" t-as="e">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" >-->
+                       <div class="header">
+                           <div class="row">
+                               <div class="col-xs-6" style="font-family:serif;">
+                                    <strong><span t-field="res_company.name"/></strong>
+                               </div>
+                               <div class="col-xs-6">
+
+                               </div>
+                           </div>
+                            <div style="">
+                                <h2 align="center"><font style="border-bottom: 1px solid black;"><strong>FICHE CLIENT</strong></font></h2>
+                            </div>
+                       </div>
+                       <div class="page" style="font-family:serif;font-size:1.4em;">
+                                NOM CLIENT: <strong><span t-field="e.name"/></strong><br/>
+                                TELEPHONE:  <strong><span t-field="e.phone"/></strong><br/>
+                                LIEU:  <strong><span t-field="e.street"/></strong>
+                               <table class="table table-bordered tab">
+                                <thead class="th_color">
+                                    <th>Date.Vente</th>
+                                    <th>Opération Vente<br/>
+                                    BON.CMD.n°&#160;  &#160;Article&#160; &#160; Montant.vente &#160; &#160; Solde.Courant&#160; &#160; Heure.Operation
+                                    </th>
+                                    <th>Opération Versement<br/>
+                                    Versment&#160; &#160; &#160; Solde.Courant&#160; &#160; &#160; Heure.Operation
+                                    </th>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="e.get_operation_sale_payment_customer_partner()" t-as="l">
+                                       <tr>
+                                            <td align="center"><span t-esc="l['date_jour']" /></td>
+                                            <td align="center">
+                                                <table class="table">
+                                                    <t t-foreach="l['liste_vente']" t-as="v">
+                                                        <tr>
+                                                        <td align="center"><span t-esc="v['vente']" /></td>
+                                                        <td align="center">
+                                                            <table class="table table-bordered">
+                                                                <t t-foreach="v['article']" t-as="a">
+                                                                    <tr>
+                                                                        <td><span t-esc="a['produit']" /></td>
+                                                                        <td><span t-esc="a['qty']" />
+                                                                            <span t-esc="a['unite']" />
+                                                                        </td>
+                                                                    </tr>
+                                                                </t>
+                                                            </table>
+                                                        </td>
+                                                        <td align="center"><span t-esc="e.separateur_millier(v['montant'],' ' )" /></td>
+                                                        <td align="center"><span t-esc="e.separateur_millier(v['solde_courant'],' ' )" /></td>
+                                                        <td align="center"><span t-esc="v['time']" /></td>
+                                                        </tr>
+                                                    </t>
+                                               </table>
+                                           </td>
+                                           <td align="center">
+                                               <table class="table table-bordered">
+                                                   <t t-foreach="l['liste_versement']" t-as="p">
+                                                       <tr>
+                                                        <td align="center"><span t-esc="p['montant']" /></td>
+                                                        <td align="center"><span t-esc="e.separateur_millier(p['solde_courant'], ' ')" /></td>
+                                                        <td align="center"><span t-esc="p['time']" /></td>
+                                                       </tr>
+                                                   </t>
+                                               </table>
+                                            </td>
+                                       </tr>
+                                    </t>
+                                </tbody>
+                               </table>
+
+                            <div  class="row">
+                               <div class="col-xs-7"></div>
+                               <div class="col-xs-5">
+                               <table width="50%" class="table table-bordered">
+                                   <tr class="tr_s_total">
+                                       <td>Solde Actuel</td><td><span t-esc="e.separateur_millier(e.x_solde_courant,' ')" /></td>
+                                   </tr>
+                               </table>
+                             </div>
+                       </div>
+                       </div>
+                       <div class="footer ">
+                            <hr color="black"/>
+                            <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                                <span t-field="res_company.name"/>&#160; &#160;<span t-field="res_company.street"/>&#160; &#160;<span t-field="res_company.phone"/>
+                            </div>
+
+                       </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+   </data>
+ </odoo>

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="view_hr_employee_form" model="ir.ui.view">
+            <field name="name">hr.employee.inherit.form.grh</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//button[@name='%(hr.plan_wizard_action)d']" position="after">
+                    <field name="state"  readonly="1" widget="statusbar"  />
+                        <button name="send_to_validated"
+                                class="btn btn-primary"
+                                type="object"
+                                string="envoyé pour validation"
+                                states="open"
+                        />
+
+                        <button name="grh.action_hr_state_update_wizard"
+                                class="btn btn-default"
+                                type="action"
+                                string="validation état employé"
+                                groups="grh.group_responsible"
+                                states="sent"
+                                context="{'type_update':'update_one'}"
+                        />
+
+                        <button name="set_open"
+                                class="btn btn-default"
+                                type="object"
+                                string="Ouvrir fiche employé"
+                                groups="grh.group_responsible"
+                                states="validated"
+                        />
+
+                </xpath>
+
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_get_attachment_tree_view" class="oe_stat_button" icon="fa-book" type="object">
+                        <field name="x_attachment_number" widget="statinfo" string="Documents"/>
+                    </button>
+                </xpath>
+
+
+                 <xpath expr="//field[@name='department_id']" position="after">
+                    <field name="job_id" />
+                </xpath>
+
+
+                <xpath expr="//field[@name='coach_id']" position="after">
+                    <field name="x_city" />
+                    <field name="x_district" />
+                    <field name="x_place_of_districk" />
+                    <field name="x_personne_a_prevenir_name" />
+                    <field name="x_personne_a_prevenir_phone" />
+                </xpath>
+
+
+                 <xpath expr="//field[@name='place_of_birth']" position="after">
+                     <field name="x_districk_birthday" />
+                     <field name="x_arrondissement_birthday" />
+                     <field name="x_department_birthday" />
+                     <field name="x_region_birthday" />
+                 </xpath>
+
+                 <xpath expr="//div[@class='oe_title']" position="after">
+                        <group>
+                            <group>
+                                <field name="x_employee_category" placeholder="Catégorie Employée"/>
+                            </group>
+                            <group>
+                                <field name="x_nom_de_jeune_fille" />
+                            </group>
+                        </group>
+                </xpath>
+
+                <xpath expr="//field[@name='bank_account_id']" position="after">
+                    <field name="country_code" invisible="1"  />
+                    <field name="x_matricule"   />
+                </xpath>
+
+                <xpath expr="//field[@name='work_email']" position="after">
+                    <field name="x_phone_personnel" />
+                    <field name="x_mail_personnel" widget="email"/>
+                    <field name="x_address_personnel" />
+                    <field name="x_arrondissement" />
+                    <field name="x_departement" />
+                    <field name="x_region" />
+                </xpath>
+
+
+                <xpath expr="//field[@name='address_home_id']" position="after">
+                    <field name="x_resident_permit" />
+                    <field name="x_date_of_issue" placeholder="Date délivrance cni/passport/cs" />
+                    <field name="x_place_of_issue" placeholder="Lieu délivrance cni/passport/cs" />
+
+                </xpath>
+
+                <xpath expr="//field[@name='bank_account_id']" position="after">
+
+                        <field name="x_bank_account_id" context="{'default_partner_id': address_home_id}"/>
+                        <label for="bank_account_select" />
+                        <div class="o_row">
+                            <div class="col-12">
+                                <field name="bank_account_select" widget="radio" options="{'horizontal': true}" />
+                            </div>
+                        </div>
+                </xpath>
+
+                <xpath expr="//field[@name='bank_account_id']" position="replace">
+                    <field name="bank_account_id" context="{'default_partner_id': address_home_id}"/>
+                </xpath>
+
+
+<!--                <xpath expr="//page[@name='personal_information']/group/group[3]" position="attributes">-->
+<!--                        <attribute name="invisible">1</attribute>-->
+<!--                </xpath>-->
+
+<!--                <xpath expr="//page[@name='personal_information']/group/group[4]" position="attributes">-->
+<!--                        <attribute name="invisible">1</attribute>-->
+<!--                </xpath>-->
+
+                <xpath expr="//page[@name='personal_information']" position="after">
+                    <page name="other_infos" string="Autres infos personnelles">
+                        <group>
+                            <group string="Etat Civil">
+                                <field name="country_id" options='{"no_open": True, "no_create": True}'/>
+                                <field name="marital"/>
+                                <field name="spouse_complete_name" attrs="{'invisible': [('marital', 'not in', ['married', 'cohabitant'])]}" groups="hr.group_hr_user"/>
+                                <field name="spouse_birthdate" attrs="{'invisible': [('marital', 'not in', ['married', 'cohabitant'])]}" groups="hr.group_hr_user"/>
+                            </group>
+
+                            <group string="Dependant">
+                                <field name="children"/>
+                                <field name="x_conjoints_number"/>
+                            </group>
+
+                            <group name="child" string="Enfants">
+                                <field name="x_child_ids"/>
+                            </group>
+                            <group name="conjoints" string="Conjoints">
+                                 <field name="x_conjoints_ids" />
+                            </group>
+
+                        </group>
+
+
+                    </page>
+                </xpath>
+
+
+                <xpath expr="//field[@name='emergency_phone']" position="after">
+                    <field name="x_father_name" placeholder="Nom  prénom" />
+                    <field name="x_mother_name" placeholder="Nom  prénom" />
+
+                </xpath>
+
+
+                <xpath expr="//field[@name='identification_id']" position="attributes">
+                        <attribute name="string">N° C.N.I</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='passport_id']" position="attributes">
+                        <attribute name="string">N° Passeport</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='bank_account_id']" position="attributes">
+                        <attribute name="string">Compte banquaire (1)</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='address_home_id']" position="replace">
+                       <field name="address_home_id"
+                                                context="{
+                                                    'show_address': 1,
+                                                    'default_type': 'private',
+                                                    'form_view_ref': 'base.res_partner_view_form_private',
+                                                    'default_name':name}"
+                                                options='{"always_reload": True, "highlight_first_line": True}'
+                       required="1"/>
+                </xpath>
+
+           </field>
+
+        </record>
+
+        <record id="grh_hr_employee_search_view" model="ir.ui.view">
+            <field name="name">hr.employee.grh.search</field>
+            <field name="model">hr.employee</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="hr.view_employee_filter"/>
+            <field name="arch" type="xml">
+                <field name="name"  position="replace">
+                    <field name="name" string="Employees" filter_domain="['|','|','|','|','|','|',('work_email','ilike',self),('name','ilike',self),('category_ids','ilike',self),('department_id','ilike',self),('job_id','ilike',self),('x_nom_de_jeune_fille','ilike',self),('x_matricule','ilike',self)]"/>
+                </field>
+                <xpath expr="//search[1]" position="inside">
+                    <field name="name" string="Employees2" filter_domain="['|','|','|','|','|','|',('work_email','ilike',self),('name','ilike',self),('category_ids','ilike',self),('department_id','ilike',self),('job_id','ilike',self),('x_nom_de_jeune_fille','ilike',self),('x_matricule','ilike',self)]"/>
+                    <field name="name" string="Employees3" filter_domain="['|','|','|','|','|','|',('work_email','ilike',self),('name','ilike',self),('category_ids','ilike',self),('department_id','ilike',self),('job_id','ilike',self),('x_nom_de_jeune_fille','ilike',self),('x_matricule','ilike',self)]"/>
+                    <field name="name" string="Employees4" filter_domain="['|','|','|','|','|','|',('work_email','ilike',self),('name','ilike',self),('category_ids','ilike',self),('department_id','ilike',self),('job_id','ilike',self),('x_nom_de_jeune_fille','ilike',self),('x_matricule','ilike',self)]"/>
+                    <field name="name" string="Employees5" filter_domain="['|','|','|','|','|','|',('work_email','ilike',self),('name','ilike',self),('category_ids','ilike',self),('department_id','ilike',self),('job_id','ilike',self),('x_nom_de_jeune_fille','ilike',self),('x_matricule','ilike',self)]"/>
+                    <filter string="En Attente de validation" name="sent" domain="[('state', '=','sent')]"/>
+
+                </xpath>
+            </field>
+        </record>
+
+</odoo>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <report id="hr_request_explication"
+                model="myra.mass.mailling"
+                string="Certificat de travail"
+                report_type="qweb-pdf"
+                name="gesdoc.hr_request_explication_action"
+                file="gesdoc.hr_request_explication_action"
+                print_report_name="'demande_explication_%s' % (object.employee_id.name)"
+                menu="False"
+        />
+
+
+        <template id="hr_request_explication_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="e">
+                    <t t-call="gesdoc.request_explication_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  -->
+                </t>
+            </t>
+        </template>
+        <template id="request_explication_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" >-->
+                    <t t-set="doc" t-value="doc.with_context({'lang':user.lang})" />
+                    <div class="header o_boxed_header">
+                        <div class="row">
+                            <div class="col-4">
+                                <img t-if="res_company.logo" t-att-src="'data:image/png;base64,%s' % to_text(res_company.logo) " style="max-height:55px;" alt="Logo" />
+                            </div>
+                            <div align="right" class="col-8" style="font-family:Comic Sans Ms;">
+                                <h4 >
+                                    <span t-esc="res_company.phone" /><BR/>
+                                    <span t-esc="res_company.email" /><BR/>
+                                </h4>
+                                <h5 style="text-align:right;font-size:1.2em;">
+                                    <span t-esc="res_company.website" />
+                                </h5>
+                            </div>
+                            
+
+                        </div>
+                    </div><br/>
+                    <div class="page" style="font-family:Comic Sans Ms;margin:10px;font-size:1.3em;">
+                        <div class="row">
+                            <div class="col-6">
+                                <span t-esc="res_company.name.upper()" /><br/>
+                                BP. <span t-esc="res_company.zip" /> <span t-esc="res_company.city" /><br/>
+                                Tel. <span t-esc="res_company.phone" />
+
+                            </div>
+                            <div align="right" class="col-6">
+                                <span t-field="doc.company_id.city"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.
+                                <br/><br/>
+                                <div align="center">
+                                    À<br/>
+                                    <strong><span t-esc="doc.employee_id._compute_titre_employee()" />  <span t-field="doc.employee_id.name"/></strong>
+                                </div>
+                            </div>
+                        </div>
+                        <br/><br/>
+                        <div class="row">
+                            <div class="col-3"></div>
+                            <div class="col-9"><strong><u>Objet</u>:</strong>  <span t-esc="doc.name" /> </div>
+                        </div>
+
+<!--                        <strong><h2 align="center" style="text-decoration:underline;"><font style="border-bottom: 1px double black;">CERTIFICAT DE TRAVAIL</font></h2></strong><br/><br/><br/><br/><br/>-->
+
+
+                        <p style="line-height:1.6em">
+
+                            <t t-raw="doc.body_content" />
+
+                        </p><br/><br/>
+
+                        <div class="row">
+                            <div class="col-6"></div>
+                            <div align="center" class="col-6"><br/>
+                                <br/><font style=""><strong>Le DIRECTEUR GENERAL <br/><br/>
+                                    <span t-field="res_company.x_company_dg" /> <br/>
+                                </strong></font>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="footer">
+                        <hr color="#0f6fab" size='2'/>
+                        <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                            <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                            <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                            <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                        </div>
+                    </div>
+
+                </t>
+            </t>
+            <!--</t>-->
+        </template>
+    </data>
+</odoo>

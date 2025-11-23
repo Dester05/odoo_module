@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--Surcharge invoice form-->
+        <record id="asset_mag_account_assert_views_form" model="ir.ui.view">
+            <field name="name">account.asset.asset_mag.form</field>
+            <field name="model">account.asset</field>
+            <field name="inherit_id" ref="account_asset.view_account_asset_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form" position="attributes">
+<!--                    <attribute name="delete">false</attribute>-->
+                    <attribute name="duplicate">false</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='original_value']" position="before">
+                    <field name="ref" readonly="1" />
+                    <field name="old_ref" readonly="1" />
+                    <field name="partner_id" />
+                </xpath>
+
+                <xpath expr="//field[@name='journal_id']" position="after">
+                    <field name="piece_number" />
+                    <field name="observation" />
+                    <field name="asset_managment_id" groups="account.group_account_user"/>
+                    <field name="direction_id"  options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}"/>
+                    <field name="delegation_id"  options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                    <field name="sector_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                    <field name="antenna_id" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                    <field name="invoice_cession_id" domain="[('move_type','in',['out_invoice','out_refund'])]" groups="base.group_no_one"/>
+                </xpath>
+
+                <xpath expr="//field[@name='already_depreciated_amount_import']" position="after">
+                    <field name="old_original_value" groups="base.group_system"/>
+                    <field name="new_original_value"  />
+                    <field name="amort_anterieur_value" groups="base.group_system"/>
+                    <field name="new_amort_anterieur_value" />
+                    <field name="amort_value_exo" groups="base.group_system"/>
+                    <field name="duree_restante" groups="base.group_system"/>
+                </xpath>
+
+                <xpath expr="//field[@name='account_asset_id']" position="replace">
+                    <field name="account_asset_id" string="Compte d'immobilisation" attrs="{'invisible': ['|', ('display_account_asset_id', '=', False), ('asset_type', '!=', 'purchase')], 'required': [('state', '=', 'model')]}"/>
+                </xpath>
+
+                <xpath expr="//field[@name='account_asset_id']" position="replace">
+                    <field name="account_depreciation_id" string="Compte d'amortissement" required="1"/>
+                </xpath>
+
+                <xpath expr="//field[@name='account_depreciation_expense_id']" position="replace">
+                    <field name="account_depreciation_expense_id" string="Compte de dotation" required="1"/>
+                </xpath>
+
+                <button name="validate" position="after">
+                    <button name="confirm_import_asset" string="confirmer les ecritures passés"
+                        type="object"
+                        class="btn btn-success"
+                            states="open"
+                            groups="account.group_account_user"/>
+
+<!--                    <button name="generate_move_line_acquisition" string="génerer l'écritures d'acquisition"-->
+<!--                        type="object"-->
+<!--                        class="btn btn-success"-->
+<!--                            states="draft,open,paid"-->
+<!--                            groups="account.group_account_user"/>-->
+
+
+                    <button name="button_print_asset_move" string="Imprimer fiche d'immobilisation"
+                        type="object"
+                        class="btn"
+                            groups="account.group_account_user"/>
+
+                    <button name="asset_managment.asset_report_wizard_action"
+                                 string="Imprimer liste immobilisation" type="action"
+                                 states="open,paused,close"
+                                 context="{}"
+                                 groups="asset_managment.group_manager"
+                                 class="btn"/>
+
+                    <button name="set_draft_with_remove_accountant_line_data"
+                                 string="Remettre En Brouillon et Suppression des Ecritures" type="object"
+                                 states="open,paused,close"
+                                 context="{}"
+                                 groups="base.group_system"
+                                 class="btn"/>
+
+                 </button>
+
+            </field>
+        </record>
+
+        <record id="asset_mag_account_assert_views_tree" model="ir.ui.view">
+            <field name="name">account.asset.asset_mag.tree</field>
+            <field name="model">account.asset</field>
+            <field name="inherit_id" ref="account_asset.view_account_asset_purchase_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='company_id']" position="after">
+                    <field name="partner_id" />
+                    <field name="piece_number" />
+                </xpath>
+                <xpath expr="//field[@name='book_value']" position="before">
+                    <field name="original_value" widget="monetary" />
+                    <field name="old_original_value" widget="monetary" groups="base.group_system" />
+                    <field name="new_original_value" widget="monetary" groups="base.group_system" />
+                    <field name="amort_anterieur_value" widget="monetary" groups="base.group_system" />
+                    <field name="new_amort_anterieur_value" widget="monetary" groups="base.group_system" />
+                </xpath>
+                <xpath expr="//field[@name='value_residual']" position="replace">
+                    <field name="value_residual" widget="monetary" string="Valeur residuelle/amortissable" />
+                </xpath>
+
+                <xpath expr="//tree" position="attributes">
+<!--                    <attribute name="delete">false</attribute>-->
+                    <attribute name="duplicate">false</attribute>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="ir_attachment_ged_views_form" model="ir.ui.view">
+            <field name="name">ir.attachment.ged.form</field>
+            <field name="model">ir.attachment</field>
+            <field name="arch" type="xml">
+                <form string="Fichiers">
+                   <sheet>
+                    <label for="name" class="oe_edit_only"/>
+                    <h1>
+                        <field name="name"/>
+                    </h1>
+                    <group>
+                        <group>
+                            <field name="type"/>
+                            <field name="datas"  attrs="{'invisible':[('type','=','url')]}"/>
+<!--                            <field name="datas_fname" invisible="1" attrs="{'invisible':[('type','=','url')]}" class="oe_inline oe_right"/>-->
+                            <field name="url" widget="url" attrs="{'invisible':[('type','=','binary')]}"/>
+                            <field name="mimetype" groups="base.group_no_one"/>
+                            <field name="is_expired" />
+                            <field name="expired_date" attrs="{'required':[('is_expired', '=', True)] }"  />
+                            <field name="reminder_date" attrs="{'required':[('is_expired', '=', True)] }" />
+                            <field name="rappel_warning" attrs="{'invisible':[('is_expired', '!=', True)] }" />
+                            <field name="emplacement"  />
+                            <field name="res_partner_id" />
+                            <field name="document_nature" options="{'no_quick_create':True, 'no_create_edit' : True}" />
+
+                        </group>
+
+
+                        <group string="Attached To" groups="base.group_no_one">
+
+                                <field name="res_model"/>
+                                <field name="res_field"/>
+                                <field name="res_id"/>
+                                <field name="res_name"/>
+                                <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                                <field name="public"/>
+                        </group>
+                        <group string="History" groups="base.group_no_one">
+                            <label for="create_uid" string="Creation"/>
+                            <div name="creation_div">
+                                <field name="create_uid" readonly="1" class="oe_inline"/> on
+                                <field name="create_date" readonly="1" class="oe_inline"/>
+                            </div>
+                        </group>
+                        <group name="description_group" string="Description" groups="base.group_no_one"  colspan="4">
+                            <field name="description" nolabel="1"/>
+                        </group>
+                        <group groups="base.group_no_one" string="Indexed Content" colspan="4">
+                            <field name="index_content" nolabel="1"/>
+                        </group>
+                    </group>
+
+                  </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ir_attachment_ged_views_tree" model="ir.ui.view">
+            <field name="model">ir.attachment</field>
+            <field name="arch" type="xml">
+                <tree string="Fichiers">
+                    <field name="name"/>
+<!--                    <field name="datas_fname"/>-->
+                    <field name="res_model"/>
+                    <field name="res_field"/>
+                    <field name="res_id"/>
+                    <field name="type"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="create_uid"/>
+                    <field name="create_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="ir_attachment_ged_filter" model="ir.ui.view">
+            <field name="model">ir.attachment</field>
+            <field name="arch" type="xml">
+                <search string="Fichiers">
+                    <field name="name" filter_domain="['|', ('name','ilike',self),('res_name','ilike',self)]" string="Documents"/>
+                    <field name="create_date"/>
+<!--                    <filter name="documents_filter" domain="[('res_model','in',['ged.documents'])]" string="Fichiers GED"/>-->
+                    <filter string="URL" name="url" domain="[('type','=','url')]"/>
+                    <filter string="Binary" name="binary" domain="[('type','=','binary')]"/>
+                    <separator/>
+                    <filter name="my_documents_filter"
+                        string="My Document(s)"
+                        domain="[('create_uid','=',uid),('mimetype','ilike','application')]"
+                        help="Filter on my documents"/>
+                    <field name="create_uid"/>
+                    <field name="type"/>
+                    <group expand="0" string="Group By">
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter string="Type" name="type" domain="[]" context="{'group_by':'type'}" groups="base.group_no_one"/>
+                        <filter string="Company" name="company" domain="[]" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                        <filter string="Creation Month" name="created_month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+         <record model="ir.ui.view" id="ir_attachment_ged_kanban">
+            <field name="name">ir.attachment kanban</field>
+            <field name="model">ir.attachment</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="id"/>
+                    <field name="mimetype"/>
+                    <field name="type"/>
+<!--                    <field name="datas_fname"/>-->
+                    <field name="name"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="oe_kanban_vignette">
+                                    <div class="oe_attachment">
+                                        <div class="oe_name">
+                                            <field name="name"/>
+
+                                        </div>
+
+                                        <div class="o_kanban_record_bottom">
+                                            <div class="oe_kanban_bottom_left">
+                                                Emplacement Physique: <field name="emplacement"/>
+                                            </div>
+                                            <div class="oe_kanban_bottom_right">
+
+                                                <div t-if="record.type.raw_value == 'binary'">
+                                                    <a t-attf-href="/web/content/#{record.id.value}?download=1">
+                                                        <t t-set="webimage" t-value="new RegExp('image.*(gif|jpeg|jpg|png)').test(record.mimetype.value)" alt="Document"/>
+                                                        <div t-if="!webimage" class="o_image" t-att-data-mimetype="record.mimetype.value"/>
+                                                        <div t-if="webimage" class="o_kanban_attachment_image">
+                                                            <img t-attf-src="/web/image/#{record.id.value}?download=1" width="20" alt="Document"/>
+                                                        </div>
+                                                    </a>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        <record id="ir_attachment_ged_action" model="ir.actions.act_window">
+            <field name="name">Documents</field>
+            <field name="res_model">ir.attachment</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">['|','|',('mimetype','ilike','image'),('mimetype','ilike','application'),
+                ('mimetype','ilike','text/plain'),('res_id','!=',0),
+                ('res_model','not in',['ir.ui.view', 'Country', 'ir.ui.menu', 'Contact','ir.module.module']),
+                ('create_uid','not in',[1,3,5,4])]</field>
+            <field name="context">{'search_default_my_documents_filter':1}</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="ir_attachment_ged_filter"/>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Click to add a new Files.
+              </p><p>
+                With just a quick glance on the Enterprise screen, you
+                can easily find all the information you need for each person;
+                contact data, job position, availability, etc.
+              </p>
+            </field>
+        </record>
+        <record model="ir.actions.act_window.view" id="action_open_ged_attachment_view_form">
+            <field name="act_window_id" ref="ir_attachment_ged_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="ir_attachment_ged_views_form"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="action_open_ged_attachment_view_tree">
+            <field name="act_window_id" ref="ir_attachment_ged_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="ir_attachment_ged_views_tree"/>
+        </record>
+        <record model="ir.actions.act_window.view" id="action_open_ged_attachment_view_kanban">
+            <field name="act_window_id" ref="ir_attachment_ged_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="ir_attachment_ged_kanban"/>
+        </record>
+            <!--<menuitem action="action_attachment" id="menu_action_attachment" parent="base.next_id_9"/>-->
+        <menuitem id="menu_ged_attachment_document"
+            parent="gesdoc.menu_ged_root"
+            sequence="25"
+            name="Documents"
+            action="ir_attachment_ged_action" />
+
+    </data>
+</odoo>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="regime_simplifie" model="partner.regime">
+            <field name="name">REGIME SIMPLIFIER</field>
+        </record>
+        <record id="regime_reel" model="partner.regime">
+            <field name="name">REGIME REEL</field>
+        </record>
+
+        <record id="asset_immo_incor" model="asset.managment.category">
+            <field name="name">IMMOBILISATION INCORPORELS</field>
+        </record>
+
+        <record id="asset_terrain" model="asset.managment.category">
+            <field name="name">TERRAINS</field>
+        </record>
+
+        <record id="asset_batiment" model="asset.managment.category">
+            <field name="name">BATIMENTS</field>
+        </record>
+
+        <record id="asset_mat_immo" model="asset.managment.category">
+            <field name="name">MATERIELS IMMOBILIER</field>
+        </record>
+
+<!--        <record id="asset_equipment_soft" model="asset.managment.category">-->
+<!--            <field name="name">EQUIPEMENT INFORMATIQUE</field>-->
+<!--        </record>-->
+
+<!--        <record id="asset_mat_office" model="asset.managment.category">-->
+<!--            <field name="name">MATERIELS DE BUREAU</field>-->
+<!--        </record>-->
+
+<!--        <record id="asset_mat_office" model="asset.managment.category">-->
+<!--            <field name="name">MATERIELS DE CHANTIER</field>-->
+<!--        </record>-->
+
+<!--        <record id="asset_mat_vehicle" model="asset.managment.category">-->
+<!--            <field name="name">MATERIELS DE TRANSPORT</field>-->
+<!--        </record>-->
+
+<!--        <record id="asset_fleet" model="asset.managment.category">-->
+<!--            <field name="name">VEHICULES</field>-->
+<!--        </record>-->
+
+<!--        <record id="asset_engin" model="asset.managment.category">-->
+<!--            <field name="name">ENGINS</field>-->
+<!--        </record>-->
+
+<!--        <record id="asset_immo" model="asset.managment.category">-->
+<!--            <field name="name">IMMOBILIERS</field>-->
+<!--        </record>-->
+
+
+        <record id="asset_finance_01" model="asset.financial.source">
+            <field name="name">Budget de la SIC</field>
+            <field name="code">01</field>
+        </record>
+
+        <record id="asset_finance_02" model="asset.financial.source">
+            <field name="name">Budget de l'etat</field>
+            <field name="code">02</field>
+        </record>
+
+        <record id="asset_finance_03" model="asset.financial.source">
+            <field name="name">Bailleur de Fond</field>
+            <field name="code">03</field>
+        </record>
+
+        <record id="immo_account_journal" model="account.journal">
+            <field name="name">Immobilisations</field>
+            <field name="code">IMMO</field>
+            <field name="type">general</field>
+            <field name="sequence">95</field>
+        </record>
+
+        <record id="asset_place_direction_sic" model="asset.place.direction">
+            <field name="name">DIRECTION GENERAL</field>
+            <field name="code">SIC</field>
+            <field name="city">Yaoundé</field>
+        </record>
+
+        <record id="asset_place_direction_dry" model="asset.place.delegation">
+            <field name="name">DELEGATION REGIONAL YAOUNDE</field>
+            <field name="code">DRY</field>
+            <field name="city">Yaoundé</field>
+            <field name="direction_id" ref="asset_place_direction_sic"/>
+        </record>
+
+        <record id="asset_place_direction_drd" model="asset.place.delegation">
+            <field name="name">DELEGATION REGIONAL DOUALA</field>
+            <field name="code">DRD</field>
+            <field name="city">Douala</field>
+            <field name="direction_id" ref="asset_place_direction_sic"/>
+        </record>
+
+    </data>
+</odoo>

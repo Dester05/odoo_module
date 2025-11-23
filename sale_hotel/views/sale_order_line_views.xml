@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_order_line_tree" model="ir.ui.view">
+            <field name="name">sale.order.line.tree.btp</field>
+            <field name="model">sale.order.line</field>
+            <field name="arch" type="xml">
+                <tree string="Sales Order Lines" create="false" delete="false" duplicate="false">
+                    <field name="order_id"/>
+                    <field name="order_partner_id"/>
+                    <field name="name"/>
+                    <field name="salesman_id"/>
+                    <field name="product_uom_qty" string="Qty"/>
+                    <field name="qty_delivered"/>
+                    <field name="qty_invoiced"/>
+                    <field name="qty_to_invoice"/>
+                    <field name="product_uom" string="Unit of Measure" groups="uom.group_uom"/>
+                    <field name="price_subtotal" sum="Total" widget="monetary"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="sale_order_line_view_form_readonly" model="ir.ui.view">
+            <field name="name">sale.order.line.form.readonly.btp</field>
+            <field name="model">sale.order.line</field>
+            <field name="arch" type="xml">
+                <form string="Sales Order Item" create="false" edit="false" delete="false" duplicate="false">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="order_id"/>
+                                <field name="product_id" readonly="1"/>
+                                <field name="name" readonly="1"/>
+                                <field name="product_uom_qty" readonly="1"/>
+                                <field name="qty_delivered" readonly="1"/>
+                                <field name="qty_invoiced"/>
+                                <field name="product_uom" readonly="1"/>
+                                <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                                <field name="order_partner_id" invisible="1"/>
+                                <field name="display_type" invisible="1"/>
+                                <field name="product_updatable" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="price_unit" readonly="1"/>
+                                <field name="discount" groups="sale.group_discount_per_so_line" readonly="1"/>
+                                <field name="price_subtotal" widget="monetary"/>
+                                <field name="tax_id" widget="many2many_tags" readonly="1"/>
+                                <field name="price_tax" widget="monetary"/>
+                                <field name="price_total" widget="monetary"/>
+                                <field name="currency_id" invisible="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="sale_order_line_view_graph" model="ir.ui.view">
+            <field name="name">sale.order.line.graph</field>
+            <field name="model">sale.order.line</field>
+            <field name="arch" type="xml">
+                <graph string="Ligne vente">
+                    <field name="price_unit"/>
+                    <field name="order_id" type="measure" />
+                </graph>
+            </field>
+        </record>
+
+        <record id="sale_order_line_view_pivot" model="ir.ui.view">
+            <field name="name">sale.order.line.pivot</field>
+            <field name="model">sale.order.line</field>
+            <field name="arch" type="xml">
+                <pivot string="Ligne vente">
+                    <field name="product_id"/>
+                    <field name="price_unit" type="row"/>
+                    <field name="order_id" type="measure" />
+                </pivot>
+            </field>
+        </record>
+
+        <record id="view_sales_order_line_filter" model="ir.ui.view">
+            <field name="name">sale.order.line.select.btp</field>
+            <field name="model">sale.order.line</field>
+            <field name="arch" type="xml">
+                <search string="Search Sales Order">
+                    <field name="name" filter_domain="['|','|','|',('product_id','ilike',self), ('product_uom_qty','ilike',self),('price_unit','ilike',self),('order_id','ilike',self)]" string="Ligne vente"/>
+
+                    <filter string="To Invoice" name="to_invoice" domain="[('qty_to_invoice','!=', 0)]"  help="Sales Order Lines ready to be invoiced"/>
+                    <separator/>
+                    <filter string="My Sales Order Lines" name="my_sales_order_lines" domain="[('salesman_id','=',uid)]" help="Sales Order Lines related to a Sales Order of mine"/>
+                    <field name="order_id"/>
+                    <field name="order_partner_id" operator="child_of"/>
+                    <field name="product_id"/>
+                    <field name="salesman_id"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Product" name="product" domain="[]" context="{'group_by':'product_id'}"/>
+                        <filter string="Order" name="order" domain="[]" context="{'group_by':'order_id'}"/>
+                        <filter string="Salesperson" name="salesperson" domain="[]" context="{'group_by':'salesman_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="sale_order_line_action" model="ir.actions.act_window">
+            <field name="name">Ligne Vente</field>
+            <field name="res_model">sale.order.line</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_product':1}</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="view_sales_order_line_filter"/>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                Clic pour initier une ligne de vente
+              </p><p>
+
+              </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_sale_order_line_view_pivot">
+            <field name="act_window_id" ref="sale_order_line_action"/>
+            <field name="sequence" eval="80"/>
+            <field name="view_mode">pivot</field>
+            <field name="view_id" ref="sale_order_line_view_pivot"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_sale_order_line_view_graph">
+            <field name="act_window_id" ref="sale_order_line_action"/>
+            <field name="sequence" eval="70"/>
+            <field name="view_mode">graph</field>
+            <field name="view_id" ref="sale_order_line_view_graph"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_view_order_line_form">
+            <field name="act_window_id" ref="sale_order_line_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="sale_order_line_view_form_readonly"/>
+        </record>
+
+
+        <record model="ir.actions.act_window.view" id="action_purchase_order_tree">
+            <field name="act_window_id" ref="sale_order_line_action"/>
+            <field name="sequence" eval="40"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_order_line_tree"/>
+        </record>
+
+        <menuitem id="menu_sale_order_line"
+            parent="menu_sale_hotel_line_cmd"
+            sequence="5"
+            name="Ligne Vente"
+            action="sale_order_line_action"/>
+
+
+    </data>
+</odoo>

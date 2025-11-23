@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_prod_stat" model="report.paperformat">
+            <field name="name">French Check report stat</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Landscape</field>
+        </record>
+
+<!--       <report id="product_stat_benf_report"-->
+<!--               model="product.template"-->
+<!--               string="Stat benefice produit"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="sale_hotel.product_stat_benef_action"-->
+<!--               file="sale_hotel.product_stat_benef_action"-->
+<!--               paperformat="paperformat_report_prod_stat"-->
+<!--               print_report_name="'Statistique benefice produit - %s' % (object.company_id.name)"-->
+<!--               menu="False"-->
+<!--               />-->
+
+<!--       <template id="product_stat_benef_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="sale_hotel.product_stat_benef_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="product_stat_benf_report" model="ir.actions.report">
+            <field name="name">Stat benefice produit</field>
+            <field name="model">product.template</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sale_hotel.product_stat_benef_template</field>
+            <field name="report_file">sale_hotel.product_stat_benef_template</field>
+            <field name="paperformat_id" ref="sale_hotel.paperformat_report_prod_stat"/>
+            <field name="print_report_name">'Statistique benefice produit - %s' % (object.company_id.name)</field>
+            <field name="binding_model_id" ref="model_product_template"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="product_stat_benef_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                       <div class="row">
+                           <div class="col-6" style="font-family:serif;">
+                                <strong><span t-field="res_company.name"/></strong><br/>
+                                <strong>Tel: <span t-field="res_company.phone"/></strong><br/>
+                                <strong>Adresse: <span t-field="res_company.street"/></strong><br/>
+
+                           </div>
+                           <div class="col-6 text-right">
+                                <strong>Ville: <span t-field="res_company.city"/></strong><br/>
+                                <strong>BP: <span t-field="doc.company_id.zip"/></strong><br/>
+                           </div>
+                       </div>
+
+                   </div>
+
+                    <div class="page" style="font-family:serif;font-size:0.9em;">
+                        <div style="">
+                            <h2 align="center"><font style="border-bottom: 1px solid black;"><strong>STATISTIQUE BENEFICE PAR PRODUIT</strong></font></h2>
+                        </div>
+                           <br/>
+                               <table class="table table-bordered table-condensed">
+                                <thead class="th">
+                                    <th class="text-center" width="7%">Ref</th>
+                                    <th class="text-left" width="25%">Produit</th>
+                                    <th class="text-center" width="10%" >Dernier.Achat </th>
+                                    <th class="text-center" width="10%">Date.Achat</th>
+                                    <th class="text-center" width="10%">PU.Achat</th>
+                                    <th class="text-center" width="5%" >Qté.Vendu</th>
+                                    <th class="text-center" width="12%" >Montant.Vente</th>
+                                    <th class="text-center" width="13%">Montant.Achat</th>
+                                    <th class="text-center" width="13%">Bénéfice</th>
+                                </thead>
+                                   <tbody>
+                                       <t t-foreach="doc.get_profit_products()" t-as="line">
+                                            <t t-if=" 'ligne' in line ">
+                                                <t t-foreach="line['ligne']" t-as="p">
+                                                    <tr>
+                                                        <td class="text-center"><span t-esc="p.get('ref')" /></td>
+                                                        <td class="text-left"><span t-esc="p.get('product')" /></td>
+                                                        <td class="text-right"><span t-esc="p.get('last_achat')" /></td>
+                                                        <td class="text-right"><span t-esc="p.get('date_achat')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('price_unit_achat'),' ')" /></td>
+                                                        <td class="text-right"><span t-esc="p.get('qty_vendu')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('total_vente'),' ')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('total_achat'),' ')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('benefice'),' ')" /></td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                            <t t-if=" 'ligne_total' in line ">
+                                                <t t-foreach="line['ligne_total']" t-as="p">
+                                                    <tr class="thcolor">
+                                                        <td colspan="6">Total Général</td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('total_global_vente'),' ')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('total_global_achat'),' ')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('total_benef'),' ')" /></td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                        </t>
+
+                                   </tbody>
+                               </table>
+
+
+                        <div class="row">
+                            <div class="col-7">
+
+                            </div>
+                            <div class="col-5" >
+                                Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </t>
+            </t>
+       </template>
+
+
+
+   </data>
+</odoo>

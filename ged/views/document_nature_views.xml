@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_gesdoc_doc_nature_form" model="ir.ui.view">
+            <field name="name">ged.documents.category.form</field>
+            <field name="model">ged.documents.category</field>
+            <field name="arch" type="xml">
+                <form string="Groupes">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="parent_id"/>
+                            </group>
+                            <group>
+                                <notebook>
+                                    <page name="group_doc" string="groupes concerné">
+                                        <field name="group_doc_ids" />
+                                    </page>
+                                </notebook>
+                            </group>
+                        </group>
+
+                    </sheet>
+
+                </form>
+            </field>
+
+        </record>
+        <record id="view_gesdoc_doc_nature_tree" model="ir.ui.view">
+            <field name="name">ged.documents.category.tree</field>
+            <field name="model">ged.documents.category</field>
+            <field name="arch" type="xml">
+                <tree string="Type Document">
+
+                    <field name="complete_name"/>
+                    <field name="group_doc_ids"/>
+
+                </tree>
+           </field>
+        </record>
+
+
+
+    </data>
+</odoo>

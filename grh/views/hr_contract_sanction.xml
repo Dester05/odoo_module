@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_employee_sanction_form" model="ir.ui.view">
+            <field name="name">hr.employee.sanction.form.grh</field>
+            <field name="model">hr.employee.sanction</field>
+            <field name="arch" type="xml">
+                <form string="Sanction ">
+                    <sheet>
+                        <group name="employee_sanction">
+                            <group>
+                                <field name="nom_faute"/>
+                                <field name="description_faute" />
+                                <field name="date_faute" />
+                                <field name="degre_gravite" />
+                                <field name="commenditaire" />
+
+                            </group>
+                            <group>
+                                <field name="type_sanction" />
+                                <field name="cout_sanction" />
+                                <field name="date_sanction" />
+                                <field name="date_validation" />
+                                <field name="personne_validee" />
+                                <field name="consequence_sanction" />
+                            </group>
+                        </group>
+
+                    </sheet>
+                </form>
+           </field>
+        </record>
+         <record id="view_hr_employee_sanction_tree" model="ir.ui.view">
+            <field name="name">hr.employee.sanction.tree.grh</field>
+            <field name="model">hr.employee.sanction</field>
+            <field name="arch" type="xml">
+                <tree string="Liste des Sanctions ">
+                        <field name="nom_faute"/>
+                        <field name="type_sanction" />
+                        <!--<field name="description" />-->
+                        <field name="date_faute" />
+                        <field name="degre_gravite" />
+                        <field name="commenditaire" />
+                        <!--<field name="cout_sanction" />-->
+                        <field name="date_sanction" />
+                        <field name="date_validation" />
+                        <field name="personne_validee" />
+
+
+                </tree>
+           </field>
+        </record>
+    </data>
+</odoo>

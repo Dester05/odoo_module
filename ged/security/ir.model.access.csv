@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_ged_documents_category,ged.documents.category.user,model_ged_documents_category,ged.group_user,1,1,1,0
+"access_ged_ir_attachment_group_user","ir_attachment.group_user","base.model_ir_attachment","base.group_user",1,1,1,0
+"access_ged_ir_attachment_group_system","ir_attachment.group_system","base.model_ir_attachment","base.group_system",1,1,1,1

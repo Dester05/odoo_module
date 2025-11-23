@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="asset_insurance_form" model="ir.ui.view">
+            <field name="name">asset.insurance.form</field>
+            <field name="model">asset.insurance</field>
+            <field name="arch" type="xml">
+                <form string="Demande">
+                    <header>
+
+                        <button name="actual_rate_consommation"
+                                class="btn btn-warning"
+                                type="object"
+                                string="actualiser taux"
+                                attrs="{'invisible':[('state', 'in',['draft'] )]}"
+
+                        />
+                        <field name="state" options="{'clickable': '0'}" widget="statusbar" />
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box" groups="base.group_user">
+
+                            <button  class="oe_stat_button" string="Suivi Assurance"
+                                     name="action_get_asset_insurance_followup"
+                                     type="object" icon="fa-files-o">
+                            </button>
+
+                            <button  class="oe_stat_button"
+                                     name="action_get_attachment_tree_view"
+                                     type="object" icon="fa-files-o">
+                                <field string="Documents" name="doc_number" widget="statinfo"/>
+                            </button>
+
+
+                            <button name="toggle_active" type="object"
+                                    class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button"
+                                       options='{"terminology": "archive"}'/>
+                            </button>
+
+                        </div>
+
+                        <field name="id" invisible="True"/>
+
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" placeholder="Intitulé de l'assurance"  required="1"/>
+                            </h1>
+
+
+                        </div>
+                        <group>
+                            <group string="Patrimoine">
+                                <field name="insurer_id" required="1" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+<!--                                domain="[('company_type','=','company')]" -->
+                                <field name="type_insurance" required="1" />
+                                <field name="asset_categ_ids" attrs="{'invisible': [('type_insurance', 'in',['maladie'] )] }" widget="many2many_tags" options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                                <field name="asset_ids" attrs="{'invisible': [('type_insurance', 'in',['maladie'] )] }"  widget="many2many_tags"  options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                                <field name="employee_ids" attrs="{'invisible': [('type_insurance', 'not in',['maladie'] )] }" widget="many2many_tags"  options="{'no_quick_create': True, 'no_create_edit' : True}" />
+                                <field name="date" required="1" />
+
+                                <field name="frequence_maj" required="1" />
+                            </group>
+                            <group string="Contrat">
+                                <field name="consommation_rate" widget="progressbar"   />
+                                <field name="contrat_number" required="1" />
+                                <field name="date_start" required="1" />
+                                <field name="date_end" required="1" />
+                                <field name="duration" required="1" />
+                                <field name="date_suspend" attrs="{'invisible': [('state', 'not in',['suspend'] )], 'required': [('state', 'in',['suspend'] )] }" />
+
+                                <field name="insurance_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                <field name="tranche_ferme_amount"  />
+                                <field name="tranche_cond_amount"  />
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                            <group string="Contrat - Cas Véhicule">
+                                <field name="amount_prime"  />
+                                <field name="date_paiement_prime"  />
+                                <field name="vh_immatriculation" attrs="{'invisible': [('type_insurance', 'not in',['auto'] )]}" />
+                                <field name="vh_chassis" attrs="{'invisible': [('type_insurance', 'not in',['auto'] )]}" />
+                                <field name="vh_new_value" widget="monetary" options="{'currency_field': 'currency_id'}" attrs="{'invisible': [('type_insurance', 'not in',['auto'] )]}" />
+                                <field name="vh_venal_value" widget="monetary" options="{'currency_field': 'currency_id'}" attrs="{'invisible': [('type_insurance', 'not in',['auto'] )]}" />
+                                <field name="vh_attrib_id"  />
+
+                            </group>
+                            <group string="Garantie - Notification">
+                                <field name="garantie"  />
+                                <field name="franchise"  />
+                                <field name="exclusion"  />
+                                <field name="delais_notification_sinistre"  />
+                                <field name="delais_notification_realisation"  />
+
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="infos" name="infos">
+                                <group >
+                                        <field name="clause" />
+                                </group>
+                                <group>
+                                    <field name="other_infos"/>
+                                    <field name="motif_suspend" attrs="{'invisible': [('state', 'not in',['suspend'] )], 'required': [('state', 'in',['suspend'] )] }" />
+
+                                </group>
+                            </page>
+                            <page string="Description" name="description">
+                                <field name="description" />
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="asset_insurance_tree" model="ir.ui.view">
+            <field name="name">asset.insurance.tree</field>
+            <field name="model">asset.insurance</field>
+            <field name="arch" type="xml">
+                <tree delete="false" string="Assurance" >
+
+                    <field name="name"/>
+                    <field name="contrat_number"/>
+                    <field name="type_insurance"/>
+                    <field name="insurer_id"/>
+                    <field name="date"/>
+                    <field name="date_start"/>
+                    <field name="date_end"/>
+                    <field name="duration"/>
+                    <field name="insurance_amount" invisible="1" />
+                    <field name="tranche_ferme_amount" />
+                    <field name="tranche_cond_amount" />
+                    <field name="asset_categ_ids"/>
+
+                </tree>
+            </field>
+        </record>
+
+        <record id="asset_insurance_search" model="ir.ui.view">
+            <field name="model">asset.insurance</field>
+            <field name="arch" type="xml">
+                <search string="Besoin">
+                    <field name="name" filter_domain="['|','|','|','|',('name','ilike',self),('insurer_id','ilike',self), ('contrat_number','ilike',self),('description','ilike',self),('date','ilike',self)]" string="Assurance"/>
+
+                    <separator/>
+                    <field name="create_uid"/>
+                    <filter string="Archivé" name="inactive" domain="[('active','=',False)]"/>
+
+                    <group expand="0" string="Group By">
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="type_insurance" string="Type Assurance" domain="[]" context="{'group_by':'type_insurance'}" />
+                        <filter name="insurer_id" string="Assureur" domain="[]" context="{'group_by':'insurer_id'}" />
+                        <filter name="month_created" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="asset_insurance_action" model="ir.actions.act_window">
+            <field name="name">Assurances</field>
+            <field name="res_model">asset.insurance</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_type_insurance': 1 }</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="asset_insurance_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Clic pour ajouter une assurance
+                </p><p>
+            </p>
+            </field>
+        </record>
+
+
+
+        <record model="ir.actions.act_window.view" id="action_asset_insurance_form">
+            <field name="act_window_id" ref="asset_insurance_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="asset_insurance_form"/>
+        </record>
+
+
+        <record model="ir.actions.act_window.view" id="action_asset_insurance_tree">
+            <field name="act_window_id" ref="asset_insurance_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="asset_insurance_tree"/>
+        </record>
+
+
+        <menuitem id="menu_asset_insurance"
+                  parent="asset_managment.menu_setting_root"
+                  sequence="21"
+                  name="Assurances"
+                  groups="asset_managment.group_maintenance_asset,asset_managment.group_dg,asset_managment.group_comptable"
+                  action="asset_insurance_action"/>
+
+        <menuitem id="menu_asset_insurance_item_root"
+                  parent="asset_managment.menu_asset_managment_root"
+                  sequence="90"
+                  groups="asset_managment.group_maintenance_asset,asset_managment.group_dg,asset_managment.group_comptable"
+                  name="Assurances"/>
+
+        <menuitem id="menu_asset_insurance_item"
+                  parent="menu_asset_insurance_item_root"
+                  sequence="5"
+                  name="Assurances"
+                  groups="asset_managment.group_maintenance_asset,asset_managment.group_dg,asset_managment.group_comptable"
+                  action="asset_insurance_action"/>
+
+    
+
+    
+    </data>
+</odoo>

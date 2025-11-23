@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+
+
+
+<!--        PRIX PRICE LISTE ITEM-->
+
+        <record id="hotel_product_pricelist_item_form_view" model="ir.ui.view">
+            <field name="name">hotel.product.pricelist.item.form</field>
+            <field name="model">product.pricelist.item</field>
+            <field name="arch" type="xml">
+                <form string="Pricelist Rule">
+                <sheet>
+                    <field name="name" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <group name="pricelist_rule_computation" groups="product.group_sale_pricelist" string="Price Computation">
+                        <group name="pricelist_rule_method">
+                            <field name="compute_price" string="Computation" widget="radio"/>
+                        </group>
+                        <div>
+                            <div class="alert alert-info" role="alert" groups="uom.group_uom">
+                                The computed price is expressed in the default Unit of Measure of the product.
+                            </div>
+                        </div>
+                    </group>
+                    <group name="pricelist_rule_base" groups="product.group_sale_pricelist">
+                        <group>
+                            <field name="price" invisible="1"/>
+                            <field name="fixed_price" widget="monetary" attrs="{'invisible':[('compute_price', '!=', 'fixed')]}"/>
+                            <field name="price_unit_limit" widget="monetary"/>
+                            <label for="percent_price" string="Discount" attrs="{'invisible':[('compute_price', '!=', 'percentage')]}"/>
+                            <div class="o_row" attrs="{'invisible':[('compute_price', '!=', 'percentage')]}">
+                                <field name="percent_price" class="oe_inline" attrs="{'invisible':[('compute_price', '!=', 'percentage')]}"/>%
+                            </div>
+                            <field name="base" attrs="{'invisible':[('compute_price', '!=', 'formula')]}"/>
+                            <field name="base_pricelist_id" attrs="{
+                                'invisible': ['|', ('compute_price', '!=', 'formula'), ('base', '!=', 'pricelist')],
+                                'required': [('compute_price', '=', 'formula'), ('base', '=', 'pricelist')],
+                                'readonly': [('base', '!=', 'pricelist')]}"/>
+                            <label for="price_discount" string="Discount" attrs="{'invisible':[('compute_price', '!=', 'formula')]}"/>
+                            <div class="o_row" attrs="{'invisible':[('compute_price', '!=', 'formula')]}">
+                                <field name="price_discount"/>
+                                <span>%</span>
+                            </div>
+                            <field name="price_surcharge" widget="monetary" string="Extra Fee" attrs="{'invisible':[('compute_price', '!=', 'formula')]}"/>
+                            <field name="price_round" string="Rounding Method" attrs="{'invisible':[('compute_price', '!=', 'formula')]}"/>
+                            <label string="Margins" for="price_min_margin" attrs="{'invisible':[('compute_price', '!=', 'formula')]}"/>
+                            <div class="o_row" attrs="{'invisible':[('compute_price', '!=', 'formula')]}">
+                                <field name="price_min_margin" string="Min. Margin" class="oe_inline" widget="monetary" nolabel="1"/>
+                                <i class="fa fa-long-arrow-right mx-2 oe_edit_only" aria-label="Arrow icon" title="Arrow"/>
+                                <field name="price_max_margin" string="Max. Margin" class="oe_inline" widget="monetary" nolabel="1"/>
+                            </div>
+                        </group>
+                        <group>
+                            <div class="alert alert-info" role="alert" style="white-space: pre;" attrs="{'invisible':[('compute_price', '!=', 'formula')]}">
+                                <field name="rule_tip"/>
+                            </div>
+                        </group>
+                    </group>
+
+                    <group string="Conditions">
+                        <group name="pricelist_rule_target">
+                            <field name="applied_on" widget="radio"/>
+                            <field name="categ_id" options="{'no_create':1}" attrs="{
+                                'invisible':[('applied_on', '!=', '2_product_category')],
+                                'required':[('applied_on', '=', '2_product_category')]}"/>
+                            <field name="product_tmpl_id" options="{'no_create':1}" attrs="{
+                                'invisible':[('applied_on', '!=', '1_product')],
+                                'required':[('applied_on', '=', '1_product')]}"/>
+                            <field name="product_id" options="{'no_create':1}" attrs="{
+                                'invisible':[('applied_on', '!=', '0_product_variant')],
+                                'required':[('applied_on', '=', '0_product_variant')]}"/>
+                        </group>
+                        <group name="pricelist_rule_limits">
+                            <field name="min_quantity"/>
+                            <label for="date_start" string="Validity"/>
+                            <div class="o_row">
+                                <field name="date_start" widget="daterange" options='{"related_end_date": "date_end"}'/>
+                                <i class="fa fa-long-arrow-right mx-2 oe_edit_only" aria-label="Arrow icon" title="Arrow"/>
+                                <field name="date_end" widget="daterange" options='{"related_start_date": "date_start"}'/>
+                            </div>
+                        </group>
+                        <group name="pricelist_rule_related" groups="base.group_no_one">
+                            <field name="pricelist_id" invisible="1"/>
+                            <field name="currency_id" groups="base.group_multi_currency"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+            </field>
+        </record>
+
+        <record id="hotel_product_pricelist_item_tree_view" model="ir.ui.view">
+          <field name="name">hotel.product.pricelist.item.tree</field>
+          <field name="model">product.pricelist.item</field>
+          <field name="priority">10</field>
+          <field name="arch" type="xml">
+            <tree string="Price Rules">
+              <field name="pricelist_id"/>
+              <field name="name" string="Applied On"/>
+              <field name="price"/>
+                <field name="price_unit_limit"/>
+              <field name="min_quantity" colspan="4"/>
+              <field name="date_start" optional="hide"/>
+              <field name="date_end" optional="hide"/>
+              <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </tree>
+          </field>
+        </record>
+
+        <record model="ir.ui.view" id="hotel_product_pricelist_item_view_search2">
+            <field name="name">hotel.product.pricelist.item.search</field>
+            <field name="model">product.pricelist.item</field>
+            <field name="arch" type="xml">
+                <search string="Products Price Rules Search">
+                <filter name="Product Rule" domain="[('applied_on', '=', '1_product')]"/>
+                <filter name="Variant Rule" domain="[('applied_on', '=', '0_product_variant')]" groups="product.group_product_variant"/>
+                <separator/>
+                    <field name="product_id"/>
+                    <field name="product_tmpl_id"/>
+                    <field name="pricelist_id"/>
+                <field name="pricelist_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="currency_id" groups="base.group_multi_currency"/>
+                <filter string="Archived" name="inactive" domain="[('active','=',False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Product" name="groupby_product" domain="[]" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter string="Variant"
+                      name="groupby_product_variant"
+                      domain="[('applied_on', '=', '0_product_variant')]"
+                      context="{'group_by': 'product_tmpl_id'}"
+                      groups="product.group_product_variant"/>
+                    <filter string="Pricelist"
+                      name="groupby_vendor"
+                      domain="[]"
+                      context="{'group_by': 'pricelist_id'}"
+                      groups="product.group_product_pricelist"/>
+                </group>
+            </search>
+            </field>
+        </record>
+
+        <record id="sale_hotel_product_pricelist_tree_form" model="ir.ui.view">
+        <field name="name">sale_hotel.product.pricelist.form</field>
+        <field name="model">product.pricelist</field>
+        <field name="inherit_id" ref="product.product_pricelist_view"/>
+            <field name="arch" type="xml">
+
+
+                <xpath expr="//field[@name='item_ids']/tree/field[@name='fixed_price']" position="after">
+                    <field name="price_unit_limit" readonly="1"/>
+                </xpath>
+
+
+
+                <xpath expr="//field[@name='country_group_ids']" position="after">
+                    <field name="agence_id" groups="base.group_erp_manager" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True, 'always_reload': True}" />
+                </xpath>
+
+
+            </field>
+        </record>
+
+        <record id="sale_hotel_product_pricelist_item_action" model="ir.actions.act_window">
+            <field name="name">Ligne Liste de prix</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">product.pricelist.item</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="hotel_product_pricelist_item_view_search2"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter un Item Liste de prix.
+                </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_hotel_product_pricelist_item_form_view">
+            <field name="act_window_id" ref="sale_hotel_product_pricelist_item_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="hotel_product_pricelist_item_form_view"/>
+        </record>
+
+         <record model="ir.actions.act_window.view" id="action_hotel_product_pricelist_item_tree_view">
+            <field name="act_window_id" ref="sale_hotel_product_pricelist_item_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="hotel_product_pricelist_item_tree_view"/>
+        </record>
+
+        <menuitem id="menu_sale_hotel_product_pricelist_item"
+			parent="menu_sale_hotel_product"
+			sequence="13"
+			action="sale_hotel_product_pricelist_item_action"
+			name="Item Liste des prix"/>
+        
+        
+        
+        
+
+    </data>
+</odoo>

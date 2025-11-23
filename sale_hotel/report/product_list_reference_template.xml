@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_frenchcheck_product_ref" model="report.paperformat">
+            <field name="name">French Check Product ref</field>
+            <field name="default" eval="True"/>
+             <field name="margin_top">25</field> <!-- definir marge haut entete -->
+             <field name="margin_bottom">20</field> <!-- definir marge bas entete  -->
+             <field name="header_spacing">20</field> <!-- definir hauteur entete  -->
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report id="product_list_ref_report"-->
+<!--               model="product.template"-->
+<!--               string="Liste reference article"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="sale_hotel.product_list_ref_action"-->
+<!--               file="sale_hotel.product_list_ref_action"-->
+<!--               paperformat="paperformat_frenchcheck_product_ref"-->
+<!--               print_report_name="'liste_reference_article_%s' % (object.company_id.name)"-->
+
+<!--               />-->
+
+<!--       <template id="product_list_ref_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="sale_hotel.product_list_ref_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="product_list_ref_report" model="ir.actions.report">
+            <field name="name">Liste reference article</field>
+            <field name="model">product.template</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sale_hotel.product_list_ref_template</field>
+            <field name="report_file">sale_hotel.product_list_ref_template</field>
+            <field name="paperformat_id" ref="sale_hotel.paperformat_frenchcheck_product_ref"/>
+            <field name="print_report_name">'liste_reference_article_%s' % (object.company_id.name)</field>
+            <field name="binding_model_id" ref="model_product_template"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="product_list_ref_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                        <div class="header">
+                            <div class="row">
+                                <div class="col- 3 mb4">
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:55px;" alt="Logo"/>
+                                </div>
+                                <div class="col-4 text-left"   name="company_address">
+                                    <span t-field="res_company.street"/><br/>
+                                    BP. <span t-field="res_company.zip"/>  <span t-field="res_company.city"/> <br/>
+                                    <strong>Tel: </strong> <span t-field="res_company.phone" /><br/>
+                                </div>
+                                <div class="col-5 text-right"   name="company_address">
+                                    <br/>
+                                    <strong>RC: </strong><span t-field="res_company.company_registry"/><br/>
+                                    <strong>NIU: </strong> <span t-field="res_company.vat" /><br/>
+                                </div>
+                            </div>
+                            <div t-if="res_company.logo" class="row zero_min_height">
+                                <div class="col-12">
+                                    <div style="border-bottom: 1px solid black;"/>
+                                </div>
+                            </div>
+
+
+                        </div>
+                            <div >
+                                <h2 align="center"><font style="border-bottom: 1px solid black;"><strong>LISTE REFERENCE ARTICLE</strong></font></h2>
+                            </div>
+                       <div class="page" style="font-family:Georgia, serif;font-size:1em;">
+                            <table class="table table-bordered tab">
+                                   <t t-foreach="doc.get_product_reference()" t-as="data">
+                                       <t t-if=" 'ligne' in data ">
+                                            <t t-foreach="data['ligne']" t-as="line">
+
+                                               <tr>
+                                                     <t t-if=" 'case' in line ">
+                                                         <t t-foreach="line['case']" t-as="c">
+                                                             <td>
+                                                                   <div>
+                                                                        Nom. <strong> <span t-esc="c.get('product')" /></strong><br/>
+                                                                        Ref. <strong> <span t-esc="c.get('code')" /></strong><br/>
+                                                                        Prix Unitaire. <strong> <span t-esc="doc.separateur_millier(c.get('pu'),' ' )" /> </strong><br/>
+                                                                        <img alt="Barcode"  t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', c.get('code'), 600, 150)" style="width:270px;height:20px;"/>
+                                                                    </div>
+                                                             </td>
+                                                         </t>
+                                                     </t>
+                                                </tr>
+                                            </t>
+                                       </t>
+                                   </t>
+                            </table>
+                       </div>
+
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+
+   </data>
+</odoo>

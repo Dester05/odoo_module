@@ -1,0 +1,2321 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* grh
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 11.0e+e-20171223\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2018-04-06 14:54+0000\n"
+"PO-Revision-Date: 2018-04-06 15:58+0100\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: \n"
+"Language: fr\n"
+"X-Generator: Poedit 1.8.13\n"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+msgid "(Gabon) du"
+msgstr "(Gabon) du"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+msgid "(Gabon) à la rentrée de l'année scolaire"
+msgstr "(Gabon) à la rentrée de l'année scolaire"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+msgid ""
+")\n"
+"                               versé sur son compte bancaire n°"
+msgstr ""
+")\n"
+"                               versé sur son compte bancaire n°"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+msgid ""
+") irrévocablement versée sur son\n"
+"                               compte bancaire intitulé Mme/Mr"
+msgstr ""
+") irrévocablement versée sur son\n"
+"                               compte bancaire intitulé Mme/Mr"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_logement_template
+msgid ""
+",\n"
+"                               est logé  dans les locaux de l'Ecole Publique Conventionnée"
+msgstr ""
+",\n"
+"                               est logé  dans les locaux de l'Ecole Publique Conventionnée"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+#: model:ir.ui.view,arch_db:grh.attestation_logement_template
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid ", Le"
+msgstr ", Le"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+msgid ", atteste que"
+msgstr ", atteste que"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+msgid ", domicilié à l'agence"
+msgstr ", domicilié à l'agence"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+msgid ", en"
+msgstr ", en"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid ", particulièrement à l'"
+msgstr ", particulièrement à l'"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+msgid ", perçoit une rénumération mensuelle de"
+msgstr ", perçoit une rénumération mensuelle de"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+msgid "- matricule"
+msgstr "- matricule"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_logement_template
+msgid ""
+". <br/>\n"
+"\n"
+"                                        En foi de quoi, la présente attestation lui est délivrée pour servir et valoir ce que de droit./-<br/>"
+msgstr ""
+". <br/>\n"
+"\n"
+"                                        En foi de quoi, la présente attestation lui est délivrée pour servir et valoir ce que de droit./-<br/>"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+msgid ""
+".<br/><br/>\n"
+"\n"
+"                                        En foi de quoi, la présente attestation lui est délivrée pour servir et valoir ce que de droit./-<br/>"
+msgstr ""
+".<br/><br/>\n"
+"\n"
+"                                        En foi de quoi, la présente attestation lui est délivrée pour servir et valoir ce que de droit./-<br/>"
+
+#. module: grh
+#: selection:hr.employee.experiencepro,date:0
+#: selection:hr.employee.inspection,date_situation:0
+#: selection:hr.employee.sitadministrative,date_situation:0
+#: selection:hr.employee.situationactuelle,date_situation:0
+msgid "2008-2009"
+msgstr "2008-2009"
+
+#. module: grh
+#: selection:hr.employee.experiencepro,date:0
+#: selection:hr.employee.inspection,date_situation:0
+#: selection:hr.employee.sitadministrative,date_situation:0
+#: selection:hr.employee.situationactuelle,date_situation:0
+msgid "2009-2010"
+msgstr "2009-2010"
+
+#. module: grh
+#: selection:hr.employee.experiencepro,date:0
+#: selection:hr.employee.inspection,date_situation:0
+#: selection:hr.employee.sitadministrative,date_situation:0
+#: selection:hr.employee.situationactuelle,date_situation:0
+msgid "2010-2011"
+msgstr "2010-2011"
+
+#. module: grh
+#: selection:hr.employee.experiencepro,date:0
+#: selection:hr.employee.inspection,date_situation:0
+#: selection:hr.employee.sitadministrative,date_situation:0
+#: selection:hr.employee.situationactuelle,date_situation:0
+msgid "2011-2012"
+msgstr "2011-2012"
+
+#. module: grh
+#: selection:hr.employee.experiencepro,date:0
+#: selection:hr.employee.inspection,date_situation:0
+#: selection:hr.employee.sitadministrative,date_situation:0
+#: selection:hr.employee.situationactuelle,date_situation:0
+msgid "2012-2013"
+msgstr "2012-2013"
+
+#. module: grh
+#: selection:hr.employee.experiencepro,date:0
+#: selection:hr.employee.inspection,date_situation:0
+#: selection:hr.employee.sitadministrative,date_situation:0
+#: selection:hr.employee.situationactuelle,date_situation:0
+msgid "2013-2014"
+msgstr "2013-2014"
+
+#. module: grh
+#: selection:hr.employee.experiencepro,date:0
+#: selection:hr.employee.inspection,date_situation:0
+#: selection:hr.employee.sitadministrative,date_situation:0
+#: selection:hr.employee.situationactuelle,date_situation:0
+msgid "2014-2015"
+msgstr "2014-2015"
+
+#. module: grh
+#: selection:hr.employee.experiencepro,date:0
+#: selection:hr.employee.inspection,date_situation:0
+#: selection:hr.employee.sitadministrative,date_situation:0
+#: selection:hr.employee.situationactuelle,date_situation:0
+msgid "2015-2016"
+msgstr "2015-2016"
+
+#. module: grh
+#: selection:hr.employee.experiencepro,date:0
+#: selection:hr.employee.inspection,date_situation:0
+#: selection:hr.employee.sitadministrative,date_situation:0
+#: selection:hr.employee.situationactuelle,date_situation:0
+msgid "2016-2017"
+msgstr "2016-2017"
+
+#. module: grh
+#: selection:hr.employee.experiencepro,date:0
+#: selection:hr.employee.inspection,date_situation:0
+#: selection:hr.employee.sitadministrative,date_situation:0
+#: selection:hr.employee.situationactuelle,date_situation:0
+msgid "2017-2018"
+msgstr "2017-2018"
+
+#. module: grh
+#: selection:hr.employee.experiencepro,date:0
+#: selection:hr.employee.inspection,date_situation:0
+#: selection:hr.employee.sitadministrative,date_situation:0
+#: selection:hr.employee.situationactuelle,date_situation:0
+msgid "2018-2019"
+msgstr "2018-2019"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid ""
+"<br/>\n"
+"                                            Fait à"
+msgstr ""
+"<br/>\n"
+"                                            Fait à"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid ""
+"<br/>\n"
+"                               a exercé ses fonctions"
+msgstr ""
+"<br/>\n"
+"                               a exercé ses fonctions"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+msgid "<font style=\"border-bottom: 1px double black;\">ATTESTATION D'EMPLOI</font>"
+msgstr "<font style=\"border-bottom: 1px double black;\">ATTESTATION D'EMPLOI</font>"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_logement_template
+msgid "<font style=\"border-bottom: 1px double black;\">ATTESTATION DE LOGEMENT</font>"
+msgstr "<font style=\"border-bottom: 1px double black;\">ATTESTATION DE LOGEMENT</font>"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+msgid "<font style=\"border-bottom: 1px double black;\">ATTESTATION DE REVENU</font>"
+msgstr "<font style=\"border-bottom: 1px double black;\">ATTESTATION DE REVENU</font>"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+msgid "<font style=\"border-bottom: 1px double black;\">CERTIFICAT DE CESSATION DE PAIEMENT</font>"
+msgstr "<font style=\"border-bottom: 1px double black;\">CERTIFICAT DE CESSATION DE PAIEMENT</font>"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid "<font style=\"border-bottom: 1px double black;\">CERTIFICAT DE TRAVAIL</font>"
+msgstr "<font style=\"border-bottom: 1px double black;\">CERTIFICAT DE TRAVAIL</font>"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+msgid "<font style=\"border-bottom: 1px double black;line-height:1.6em;\">ATTESTATION DE NON ENDETTEMENT ET DE <br/> NON LICENCIEMENT</font>"
+msgstr "<font style=\"border-bottom: 1px double black;line-height:1.6em;\">ATTESTATION DE NON ENDETTEMENT ET DE <br/> NON LICENCIEMENT</font>"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_contract_line_form
+msgid "<span class=\"\"> Valeur </span>"
+msgstr "<span class=\"\"> Valeur </span>"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:65
+#: code:addons/grh/models/res_company.py:18
+#: model:ir.model.fields,field_description:grh.field_hr_employee_is_apepc
+#: model:ir.model.fields,field_description:grh.field_res_company_is_apepc
+#, python-format
+msgid "APEPC"
+msgstr "APEPC"
+
+#. module: grh
+#: selection:hr.employee.diplomes,mention:0
+msgid "ASSEZ BIEN"
+msgstr "ASSEZ BIEN"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+#: model:ir.ui.view,arch_db:grh.attestation_logement_template
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid "ASSOCIATION POUR LA PROMOTION"
+msgstr "ASSOCIATION POUR LA PROMOTION"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_contract_inherit_form
+msgid "AUTORISATION IND TRAVAIL"
+msgstr "AUTORISATION IND TRAVAIL"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:299
+#: model:ir.model.fields,field_description:grh.field_hr_employee_conjoints_reference_wedding
+#, python-format
+msgid "Acte de Mariage N°"
+msgstr "Acte de Mariage N°"
+
+#. module: grh
+#: selection:hr.contract.line,state:0
+msgid "Activé"
+msgstr "Activé"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:487
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_administration_origin
+#, python-format
+msgid "Administration d'origine"
+msgstr "Administration d'origine"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:51
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_address_personnel
+#, python-format
+msgid "Adresse : BP"
+msgstr "Adresse : BP"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:50
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_mail_personnel
+#, python-format
+msgid "Adresse électronique Personnelle"
+msgstr "Adresse électronique Personnelle"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_contract_line_tree
+msgid "Advantages"
+msgstr "Advantages"
+
+#. module: grh
+#: selection:hr.employee.sitadministrative,position_administrative:0
+msgid "Affectation"
+msgstr "Affectation"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_grh_reports
+msgid "Appliquer"
+msgstr "Appliquer"
+
+#. module: grh
+#: code:addons/grh/models/grh_reports.py:27
+#: model:ir.model.fields,field_description:grh.field_hr_grh_reports_is_company_dg_substitute_apply
+#, python-format
+msgid "Appliquer P.O dans les rapports"
+msgstr "Appliquer P.O dans les rapports"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:24
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_trial_appreciation
+#, python-format
+msgid "Appréciation Essaie"
+msgstr "Appréciation Essaie"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+#: model:ir.ui.view,arch_db:grh.attestation_logement_template
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid ""
+"Association pour la Promotion des EPC(APEPC) BP. 3945 - Libreville Gabon - Tél: (+241) 01 76 37 48/Fax (+241) 01 76 30 11<br/>\n"
+"                               Email: <font style=\"text-decoration:underline;color:blue;\">secretariat.apepc@apepc.org</font>"
+msgstr ""
+"Association pour la Promotion des EPC(APEPC) BP. 3945 - Libreville Gabon - Tél: (+241) 01 76 37 48/Fax (+241) 01 76 30 11<br/>\n"
+"                               Email: <font style=\"text-decoration:underline;color:blue;\">secretariat.apepc@apepc.org</font>"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+#: model:ir.ui.view,arch_db:grh.attestation_logement_template
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid ""
+"Association à but non lucratif <br/> Régie par la loi 35/62 du 10 décembre 1962<br/>\n"
+"                               Enregistrée sous le n° 146/MISPID/SG/ZER du 07/04/2011<br/> B.P. 3945 LIBREVILLE(GABON)"
+msgstr ""
+"Association à but non lucratif <br/> Régie par la loi 35/62 du 10 décembre 1962<br/>\n"
+"                               Enregistrée sous le n° 146/MISPID/SG/ZER du 07/04/2011<br/> B.P. 3945 LIBREVILLE(GABON)"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:25
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_attachment_ids
+#, python-format
+msgid "Attachments"
+msgstr "Pièces jointes"
+
+#. module: grh
+#: model:ir.actions.report,name:grh.attestation_revenu
+msgid "Attestation de revenu"
+msgstr "Attestation de revenu"
+
+#. module: grh
+#: model:ir.actions.report,name:grh.attestation_emploi
+msgid "Attestation emploi"
+msgstr "Attestation emploi"
+
+#. module: grh
+#: model:ir.actions.report,name:grh.attestation_logement
+msgid "Attestation logement"
+msgstr "Attestation logement"
+
+#. module: grh
+#: model:ir.actions.report,name:grh.attestation_n_endet_n_licen
+msgid "Attestation non endettement"
+msgstr "Attestation non endettement"
+
+#. module: grh
+#: selection:hr.employee.sanction,consequence_sanction:0
+#: selection:hr.employee.sitadministrative,administration_origin:0
+#: selection:hr.employee.sitadministrative,grade:0
+msgid "Autre"
+msgstr "Autre"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:38
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_avance_solde_tout_compte
+#, python-format
+msgid "Avance solde tout compte"
+msgstr "Avance solde tout compte"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:27
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_contract_line_ids
+#, python-format
+msgid "Avantages/Primes"
+msgstr "Avantages/Primes"
+
+#. module: grh
+#: selection:hr.employee.diplomes,mention:0
+msgid "BIEN"
+msgstr "BIEN"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:282
+#: model:ir.model.fields,field_description:grh.field_hr_employee_bank_bank_id
+#, python-format
+msgid "Banque"
+msgstr "Banque"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:39
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_employee_category
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_categorie_form
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_categorie_tree
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+#, python-format
+msgid "Catégorie Employée"
+msgstr "Catégorie Employée"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:260
+#: model:ir.model.fields,field_description:grh.field_hr_employee_categorie_parent_id
+#, python-format
+msgid "Catégorie Parent"
+msgstr "Catégorie Parent"
+
+#. module: grh
+#: model:ir.actions.report,name:grh.hr_cessation_payment
+msgid "Certificat de Cessation Payment"
+msgstr "Certificat de Cessation Payment"
+
+#. module: grh
+#: model:ir.actions.report,name:grh.hr_working_certificate
+msgid "Certificat de travail"
+msgstr "Certificat de travail"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:31
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_certifications
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_certification_form
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+#, python-format
+msgid "Certifications"
+msgstr "Certifications"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:491
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_classe
+#, python-format
+msgid "Classe"
+msgstr "Classe"
+
+#. module: grh
+#: model:ir.model.fields,field_description:grh.field_hr_employee_country_code
+#: model:ir.model.fields,field_description:grh.field_res_company_country_code
+msgid "Code Pays"
+msgstr "Code Pays"
+
+#. module: grh
+#: model:ir.model,name:grh.model_res_company
+msgid "Companies"
+msgstr "Sociétés"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+msgid "Compte banquaire (1)"
+msgstr "Compte banquaire (1)"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:30
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_competences
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_competence_form
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+#, python-format
+msgid "Compétences"
+msgstr "Compétences"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_conjoints_tree
+msgid "Conjoint(s)"
+msgstr "Conjoint(s)"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:27
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_conjoints_ids
+#: model:ir.ui.view,arch_db:grh.view_hr_contract_line_form
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_conjoints_form
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_diplome_form
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_formation_form
+#, python-format
+msgid "Conjoints"
+msgstr "Conjoints"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:90
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_consequence_sanction
+#, python-format
+msgid "Conséquence Sanction"
+msgstr "Conséquence Sanction"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:89
+#: code:addons/grh/models/hr_contract.py:140
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line_contract_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_contract_id
+#, python-format
+msgid "Contrat"
+msgstr "Contrat"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:84
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_cout_sanction
+#, python-format
+msgid "Coût Sanction"
+msgstr "Coût Sanction"
+
+#. module: grh
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_contract_nature_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_bank_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_categorie_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_certification_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_child_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_competence_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_conjoints_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_diplomes_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_experiencepro_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_formation_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_inspection_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_situationactuelle_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_stage_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_grh_reports_create_uid
+#: model:ir.model.fields,field_description:grh.field_hr_sanction_category_create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: grh
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_contract_nature_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_bank_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_categorie_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_certification_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_child_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_competence_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_conjoints_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_diplomes_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_experiencepro_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_formation_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_inspection_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_situationactuelle_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_stage_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_grh_reports_create_date
+#: model:ir.model.fields,field_description:grh.field_hr_sanction_category_create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_contract_inherit_form
+msgid "DEPARTS"
+msgstr "DEPARTS"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+#: model:ir.ui.view,arch_db:grh.attestation_logement_template
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid "DES ÉLÈVES PUBLIQUES CONVENTIONNÉES"
+msgstr "DES ÉLÈVES PUBLIQUES CONVENTIONNÉES"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:425
+#: model:ir.model.fields,field_description:grh.field_hr_employee_experiencepro_date
+#, python-format
+msgid "Date"
+msgstr "Date "
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:494
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_date_premier_service
+#, python-format
+msgid "Date 1er Service (Gab)"
+msgstr "Date 1er Service (Gab)"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:138
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line_date_attrib
+#, python-format
+msgid "Date Attribution"
+msgstr "Date Attribution"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:49
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_date_autorisation_ind_work
+#, python-format
+msgid "Date Autorisation"
+msgstr "Date Autorisation"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:34
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_date_depart
+#, python-format
+msgid "Date Depart"
+msgstr "Date Depart"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:531
+#: model:ir.model.fields,field_description:grh.field_hr_employee_inspection_date_dernier_inspection
+#, python-format
+msgid "Date Dernier Inspection"
+msgstr "Date Dernier Inspection"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:82
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_date_faute
+#, python-format
+msgid "Date Faute"
+msgstr "Date Faute"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:244
+#: model:ir.model.fields,field_description:grh.field_hr_employee_child_birthday
+#, python-format
+msgid "Date Naissance"
+msgstr "Date Naissance"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:85
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_date_sanction
+#, python-format
+msgid "Date Sanction"
+msgstr "Date Sanction"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:498
+#: code:addons/grh/models/hr_employee.py:530
+#: code:addons/grh/models/hr_employee.py:569
+#: model:ir.model.fields,field_description:grh.field_hr_employee_inspection_date_situation
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_date_situation
+#: model:ir.model.fields,field_description:grh.field_hr_employee_situationactuelle_date_situation
+#, python-format
+msgid "Date Situation"
+msgstr "Date Situation"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:392
+#: model:ir.model.fields,field_description:grh.field_hr_employee_stage_date_stage
+#, python-format
+msgid "Date Stage"
+msgstr "Date Stage"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:86
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_date_validation
+#, python-format
+msgid "Date Validation Sanction"
+msgstr "Date Validation Sanction"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:331
+#: model:ir.model.fields,field_description:grh.field_hr_employee_certification_date_certification
+#, python-format
+msgid "Date certification"
+msgstr "Date certification"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:364
+#: model:ir.model.fields,field_description:grh.field_hr_employee_diplomes_date_obtention
+#, python-format
+msgid "Date d'obtention"
+msgstr "Date d'obtention"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:35
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_date_debut_preavis
+#, python-format
+msgid "Date début préavis"
+msgstr "Date début préavis"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:36
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_date_fin_preavis
+#, python-format
+msgid "Date fin préavis"
+msgstr "Date fin préavis"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:379
+#: model:ir.model.fields,field_description:grh.field_hr_employee_formation_date_formation
+#, python-format
+msgid "Date formation"
+msgstr "Date formation"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:490
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_date_promotion_echellon
+#, python-format
+msgid "Date promotion d'échellon"
+msgstr "Date promotion d'échellon"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:83
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_degre_gravite
+#, python-format
+msgid "Degré Gravité"
+msgstr "Degré Gravité"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:493
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_dernier_note_administrative
+#, python-format
+msgid "Dernière note Administrative"
+msgstr "Dernière note Administrative"
+
+#. module: grh
+#: selection:hr.contract.line,state:0
+msgid "Desactivé"
+msgstr "Desactivé"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:80
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_description_faute
+#, python-format
+msgid "Description "
+msgstr "Description "
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:28
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_diplome_ids
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+#, python-format
+msgid "Diplomes"
+msgstr "Diplomes"
+
+#. module: grh
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_contract_nature_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_employee_bank_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_employee_categorie_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_employee_certification_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_employee_child_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_employee_competence_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_employee_conjoints_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_employee_diplomes_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_employee_experiencepro_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_employee_formation_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_employee_inspection_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_employee_situationactuelle_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_employee_stage_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_grh_reports_display_name
+#: model:ir.model.fields,field_description:grh.field_hr_sanction_category_display_name
+msgid "Display Name"
+msgstr "Nom à afficher"
+
+#. module: grh
+#: selection:hr.employee.sitadministrative,position_administrative:0
+msgid "Disponibilité"
+msgstr "Disponibilité"
+
+#. module: grh
+#: code:addons/grh/models/grh_reports.py:24
+#: model:ir.model.fields,field_description:grh.field_hr_grh_reports_name
+#, python-format
+msgid "Document pour impression"
+msgstr "Document pour impression"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+msgid "Documents"
+msgstr "Documents"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:332
+#: model:ir.model.fields,field_description:grh.field_hr_employee_certification_domaine_certification
+#, python-format
+msgid "Domaine Certification"
+msgstr "Domaine Certification"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:380
+#: model:ir.model.fields,field_description:grh.field_hr_employee_formation_domaine_formation
+#, python-format
+msgid "Domaine formation"
+msgstr "Domaine formation"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:50
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_duree_autorisation_ind_work
+#, python-format
+msgid "Durée de validité (en année)"
+msgstr "Durée de validité (en année)"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:394
+#: model:ir.model.fields,field_description:grh.field_hr_employee_stage_duree_stage
+#, python-format
+msgid "Durée stage"
+msgstr "Durée stage"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:497
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_departement
+#, python-format
+msgid "Département de rattachement en france ou circonscription scolaire au Gabon"
+msgstr "Département de rattachement en france ou circonscription scolaire au Gabon"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:566
+#: model:ir.model.fields,field_description:grh.field_hr_employee_situationactuelle_date_debut_situation
+#, python-format
+msgid "Dépuis le"
+msgstr "Dépuis le"
+
+#. module: grh
+#: selection:hr.employee.sitadministrative,position_administrative:0
+msgid "Détachement"
+msgstr "Détachement"
+
+#. module: grh
+#: selection:hr.employee.sitadministrative,position_administrative:0
+msgid "Détachement MAE"
+msgstr "Détachement MAE"
+
+#. module: grh
+#: selection:hr.employee.sitadministrative,position_administrative:0
+msgid "Détachement direct"
+msgstr "Détachement direct"
+
+#. module: grh
+#: selection:hr.employee.diplomes,mention:0
+msgid "EXCELLENT"
+msgstr "EXCELLENT"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:489
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_echellon
+#, python-format
+msgid "Echellon"
+msgstr "Echellon"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:564
+#: model:ir.model.fields,field_description:grh.field_hr_employee_situationactuelle_ecole
+#, python-format
+msgid "Ecole"
+msgstr "Ecole"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:246
+#: model:ir.model.fields,field_description:grh.field_hr_employee_child_school
+#, python-format
+msgid "Ecole fréquentée "
+msgstr "Ecole fréquentée "
+
+#. module: grh
+#: model:ir.actions.act_window,name:grh.action_view_hr_grh_reports
+#: model:ir.ui.view,arch_db:grh.view_hr_grh_reports
+msgid "Elements Rapports"
+msgstr "Elements Rapports"
+
+#. module: grh
+#: code:addons/grh/models/ged.py:26 model:ir.model,name:grh.model_hr_employee
+#: model:ir.model.fields,field_description:grh.field_ged_documents_employee_id
+#, python-format
+msgid "Employee"
+msgstr "Employé"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_contract
+msgid "Employee Contract"
+msgstr "Contrat de l'employé"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:298
+#: model:ir.model.fields,field_description:grh.field_hr_employee_conjoints_company
+#, python-format
+msgid "Employeur du conjoint"
+msgstr "Employeur du conjoint"
+
+#. module: grh
+#: model:ir.model.fields,field_description:grh.field_hr_employee_certification_employee_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_competence_employee_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_conjoints_employee_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_diplomes_employee_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_experiencepro_employee_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_formation_employee_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_inspection_employee_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_employee_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_situationactuelle_employee_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_stage_employee_id
+msgid "Employé"
+msgstr "Employé"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:26
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_child_ids
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_child_form
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+#, python-format
+msgid "Enfants"
+msgstr "Enfants"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:29
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_is_salaried
+#, python-format
+msgid "Est salarié de la structure"
+msgstr "Est salarié de la structure"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:427
+#: model:ir.model.fields,field_description:grh.field_hr_employee_experiencepro_lieu
+#, python-format
+msgid "Etablissement/Société"
+msgstr "Etablissement/Société"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:137
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line_state
+#, python-format
+msgid "Etat"
+msgstr "Etat"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_experience_form
+msgid "Expérience Professionelle"
+msgstr "Expérience Professionelle"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:41
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_employee_experience_pro_ids
+#, python-format
+msgid "Expérience Professionnelle"
+msgstr "Expérience Professionnelle"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_experiencepro_tree
+msgid "Expériences Professionelle"
+msgstr "Expériences Professionelle"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+msgid "Expériences professionelle"
+msgstr "Expériences professionelle"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+msgid "FCFA ("
+msgstr "FCFA ("
+
+#. module: grh
+#: selection:hr.contract.line,type:0
+msgid "FINANCIER"
+msgstr "FINANCIER"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+#: model:ir.ui.view,arch_db:grh.attestation_logement_template
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+msgid "Fait à"
+msgstr "Fait à"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+msgid "Fcfa,("
+msgstr "Fcfa,("
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_grh_reports
+msgid "Fermer"
+msgstr "Fermer"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:565
+#: model:ir.model.fields,field_description:grh.field_hr_employee_situationactuelle_fonction_exacte
+#, python-format
+msgid "Fonction Exacte"
+msgstr "Fonction Exacte"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:426
+#: model:ir.model.fields,field_description:grh.field_hr_employee_experiencepro_fonction_exercee
+#, python-format
+msgid "Fonction exercées"
+msgstr "Fonction exercées"
+
+#. module: grh
+#: selection:hr.employee.sitadministrative,administration_origin:0
+#: selection:hr.employee.sitadministrative,type_fonctionnaire:0
+msgid "Fonctionnaire éducation nationale française"
+msgstr "Fonctionnaire éducation nationale française"
+
+#. module: grh
+#: selection:hr.employee.sitadministrative,administration_origin:0
+#: selection:hr.employee.sitadministrative,type_fonctionnaire:0
+msgid "Fonctionnaire éducation nationale gabonaise"
+msgstr "Fonctionnaire éducation nationale gabonaise"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:29
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_formation_ids
+#, python-format
+msgid "Formation"
+msgstr "Formation"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+msgid "Formations"
+msgstr "Formations"
+
+#. module: grh
+#: selection:hr.employee.child,sexe:0
+msgid "Féminin"
+msgstr "Féminin"
+
+#. module: grh
+#: model:ir.module.category,name:grh.grh_group_category
+msgid "G.R.H "
+msgstr "G.R.H "
+
+#. module: grh
+#: model:res.groups,comment:grh.group_manager
+msgid "Gestionnaire ressources humains"
+msgstr "Gestionnaire ressources humains"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:488
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_grade
+#, python-format
+msgid "Grade"
+msgstr "Grade"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_department
+msgid "HR Department"
+msgstr "Département RH"
+
+#. module: grh
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line_id
+#: model:ir.model.fields,field_description:grh.field_hr_contract_nature_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_bank_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_categorie_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_certification_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_child_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_competence_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_conjoints_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_diplomes_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_experiencepro_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_formation_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_inspection_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_situationactuelle_id
+#: model:ir.model.fields,field_description:grh.field_hr_employee_stage_id
+#: model:ir.model.fields,field_description:grh.field_hr_grh_reports_id
+#: model:ir.model.fields,field_description:grh.field_hr_sanction_category_id
+msgid "ID"
+msgstr "ID"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+msgid "INSPECTIONS"
+msgstr "INSPECTIONS"
+
+#. module: grh
+#: selection:hr.employee.child,sexe:0
+msgid "Inconnu"
+msgstr "Inconnu"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:40
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_indemnite
+#, python-format
+msgid "Indemnité"
+msgstr "Indemnité"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:46
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_indemnite_percue
+#, python-format
+msgid "Indemnité perçue"
+msgstr "Indemnité perçue"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:492
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_indice
+#, python-format
+msgid "Indice"
+msgstr "Indice"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_formation_date_formation
+msgid "Indique la date de fin de formation"
+msgstr "Indique la date de fin de formation"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_contract_x_indemnite_percue
+msgid "Indique la renumération d'une fonction de l'etat"
+msgstr "Indique la renumération d'une fonction de l'etat"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_categorie_name
+msgid "Indique le nom de la catégorie d'un employée "
+msgstr "Indique le nom de la catégorie d'un employée "
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_res_company_is_apepc
+msgid "Indique si la structure est l'APEPC, permet d'afficher certains champs spécifiques à l'apepc"
+msgstr "Indique si la structure est l'APEPC, permet d'afficher certains champs spécifiques à l'apepc"
+
+#. module: grh
+#: model:ir.ui.menu,name:grh.menu_res_general_settings
+msgid "Infos Société"
+msgstr "Infos Société"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_inspection_form
+msgid "Inspection"
+msgstr "Inspection"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:43
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_employee_inspection_ids
+#, python-format
+msgid "Inspection Employée"
+msgstr "Inspection Employée"
+
+#. module: grh
+#: selection:hr.employee.sitadministrative,grade:0
+msgid "Instituteur"
+msgstr "Instituteur"
+
+#. module: grh
+#: selection:hr.employee.sitadministrative,grade:0
+msgid "Instituteur principal"
+msgstr "Instituteur principal"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:391
+#: model:ir.model.fields,field_description:grh.field_hr_employee_stage_name
+#, python-format
+msgid "Intitulé"
+msgstr "Intitulé"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+#: model:ir.ui.view,arch_db:grh.attestation_logement_template
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+msgid "L'Association pour la Promotion des Ecoles Publiques Conventionnées (A.P.E.P.C), représentée par son Président, Monsieur"
+msgstr "L'Association pour la Promotion des Ecoles Publiques Conventionnées (A.P.E.P.C), représentée par son Président, Monsieur"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid "L'Association pour la Promotion des Ecoles Publiques Conventionnées, représentée par son Président, Monsieur"
+msgstr "L'Association pour la Promotion des Ecoles Publiques Conventionnées, représentée par son Président, Monsieur"
+
+#. module: grh
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_contract_nature___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_employee_bank___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_employee_categorie___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_employee_certification___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_employee_child___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_employee_competence___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_employee_conjoints___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_employee_diplomes___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_employee_experiencepro___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_employee_formation___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_employee_inspection___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_employee_situationactuelle___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_employee_stage___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_grh_reports___last_update
+#: model:ir.model.fields,field_description:grh.field_hr_sanction_category___last_update
+msgid "Last Modified on"
+msgstr "Dernière modification le"
+
+#. module: grh
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_contract_nature_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_bank_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_categorie_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_certification_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_child_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_competence_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_conjoints_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_diplomes_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_experiencepro_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_formation_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_inspection_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_situationactuelle_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_employee_stage_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_grh_reports_write_uid
+#: model:ir.model.fields,field_description:grh.field_hr_sanction_category_write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: grh
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_contract_nature_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_bank_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_categorie_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_certification_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_child_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_competence_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_conjoints_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_diplomes_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_experiencepro_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_formation_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_inspection_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_situationactuelle_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_employee_stage_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_grh_reports_write_date
+#: model:ir.model.fields,field_description:grh.field_hr_sanction_category_write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_logement_template
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid "Le président <br/><br/><br/><br/>"
+msgstr "Le président <br/><br/><br/><br/>"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_child_employee_id
+msgid "Le père ou la mère de l'enfant"
+msgstr "Le père ou la mère de l'enfant"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_bank_employee_id
+msgid "Le titulaire du compte"
+msgstr "Le titulaire du compte"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:330
+#: model:ir.model.fields,field_description:grh.field_hr_employee_certification_name
+#, python-format
+msgid "Libellé certification"
+msgstr "Libellé certification"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:311
+#: model:ir.model.fields,field_description:grh.field_hr_employee_competence_name
+#, python-format
+msgid "Libellé compétence"
+msgstr "Libellé compétence"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:363
+#: model:ir.model.fields,field_description:grh.field_hr_employee_diplomes_name
+#, python-format
+msgid "Libellé diplôme"
+msgstr "Libellé diplôme"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:378
+#: model:ir.model.fields,field_description:grh.field_hr_employee_formation_name
+#, python-format
+msgid "Libellé formation"
+msgstr "Libellé formation"
+
+#. module: grh
+#: selection:hr.employee.sanction,consequence_sanction:0
+msgid "Licencement"
+msgstr "Licencement"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:245
+#: model:ir.model.fields,field_description:grh.field_hr_employee_child_place_of_birth
+#, python-format
+msgid "Lieu de Naissance"
+msgstr "Lieu de Naissance"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:38
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_place_of_districk
+#, python-format
+msgid "Lieu dit "
+msgstr "Lieu dit "
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:393
+#: model:ir.model.fields,field_description:grh.field_hr_employee_stage_lieu_stage
+#, python-format
+msgid "Lieu stage"
+msgstr "Lieu stage"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_certification_tree
+msgid "Liste des Certifications"
+msgstr "Liste des Certifications"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_diplome_tree
+msgid "Liste des Diplômes"
+msgstr "Liste des Diplômes"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_child_tree
+msgid "Liste des Enfants"
+msgstr "Liste des Enfants"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_formation_tree
+msgid "Liste des Formations"
+msgstr "Liste des Formations"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_inspection_tree
+msgid "Liste des Inspections"
+msgstr "Liste des Inspections"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_sanction_tree
+msgid "Liste des Sanctions"
+msgstr "Liste des Sanctions"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_stage_tree
+msgid "Liste des Stages"
+msgstr "Liste des Stages"
+
+#. module: grh
+#: selection:hr.contract.line,type:0
+msgid "MATERIEL"
+msgstr "MATERIEL"
+
+#. module: grh
+#: model:res.groups,name:grh.group_manager
+msgid "Manager"
+msgstr "Gestionnaire"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:59
+#, python-format
+msgid "Marital Status"
+msgstr "Statut Matrimonial"
+
+#. module: grh
+#: selection:hr.employee.child,sexe:0
+msgid "Masculin"
+msgstr "Masculin"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:365
+#: model:ir.model.fields,field_description:grh.field_hr_employee_diplomes_mention
+#, python-format
+msgid "Mention"
+msgstr "Mention"
+
+#. module: grh
+#: selection:hr.employee.sanction,consequence_sanction:0
+msgid "Mise à pied"
+msgstr "Mise à pied"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:135
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line_amount
+#, python-format
+msgid "Montant (% au salaire de base)"
+msgstr "Montant (% au salaire de base)"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:37
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_solde_tout_compte
+#, python-format
+msgid "Montant solde de tout compte"
+msgstr "Montant solde de tout compte"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:33
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_motif_depart
+#, python-format
+msgid "Motif Depart"
+msgstr "Motif Depart"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:21
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_motif_prolongation
+#, python-format
+msgid "Motif Prolongation Essaie"
+msgstr "Motif Prolongation Essaie"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:19
+#: code:addons/grh/models/hr_contract.py:66
+#: model:ir.model.fields,field_description:grh.field_hr_contract_nature_name
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_nature_id
+#, python-format
+msgid "Nature Contrat"
+msgstr "Nature Contrat"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:567
+#: model:ir.model.fields,field_description:grh.field_hr_employee_situationactuelle_niveau_enseignement
+#, python-format
+msgid "Niveau d'enseignement"
+msgstr "Niveau d'enseignement"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:259
+#: model:ir.model.fields,field_description:grh.field_hr_employee_categorie_complete_name
+#, python-format
+msgid "Nom"
+msgstr "Nom"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+msgid "Nom  prénom"
+msgstr "Nom  prénom"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:133
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line_name
+#, python-format
+msgid "Nom Avantage"
+msgstr "Nom Avantage"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:258
+#: model:ir.model.fields,field_description:grh.field_hr_employee_categorie_name
+#, python-format
+msgid "Nom Catégorie"
+msgstr "Nom Catégorie"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:533
+#: model:ir.model.fields,field_description:grh.field_hr_employee_inspection_nom_inspecteur
+#, python-format
+msgid "Nom Inspecteur"
+msgstr "Nom Inspecteur"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:53
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_personne_a_prevenir_name
+#, python-format
+msgid "Nom Personne à prévenir"
+msgstr "Nom Personne à prévenir"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:79
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_nom_faute
+#, python-format
+msgid "Nom Sanction"
+msgstr "Nom Sanction"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:48
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_nom_de_jeune_fille
+#, python-format
+msgid "Nom de Jeune fille"
+msgstr "Nom de Jeune fille"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:63
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_mother_name
+#, python-format
+msgid "Nom de la mére"
+msgstr "Nom de la mére"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:295
+#: model:ir.model.fields,field_description:grh.field_hr_employee_conjoints_name
+#, python-format
+msgid "Nom du Conjoint"
+msgstr "Nom du Conjoint"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:25
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_name_user_decided
+#, python-format
+msgid "Nom du décideur"
+msgstr "Nom du décideur"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:62
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_father_name
+#, python-format
+msgid "Nom du père"
+msgstr "Nom du père"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:240
+#: model:ir.model.fields,field_description:grh.field_hr_employee_child_name
+#, python-format
+msgid "Nom enfant"
+msgstr "Nom enfant"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:32
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_child_number
+#, python-format
+msgid "Nombre d'enfants"
+msgstr "Nombre d'enfants"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:33
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_conjoints_number
+#, python-format
+msgid "Nombre de conjoints"
+msgstr "Nombre de conjoints"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:532
+#: model:ir.model.fields,field_description:grh.field_hr_employee_inspection_note_inspection
+#, python-format
+msgid "Note Inspection /20"
+msgstr "Note Inspection /20"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_contract_x_new_trial_date_start
+msgid "Nouvelle date début de prolongation contrat"
+msgstr "Nouvelle date début de prolongation contrat"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_contract_x_new_trial_date_end
+msgid "Nouvelle date fin de prolongation contrat"
+msgstr "Nouvelle date fin de prolongation contrat"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_contract_inherit_form
+msgid "Nouvelle durée"
+msgstr "Nouvelle durée"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:24
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_attachment_number
+#, python-format
+msgid "Number of Attachments"
+msgstr "Nombre de documents joints"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:60
+#, python-format
+msgid "Number of Children"
+msgstr "Nombre d'enfants"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:48
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_numero_autorisation_ind_work
+#, python-format
+msgid "Numéro"
+msgstr "Numéro"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_x_resident_permit
+msgid "Numéro Carte de Séjour"
+msgstr "Numéro Carte de Séjour"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:46
+#: code:addons/grh/models/hr_employee.py:495
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_matricule
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_matricule
+#, python-format
+msgid "Numéro Matricule"
+msgstr "Numéro Matricule"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_x_bank_account_id
+msgid "Numéro compte bancaire"
+msgstr "Numéro compte bancaire"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:280
+#: model:ir.model.fields,field_description:grh.field_hr_employee_bank_name
+#, python-format
+msgid "Numéro de Compte"
+msgstr "Numéro de Compte"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:35
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_bank_account_id
+#, python-format
+msgid "Numéro de Compte Bancaire (2)"
+msgstr "Numéro de Compte Bancaire (2)"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+msgid "N° C.N.I"
+msgstr "N° C.N.I"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:34
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_resident_permit
+#, python-format
+msgid "N° Carte de Séjour"
+msgstr "N° Carte de Séjour"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+msgid "N° Passport"
+msgstr "N° Passport"
+
+#. module: grh
+#: selection:hr.employee.diplomes,mention:0
+msgid "PARFAIT"
+msgstr "PARFAIT"
+
+#. module: grh
+#: selection:hr.employee.diplomes,mention:0
+msgid "PASSABLE"
+msgstr "PASSABLE"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_contract_inherit_form
+msgid "PRIMES"
+msgstr "PRIMES"
+
+#. module: grh
+#: model:ir.model.fields,field_description:grh.field_hr_employee_child_employee_id
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+msgid "Parent"
+msgstr "Parent"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:429
+#: model:ir.model.fields,field_description:grh.field_hr_employee_experiencepro_pays
+#, python-format
+msgid "Pays"
+msgstr "Pays"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:139
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line_signatory
+#, python-format
+msgid "Personne Signataire"
+msgstr "Personne Signataire"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:333
+#: model:ir.model.fields,field_description:grh.field_hr_employee_certification_certificateur
+#, python-format
+msgid "Personne/Structure Certificateur"
+msgstr "Personne/Structure Certificateur"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:381
+#: model:ir.model.fields,field_description:grh.field_hr_employee_formation_formateur
+#, python-format
+msgid "Personne/Structure Formateur"
+msgstr "Personne/Structure Formateur"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:496
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_position_administrative
+#, python-format
+msgid "Position Administrative"
+msgstr "Position Administrative"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+msgid "Pour Le"
+msgstr "Pour Le"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:136
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line_amount_rate
+#, python-format
+msgid "Pourcentage"
+msgstr "Pourcentage"
+
+#. module: grh
+#: selection:hr.employee.sitadministrative,grade:0
+msgid "Professeur des écoles"
+msgstr "Professeur des écoles"
+
+#. module: grh
+#: selection:hr.employee.sitadministrative,grade:0
+msgid "Professeur des écoles HC"
+msgstr "Professeur des écoles HC"
+
+#. module: grh
+#: selection:hr.employee.sitadministrative,grade:0
+msgid "Professeur du second degré"
+msgstr "Professeur du second degré"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:297
+#: model:ir.model.fields,field_description:grh.field_hr_employee_conjoints_profession
+#, python-format
+msgid "Profession du conjoint"
+msgstr "Profession du conjoint"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:20
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_is_prolonged
+#, python-format
+msgid "Prolongé ce contrat ?"
+msgstr "Prolongé ce contrat ?"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:241
+#: code:addons/grh/models/hr_employee.py:296
+#: model:ir.model.fields,field_description:grh.field_hr_employee_child_surname
+#: model:ir.model.fields,field_description:grh.field_hr_employee_conjoints_surname
+#, python-format
+msgid "Prénom"
+msgstr "Prénom"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:37
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_districk
+#, python-format
+msgid "Quartier"
+msgstr "Quartier"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_x_districk
+msgid "Quartier habité par l'employée"
+msgstr "Quartier habité par l'employée"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:242
+#: model:ir.model.fields,field_description:grh.field_hr_employee_child_rang
+#, python-format
+msgid "Rang de l'enfant"
+msgstr "Rang de l'enfant"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:301
+#: model:ir.model.fields,field_description:grh.field_hr_employee_conjoints_rang
+#, python-format
+msgid "Rang de la conjointe"
+msgstr "Rang de la conjointe"
+
+#. module: grh
+#: model:ir.ui.menu,name:grh.menu_grh_reports_root
+#: model:ir.ui.menu,name:grh.menu_hr_payslip_simulation
+msgid "Rapports"
+msgstr "Rapports"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:39
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_reste_solde_tout_compte
+#, python-format
+msgid "Reste solde tout compte"
+msgstr "Reste solde tout compte"
+
+#. module: grh
+#: selection:hr.employee.sitadministrative,position_administrative:0
+msgid "Retraite"
+msgstr "Retraite"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:141
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line_hr_salary_id
+#, python-format
+msgid "Règle Salariale"
+msgstr "Règle Salariale"
+
+#. module: grh
+#: code:addons/grh/models/grh_reports.py:25
+#: model:ir.model.fields,field_description:grh.field_hr_grh_reports_company_dg
+#, python-format
+msgid "Répresentant Société dans les rapports"
+msgstr "Répresentant Société dans les rapports"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_contract_inherit_form
+msgid "SANCTIONS"
+msgstr "SANCTIONS"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+msgid "SITUATION ACTUELLE"
+msgstr "SITUATION ACTUELLE"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_form
+msgid "SITUATION ADMINISTRATIVE"
+msgstr "SITUATION ADMINISTRATIVE"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_contract_inherit_form
+msgid "Salaire brut"
+msgstr "Salaire brut"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_sanction_form
+msgid "Sanction"
+msgstr "Sanction"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:87
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_commenditaire
+#, python-format
+msgid "Sanction demandé par"
+msgstr "Sanction demandé par"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:88
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_personne_validee
+#, python-format
+msgid "Sanction validé par "
+msgstr "Sanction validé par "
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:26
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_sanction_ids
+#, python-format
+msgid "Sanctions"
+msgstr "Sanctions"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:243
+#: model:ir.model.fields,field_description:grh.field_hr_employee_child_sexe
+#, python-format
+msgid "Sexe"
+msgstr "Sexe"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:51
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_signataire_autorisation_ind
+#, python-format
+msgid "Signataire Autorisation"
+msgstr "Signataire Autorisation"
+
+#. module: grh
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_employee_sit_actuel
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_sitactuelle_form
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_sitactuelle_tree
+msgid "Situation Actuelle"
+msgstr "Situation Actuelle"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:42
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_employee_sit_administrative_ids
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_sitadministrative_form
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_sitadministrative_tree
+#, python-format
+msgid "Situation Administrative"
+msgstr "Situation Administrative"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:40
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_employee_stage_ids
+#: model:ir.ui.view,arch_db:grh.view_hr_employee_stage_form
+#, python-format
+msgid "Stages"
+msgstr "Etapes"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:55
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_statut_employee
+#, python-format
+msgid "Statut employée"
+msgstr "Statut employée"
+
+#. module: grh
+#: code:addons/grh/models/grh_reports.py:26
+#: model:ir.model.fields,field_description:grh.field_hr_grh_reports_company_dg_substitute
+#, python-format
+msgid "Subtituant Dirigeant pour P.O"
+msgstr "Subtituant Dirigeant pour P.O"
+
+#. module: grh
+#: selection:hr.employee.diplomes,mention:0
+msgid "TRES BIEN"
+msgstr "TRES BIEN"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:281
+#: model:ir.model.fields,field_description:grh.field_hr_employee_bank_employee_id
+#, python-format
+msgid "Titulaire de Compte"
+msgstr "Titulaire de Compte"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:134
+#: model:ir.model.fields,field_description:grh.field_hr_contract_line_type
+#, python-format
+msgid "Type"
+msgstr "Type"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:486
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sitadministrative_type_fonctionnaire
+#, python-format
+msgid "Type Fonctionnaire"
+msgstr "Type Fonctionnaire"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:81
+#: code:addons/grh/models/hr_contract.py:99
+#: model:ir.model.fields,field_description:grh.field_hr_employee_sanction_type_sanction
+#: model:ir.model.fields,field_description:grh.field_hr_sanction_category_name
+#, python-format
+msgid "Type Sanction"
+msgstr "Type Sanction"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:300
+#: model:ir.model.fields,field_description:grh.field_hr_employee_conjoints_telephone
+#, python-format
+msgid "Téléphone"
+msgstr "Téléphone"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:54
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_personne_a_prevenir_phone
+#, python-format
+msgid "Téléphone Personne à prévenir"
+msgstr "Téléphone Personne à prévenir"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:49
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_phone_personnel
+#, python-format
+msgid "Téléphone Personnel"
+msgstr "Téléphone Personnel"
+
+#. module: grh
+#: model:res.groups,name:grh.group_user
+msgid "User"
+msgstr "Utilisateur"
+
+#. module: grh
+#: model:res.groups,comment:grh.group_user
+msgid "Utilisateur ressources humains"
+msgstr "Utilisateur ressources humains"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:428
+#: model:ir.model.fields,field_description:grh.field_hr_employee_experiencepro_ville
+#, python-format
+msgid "Ville"
+msgstr "Ville"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:36
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_city
+#, python-format
+msgid "Ville "
+msgstr "Ville "
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_x_city
+msgid "Ville d'habité par l'employée"
+msgstr "Ville d'habité par l'employée"
+
+#. module: grh
+#: code:addons/grh/models/hr_employee.py:226
+#: model:ir.model.fields,field_description:grh.field_hr_department_x_city
+#, python-format
+msgid "Ville ou Quartier"
+msgstr "Ville ou Quartier"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_department_x_city
+msgid "Ville ou Quartier ou est situé le department"
+msgstr "Ville ou Quartier ou est situé le department"
+
+#. module: grh
+#: code:addons/grh/models/hr_contract.py:56
+#, python-format
+msgid "Wage"
+msgstr "Wage"
+
+#. module: grh
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_new_trial_date_end
+msgid "X New Trial Date End"
+msgstr "X New Trial Date End"
+
+#. module: grh
+#: model:ir.model.fields,field_description:grh.field_hr_contract_x_new_trial_date_start
+msgid "X New Trial Date Start"
+msgstr "X New Trial Date Start"
+
+#. module: grh
+#: model:ir.model.fields,field_description:grh.field_hr_employee_x_test_file_is_alert
+msgid "X Test File Is Alert"
+msgstr "X Test File Is Alert"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+msgid "a débuté ses fonctions le"
+msgstr "a débuté ses fonctions le"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_logement_template
+msgid ""
+"a été recrutée par nos services  en\n"
+"                               qualité"
+msgstr ""
+"a été recrutée par nos services  en\n"
+"                               qualité"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+msgid "a été recrutée par nos services  en qualité"
+msgstr "a été recrutée par nos services  en qualité"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+msgid "atteste que"
+msgstr "atteste que"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid "au"
+msgstr "au"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+msgid ""
+"avec l'APEPC,\n"
+"                               n'est redevable à cette date d'aucune somme envers le Fonds des Ecoles Publiques Conventionnées. Et"
+msgstr ""
+"avec l'APEPC,\n"
+"                               n'est redevable à cette date d'aucune somme envers le Fonds des Ecoles Publiques Conventionnées. Et"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid "certifie que <br/>"
+msgstr "certifie que <br/>"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid "dans le réseau des Ecoles Publiques Conventionnées du Gabon du"
+msgstr "dans le réseau des Ecoles Publiques Conventionnées du Gabon du"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+#: model:ir.ui.view,arch_db:grh.attestation_logement_template
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid "de"
+msgstr "de"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+msgid "de l'Ecole Publique Conventionnée"
+msgstr "de l'Ecole Publique Conventionnée"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+msgid "depuis le"
+msgstr "depuis le"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+msgid "en qualité"
+msgstr "en qualité"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+msgid ""
+"est\n"
+"                               toujours en poste.<br/>\n"
+"                                        En foi de quoi, la présente attestation lui est délivrée pour servir et valoir ce que de droit./-<br/>"
+msgstr ""
+"est\n"
+"                               toujours en poste.<br/>\n"
+"                                        En foi de quoi, la présente attestation lui est délivrée pour servir et valoir ce que de droit./-<br/>"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+msgid "et PO/<br/>"
+msgstr "et PO/<br/>"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+msgid ""
+"et est toujours en poste.<br/>\n"
+"                                        En foi de quoi, la présente attestation lui est délivrée pour servir et valoir ce que de droit./-<br/>"
+msgstr ""
+"et est toujours en poste.<br/>\n"
+"                                        En foi de quoi, la présente attestation lui est délivrée pour servir et valoir ce que de droit./-<br/>"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+msgid "exerce ses fonctions à l'Ecole Publique Conventionnée"
+msgstr "exerce ses fonctions à l'Ecole Publique Conventionnée"
+
+#. module: grh
+#: model:ir.model,name:grh.model_ged_documents
+msgid "ged.documents"
+msgstr "ged.documents"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_contract_line
+msgid "hr.contract.line"
+msgstr "hr.contract.line"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_contract_nature
+msgid "hr.contract.nature"
+msgstr "hr.contract.nature"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_employee_bank
+msgid "hr.employee.bank"
+msgstr "hr.employee.bank"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_employee_categorie
+msgid "hr.employee.categorie"
+msgstr "hr.employee.categorie"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_employee_certification
+msgid "hr.employee.certification"
+msgstr "hr.employee.certification"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_employee_child
+msgid "hr.employee.child"
+msgstr "hr.employee.child"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_employee_competence
+msgid "hr.employee.competence"
+msgstr "hr.employee.competence"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_employee_conjoints
+msgid "hr.employee.conjoints"
+msgstr "hr.employee.conjoints"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_employee_diplomes
+msgid "hr.employee.diplomes"
+msgstr "hr.employee.diplomes"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_employee_experiencepro
+msgid "hr.employee.experiencepro"
+msgstr "hr.employee.experiencepro"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_employee_formation
+msgid "hr.employee.formation"
+msgstr "hr.employee.formation"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_employee_inspection
+msgid "hr.employee.inspection"
+msgstr "hr.employee.inspection"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_employee_sanction
+msgid "hr.employee.sanction"
+msgstr "hr.employee.sanction"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_employee_sitadministrative
+msgid "hr.employee.sitadministrative"
+msgstr "hr.employee.sitadministrative"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_employee_situationactuelle
+msgid "hr.employee.situationactuelle"
+msgstr "hr.employee.situationactuelle"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_employee_stage
+msgid "hr.employee.stage"
+msgstr "hr.employee.stage"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_grh_reports
+msgid "hr.grh.reports"
+msgstr "hr.grh.reports"
+
+#. module: grh
+#: model:ir.model,name:grh.model_hr_sanction_category
+msgid "hr.sanction.category"
+msgstr "hr.sanction.category"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_child_school
+msgid "indique l'école fréquenté par l'enfant au moment actuel"
+msgstr "indique l'école fréquenté par l'enfant au moment actuel"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_inspection_date_situation
+#: model:ir.model.fields,help:grh.field_hr_employee_sitadministrative_date_situation
+#: model:ir.model.fields,help:grh.field_hr_employee_situationactuelle_date_situation
+msgid "indique la date actuelle (année) de la situation administrative"
+msgstr "indique la date actuelle (année) de la situation administrative"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_conjoints_name
+msgid "indique le nom du conjoint ou de la conjointe"
+msgstr "indique le nom du conjoint ou de la conjointe"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_child_rang
+msgid "indique le rang d'accouchement de l'enfant"
+msgstr "indique le rang d'accouchement de l'enfant"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_x_place_of_districk
+msgid "le lieu du quartier habité par l'employée"
+msgstr "le lieu du quartier habité par l'employée"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_child_name
+msgid "nom de l'enfant"
+msgstr "nom de l'enfant"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_revenu_template
+msgid "perçoit une indemnité mensuelle de l'APEPC d'un montant de"
+msgstr "perçoit une indemnité mensuelle de l'APEPC d'un montant de"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_child_surname
+msgid "prénom de l'enfant"
+msgstr "prénom de l'enfant"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_conjoints_surname
+msgid "prénom du conjoint ou de la conjointe"
+msgstr "prénom du conjoint ou de la conjointe"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_logement_template
+msgid "qui sont propriété de l'Etat Gabonais, depuis le"
+msgstr "qui sont propriété de l'Etat Gabonais, depuis le"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+msgid ""
+"quitte volontairement le réseau des Ecoles Publiques Conventionnées\n"
+"                               du Gabon libre de tout engagement et n'est plus rénuméré(e) par l'APEPC depuis cette date.<br/>\n"
+"                               En foi de quoi, le présent certificat lui est délivré pour servir et valoir ce que de droit./-<br/>"
+msgstr ""
+"quitte volontairement le réseau des Ecoles Publiques Conventionnées\n"
+"                               du Gabon libre de tout engagement et n'est plus rénuméré(e) par l'APEPC depuis cette date.<br/>\n"
+"                               En foi de quoi, le présent certificat lui est délivré pour servir et valoir ce que de droit./-<br/>"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.working_certificate_template
+msgid ""
+"quitte volontairement le réseau des Ecoles Publiques Conventionnées\n"
+"                               du Gabon libre de tout engagement.<br/>\n"
+"                               En foi de quoi, le présent certificat lui est délivré pour servir et valoir ce que de droit./-<br/>"
+msgstr ""
+"quitte volontairement le réseau des Ecoles Publiques Conventionnées\n"
+"                               du Gabon libre de tout engagement.<br/>\n"
+"                               En foi de quoi, le présent certificat lui est délivré pour servir et valoir ce que de droit./-<br/>"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_conjoints_rang
+msgid "rang de la conjointes"
+msgstr "rang de la conjointes"
+
+#. module: grh
+#: model:ir.model.fields,help:grh.field_hr_employee_conjoints_reference_wedding
+msgid "référence Acte de mariage si marié"
+msgstr "référence Acte de mariage si marié"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_emploi_template
+#: model:ir.ui.view,arch_db:grh.attestation_logement_template
+msgid "soussigné, atteste que"
+msgstr "soussigné, atteste que"
+
+#. module: grh
+#: model:ir.ui.view,arch_db:grh.attestation_non_endettement_template
+#: model:ir.ui.view,arch_db:grh.cessation_payment_template
+msgid "à l'Ecole Publique Conventionnée"
+msgstr "à l'Ecole Publique Conventionnée"

@@ -1,0 +1,40 @@
+<templates id="template" xml:space="preserve">
+
+    <t t-name="OrderReceipt" t-inherit="point_of_sale.OrderReceipt"
+       t-inherit-mode="extension" owl="1">
+
+        <xpath expr="//div[hasclass('pos-receipt-contact')]/t[1]" position="before">
+            <t t-if="env.pos.config.agence_id">
+                <div>Agence: <t t-esc="env.pos.config.agence_name"/></div>
+            </t>
+        </xpath>
+
+        <xpath expr="//div[hasclass('pos-receipt-contact')]/t[1]" position="after">
+           <t t-if="receipt.partner">
+
+                <div style="font-weight:bold;">Client: <t t-esc="receipt.partner"/></div>
+                <t t-if="widget.pos.get_client().folio">
+                    <div style="font-weight:bold;">Folio: <t t-esc="widget.pos.get_client().folio"/> </div>
+                    <div style="font-weight:bold;">Chambre: <t t-esc="widget.pos.get_client().room"/> </div>
+                </t>
+
+            </t>
+
+        </xpath>
+
+
+        <t t-jquery=".pos-receipt .pos-receipt-logo" t-operation="replace">
+          <span></span>
+        </t>
+
+        <t t-jquery="t[t-if='receipt.company.vat']" t-operation="replace" >
+            <t t-if='receipt.company.vat'>
+                <div>NIU:<t t-esc='receipt.company.vat' /></div>
+            </t>
+        </t>
+
+
+    </t>
+
+
+</templates>

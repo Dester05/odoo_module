@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="seq_sale_order" model="ir.sequence">
+            <field name="name">Sale Maj Order Number</field>
+            <field name="code">sale.maj.order</field>
+            <field name="prefix">BC%(y)s</field>
+            <field name="padding">6</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_purchase_order" model="ir.sequence">
+            <field name="name">Maj Purchase Order Number</field>
+            <field name="code">purchase.maj.order</field>
+            <field name="prefix">BCF%(y)s</field>
+            <field name="padding">6</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_invoice_in_invoice" model="ir.sequence">
+            <field name="name">Facture Fournisseur Number</field>
+            <field name="code">account.invoice.in_invoice.number</field>
+            <field name="prefix">FAC/SUPP/%(y)s</field>
+            <field name="padding">6</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_expense_sheet" model="ir.sequence">
+            <field name="name">Depense number</field>
+            <field name="code">expense.sheet.number</field>
+            <field name="prefix">%(y)s</field>
+            <field name="padding">6</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_invoice_out_invoice" model="ir.sequence">
+            <field name="name">Facture Client Number</field>
+            <field name="code">account.invoice.out_invoice.number</field>
+            <field name="prefix">FAC/CUST/%(y)s</field>
+            <field name="padding">6</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_stock_supply_order" model="ir.sequence">
+            <field name="name">Stock Supply order number</field>
+            <field name="code">stock.supply.order.number</field>
+            <field name="prefix">SP.OD/%(y)s</field>
+            <field name="padding">6</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_stock_picking_defaut" model="ir.sequence">
+            <field name="name">Stock picking defauly number</field>
+            <field name="code">stock.picking.default.number</field>
+            <field name="prefix">B%(y)s%(month)s</field>
+            <field name="padding">5</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_stock_picking_defaut_ou" model="ir.sequence">
+            <field name="name">Stock picking defauly number</field>
+            <field name="code">stock.picking.default.out.number</field>
+            <field name="prefix">BL%(y)s%(month)s</field>
+            <field name="padding">5</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_stock_picking_defaut_in" model="ir.sequence">
+            <field name="name">Stock picking defauly number</field>
+            <field name="code">stock.picking.default.in.number</field>
+            <field name="prefix">BR%(y)s%(month)s</field>
+            <field name="padding">5</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_stock_picking_defaut_in-tr" model="ir.sequence">
+            <field name="name">Stock picking defauly number</field>
+            <field name="code">stock.picking.default.tr.number</field>
+            <field name="prefix">BT%(y)s%(month)s</field>
+            <field name="padding">5</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_stock_scrap_list" model="ir.sequence">
+            <field name="name">stock scrap list number</field>
+            <field name="code">stock.scrap.list.number</field>
+            <field name="prefix">ST/SCP/%(y)s</field>
+            <field name="padding">6</field>
+            <field name="use_date_range" eval="True"/>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_assert_assert" model="ir.sequence">
+            <field name="name">Imo Assert Number</field>
+            <field name="code">assert.assert.number</field>
+            <field name="prefix">SHC</field>
+            <field name="padding">6</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+    </data>
+
+    <data noupdate="1">
+        <record id="ir_cron_cron_task_update_state" model="ir.cron">
+            <field name="name">Tasks Update State</field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="interval_number">120</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="model_id" ref="model_statistic_sale_products"/>
+            <field name="state">code</field>
+            <field name="code">model.generat_state_day()</field>
+            <field eval="True" name="doall" />
+        </record>
+
+<!--        <record id="ir_cron_task_purchase_order_amount_alert_msg" model="ir.cron">-->
+<!--            <field name="name">Reste Achat Alert </field>-->
+<!--            <field eval="True" name="active"/>-->
+<!--            <field name="user_id" ref="base.user_admin"/>-->
+<!--            <field name="interval_number">60</field>-->
+<!--            <field name="interval_type">minutes</field>-->
+<!--            <field name="numbercall">-1</field>-->
+<!--            <field name="model_id" ref="model_purchase_order"/>-->
+<!--            <field name="state">code</field>-->
+<!--            <field name="code">model.cron_task_purchase_order_amount_alert_msg()</field>-->
+<!--            <field eval="True" name="doall" />-->
+<!--        </record>-->
+
+<!--        <record id="ir_cron_task_product_statisque" model="ir.cron">-->
+<!--            <field name="name">Task Product Statistique </field>-->
+<!--            <field eval="True" name="active"/>-->
+<!--            <field name="user_id" ref="base.user_admin"/>-->
+<!--            <field name="interval_number">360</field>-->
+<!--            <field name="interval_type">minutes</field>-->
+<!--            <field name="numbercall">-1</field>-->
+<!--            <field name="model_id" ref="model_product_statistique"/>-->
+<!--            <field name="state">code</field>-->
+<!--            <field name="code">model.generate_product_stat()</field>-->
+<!--            <field eval="True" name="doall" />-->
+<!--        </record>-->
+    </data>
+
+    <data noupdate="1">
+<!--        <record id="ir_cron_task_sale_order_amount_alert_msg" model="ir.cron">-->
+<!--            <field name="name">Reste Vente Alert </field>-->
+<!--            <field eval="True" name="active"/>-->
+<!--            <field name="user_id" ref="base.user_admin"/>-->
+<!--            <field name="interval_number">60</field>-->
+<!--            <field name="interval_type">minutes</field>-->
+<!--            <field name="numbercall">-1</field>-->
+<!--            <field name="model_id" ref="model_sale_order"/>-->
+<!--            <field name="state">code</field>-->
+<!--            <field name="code">model.cron_task_sale_order_amount_alert_msg()</field>-->
+<!--            <field eval="True" name="doall" />-->
+<!--        </record>-->
+
+<!--        <record id="ir_cron_task_sale_order_set_order_paid" model="ir.cron">-->
+<!--            <field name="name">Set Sale Order Paid</field>-->
+<!--            <field eval="True" name="active"/>-->
+<!--            <field name="user_id" ref="base.user_admin"/>-->
+<!--            <field name="interval_number">300</field>-->
+<!--            <field name="interval_type">minutes</field>-->
+<!--            <field name="numbercall">-1</field>-->
+<!--            <field name="model_id" ref="model_sale_order"/>-->
+<!--            <field name="state">code</field>-->
+<!--            <field name="code">model.verif_invoice_paid()</field>-->
+<!--            <field eval="True" name="doall" />-->
+<!--        </record>-->
+
+        <record id="ir_cron_alert_quantity_product" model="ir.cron">
+            <field name="name">alert quantité produits</field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="interval_number">60</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="model_id" ref="product.model_product_template"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_alert_product_quantity()</field>
+            <field eval="True" name="doall" />
+        </record>
+
+        <record id="ir_cron_generate_solde_caisse_day" model="ir.cron">
+            <field name="name">generate solde caisse day</field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="interval_number">720</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="model_id" ref="model_caisse_solde_init_backup"/>
+            <field name="state">code</field>
+            <field name="code">model.generate_solde_caisse_day()</field>
+            <field eval="True" name="doall" />
+        </record>
+
+    </data>
+
+    <record forcecreate="True" id="decimal_sale_hotel" model="decimal.precision">
+            <field name="name">Sale_Hotel</field>
+            <field name="digits">15</field>
+        </record>
+
+</odoo>

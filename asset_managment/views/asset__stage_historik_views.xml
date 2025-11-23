@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="asset_managment_stage_historik_form" model="ir.ui.view">
+            <field name="name">asset.managment.stage.historik.form</field>
+            <field name="model">asset.managment.stage.historik</field>
+            <field name="arch" type="xml">
+                <form string="Historique Status Patrimoine" create="0">
+                    <sheet>
+                        <group >
+                            <field name="name"/>
+                            <field name="asset_id"/>
+                            <field name="cumul_time_since_last_stage"/>
+                        </group>
+                        <group >
+                            <field name="date_maj"/>
+                            <field name="last_state"/>
+                            <field name="last_state_name"/>
+                            <field name="current_state"/>
+                            <field name="current_state_name"/>
+                        </group>
+                    </sheet>
+
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés." />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+
+                </form>
+            </field>
+
+
+        </record>
+        <record id="asset_managment_stage_historik_tree" model="ir.ui.view">
+            <field name="name">asset.managment.stage.historik.tree</field>
+            <field name="model">asset.managment.stage.historik</field>
+            <field name="arch" type="xml">
+                <tree string="Catégorie Matériel" create="0">
+                    <field name="name"/>
+                    <field name="asset_id"/>
+                    <field name="cumul_time_since_last_stage"/>
+                    <field name="date_maj"/>
+                    <field name="last_state" invisible="1"/>
+                    <field name="last_state_name" />
+                    <field name="current_state" invisible="1"/>
+                    <field name="current_state_name" />
+                </tree>
+            </field>
+        </record>
+
+        <record id="asset_managment_stage_historik_search" model="ir.ui.view">
+            <field name="model">asset.managment.stage.historik</field>
+            <field name="arch" type="xml">
+                <search string="Historique Status Patrimoine">
+                    <field name="name" filter_domain="['|',('name','ilike',self),('asset_id','ilike',self)]" string="Catégorie Matériel"/>
+                    <separator/>
+                    <field name="create_uid"/>
+                    <group expand="0" string="Group By">
+                        <filter name="owner" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="asset" string="Patrimoine" domain="[]" context="{'group_by':'asset_id'}"/>
+                        <filter name="month_created" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="asset_managment_stage_historik_action" model="ir.actions.act_window">
+            <field name="name">Historique Status Patrimoine</field>
+            <field name="res_model">asset.managment.stage.historik</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="view_id" eval="False"/>
+            <field name="search_view_id" ref="asset_managment_stage_historik_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Clic pour ajouter un historique patrimoine
+                </p><p>
+            </p>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_managment_stage_historik_form">
+            <field name="act_window_id" ref="asset_managment_stage_historik_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="asset_managment_stage_historik_form"/>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_managment_stage_historik_tree">
+            <field name="act_window_id" ref="asset_managment_stage_historik_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="asset_managment_stage_historik_tree"/>
+        </record>
+
+
+        <menuitem id="menu_asset_managment_stage_historik"
+                  parent="asset_managment.menu_setting_root"
+                  sequence="85"
+                  name="Historique Status Patrimoine"
+                  groups="asset_managment.group_manager"
+                  action="asset_managment_stage_historik_action"/>
+
+    </data>
+</odoo>

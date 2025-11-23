@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+<!--       <report id="payment_single_report"-->
+<!--               model="account.payment"-->
+<!--               string="réçu paiement maj 2"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="sale_hotel.payment_single_action"-->
+<!--               file="sale_hotel.payment_single_action"-->
+<!--               print_report_name="'reçu paiement - %s' % (object.partner_id.name)"-->
+<!--       />-->
+<!--        <template id="payment_single_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="sale_hotel.payment_single_template" t-lang="doc.partner_id.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="payment_single_report" model="ir.actions.report">
+            <field name="name">réçu paiement maj 2</field>
+            <field name="model">account.payment</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sale_hotel.payment_single_template</field>
+            <field name="report_file">sale_hotel.payment_single_template</field>
+<!--            <field name="paperformat_id" ref="sale_hotel.paperformat_frenchcheck_sale_maj_inv"/>-->
+            <field name="print_report_name">'reçu paiement - %s' % (object.partner_id.name)</field>
+            <field name="binding_model_id" ref="model_account_payment"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="payment_single_template" >
+           <t t-foreach="docs" t-as="doc">
+               <t t-call="web.basic_layout">
+                    <div class="header o_boxed_header">
+                        <div class="row mb8">
+                            <div class="col-6">
+                                <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:51px" alt="Logo"/>
+                            </div>
+                            <div class="col-6 text-right mb4">
+                                <h4 class="mt0" t-field="res_company.report_header"/>
+                                <div name="company_address" class="mb4">
+                                    <span t-field="res_company.name" /><br/>
+                                <span t-field="res_company.city" /><br/>
+                                <span t-field="res_company.phone" />
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                   <div class="page " style="font-family:verdana;">
+                        <div class="oe_structure"/>
+                       <h2>
+                           <div align="center">
+                               <strong>&amp;nbsp;RECU&amp;nbsp;N°&amp;nbsp;<span t-field="doc.name"/></strong>
+                               <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', doc.name, 600, 100)" style="width:150px;height:15px;"/>
+                           </div>
+
+                       </h2>
+
+                       <div class="row mt32 mb32" id="informations">
+
+                            <div  class="col-6">
+                                Date  <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/><br/>
+                                Nom Partenaire : <strong><span t-field="doc.partner_id.name"/></strong>
+                                <br/>
+                            </div>
+                           <div class="col-6">
+                               <t t-if="doc.payment_type == 'transfer' ">
+                                DE: <span t-esc="doc.journal_id.name" />  VERS: <span t-esc="doc.destination_journal_id.name" />
+                               </t>
+                           </div>
+
+                        </div>
+
+                        <table class="table table-condensed">
+
+                            <tr class="t_boody" style="font-size:18px;">
+                                    <td align="left">Code</td>
+                                    <td align="center">Designation</td>
+                                    <td class="text-right">Montant</td>
+                            </tr>
+                            <tbody>
+                                <tr>
+                                    <td align="left"><span t-field="doc.id"/></td>
+                                    <td align="center">Paiement</td>
+                                    <td align="center" class="text-right"><span t-field="doc.amount"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+
+                       <div class="row" name="total">
+                            <div class="col-6 pull-right">
+                                <table class="table table-condensed">
+
+                                    <tr class="border-black active">
+                                        <td><strong>Total Net HT</strong></td>
+                                        <td class="text-right">
+                                            <span t-field="doc.amount" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: doc.currency_id}"/>
+                                        </td>
+                                    </tr>
+
+                                </table>
+                            </div>
+                        </div>
+                       <p t-if="doc.amount_ttc_letter">
+                           la somme de : <strong><b><span t-field="doc.amount_ttc_letter" /></b></strong>
+                        </p>
+                       <div class="row">
+                           <div class="col-4">
+                               Caissier: <span t-field="doc.create_uid.partner_id.name" /><br/>
+                               <font><u>Signature</u></font>
+                           </div>
+                           <div class="col-1">
+
+                           </div>
+                           <div class="col-7">
+                                Montant réglé :<span t-field="doc.amount" t-field-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: &quot;doc.currency_id&quot;}"/> <br/> <span t-field="doc.ref"/>
+                           </div>
+
+                       </div>
+                        <div class="oe_structure"/>
+
+                   </div>
+                   <br/>
+
+                   <div align="center">_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ </div>
+                    <br/>
+
+                   <div class="o_boxed_header">
+                       <div class="row mb8">
+                            <div class="col-6">
+                                <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:51px" alt="Logo"/>
+                            </div>
+                            <div class="col-6 text-right mb4">
+                                <h4 class="mt0" t-field="res_company.report_header"/>
+                                <div name="company_address" class="mb4">
+                                    <span t-field="res_company.name" /><br/>
+                                <span t-field="res_company.city" /><br/>
+                                <span t-field="res_company.phone" />
+<!--                                    <span class="company_address" t-field="res_company.partner_id"-->
+<!--                                        t-options='{"widget": "contact", "fields": ["address", "name", "phone","mobile"], "no_marker": true}'/>-->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                   <div class="page" style="font-family:verdana;">
+                        <div class="oe_structure"/>
+
+                       <h2>
+                           <div align="center">
+                               <strong>&amp;nbsp;RECU&amp;nbsp;N°&amp;nbsp;<span t-field="doc.name"/></strong>
+                               <img t-att-src="'/report/barcode/?barcode_type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', doc.name, 600, 100)" style="width:150px;height:15px;"/>
+                           </div>
+
+                       </h2>
+
+                       <div class="row mt32 mb32" id="informations">
+
+                            <div class="col-6">
+                                Date <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/><br/>
+                                Nom Partenaire : <strong><span t-field="doc.partner_id.name"/></strong>
+                                <br/>
+                            </div>
+                           <div class="col-6">
+                               <t t-if="doc.payment_type == 'transfer' ">
+                                DE: <span t-esc="doc.journal_id.name" />  VERS: <span t-esc="doc.destination_journal_id.name" />
+                               </t>
+                           </div>
+
+                        </div>
+
+                        <table class="table table-condensed">
+
+                            <tr class="t_boody" style="font-size:18px;">
+                                    <td align="left">Code</td>
+                                    <td align="center">Designation</td>
+                                    <td class="text-right">Montant</td>
+                            </tr>
+                            <tbody>
+                                <tr>
+                                    <td align="left"><span t-field="doc.id"/></td>
+                                    <td align="center">Paiement</td>
+                                    <td align="center" class="text-right"><span t-field="doc.amount"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+
+                       <div class="row" name="total">
+                            <div class="col-6 pull-right">
+                                <table class="table table-condensed">
+
+                                    <tr class="border-black active">
+                                        <td><strong>Total Net HT</strong></td>
+                                        <td class="text-right">
+                                            <span t-field="doc.amount" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: doc.currency_id}"/>
+                                        </td>
+                                    </tr>
+
+                                </table>
+                            </div>
+                        </div>
+                       <p t-if="doc.amount_ttc_letter">
+                           la somme de : <strong><b><span t-field="doc.amount_ttc_letter" /></b></strong>
+                        </p>
+                       <div class="row">
+                           <div class="col-4">
+                               Caissier: <span t-field="doc.create_uid.partner_id.name" /><br/>
+                               <font><u>Signature</u></font>
+                           </div>
+                           <div class="col-1">
+
+                           </div>
+                           <div class="col-7">
+                                Montant réglé :<span t-field="doc.amount" t-field-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: &quot;doc.currency_id&quot;}"/> <br/>  <span t-field="doc.ref"/>
+                           </div>
+
+                       </div>
+                        <div class="oe_structure"/>
+
+                   </div>
+
+               </t>
+           </t>
+       </template>
+
+
+
+   </data>
+</odoo>

@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="asset_report_wizard_view_form" model="ir.ui.view">
+        <field name="name">asset.report.wizard.form</field>
+        <field name="model">asset.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Report Asset">
+                <field name="name"/>
+
+                <separator string="infos"/>
+
+                <group>
+                    <group string="Période">
+
+                        <field name="year" required="1" />
+                        <field name="date_start" required="1"/>
+                        <field name="date_close" required="1"/>
+
+                    </group>
+                    <group string="Data">
+
+                        <field name="date_start_next" invisible="1"/>
+                        <field name="date_close_next" invisible="1"/>
+                        <field name="categ_parent_id" required="1" domain="[('is_parent','=',True)]" options="{'no_create' : True}" />
+                        <field name="category_ids" widget="many2many_tags" domain="[('is_parent','=',False)]" options="{'no_create' : True}" />
+<!--                        domain="[('parent_id','=',categ_parent_id)]"-->
+                        <field name="account_asset_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+
+<!--                        options="{'no_quick_create': True, 'no_create_edit' : True}"-->
+                    </group>
+                </group>
+
+
+                <footer>
+                    <button string="Generer liste des immobilisations" name="print_report_list_asset" type="object" class="oe_highlight"/>
+                    <button string="Generer liste synthèse des immobilisations" name="print_report_list_synthese_asset" type="object" class="oe_highlight"/>
+                    <button string="Generer liste synthèse famille immobilisations" name="print_report_list_synthese_famile_asset" type="object" class="oe_highlight"/>
+                    <button string="Imprimer fiche immobilisation" name="print_fiche_asset" type="object" class="oe_highlight"/>
+<!--                    <button string="Imprimer list acquisition" name="print_report_list_asset_acquisition" type="object" class="oe_highlight"/>-->
+<!--                    <button string="Imprimer list actifs cédés" name="print_report_list_asset_ceder" type="object" class="oe_highlight"/>-->
+<!--                    <button string="Imprimer list actifs completement amortis" name="print_report_list_deja_amortis" type="object" class="oe_highlight"/>-->
+<!--                    <button string="Imprimer list actifs non amortis" name="print_report_list_non_amortis" type="object" class="oe_highlight"/>-->
+                    <button string="Quitter" class="btn btn-danger" special="cancel"/>
+                </footer>
+           </form>
+        </field>
+    </record>
+
+    <record id="asset_report_wizard_action" model="ir.actions.act_window">
+        <field name="name">Asset Report</field>
+        <field name="res_model">asset.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="asset_report_wizard_view_form"/>
+        <field name="target">new</field>
+    </record>
+
+
+    <menuitem id="menu_report_asset"
+              parent="menu_report_root"
+              sequence="5"
+              action="asset_report_wizard_action"
+              name="Rapports Immobilisations"/>
+
+<!--    LISTE PAR SECTEUR ANTENNE-->
+
+    <record id="asset_report_wizard_view_sector_form" model="ir.ui.view">
+        <field name="name">asset.report.wizard.form</field>
+        <field name="model">asset.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Report Asset">
+                <field name="name"/>
+
+                <separator string="infos"/>
+
+                <group>
+                    <group string="Période">
+
+                        <field name="year" required="1" />
+                        <field name="date_start" required="1"/>
+                        <field name="date_close" required="1"/>
+
+                        <field name="delegation_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                        <field name="sector_id" required="1" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+                        <field name="antenna_id" widget="many2many_tags"  options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True}" />
+
+
+                    </group>
+                    <group string="Data">
+
+                        <field name="date_start_next" invisible="1"/>
+                        <field name="date_close_next" invisible="1"/>
+                        <field name="categ_parent_id" required="1" domain="[('is_parent','=',True)]" options="{'no_create' : True}" />
+                        <field name="category_ids" widget="many2many_tags" domain="[('is_parent','=',False)]" options="{'no_create' : True}" />
+<!--                        domain="[('parent_id','=',categ_parent_id)]"-->
+                        <field name="account_asset_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+
+<!--                        options="{'no_quick_create': True, 'no_create_edit' : True}"-->
+                    </group>
+
+                </group>
+
+
+                <footer>
+                    <button string="Generer liste des immobilisations par liex" name="print_report_list_asset_sector" type="object" class="oe_highlight"/>
+                    <button string="Quitter" class="btn btn-danger" special="cancel"/>
+                </footer>
+           </form>
+        </field>
+    </record>
+
+    <record id="asset_report_wizard_sector_action" model="ir.actions.act_window">
+        <field name="name">Asset Report</field>
+        <field name="res_model">asset.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="asset_report_wizard_view_sector_form"/>
+        <field name="target">new</field>
+    </record>
+
+
+    <menuitem id="menu_report_asset_sector"
+              parent="menu_report_root"
+              sequence="8"
+              action="asset_report_wizard_sector_action"
+              name="Rapports Immobilisations par lieux"/>
+
+
+<!--    Autre etat ASSET-->
+
+    <record id="asset_report_wizard_other_view_form" model="ir.ui.view">
+        <field name="name">asset.report.wizard.other.form</field>
+        <field name="model">asset.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Report Asset">
+                <field name="name"/>
+
+                <separator string="infos"/>
+
+                <group>
+                    <group string="Période">
+
+                        <field name="year" invisible="1" />
+                        <field name="date_start" required="1"/>
+                        <field name="date_close" required="1"/>
+
+                    </group>
+                    <group string="Data">
+
+                        <field name="date_start_next" invisible="1"/>
+                        <field name="date_close_next" invisible="1"/>
+                        <field name="categ_parent_id" required="1" domain="[('is_parent','=',True)]" options="{'no_create' : True}" />
+                        <field name="category_ids" widget="many2many_tags" domain="[('is_parent','=',False)]" options="{'no_create' : True}" />
+<!--                        domain="[('parent_id','=',categ_parent_id)]"-->
+                        <field name="account_asset_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+
+<!--                        options="{'no_quick_create': True, 'no_create_edit' : True}"-->
+                    </group>
+                </group>
+
+
+                <footer>
+<!--                    <button string="Generer liste des immobilisations" name="print_report_list_asset" type="object" class="oe_highlight"/>-->
+<!--                    <button string="Generer liste synthèse des immobilisations" name="print_report_list_synthese_asset" type="object" class="oe_highlight"/>-->
+<!--                    <button string="Generer liste synthèse famille immobilisations" name="print_report_list_synthese_famile_asset" type="object" class="oe_highlight"/>-->
+<!--                    <button string="Imprimer fiche immobilisation" name="print_fiche_asset" type="object" class="oe_highlight"/>-->
+                    <button string="Imprimer list acquisition" name="print_report_list_asset_acquisition" type="object" class="oe_highlight"/>
+                    <button string="Imprimer list actifs cédés" name="print_report_list_asset_ceder" type="object" class="oe_highlight"/>
+                    <button string="Imprimer list actifs completement amortis" name="print_report_list_deja_amortis" type="object" class="oe_highlight"/>
+                    <button string="Imprimer list actifs non amortis" name="print_report_list_non_amortis" type="object" class="oe_highlight"/>
+                    <button string="Quitter" class="btn btn-danger" special="cancel"/>
+                </footer>
+           </form>
+        </field>
+    </record>
+
+    <record id="asset_report_wizard_other_action" model="ir.actions.act_window">
+        <field name="name">Asset Report</field>
+        <field name="res_model">asset.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="asset_report_wizard_other_view_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_date_start': '1950-01-01'}</field>
+    </record>
+
+
+    <menuitem id="menu_report_asset_other"
+              parent="menu_report_root"
+              sequence="6"
+              action="asset_report_wizard_other_action"
+              name="Liste Etats Sur Les Immobilisations"/>
+
+
+<!--    REPORT POUR ASSURANCE-->
+
+    <record id="asset_report_wizard_insurance_view_form" model="ir.ui.view">
+        <field name="name">asset.report.wizard.form</field>
+        <field name="model">asset.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Report Insurance">
+                <field name="name"/>
+
+                <separator string="infos"/>
+
+                <group>
+<!--                    <group string="Période">-->
+<!--                        <field name="year" required="1" />-->
+<!--                    </group>-->
+                    <group >
+                        <field name="date_start" string="Date Début" required="1"/>
+                        <field name="date_close" string="Date fin" required="1"/>
+                    </group>
+                </group>
+
+
+                <footer>
+                    <button string="Generer monotoring contrat assurance" name="print_report_list_asset_insurance" type="object" class="oe_highlight"/>
+                    <button string="Generer synthese sinistre et indemnisation" name="print_report_list_synthese_insur_fol" type="object" class="oe_highlight"/>
+                    <button string="Quitter" class="btn btn-danger" special="cancel"/>
+                </footer>
+           </form>
+        </field>
+    </record>
+
+    <record id="asset_report_wizard_insurance_action" model="ir.actions.act_window">
+        <field name="name">Asset Insurance Report</field>
+        <field name="res_model">asset.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="asset_report_wizard_insurance_view_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_report_asset_insurance"
+              parent="menu_report_root"
+              sequence="10"
+              action="asset_report_wizard_insurance_action"
+              name="Rapports Assurances"/>
+
+<!--    REPORT MAINTENANCE - ENTRETIEN PATRIMOINE-->
+
+    <record id="asset_report_wizard_maintenance_view_form" model="ir.ui.view">
+        <field name="name">asset.report.wizard.form</field>
+        <field name="model">asset.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Report Entretien">
+                <field name="name"/>
+
+                <separator string="infos"/>
+
+                <group>
+
+                    <group >
+<!--                        <field name="year"  />-->
+                        <field name="date_start" string="Date Début" required="1"/>
+                        <field name="date_close" string="Date fin" required="1"/>
+                    </group>
+                    <group string="Data">
+                         <field name="category_ids" widget="many2many_tags"  options="{'no_create' : True}" />
+                         <field name="account_asset_id" options="{'no_quick_create': True, 'no_create_edit' : True}"/>
+
+                    </group>
+                </group>
+
+
+                <footer>
+                    <button string="Generer fiche entretien patrimoine" name="print_report_list_asset_single" type="object" class="oe_highlight"/>
+                    <button string="Generer liste entretien patrimoine par famille" name="print_report_list_asset_maintenance_categ" type="object" class="oe_highlight"/>
+                    <button string="Quitter" class="btn btn-danger" special="cancel"/>
+                </footer>
+           </form>
+        </field>
+    </record>
+
+    <record id="asset_report_wizard_maintenance_action" model="ir.actions.act_window">
+        <field name="name">Asset Maintenance Report</field>
+        <field name="res_model">asset.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="asset_report_wizard_maintenance_view_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_report_asset_maintenance"
+              parent="menu_report_root"
+              sequence="15"
+              action="asset_report_wizard_maintenance_action"
+              name="Rapports Maintenance"/>
+
+<!--    ECRITURE COMPTABLE-->
+
+    <menuitem id="menu_report_asset_piece_compta"
+              parent="menu_report_root"
+              sequence="75"
+              action="account.action_move_journal_line"
+              name="Pièces Comptable"/>
+
+    <menuitem id="menu_report_asset_ecriture_compta"
+              parent="menu_report_root"
+              sequence="76"
+              action="account.action_account_moves_all"
+              name="Ecritures Comptable"/>
+
+<!--    EXPORT ECRITURE COMPTABLE-->
+
+    <record id="asset_wizard_export_move_line_view_form" model="ir.ui.view">
+        <field name="name">asset.report.wizard.form</field>
+        <field name="model">asset.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export Move Data">
+                <field name="name"/>
+                <group>
+                    <group string="Type">
+                        <field name="move_type" required="1" />
+                        <field name="move_export_type" required="1" />
+                        <field name="date_start" string="Date Début" attrs="{'required': [('move_export_type', '=', 'export_periodic')]}"/>
+                        <field name="date_close" string="Date fin" attrs="{'required': [('move_export_type', '=', 'export_periodic')]}"/>
+                        <field name="file_name" filename="summary_data"  />
+                    </group>
+                    <group string="Asset">
+                        
+                        <field name="categ_parent_id" required="1" domain="[('is_parent','=',True)]" options="{'no_create' : True}" />
+                        <field name="category_ids" widget="many2many_tags" domain="[('is_parent','=',False)]" options="{'no_create' : True}" />
+
+                    </group>
+                </group>
+
+
+                <footer>
+                    <button string="Exporter Fichier EXCEL" name="get_move_asset_data_excel" type="object" class="oe_highlight"/>
+                    <button invisible="1" string="Exporter Fichier CSV" name="get_move_asset_data_file_csv" type="object" class="oe_highlight"/>
+                    <button invisible="1" string="Exporter Fichier TEXT" name="get_move_asset_data_file_txt" type="object" class="oe_highlight"/>
+                    <button string="Exporter Fichier Par Categorie EXCEL" name="get_move_asset_category_data_excel" type="object" class="oe_highlight"/>
+
+                    <button string="Quitter" class="btn btn-danger" special="cancel"/>
+                </footer>
+           </form>
+        </field>
+    </record>
+
+    <record id="asset_wizard_export_move_line_action" model="ir.actions.act_window">
+        <field name="name">Export Move Data</field>
+        <field name="res_model">asset.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="asset_wizard_export_move_line_view_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_export_move_data"
+              parent="menu_report_root"
+              sequence="20"
+              action="asset_wizard_export_move_line_action"
+              name="Exporter Ecriture Comptable"/>
+
+
+
+<!--    VALORISATION STOCK-->
+
+    <record id="asset_wizard_stock_valor_view_form" model="ir.ui.view">
+        <field name="name">asset.report.stock_valor.form</field>
+        <field name="model">asset.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="stock_valor Data">
+                <field name="name"/>
+                <group>
+                    <group string="Type">
+                        <field name="date_start" string="Date" />
+                    </group>
+                    <group string="Asset">
+
+                            <field name="location_id" required="1" domain="[('usage','in',['internal'])]" options="{'no_create' : True}"/>
+
+
+                    </group>
+                </group>
+
+
+                <footer>
+                    <button string="Imprimer valeur stock Actuel" name="print_valeur_stock_actual" type="object" class="oe_highlight"/>
+                    <button string="Quitter" class="btn btn-danger" special="cancel"/>
+                </footer>
+           </form>
+        </field>
+    </record>
+
+    <record id="asset_wizard_stock_valor_action" model="ir.actions.act_window">
+        <field name="name">stock_valor Data</field>
+        <field name="res_model">asset.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="asset_wizard_stock_valor_view_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_stock_valor_data"
+              parent="menu_report_root"
+              sequence="23"
+              action="asset_wizard_stock_valor_action"
+              name="Valorisation Stock Patrimoine"/>
+
+</odoo>

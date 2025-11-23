@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="ged_view_ir_attachment_form" model="ir.ui.view">
+            <field name="name">ir.attachment.inherit.form.ged</field>
+            <field name="model">ir.attachment</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="base.view_attachment_form"/>
+            <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='datas']" position="after">
+                <field name="is_expired" />
+                <field name="expired_date" attrs="{'required':[('is_expired', '=', True)] }"  />
+                <field name="reminder_date" attrs="{'required':[('is_expired', '=', True)] }" />
+                <field name="emplacement"  />
+                <field name="document_nature"  />
+            </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

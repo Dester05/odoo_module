@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_balance_tier" model="report.paperformat">
+            <field name="name">French Check report balance tier</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+       <report id="grand_livre_tiers_report"
+               model="report.account.accountant.wizard"
+               string="livre des tiers"
+               report_type="qweb-html"
+               attachment_use="True"
+               name="sale_hotel.grand_livre_tiers_report_action"
+               file="sale_hotel.grand_livre_tiers_report_action"
+               paperformat="paperformat_report_balance_tier"
+               print_report_name="'grand_livre_tiers_%s' % (object.company_id.name)"
+               menu="False"
+               />
+
+       <template id="grand_livre_tiers_report_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="sale_hotel.grand_livre_tiers_report_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  user.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="grand_livre_tiers_report_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                        <div class="header">
+                            <div class="row">
+                                <div class="col- 3 mb4">
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height:55px;" alt="Logo"/>
+                                </div>
+        <!--                        <div class="col-4 text-right" style="margin-top:22px;" t-field="res_company.report_header" name="moto"/>-->
+                                <div class="col-4 text-left"   name="company_address">
+<!--                                    <span t-field="res_company.street"/><br/>-->
+<!--                                    BP. <span t-field="res_company.zip"/>  <span t-field="res_company.city"/> <br/>-->
+<!--                                    <strong>Tel: </strong> <span t-field="res_company.phone" /><br/>-->
+                                </div>
+                                <div class="col-5 text-right"   name="company_address">
+                                    <br/>
+<!--                                    <strong>RC: </strong><span t-field="res_company.company_registry"/><br/>-->
+<!--                                    <strong>N.IU: </strong> <span t-field="res_company.vat" /><br/>-->
+<!--                                    <t t-if="doc.work_place_id">-->
+<!--                                        <strong>AGENCE-LIEU: </strong> <span t-esc="doc.work_place_id.name.upper()" />-->
+<!--                                    </t>-->
+                                </div>
+                            </div>
+                            <div t-if="res_company.logo" class="row zero_min_height">
+                                <div class="col-12">
+                                    <div style="border-bottom: 1px solid black;"/>
+                                </div>
+                            </div>
+
+
+                        </div>
+                            <div >
+
+                                <h2 align="center"><font style="border-bottom: 1px solid black;"><strong>BALANCE DES TIERS <span t-esc="doc.partner_type.upper()" /> </strong></font></h2>
+
+                            </div>
+                       <div class="page" style="font-family:Verdana, Arial, Helvetica, sans-serif;font-size:0.7em;">
+                           <br/>
+                                <div class="row">
+                                    <div class="col-6">
+                                        MOIS ENCOURS: <strong><span t-esc="doc.get_month()"/></strong>
+                                    </div>
+                                    <div>
+                                        INTERVALE: <strong><span t-esc="doc.date_start.strftime('%d-%m-%Y')"/> - <span t-esc="doc.date_end.strftime('%d-%m-%Y')"/></strong>
+                                    </div>
+                                </div>
+                                <span class="text-right" style="font-size:0.7em;">
+                                  <strong>
+<!--                                      NB:-->
+<!--                                      Solde positif client est une créance client et négatif est une dette entreprise <br/>-->
+<!--                                      Solde positif fournisseur est une créance entreprise et négatif est une dette fournisseur-->
+                                  </strong>
+                               </span>
+                                <br/>
+                               <table class="table table-bordered tab">
+                                <thead class="tr_s_total">
+
+                                                <th width="10%" class="left"> Partenaire </th>
+<!--                                                <th class="center">libelle</th>-->
+                                                <th width="11%" class="text-right">Solde init </th>
+                                                <th width="11%" class="text-right">Debit </th>
+                                                <th width="11%" class="text-right">Credit </th>
+                                                <th width="13%" class="text-right"> Solde</th>
+
+
+                                </thead>
+                                <tbody>
+                                    <t t-set="current_debit" t-value="0"/>
+                                    <t t-set="current_credit" t-value="0"/>
+                                    <t t-foreach="doc.report_data_json_to_list()" t-as="data">
+
+                                        <t t-if="data['partner_type'] == 'all' ">
+                                            <t t-if=" 'list' in data ">
+                                                <t t-foreach="data['list']" t-as="bloc">
+                                                        <tr >
+                                                            <td align="left"><span t-esc="bloc['partner']" /></td>
+<!--                                                            <td align="center"><span t-esc="bloc['libelle']" /></td>-->
+                                                            <td align="right"><span t-esc="doc.separateur_millier(bloc['solde_report'],' ' )" /></td>
+                                                            <td align="right"><span t-esc="doc.separateur_millier(bloc['debit'],' ' )" /></td>
+                                                            <td align="right"><span t-esc="doc.separateur_millier(bloc['credit'],' ' )" /></td>
+                                                            <td align="right"><span t-esc="doc.separateur_millier(bloc['solde'],' ' )" /></td>
+
+                                                            <t t-set="current_debit" t-value="current_debit + bloc['debit'] "/>
+                                                            <t t-set="current_credit" t-value="current_credit + bloc['credit'] "/>
+
+                                                        </tr>
+                                                </t>
+                                            </t>
+
+                                            <tr class="tr_s_total tr_total ">
+                                                <td colspan="2" align="left"> Total Solde</td>
+                                                <td align="right"><span t-esc="doc.separateur_millier(current_debit,' ' )" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier(current_credit,' ' )" /></td>
+                                                <td align="right"><span t-esc="doc.separateur_millier(data['total_solde'],' ' )" /></td>
+                                            </tr>
+
+                                        </t>
+
+                                    </t>
+
+                                </tbody>
+                               </table>
+
+                            <br/><br/>
+                            <div class="row">
+                                <div class="col-6">
+
+                                </div>
+                                <div class="col-6" >
+                                    Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong><br/>
+
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">Signature: </div>
+
+                                <div class="col-6">Editer Le <span style="font-size:0.7em;font-weight: bold;"><span t-esc="time.strftime('%d-%m-%Y %H:%M:%S')"/></span></div>
+                             </div>
+
+                       </div>
+                       <div class="footer ">
+                            <hr color="black"/>
+                            <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                                <span t-field="res_company.name"/>&#160; &#160;<span t-field="res_company.street"/>&#160; &#160;<span t-field="res_company.phone"/>
+                                <div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                            </div>
+
+                       </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+   </data>
+ </odoo>

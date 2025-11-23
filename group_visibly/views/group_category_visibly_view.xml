@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="group_category_visibly_form" model="ir.ui.view">
+            <field name="name">group.category.visibly.form</field>
+            <field name="model">group.category.visibly</field>
+            <field name="arch" type="xml">
+                <form string="Catégorie">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                            </group>
+                            <group>
+                                <field name="module_category_id" required="1" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="group_doc" string="groupes concerné">
+                                <field name="group_doc_ids" />
+                            </page>
+                        </notebook>
+                    </sheet>
+
+                </form>
+            </field>
+
+        </record>
+        <record id="group_category_visibly_tree" model="ir.ui.view">
+            <field name="name">group.category.visibly.tree</field>
+            <field name="model">group.category.visibly</field>
+            <field name="arch" type="xml">
+                <tree string="Categorie Groups">
+
+                    <field name="name"/>
+                    <field name="module_category_id"/>
+                    <field name="group_doc_ids"/>
+
+                </tree>
+           </field>
+        </record>
+
+      <record id="group_category_visibly_search" model="ir.ui.view">
+            <field name="name">group.category.visibly.search</field>
+            <field name="model">group.category.visibly</field>
+            <field name="arch" type="xml">
+                <search string="Catégorie ">
+                    <field name="name" string="Catégorie" filter_domain="['|',('name','ilike',self),('group_doc_ids','ilike',self)]"/>
+
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+      <record id="group_category_visibly_action" model="ir.actions.act_window">
+            <field name="name">Catégorie Groupe </field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">group.category.visibly</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="group_category_visibly_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter une nouvelle catégorie.
+                </p>
+            </field>
+        </record>
+
+      <record model="ir.actions.act_window.view" id="action_group_category_visibly_form">
+            <field name="act_window_id" ref="group_category_visibly_action"/>
+            <field name="sequence" eval="60"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="group_category_visibly_form"/>
+      </record>
+
+      <record model="ir.actions.act_window.view" id="action_group_category_visibly_tree">
+            <field name="act_window_id" ref="group_category_visibly_action"/>
+            <field name="sequence" eval="50"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="group_category_visibly_tree"/>
+      </record>
+
+      <menuitem id="menu_group_category_visibly"
+            parent="base.menu_security"
+            sequence="53"
+            name="Groupe de visibilité"
+            action="group_category_visibly_action"/>
+
+    </data>
+</odoo>

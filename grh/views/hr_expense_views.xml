@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_expense_inherit_form" model="ir.ui.view">
+            <field name="name">hr.expense.form.inherit.grh</field>
+            <field name="model">hr.expense</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="hr_expense.hr_expense_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[3]" position="after">
+
+
+                </xpath>
+                <xpath expr="//group[4]" position="after">
+                    <group  >
+                        <field name="x_salary_payment" attrs="{'invisible': [('payment_mode','==', 'company_account')]}"/>
+
+                        <field name="x_payment_mode_type" widget="radio" attrs="{'invisible': [('payment_mode','==', 'company_account')], 'invisible': [('x_salary_payment','==', False)] }" />
+                        <field name="x_mounthly_number" attrs="{'invisible': [('payment_mode','==', 'company_account')], 'invisible': [('x_payment_mode_type','==', 'onemounthly')], 'invisible': [('x_salary_payment','==', False)] }" />
+                        <label for="x_date_refund_beguin" attrs="{'invisible': [('payment_mode','==', 'company_account')], 'invisible': [('x_salary_payment','==', False)] }"/>
+                        <div class="o_row" attrs="{'invisible': [('payment_mode','==', 'company_account')], 'invisible': [('x_salary_payment','==', False)] }">
+                            <div>
+                                <div class="o_row">
+                                <field name="x_date_refund_beguin" attrs="{'invisible': [('payment_mode','==', 'company_account')], 'invisible': [('x_salary_payment','==', False)] }" /><span></span>
+                                </div>
+                            </div>
+                            <span class=""> Date fin </span>
+                            <div class="o_row">
+                                <field name="x_date_refund_end" attrs="{'invisible': [('payment_mode','==', 'company_account')], 'invisible': [('x_salary_payment','==', False)] }" />
+                            </div>
+                        </div>
+                        <field name="x_amount_refund_detail" widget="monetary" options="{'currency_field': 'currency_id'}" attrs="{'invisible': [('payment_mode','==', 'company_account')], 'invisible': [('x_salary_payment','==', False)] }" />
+
+                    </group>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

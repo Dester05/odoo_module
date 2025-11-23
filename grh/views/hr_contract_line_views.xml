@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_contract_line_form" model="ir.ui.view">
+            <field name="name">hr.contract.line.form.grh</field>
+            <field name="model">hr.contract.line</field>
+            <field name="arch" type="xml">
+                <form string="Conjoints ">
+                    <sheet>
+                        <group name="advantages">
+                            <group>
+                                <field name="name"/>
+                                <field name="type" />
+
+                                <label for="amount" attrs="{'invisible': [('type','==', 'materiel')]}"/>
+                                 <div class="o_row" attrs="{'invisible': [('type','==', 'materiel')]}">
+                                    <div>
+                                        <div class="o_row">
+                                        <field name="amount_rate" widget=""/><span>%</span>
+                                        </div>
+                                    </div>
+                                    <span class=""> Valeur </span>
+                                    <div class="o_row">
+                                        <field name="amount" widget="monetary"/>
+                                    </div>
+                                </div>
+
+                                <field name="state" />
+                                 <!--options="{'currency_field': 'company_currency_id'}"-->
+                            </group>
+                            <group>
+                                <field name="date_attrib" />
+                                <field name="signatory" />
+                                <!--<field name="hr_salary_id" options="{'no_create_edit': True}" attrs="{'required': [('type','!=', 'materiel')]}" />-->
+
+                            </group>
+                        </group>
+
+                    </sheet>
+                </form>
+           </field>
+        </record>
+         <record id="view_hr_contract_line_tree" model="ir.ui.view">
+            <field name="name">hr.contract.line.tree.grh</field>
+            <field name="model">hr.contract.line</field>
+            <field name="arch" type="xml">
+                <tree string="Advantages ">
+                    <field name="name"/>
+                    <field name="type" />
+                    <field name="amount_rate" sum="total"/>
+                    <field name="amount" sum="total"/>
+                    <field name="state" />
+                    <field name="date_attrib" />
+                    <field name="signatory" />
+                    <field name="hr_salary_id" />
+
+                </tree>
+           </field>
+        </record>
+    </data>
+</odoo>

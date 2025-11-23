@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="mass_mailling_views_form" model="ir.ui.view">
+            <field name="name">myra.mass.mailling.form</field>
+            <field name="model">myra.mass.mailling</field>
+            <field name="arch" type="xml">
+                <form string="Document Service/Employée">
+                    <header>
+                        <button name="validate"
+                                string="valider" type="object"
+                                states="draft"
+                                class="btn btn-info"/>
+
+                         <button name="send_by_email"
+                            string="envoyer par email" type="object"
+                            class="btn btn-info"/>
+
+                        <button name="set_draft"
+                                string="Set Draft" type="object"
+                                states="done"
+                                groups="base.group_erp_manager"
+                                class="btn btn-info"/>
+
+                        <button name="set_done"
+                                string="Set Done" type="object"
+                                states="done"
+                                groups="base.group_erp_manager"
+                                class="btn btn-info"/>
+
+                        <button name="button_print_doc"
+                                string="Imprimer document" type="object"
+                                class="btn btn-warning"/>
+
+                        <field name="state" widget="statusbar" />
+
+                    </header>
+                    <sheet>
+
+                        <div class="oe_button_box" name="button_box">
+                            <button  class="oe_stat_button" name="action_get_attachment_tree_view" type="object" icon="fa-files-o">
+                                <field string="Documents" name="doc_count" widget="statinfo"/>
+                            </button>
+                        </div>
+
+                        <field name="note_service_type" required="1" attrs="{'readonly': [('state','in',['done'])]}"/>
+
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1>
+                                <field name="name" required="1" attrs="{'readonly': [('state','in',['done'])]}"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="employee_id" attrs="{'readonly': [('state','in',['done'])], 'required': [('note_service_type','not in',['note_of_service','classic_note'])], 'invisible': [('note_service_type','in',['note_of_service','classic_note'])]}"
+                                       options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True, 'always_reload': True}"/>
+                                <field name="is_report_meeting" attrs="{'invisible': [('note_service_type','not in',['note_of_service'])]}"/>
+                                <field name="report_user_id"  attrs="{'readonly': [('state','in',['done'])], 'invisible': [('is_report_meeting','=',False)], 'required': [('is_report_meeting','=',True)] }" />
+                                <field name="note_meeting_type"  attrs="{'readonly': [('state','in',['done'])], 'invisible': [('is_report_meeting','=',False)], 'required': [('is_report_meeting','=',True)] }" />
+                            </group>
+                            <group>
+                                <field name="date" required="1" attrs="{'readonly': [('state','in',['done'])]}"/>
+                                <field name="number_of_note" attrs="{'readonly': [('state','in',['done'])], 'required': [('note_service_type','in',['note_of_service','classic_note'])], 'invisible': [('note_service_type','not in',['note_of_service','classic_note'])]}"/>
+                                <field name="letter_recommendation_partner_id" attrs="{'readonly': [('state','in',['done'])], 'required': [('note_service_type','in',['letter_recommendation'])], 'invisible': [('note_service_type','not in',['letter_recommendation','classic_note'])]}"/>
+
+                                <field name="employee_ids" widget="many2many_tags" attrs="{'readonly': [('state','in',['done'])], 'invisible': [('is_report_meeting','=',False)], 'required': [('is_report_meeting','=',True)] }"
+                                       options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True, 'always_reload': True}"
+                                       />
+                                <field name="day_order_meeting" attrs="{'readonly': [('state','in',['done'])], 'invisible': [('is_report_meeting','=',False)], 'required': [('is_report_meeting','=',True)] }" />
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="infos" string="Description/Divers">
+                                <field name="body_content" attrs="{'readonly': [('state','in',['done'])]}" />
+                            </page>
+                            <page name="project_report" string="Rapport des projets" attrs="{'invisible': [('is_report_meeting','=',False)]}">
+                                <field name="project_report_ids" attrs="{'readonly': [('state','in',['done'])]}" >
+                                    <form string="Report Project">
+                                        <group>
+                                            <group>
+                                                <field name="name"/>
+                                                <field name="work_evolution"/>
+                                            </group>
+                                            <group>
+                                                <field name="mensual_objective"/>
+                                                <field name="encountered_problem"/>
+                                                <field name="mass_mailing_id"/>
+                                            </group>
+                                        </group>
+                                    </form>
+                                    <tree string="Report Project" editable="bottom">
+                                        <field name="name"/>
+                                        <field name="work_evolution"/>
+                                        <field name="mensual_objective"/>
+                                        <field name="encountered_problem"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page name="settings" string="Settings">
+                                <group>
+                                    <group>
+                                        <field name="payslip_group_id" attrs="{'readonly': [('state','in',['done'])]}" options="{'no_open': True,'no_quick_create': True, 'no_create_edit' : True, 'always_reload': True}"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers" help="Suivez les événements associés à cet element" />
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="mass_mailling_views_tree" model="ir.ui.view">
+        <field name="name">myra.mass.mailling.tree</field>
+        <field name="model">myra.mass.mailling</field>
+        <field name="arch" type="xml">
+            <tree string="Document Service/Employée" decoration-bf="state == 'done'" >
+                <field name="name"/>
+                <field name="note_service_type"/>
+                <field name="date"/>
+                <field name="state"/>
+            </tree>
+        </field>
+        </record>
+
+        <record id="mass_mailling_views_search" model="ir.ui.view">
+            <field name="name">myra.mass.mailling.search</field>
+            <field name="model">myra.mass.mailling</field>
+            <field name="arch" type="xml">
+                <search string="Note Service">
+                    <field name="name"  string="Note Service" filter_domain="['|','|','|',('name','ilike',self),('date','ilike',self),('note_service_type','ilike',self), ('state','ilike',self)]" />
+                    <filter string="Terminé" name="closed" domain="[('state', '=','done')]"/>
+                    <group expand="0" string="Group By">
+                        <filter name="User Created" string="Owner" domain="[]" context="{'group_by':'create_uid'}"/>
+                        <filter name="create_month" string="Creation Month" domain="[]" context="{'group_by':'create_date'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="mass_mailling_action" model="ir.actions.act_window">
+            <field name="name">Document de Service/Employée</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">myra.mass.mailling</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" ref="mass_mailling_views_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click pour ajouter un document  de service ou  d'employé
+                </p>
+            </field>
+        </record>
+
+        <record id="action_mass_mailling_views_tree" model="ir.actions.act_window.view">
+            <field name="sequence" eval="15"/>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="mass_mailling_views_tree"/>
+            <field name="act_window_id" ref="mass_mailling_action"/>
+        </record>
+        <record id="action_mass_mailling_views_form" model="ir.actions.act_window.view">
+            <field name="sequence" eval="20"/>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="mass_mailling_views_form"/>
+            <field name="act_window_id" ref="mass_mailling_action"/>
+        </record>
+
+        <menuitem id="menu_mass_mailling"
+                  parent="gesdoc.menu_ged_root"
+                  sequence="30"
+                  name="Document de Service"
+                  action="mass_mailling_action" />
+
+    </data>
+    <data>
+        <record id="email_template_mass_mailling" model="mail.template">
+            <field name="name">email_template_mass_mailling</field>
+            <field name="email_from">${object.company_id.partner_id.email}</field> <!-- membre/societe qui envoie  -->
+            <field name="subject">${object.company_id.company_small_code} -  ${object.note_service_type.upper()} </field>
+            <field name="partner_to">${object.get_list_mail_member()}</field> <!-- employee responsable qui reçois  -->
+            <field name="model_id" ref="gesdoc.model_myra_mass_mailling"/>
+            <field name="auto_delete" eval="True"/>
+<!--            <field name="report_template" eval="${object.get_report_name_template()}"/>-->
+            <field name="report_name">document_ ${(object.name or '').replace(' ','_')}</field>
+            <field name="lang">${object.company_id.partner_id.lang}</field>
+            <field name="body_html" type="html">
+                <!--<![CDATA[ content here ]]>-->
+                <div>
+                    <p>
+                        <h2>Bonjour/Bonsoir,</h2>
+                        En fichier joint le document <strong>${object.name}</strong>  <br/>
+
+                        <br/><br/>
+                        Merci<br/>
+                        Voici le lien pour vous connecter:<br/>
+                        <div style="margin: 16px 0px 16px 0px;">
+                            <a href="${object.get_url_for_email_template()}"
+                               style="background-color: #875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;">
+                                Se Connecter
+                            </a>
+                        </div>
+
+                    </p>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

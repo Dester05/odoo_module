@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--Surcharge pos config form-->
+
+        <record id="asset_managment_stock_location_form" model="ir.ui.view">
+	    <field name="name">stock.location.asset_managment.form</field>
+	    <field name="model">stock.location</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="stock.view_location_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='return_location']" position="after">
+                    <field name="agence_id" groups="base.group_erp_manager" />
+                    <field name="work_place_id" groups="base.group_erp_manager" />
+                    <field name="responsible_ids" groups="base.group_erp_manager" widget="many2many_tags" options="{'no_create': True}" />
+                    <field name="responsible_out_ids" groups="base.group_erp_manager" widget="many2many_tags" options="{'no_create': True}" />
+                    <field name="users_id" groups="base.group_erp_manager"  options="{'no_create': True}" />
+                </xpath>
+                <xpath expr="//form/sheet" position="before">
+                    <header>
+
+                        <button name="print_get_stock_location"
+                            string="Imprimer Stock"
+                            type="object" icon="fa-print"
+                            class="oe_highlight"/>
+
+                        <button name="create_type_operation_location"
+                            string="Créer type d'opération"
+                            type="object" icon="fa-print"
+                                groups="base.group_erp_manager"
+                            class="oe_highlight"/>
+
+                        <button name="print_get_stock_empty_location"
+                            string="Imprimer Stock vide"
+                            type="object" icon="fa-print"
+                            class="oe_highlight"/>
+
+                    </header>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="asset_managment_stock_location_views_kanban" model="ir.ui.view">
+	    <field name="name">asset_managment.stock.location.kanban</field>
+	    <field name="model">stock.location</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <field name="name"/>
+                    <field name="location_id"/>
+                    <field name="usage"/>
+                    <field name="scrap_location"/>
+                    <field name="removal_strategy_id"/>
+                    <field name="comment"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_record_top mb8">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title"><span><t t-esc="record.name.value"/></span></strong>
+                                    </div>
+
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <t t-esc="record.location_id.value"/>
+                                        <field name="location_id" />
+                                    </div>
+
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="action_asset_managment_stock_location_kanban">
+            <field name="act_window_id" ref="stock.action_location_form"/>
+            <field name="sequence" eval="10"/>
+            <field name="view_mode">kanban</field>
+            <field name="view_id" ref="asset_managment_stock_location_views_kanban"/>
+        </record>
+
+<!--        STOCK PICKING TYPE-->
+
+        <record id="asset_managment_picking_type_form" model="ir.ui.view">
+	    <field name="name">stock.picking.type.asset_managment.form</field>
+	    <field name="model">stock.picking.type</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="stock.view_picking_type_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='default_location_dest_id']" position="after">
+                <field name="work_place_id" groups="base.group_erp_manager" />
+                <field name="agence_id" groups="base.group_erp_manager" />
+            </xpath>
+            </field>
+        </record>
+
+        <record id="asset_managment_picking_form" model="ir.ui.view">
+	    <field name="name">stock.picking.asset_managment.form</field>
+	    <field name="model">stock.picking</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='origin']" position="after">
+                    <field name="work_place_id" groups="base.group_erp_manager" />
+                    <field name="agence_id" groups="base.group_erp_manager" />
+                    <field name="amount_total" widget="monetary" />
+                    <field name="id" invisible="1" />
+
+                </xpath>
+                <xpath expr="//form/header/button[@name='action_confirm']" position="after">
+
+                    <button name="print_get_stock_pincking"
+                            string="Imprimer bon livraison/reception/transfert" type="object"
+                           class="o_sale_print"/>
+
+                    <button name="set_draft"
+                            string="Set Draft" type="object"
+                            groups="base.group_erp_manager,asset_managment.group_wh_manager"
+                            states="waiting,confirmed,assigned"
+                           class="o_sale_print"/>
+
+                    <button name="do_unreserve_deblok_inherit"
+                            string="Annuler les reservations et stock bloqué" type="object"
+                            groups="base.group_erp_manager"
+                            attrs="{'invisible' : [('state', 'in', ['draft','done','cancel'])]}"
+                            class="btn-default"/>
+
+                    <button name="update_amount_total"
+                            string="Mise à jour Total" type="object"
+                            groups="asset_managment.group_wh_manager"
+                            attrs="{'invisible' : [('state', 'in', ['draft','cancel'])]}"
+                            invisible="1"
+                            class="btn-default"/>
+
+                    <button name="button_set_quantity_done"
+                            string="Set Quantity Done" type="object"
+                            groups="base.group_system"
+                            attrs="{'invisible' : [('state', 'not in', ['draft','waiting','confirmed','assigned'])]}"
+                            class="btn-default"/>
+
+                    <button name="asset_managment.sale_invoice_picking_date_update_wizard_action"
+                                 string="CHANGER LA DATE" type="action"
+                                 attrs="{'invisible': [('state','in', ['cancel'] )]}"
+                                context="{'default_pickind_ids':[(4, id)] }"
+                                groups="base.group_system"
+                                 class="btn btn-primary"/>
+
+                </xpath>
+
+                <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_id']" position="before">
+                    <field name="sequence" widget="handle" />
+                </xpath>
+
+                <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_uom_qty']" position="after">
+                    <field name="actual_qty"/>
+                </xpath>
+
+<!--                <xpath expr="//div[@class='oe_chatter']" position="replace">-->
+<!--                    <div >-->
+<!--                        <field name="message_follower_ids" widget="mail_followers"/>-->
+<!--                        <field name="activity_ids" widget="mail_activity"/>-->
+<!--                        <field name="message_ids" widget="mail_thread"/>-->
+<!--                    </div>-->
+<!--                </xpath>-->
+
+
+
+            </field>
+        </record>
+
+        <record id="asset_managment_picking_tree" model="ir.ui.view">
+	    <field name="name">stock.picking.asset_managment.tree</field>
+	    <field name="model">stock.picking</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="stock.vpicktree"/>
+            <field name="arch" type="xml">
+                <field name="user_id" position="replace">
+                    <field name="user_id"/>
+                </field>
+                <field name="state" position="after">
+                    <field name="amount_total"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="asset_managment_stock_move_form" model="ir.ui.view">
+	    <field name="name">stock.move.asset_managment.form</field>
+	    <field name="model">stock.move</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="stock.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='date']" position="after">
+                <field name="work_place_id" groups="base.group_erp_manager" />
+                    <field name="agence_id" groups="base.group_erp_manager" />
+            </xpath>
+            </field>
+        </record>
+
+        <record id="asset_managment_stock_move_line_form" model="ir.ui.view">
+	    <field name="name">stock.move.line.asset_managment.form</field>
+	    <field name="model">stock.move.line</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="stock.view_move_line_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='location_dest_id']" position="after">
+                <field name="actual_qty_src" groups="base.group_wh_manager" />
+                <field name="actual_qty_dest" groups="base.group_wh_manager" />
+                <field name="work_place_id" groups="base.group_wh_manager" />
+                    <field name="agence_id" groups="base.group_erp_manager" />
+            </xpath>
+            </field>
+        </record>
+
+        <record id="asset_managment_stock_move_line_tree" model="ir.ui.view">
+	    <field name="name">stock.move.line.asset_managment.tree</field>
+	    <field name="model">stock.move.line</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="stock.view_move_line_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='state']" position="after">
+                    <field name="actual_qty_src" groups="asset_managment.group_wh_manager"/>
+                    <field name="actual_qty_dest" groups="asset_managment.group_wh_manager"/>
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

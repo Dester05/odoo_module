@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="sale_hotel_product_template_form" model="ir.ui.view">
+            <field name="name">sale_hotel.product.template.form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+
+            <xpath expr="/form/header" position="before">
+
+                    <button name="update_default_code_product"
+                            string="update reference"
+                            type="object" class="btn-default"
+                            groups="base.group_no_one"/>
+
+                    <button name="set_type_product"
+                            string="set_type_product"
+                            type="object" class="btn-default"
+                            groups="base.group_no_one"/>
+
+                    <button name="update_name_product"
+                            string="update name"
+                            type="object" class="btn-default"
+                            groups="base.group_no_one"/>
+
+                    <button name="set_product_tax_null"
+                            string="set tax null"
+                            type="object" class="btn-default"
+                            groups="base.group_no_one"/>
+
+                    <button name="update_list_price"
+                            string="update price unit"
+                            type="object" class="btn-default"
+                            groups="base.group_system"/>
+
+                    <button name="update_code_insert_categ"
+                            string="update catégorie"
+                            type="object" class="btn-primary"
+                            groups="base.group_no_one"/>
+
+                    <button name="set_all_product_website_publish"
+                            string="publier all sur site web"
+                            type="object" class="btn btn-default"
+                            groups="base.group_no_one"/>
+
+                    <button name="set_product_with_image_website_publish"
+                            string="publier produit avec image"
+                            type="object" class="btn btn-default"
+                            groups="base.group_no_one"/>
+
+                    <button name="%(sale_hotel.action_product_price_limit_update_wizard)d"
+                            string="update prix unitaire limit"
+                            context="{'default_product_id':active_id}"
+                            type="action" class="btn btn-info"
+                            groups="base.group_erp_manager"/>
+
+
+            </xpath>
+
+            <xpath expr="//field[@name='categ_id']" position="after">
+  				<field name="x_mark" />
+  				<field name="code_family" readonly="0" />
+			</xpath>
+
+            <xpath expr="//field[@name='uom_po_id']" position="after">
+  				<field name="uom_inventory_id" />
+			</xpath>
+
+            <xpath expr="//div[@name='pricing']" position="after">
+                <label for="price_unit_limit"/>
+                <div name="pricing_limit">
+                  <field name="price_unit_limit" class="oe_inline" widget='monetary' groups="sale_hotel.group_wh_manager"
+                    options="{'currency_field': 'currency_id', 'field_digits': True}"/>
+
+                </div>
+            </xpath>
+
+            <xpath expr="//page[4]" position="after">
+                <page name="settings_margin" string="Settings ">
+                    <group>
+                        <group>
+                            <field name="coefficient_margin" groups="sales_team.group_sale_manager" />
+                            <field name="code_insert" readonly="1" />
+                            <field name="code_family" readonly="0" />
+
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+            <xpath expr="//field[@name='property_account_income_id']" position="after">
+                <field name="analytic_account_id" groups="sale_hotel.group_manager" />
+            </xpath>
+
+            <xpath expr="//field[@name='property_stock_inventory']" position="after">
+                <field name="control_qty_alert"  />
+                <field name="quantity_min_alert"  />
+            </xpath>
+
+            <!--<xpath expr="//div[@name='button_box']" position="inside">-->
+
+                <!--<button name="action_get_attachment_tree_view" class="oe_stat_button" icon="fa-book" type="object">-->
+                    <!--<field name="x_attachment_number" widget="statinfo" string="Documents"/>-->
+                <!--</button>-->
+
+            <!--</xpath>-->
+            </field>
+        </record>
+
+
+
+        <!--PARTIE CATEGORIE PRODUCT-->
+
+        <record id="sale_product_category_form" model="ir.ui.view">
+            <field name="name">transit.product.category.form</field>
+            <field name="model">product.category</field>
+            <field name="inherit_id" ref="product.product_category_form_view"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form/sheet/div[@name='button_box']" position="inside">
+
+                    <button name="toggle_active" type="object"
+                                        class="oe_stat_button" icon="fa-archive">
+                                    <field name="active" widget="boolean_button"
+                                        options='{"terminology": "archive"}'/>
+                                </button>
+                </xpath>
+
+                <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="x_code" />
+                </xpath>
+                 <xpath expr="//field[@name='property_cost_method']" position="after">
+                    <field name="coefficient_margin" />
+                     <field name="code_insert" readonly="1"/>
+                </xpath>
+
+                <xpath expr="//form/sheet" position="before">
+                    <header>
+
+                        <button name="%(sale_hotel.hotel_stock_wizard_action)d"
+                                type="action" string="Imrpimer stock catégorie"
+                                class="oe_highlight o_expense_sheet_pay btn-warning"
+                                context="{'default_product_categ_id': active_id}"/>
+
+                    </header>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="product_category_search_sale" model="ir.ui.view">
+            <field name="name">product.category.sale.search</field>
+            <field name="model">product.category</field>
+            <field name="priority" eval="18"/>
+            <field name="inherit_id" ref="product.product_category_search_view"/>
+            <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="x_code" />
+                <field name="sequence" />
+                <!--<field name="name" string="Categories" filter_domain="['|',('name','ilike',self),('x_code','ilike',self)]"/>-->
+			</xpath>
+            </field>
+        </record>
+
+        <record id="sale_hotel_pos_category_form" model="ir.ui.view">
+            <field name="name">pos.product.category.form</field>
+            <field name="model">pos.category</field>
+            <field name="inherit_id" ref="point_of_sale.product_pos_category_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='sequence']" position="after">
+                    <field name="code_insert" />
+                </xpath>
+
+            </field>
+        </record>
+
+
+        <record id="product_price_list_form" model="ir.ui.view">
+            <field name="name">product.pricelist.inherit.form</field>
+            <field name="model">product.pricelist</field>
+            <field name="inherit_id" ref="product.product_pricelist_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='country_group_ids']" position="after">
+                    <field name="agence_id" groups="base.group_system" />
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="sale_hotel_product_product_form" model="ir.ui.view">
+            <field name="name">sale_hotel.product.product.form</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_only_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_update_quantity_on_hand']" position="replace">
+                    <button string="Mettre la quantité à jour" type="object"
+                            groups="base.group_system"
+                            name="action_update_quantity_on_hand"
+                            attrs="{'invisible': [('type', '!=', 'product')]}"/>
+                </xpath>
+
+                <xpath expr="//button[@name='%(stock.action_product_replenish)d']" position="replace">
+                    <button string="Réapprovisionner" type="action"
+                            name="%(stock.action_product_replenish)d"
+                            context="{'default_product_id': id}"
+                            groups="base.group_system"
+                            attrs="{'invisible': [('type', '!=', 'product')]}"/>
+                </xpath>
+
+<!--                <xpath expr="//button[@name='action_open_quants']" position="replace">-->
+<!--                    <button class="oe_stat_button"-->
+<!--                               groups="base.group_erp_manager"-->
+<!--                               name="action_open_quants"-->
+<!--                               icon="fa-cubes"-->
+<!--                               type="object" attrs="{'invisible':[('type', '!=', 'product')]}">-->
+<!--                               <div class="o_field_widget o_stat_info">-->
+<!--                                    <span class="o_stat_value">-->
+<!--                                        <field name="qty_available" widget="statinfo" nolabel="1" class="mr4"/>-->
+<!--                                        <field name="uom_name"/>-->
+<!--                                    </span>-->
+<!--                                    <span class="o_stat_text">Disponible</span>-->
+<!--                               </div>-->
+<!--                        </button>-->
+<!--                </xpath>-->
+<!--                <xpath expr="//button[@name='action_open_quants']" position="before">-->
+<!--                    <button class="oe_stat_button"-->
+<!--                               icon="fa-cubes" attrs="{'invisible':[('type', '!=', 'product')]}">-->
+<!--                               <div class="o_field_widget o_stat_info">-->
+<!--                                    <span class="o_stat_value">-->
+<!--                                        <field name="qty_available" widget="statinfo" nolabel="1" class="mr4"/>-->
+<!--                                        <field name="uom_name"/>-->
+<!--                                    </span>-->
+<!--                                    <span class="o_stat_text">Disponible</span>-->
+<!--                               </div>-->
+<!--                        </button>-->
+<!--                </xpath>-->
+            </field>
+        </record>
+
+        <record id="sale_hotel_template_procurement_form" model="ir.ui.view">
+            <field name="name">sale_hotel.product.template_procurement</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_only_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[@name='action_update_quantity_on_hand']" position="replace">
+
+                    <button string="Mettre la quantité à jour" type="object"
+                            groups="base.group_erp_manager"
+                            name="action_update_quantity_on_hand"
+                            attrs="{'invisible': [('type', '!=', 'product')]}"/>
+                </xpath>
+
+                <xpath expr="//button[@name='%(stock.action_product_replenish)d']" position="replace">
+                    <button string="Réapprovisionner" type="action"
+                            name="%(stock.action_product_replenish)d"
+                            context="{'default_product_id': id}"
+                            groups="base.group_erp_manager"
+                            attrs="{'invisible': [('type', '!=', 'product')]}"/>
+                </xpath>
+
+                <xpath expr="//button[@name='action_open_quants']" position="replace">
+
+                    <button type="object"
+                        name="action_open_quants"
+                            groups="base.group_erp_manager"
+                        attrs="{'invisible':[('show_on_hand_qty_status_button', '=', False)]}"
+                        class="oe_stat_button" icon="fa-cubes">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_value" widget="statinfo">
+                                <field name="qty_available" widget="statinfo" nolabel="1" class="mr4"/>
+                                <field name="uom_name"/>
+                            </span>
+                            <span class="o_stat_text">En Stock..</span>
+                        </div>
+                    </button>
+                </xpath>
+
+                <xpath expr="//button[@name='action_open_quants']" position="before">
+                        <button type="object"
+                                name="action_open_quants_hotel"
+                                attrs="{'invisible':[('show_on_hand_qty_status_button', '=', False)]}"
+                                class="oe_stat_button" icon="fa-cubes">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_value" widget="statinfo">
+                                        <field name="qty_available" widget="statinfo" nolabel="1" class="mr4"/>
+                                        <field name="uom_name"/>
+                                    </span>
+                                    <span class="o_stat_text">En Stock</span>
+                                </div>
+                            </button>
+                    </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

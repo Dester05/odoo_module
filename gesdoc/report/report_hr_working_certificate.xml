@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <report id="hr_working_certificate"
+               model="myra.mass.mailling"
+               string="Certificat de travail"
+               report_type="qweb-pdf"
+               name="gesdoc.hr_working_certificate_action"
+               file="gesdoc.hr_working_certificate_action"
+               print_report_name="'Certificat_de_travail - %s' % (object.employee_id.name)"
+               menu="False"
+       />
+
+
+       <template id="hr_working_certificate_action">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="gesdoc.working_certificate_template" t-lang="user.lang"/> <!-- doc.partner_id.lang  -->
+                </t>
+            </t>
+        </template>
+
+       <template id="working_certificate_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <!--<t t-call="report.external_layout" t-lang="fr_FR" >-->
+                    <t t-set="doc" t-value="doc.with_context({'lang':user.lang})" />
+                    <div class="header o_boxed_header">
+                        <div class="row">
+                            <div class="col-4">
+                                <img t-if="res_company.logo" t-att-src="'data:image/png;base64,%s' % to_text(res_company.logo) " style="max-height:55px;" alt="Logo" />
+                            </div>
+                            <div align="right" class="col-8" style="font-family:Comic Sans Ms;">
+                                <h4 >
+                                    <span t-esc="res_company.phone" /><BR/>
+                                    <span t-esc="res_company.email" /><BR/>
+                                </h4>
+                                <h5 style="text-align:right;font-size:1.2em;">
+                                    <span t-esc="res_company.website" />
+                                </h5>
+                            </div>
+                        </div>
+                    </div><br/>
+                       <div class="page" style="font-family:Comic Sans Ms;margin:10px;font-size:1.3em;">
+
+                               <strong><h2 align="center" style="text-decoration:underline;"><font style="border-bottom: 1px double black;">CERTIFICAT DE TRAVAIL</font></h2></strong><br/>
+
+                           <p style="line-height:1.6em">
+
+                               <t t-raw="doc.body_content" />
+
+                           </p><br/><br/>
+                           <div class="row">
+                               <div class="col-4"></div>
+                               <div class="col-4">
+                                       <div style="font-family:Comic Sans Ms;margin:10px;"><br/>
+                                            Fait à <span t-field="doc.company_id.city"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.
+                                       <br/>
+                                        </div>
+                               </div>
+                           </div>
+                           <div class="row">
+                               <div class="col-6"></div>
+                               <div align="center" class="col-6"><br/>
+                                        <br/><font style=""><strong>L'Employeur <br/><br/>
+                                        <span t-field="res_company.x_company_dg" /> <br/>
+                                    </strong></font>
+                               </div>
+
+                           </div>
+                       </div>
+
+                    <div class="footer">
+                        <hr color="#0f6fab" size='2'/>
+                        <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                            <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                            <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                            <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                        </div>
+                    </div>
+
+                    </t>
+                </t>
+            <!--</t>-->
+       </template>
+   </data>
+ </odoo>

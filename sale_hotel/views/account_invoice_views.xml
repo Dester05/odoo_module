@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--Surcharge invoice form-->
+        <record id="sale_hotel_account_move_views_form" model="ir.ui.view">
+	    <field name="name">account.move.sale_hotel.form</field>
+	    <field name="model">account.move</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form" position="attributes">
+                    <attribute name="duplicate">0</attribute>
+                    <attribute name="delete">false</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='narration']" position="before">
+                    <field name="amount_ttc_letter" placeholder="Montant Net à payer en lettre" />
+                </xpath>
+
+                <xpath expr="//field[@name='ref']" position="after">
+                    <field name="objet" placeholder="Objet Facture" />
+                    <field name="expense_type_id" />
+                    <field name="signature_auto" widget="boolean_button"  />
+                    <field name="is_fiscal" readonly="1" groups="base.group_erp_manager" />
+                </xpath>
+
+                <button name="action_post" position="after">
+                    <button name="button_print_invoice" string="Imprimer Facture"
+                            type="object"
+                            class="btn btn-success"
+                            groups="base.group_user"/>
+
+                    <button name="set_invoice_fiscalist"
+                            string="Marquer comme facture fiscal"
+                            type="object"
+                            class="btn btn-default"
+                            states="posted"
+                            attrs="{'invisible': [('is_fiscal', '=', True)] }"
+                            groups="base.group_erp_manager"/>
+
+                    <button name="unset_invoice_fiscalist"
+                            string="Marquer comme facture non fiscal"
+                            type="object"
+                            class="btn btn-default"
+                            states="posted"
+                            attrs="{'invisible': [('is_fiscal', '=', False)] }"
+                            groups="base.group_erp_manager"/>
+                 </button>
+
+                <button name="button_draft" position="replace">
+
+                    <button name="button_draft" string="Remettre en brouillon" type="object" groups="base.group_erp_manager"
+                                attrs="{'invisible' : ['|', ('restrict_mode_hash_table', '=', True), ('state', 'not in', ('posted', 'cancel'))]}"/>
+                </button>
+
+
+                    <header>
+
+<!--                    <button name="%(sale_hotel.action_account_payment_reconciled_wizard)d"-->
+<!--                                type="action" string="Ajouter un lettrage forcé"-->
+<!--                                groups="account.group_account_user"-->
+<!--                                class="btn btn-default"-->
+<!--                                attrs="{'invisible': [('invoice_payment_state', 'in', ['paid'])] }"-->
+<!--                                context="{'move_id': id, 'partner': partner_id}"/>-->
+
+                </header>
+
+            </field>
+        </record>
+
+
+        <record id="account.action_move_journal_line" model="ir.actions.act_window">
+            <field name="name">Pièce Comptable</field>
+            <field name="res_model">account.move</field>
+            <field name="view_mode">tree,kanban,form</field>
+            <field name="view_id" ref="account.view_move_tree"/>
+            <field name="search_view_id" ref="account.view_account_move_filter"/>
+            <field name="context">{'default_type': 'entry', 'search_default_misc_filter':1, 'view_no_maturity': True,'search_default_Posted':1}</field>
+            <field name="help" type="html">
+              <p class="o_view_nocontent_smiling_face">
+                Create a journal entry
+              </p><p>
+                A journal entry consists of several journal items, each of
+                which is either a debit or a credit transaction.
+              </p>
+            </field>
+        </record>
+
+
+
+    </data>
+</odoo>

@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+
+        <record id="paperformat_frenchcheck_ticket" model="report.paperformat">
+            <field name="name">French Check ticket</field>
+            <field name="default" eval="True"/>
+            <field name="format">A4</field>
+             <field name="margin_top">5</field> <!-- definir marge haut entete -->
+             <field name="margin_bottom">10</field> <!-- definir marge bas entete  -->
+             <field name="header_spacing">5</field> <!-- definir hauteur entete  -->
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report id="pos_order_report_ticket"-->
+<!--               model="pos.order"-->
+<!--               string="Commande Ticket"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="sale_hotel.pos_order_ticket_action"-->
+<!--               file="sale_hotel.pos_order_ticket_action"-->
+<!--               paperformat="paperformat_frenchcheck_ticket"-->
+<!--               print_report_name="'ticket_commande - %s' % (object.name)"-->
+<!--       />-->
+
+<!--       <template id="pos_order_ticket_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="sale_hotel.pos_order_ticket_template" t-lang="doc.partner_id.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="pos_order_report_ticket" model="ir.actions.report">
+            <field name="name">Commande Ticket</field>
+            <field name="model">sale.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sale_hotel.pos_order_ticket_template</field>
+            <field name="report_file">sale_hotel.pos_order_ticket_template</field>
+            <field name="paperformat_id" ref="sale_hotel.paperformat_frenchcheck_ticket"/>
+            <field name="print_report_name">'ticket_commande - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_sale_order"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="pos_order_ticket_template">
+
+           <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+<!--                        <div align="center" class="row col-12" style="font-family: 'Inconsolata';font-size:0.9em;">-->
+<!--                            <span t-field="doc.date_order"/>-->
+<!--                        </div>-->
+                    </div>
+                   <div class="page" style="font-family: 'Inconsolata';font-size:0.9em;margin-left:0px; padding-left:0px; ">
+                       <div  class="row" style="font-family: 'Inconsolata';font-size:0.9em;">
+                           <div align="center" class="col-4" style="font-family: 'Inconsolata';">
+                                <span t-field="doc.company_id.name"/><br/>
+                                Tél: <span t-field="doc.company_id.phone"/><br/>
+                                NUI: <span t-field="doc.company_id.vat"/> &#160;<br/>
+                                RCCM: <span t-field="doc.company_id.company_registry"/> &#160;<br/>
+                                <span t-field="doc.company_id.email"/><br/>
+                                <span t-field="doc.company_id.website"/>
+
+                                 <div name="company_address" class="mb4">
+                                   <strong> Client: <br/>
+                                     <t t-if="doc.partner_id">
+                                         <span t-esc="doc.partner_id.name" />
+                                     </t>
+                                     </strong>
+                                </div>
+
+                           </div>
+                           <div class="col-8 text-right mb4">
+                            </div>
+                       </div>
+
+                       <div  class="row">
+                           <div class="col-4">
+                               <div align="center" class="row">
+                                   <div class="col-12" align="center">Servi Par &#160;Utilisateur: <span t-field="doc.user_id.partner_id.name"/><br/> </div>
+                                </div>
+                               <div t-if="doc.folio_id" align="center" class="row">
+
+                                       <strong> Chambre: &#160;
+                                               <span t-esc="doc.folio_id.rooms_name" />
+                                       </strong>
+
+                               </div>
+                               <div align="center" class="row">
+                                   <div class="col-12" align="center">TICKET N° &#160; <span t-field="doc.name" /> </div>
+                                </div>
+
+                               <br/>
+                               <table  class="table">
+                                    <thead>
+                                        <tr>
+                                            <t t-set="colspan" t-value="5"/>
+                                            <th>No°</th>
+                                            <th>Description</th>
+                                            <th class="text-right">Qty</th>
+                                            <th width="10%" class="text-right">P.U</th>
+                                            <th class="text-right" t-if="display_discount" groups="pos.group_discount_per_so_line">
+                                                <span>Rem.(%)</span>
+                                                <t t-set="colspan" t-value="colspan+1"/>
+                                            </th>
+                                            <th width="10%" class="text-right">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="i" t-value="1"/>
+                                        <t t-foreach="doc.lines" t-as="line">
+                                             <tr>
+                                                 <td class="text-center"><span t-esc="i"/> </td>
+                                                 <td class="text-left"><span t-field="line.product_id.name"/>&#160; &#160;</td>
+                                                 <td class="text-right"><span t-esc="round(line.qty,1)"/>&#160; &#160;</td>
+                                                 <td class="text-right">
+                                                    <span t-esc="line.price_unit" t-options="{'widget': 'float', 'precision': currency_precision}" />&#160; &#160;
+                                                </td>
+                                                 <td  class="text-right" >
+                                                    <span t-esc="round(line.discount,2)"/>&#160; &#160;
+                                                </td>
+                                                 <td class="text-right">
+                                                    <span t-esc="line.price_subtotal_incl" t-options="{'widget': 'float', 'precision': currency_precision}" />
+                                                 </td>
+                                                 <t t-set="i" t-value="i+1"/>
+                                             </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                               <div align="center">
+                                   <span>
+                                       Montant Total : <t t-esc='doc.amount_total' t-options="{'widget': 'float', 'precision': currency_precision}"/><br/>
+<!--                                      Montant Payé : <t t-esc='doc.amount_paid' t-options="{'widget': 'float', 'precision': currency_precision}"/>-->
+                                   </span>
+                               </div>
+
+                               <h3>Paiments</h3>
+                                <table  class="table table-sm">
+                                    <thead><tr>
+                                        <th>Nom</th>
+                                        <th>Total</th>
+                                    </tr></thead>
+                                    <tbody>
+                                    <tr t-foreach='doc.payment_ids' t-as='payment'>
+                                        <td><t t-esc="payment.payment_method_id.name" /></td>
+                                        <td><t t-esc="payment.amount" t-options="{'widget': 'float', 'precision': currency_precision}"/></td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+
+<!--                               <h5>-->
+<!--                                    Taxes: <t t-esc='doc.amount_tax' t-options="{'widget': 'float', 'precision': currency_precision}"/>-->
+<!--                                </h5>-->
+
+
+                            <span t-esc="doc.note" />
+
+                               <div align="center"><br/>
+                                <span t-field="doc.pos_reference"/><br/>
+                                <span t-field="doc.date_order"/><br/>
+                                ******** Merci ********
+                            </div>
+
+                           </div>
+
+                           <div class="col-8">
+
+                           </div>
+
+                       </div>
+                   </div>
+                    <div class="footer ">
+
+                    </div>
+                </t>
+           </t>
+        </template>
+
+<!--       TICKER POS ODOO UPDATE-->
+<!--        <template id="sale_report_saledetails" inherit_id="point_of_sale.report_saledetails">-->
+<!--            <xpath expr="//div[@class='text-center']/h2" position="after">-->
+<!--                <div name="company_address" class="mb4">-->
+<!--                    Client: <br/>-->
+<!--                     <t t-if="o.partner_id">-->
+<!--                        <span class="company_address" t-field="o.partner_id"-->
+<!--                            t-options='{"widget": "contact", "fields": ["address", "name", "phone","mobile"], "no_marker": true}'/>-->
+<!--                     </t>-->
+<!--                </div>-->
+<!--            </xpath>-->
+<!--        </template>-->
+
+   </data>
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data noupdate="1">
+        <record id="ir_cron_doc_expired_action" model="ir.cron">
+            <field name="name">File Expired automate action</field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="interval_number">60</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="model_id" ref="model_ir_attachment"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_task_file_expired()</field>
+            <field eval="True" name="doall" />
+        </record>
+    </data>
+
+        <record id="res_group_prive" model="res.groups">
+            <field name="name">GED Privé</field>
+            <field name="category_id" ref="ged.ged_group_category" />
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="res_group_confidentiel" model="res.groups">
+            <field name="name">GED Confidentiel</field>
+            <field name="category_id" ref="ged.ged_group_category" />
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+
+        <record id="group_visibly_public" model="group.category.visibly">
+                <field name="name">Public</field>
+                <field name="module_category_id" eval="ged_group_category" />
+                <field name="group_doc_ids" eval="False"/>
+        </record>
+
+
+        <record id="group_visibly_prive" model="group.category.visibly">
+                <field name="name">Privé</field>
+                <field name="module_category_id" eval="ged_group_category" />
+                <field name="group_doc_ids" eval="[(6,0,[ref('res_group_prive')] ) ]"/>
+         </record>
+
+        <record id="group_visibly_confidentiel" model="group.category.visibly">
+                <field name="name">Confidentiel</field>
+                <field name="module_category_id" eval="ged_group_category" />
+                <field name="group_doc_ids" eval="[(6,0,[ref('res_group_confidentiel')]), (6,0,[ref('res_group_prive')]) ]"/>
+         </record>
+
+</odoo>

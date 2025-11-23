@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!--Surcharge sale form-->
+        <record id="sale_hotel_purchase_order_views_form" model="ir.ui.view">
+	    <field name="name">sale_hotel.order.transit.form</field>
+	    <field name="model">purchase.order</field>
+	    <field name="priority" eval="8"/>
+	    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//form" position="attributes">
+                    <attribute name="delete">false</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='notes']" position="after">
+                    <field name="amount_ttc_letter" placeholder="Montant Net à payer en lettre" />
+                    <field name="status" invisible="1"/>
+                </xpath>
+
+                <xpath expr="//field[@name='date_order']" position="before">
+                    <field name="purchase_number" attrs="{'invisible': [('state','in', ['draft'])]}"/>
+                </xpath>
+
+                <button id="draft_confirm" position="replace">
+                    <button name="button_confirm" type="object" states="draft" string="Envoyé pour validation" id="draft_confirm" class="btn btn-success"/>
+                </button>
+
+                <xpath expr="/form/header[1]" position="inside">
+                    <button name="button_print_quotation" string="Imprimer" type="object" states="purchase,done" class="oe_highlight"/>
+
+                    <button name="action_view_invoice" string="Créer Facture" type="object" class="oe_highlight" context="{'create_bill':True}" attrs="{'invisible': ['|', ('state', 'not in', ('deliver','deliver_not_paid')), ('invoice_status', 'in', ('no', 'invoiced'))]}"/>
+                    <button name="action_view_invoice" string="Créer Facture" type="object" context="{'create_bill':True}" attrs="{'invisible': ['|', '|', ('state', 'not in', ('deliver','deliver_not_paid')), ('invoice_status', 'not in', ('no', 'invoiced')), ('order_line', '=', [])]}"/>
+                    <button name="button_cancel" states="draft,to approve,sent,purchase,deliver,deliver_not_paid" string="Cancel" type="object"/>
+
+
+                    <button name="set_deliver"
+                            attrs="{'invisible': [('status','in',['deliver'])]}"
+                            string="marquer comme réçu" type="object"
+                            class="btn btn-success"
+                            confirm="Attention cette opération va bouger le stock des articles concernés, Voulez vous continuer?"/>
+
+                    <button name="set_deliver_not_paid"
+                            attrs="{'invisible': [('status','in',['deliver_not_paid'])]}"
+                            string="marquer comme réçu non payé" type="object"
+                            class="btn btn-success"
+                            confirm="Attention cette opération va bouger le stock des articles concernés, Voulez vous continuer?"/>
+
+                    <button name="update_price_unit_limit"
+                            string="update prix limit" type="object"
+                            class="btn btn-default"
+                            />
+
+                </xpath>
+
+                <xpath expr="//field[@name='date_order']" position="after">
+                    <field name="memo" placeholder="donner une indication sur l'origine de la commande" />
+                    <field name="picking_type_id" />
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="sale_hotel_purchase_order_views_tree" model="ir.ui.view">
+	    <field name="name">sale_hotel.order.tree</field>
+	    <field name="model">purchase.order</field>
+	    <field name="inherit_id" ref="purchase.purchase_order_tree"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="delete">false</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='state']" position="after">
+                       <field name="status" />
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

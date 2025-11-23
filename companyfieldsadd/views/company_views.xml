@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_company_add_form" model="ir.ui.view">
+            <field name="name">res.company.add.inherit</field>
+            <field name="model">res.company</field>
+            <field name="priority" eval="8"/>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+		
+                <xpath expr="//page[1]" position="after">
+                    <page string="Autres Infos" name="other_infos">
+                        <group name="orther" >
+                            <group string="Activités">
+                                <field name="x_creation_date"/>
+                                <field name="x_matricule_siege"/>
+                                <field name="x_juridical_nature" placeholder="Exp SARL, SA, SCI, EIRL"/>
+                                <field name="x_tutelle" placeholder="Tutelle de l'entreprise"/>
+                                <field name="x_date_debut_service" />
+                                <field name="x_date_effet" />
+                            </group>
+                            <group string="Dirigeant">
+                                <field name="x_company_dg" />
+                                <field name="x_company_dg_substitute" />
+                                <field name="x_company_substitute_other" placeholder="Un responsable abilité à signer certains documents " />
+                                <field name="is_company_dg_substitute_apply" />
+                            </group>
+                            <group string="Infos bas de page">
+                                <field name="x_vat" />
+                                <field name="x_footer_commercial_informations_l1" placeholder="sigle société plus definition"/>
+                                <field name="x_footer_commercial_informations_l2" />
+                                <field name="x_footer_commercial_informations_l3" />
+                            </group>
+                            <group>
+                                <field name="x_bank_account_id"/>
+                                <field name="x_bank_account2_id"/>
+                                <field name="default_note_saleorder"/>
+                            </group>
+                        </group>
+
+                    </page>
+                </xpath>
+		
+		        <xpath expr="//field[@name='name']" position="after">
+			        <label for="company_small_code" class="oe_edit_only"/><br/>
+			        <field name="company_small_code" required="1"/>
+		        </xpath>
+                <xpath expr="//page[1]/group/group/div[1]" position="after">
+                    <field name="x_district" />
+                    <field name="x_districk" />
+                    <field name="x_place_of_districk" />
+                    <field name="x_arrondissement" />
+                    <field name="x_departement" />
+                    <field name="x_region" />
+                    <field name="x_telex" />
+                    <field name="x_fax" />
+
+                </xpath>
+           </field>
+        </record>
+    </data>
+</odoo>

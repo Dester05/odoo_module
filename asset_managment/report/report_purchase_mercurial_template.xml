@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_frenchcheck_pur" model="report.paperformat">
+            <field name="name">French Check purchase mercurial</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+<!--       <report-->
+<!--            id="purchase_mercurial_report"-->
+<!--            string="Bon de Commande Achat Sic"-->
+<!--            model="purchase.order"-->
+<!--            report_type="qweb-pdf"-->
+<!--            name="asset_managment.purchaseorder_mercurial_action"-->
+<!--            file="asset_managment.purchaseorder_mercurial_action"-->
+<!--            paperformat="paperformat_frenchcheck_pur"-->
+<!--            print_report_name="-->
+<!--                (object.state in ('draft', 'sent') and 'Demande de prix- %s' % (object.name) or-->
+<!--                'Commande achat - %s' % (object.name))"-->
+<!--        />-->
+
+<!--       <template id="purchaseorder_mercurial_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="o">-->
+<!--                    <t t-call="asset_managment.purchaseorder_mercurial_template" t-lang="o.partner_id.lang"/>-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="purchase_mercurial_report" model="ir.actions.report">
+            <field name="name">Bon de Commande Achat Sic</field>
+            <field name="model">purchase.order</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">asset_managment.purchaseorder_mercurial_template</field>
+            <field name="report_file">asset_managment.purchaseorder_mercurial_template</field>
+            <field name="paperformat_id" ref="asset_managment.paperformat_frenchcheck_pur"/>
+            <field name="print_report_name">'object.state in ('draft', 'sent') and 'Demande de prix- %s' % (object.name) or
+                'Commande achat - %s' % (object.name))'</field>
+            <field name="binding_model_id" ref="model_purchase_order"/>
+            <field name="binding_type">report</field>
+        </record>
+
+
+       <template id="purchaseorder_mercurial_template">
+           <t t-foreach="docs" t-as="o">
+            <t t-call="web.basic_layout">
+                <div class="header o_boxed_header">
+                    <div class="row mb8">
+                        <div class="col-6">
+                            <img t-if="res_company.logo" t-att-src="'data:image/png;base64,%s' % to_text(res_company.logo) " />
+                        </div>
+                        <div class="col-6 text-right mb4">
+                            <h4 class="mt0" t-field="res_company.report_header"/>
+                            <div name="company_address" class="mb4">
+                                <span class="company_address" t-field="res_company.partner_id"
+                                    t-options='{"widget": "contact", "fields": ["address", "name", "phone","mobile"], "no_marker": true}'/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" style="border-radius: 25px; border: 1px solid black;padding:5px;">
+                    <div class="col-6">
+                        <div  t-if="o.department_id" class="row">
+                            <div class="col-4"><strong> DIRECTION: </strong></div> <div class="col-8"><span t-field="o.department_id"/></div>
+                        </div>
+                        <div  t-if="o.service_id" class="row">
+                            <div class="col-4"><strong> SERVICE: </strong></div> <div class="col-8"><span t-field="o.service_id"/></div>
+                        </div>
+                        <br/>
+                    </div>
+
+                    <div class="col-6 text-right mb4">
+                        Fournisseur:<br/>
+                        <span style="font-weight: bold;" t-field="o.partner_id.name" />
+                        <div t-field="o.partner_id"
+                                t-options='{"widget": "contact", "fields": ["address", "phone","mobile"], "no_marker": True}' />
+                            <p t-if="o.partner_id.vat"><t t-esc="o.company_id.country_id.vat_label or 'Tax ID'"/>: <span t-field="o.partner_id.vat"/></p>
+
+                    </div>
+                </div>
+                <br/><br/>
+
+                <div class="page" style="font-size: 1.1em;">
+                    <div class="oe_structure"/>
+
+                    <h2>
+                        <div align="center">
+                            <span t-if="o.state == 'draft'">BON DE COMMANDE N° <span t-field="o.name"/></span>
+                            <span t-if="o.state in ['sent', 'to approve']">BON DE COMMANDE N° <span t-field="o.name"/></span>
+                            <span t-if="o.state in ['purchase', 'done']">BON DE COMMANDE N°<span t-field="o.name"/></span>
+                            <span t-if="o.state == 'cancel'">ANNULATION BON DE COMMANDE N°<span t-field="o.name"/></span>
+<!--                            <img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', o.name, 600, 100)" style="width:320px;height:30px;"/>-->
+                        </div>
+                    </h2>
+
+
+                    <div class="row mt32 mb32">
+                        <div t-if="o.name" class="col-3">
+                            <strong>Notre référence:</strong>
+                            <p t-field="o.name"/>
+                        </div>
+                        <div t-if="o.partner_ref" class="col-3">
+                            <strong>Référence Fournisseur:</strong>
+                            <p t-field="o.partner_ref"/>
+                        </div>
+                        <div t-if="o.date_order" class="col-3">
+                            <strong>Date Commande:</strong>
+                            <p t-field="o.date_order"/>
+                        </div>
+
+                        <div t-if="o.user_id" class="mr32">
+                            <strong>Emeteur:</strong>
+                            <p t-field="o.user_id.name"/>
+                        </div>
+                    </div>
+
+                    <t t-set="display_ref_mercurial" t-value="any([l.ref_mercurial for l in o.order_line])"/>
+
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr class="th_color" style="background-color:#314a97;color:white;">
+                                <t t-set="colspan" t-value="6"/>
+                                <th class="text-center">No</th>
+                                <th t-if="display_ref_mercurial" class="text-left">
+                                    <span>Ref Mercurial</span>
+                                    <t t-set="colspan" t-value="colspan+1"/>
+                                </th>
+                                <th><strong>Description</strong></th>
+<!--                                <th><strong>Taxes</strong></th>-->
+<!--                                <th class="text-center"><strong>Date Req.</strong></th>-->
+                                <th class="text-center"><strong>Qty</strong></th>
+                                <th class="text-center"><strong>Unité</strong></th>
+                                <th class="text-center"><strong>Prix Unitaire</strong></th>
+                                <th class="text-right"><strong>Total</strong></th>
+                            </tr>
+                        </thead>
+                        <tbody class="invoice_tbody">
+                            <t t-set="i" t-value="1"/>
+                            <tr t-foreach="o.order_line" t-as="line">
+                                <td class="text-center"><span t-esc="i"/></td>
+                                <td  t-if="display_ref_mercurial" class="text-left">
+                                            <span t-field="line.ref_mercurial"/>
+                                        </td>
+                                <td>
+                                    <span t-field="line.name"/>
+                                </td>
+<!--                                <td class="text-center">-->
+<!--                                    <span t-esc="', '.join(map(lambda x: x.name, line.taxes_id))"/>-->
+<!--                                </td>-->
+<!--                                <td class="text-center">-->
+<!--                                    <span t-field="line.date_planned"/>-->
+<!--                                </td>-->
+                                <td class="text-center">
+                                    <span t-field="line.product_qty"/>
+                                </td>
+                                <td class="text-center">
+                                    <span t-field="line.product_uom.name" groups="uom.group_uom"/>
+                                </td>
+                                <td class="text-center">
+                                    <span t-field="line.price_unit"/>
+                                </td>
+                                <td class="text-right">
+                                    <span t-field="line.price_subtotal"
+                                        t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                </td>
+                                <t t-set="i" t-value="i+1"/>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="clearfix">
+                        <div id="total" class="row">
+                            <div t-attf-class="#{'col-6' if report_type != 'html' else 'col-sm-7 col-md-5'} ml-auto">
+                                <table class="table table-bordered">
+                                    <tr class="">
+                                        <td><strong>Total Hors Taxe</strong></td>
+                                        <td class="text-right">
+                                            <span t-field="o.amount_untaxed"
+                                                t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Taxes TVA</td>
+                                        <td class="text-right">
+                                            <span t-field="o.amount_tax"
+                                                t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+
+
+
+                                    <t t-if="o.get_tax_ir() != 0">
+
+                                            <tr>
+                                                <td>Taxes <span t-esc="o.get_tax_ir_name()"/> </td>
+                                                <td class="text-right">
+                                                    <span t-esc="o.separateur_millier_with_vide(o.get_tax_ir(),' ')"
+                                                       /> <span t-esc="o.currency_id.symbol"/>
+                                                </td>
+                                            </tr>
+
+                                    </t>
+
+                                    <tr class="td_net_color">
+                                        <td><strong>TTC</strong></td>
+                                        <td class="text-right">
+                                            <span t-esc="o.amount_total"
+                                                t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+
+    <!--                                <tr class="td_net_color">-->
+    <!--                                    <td><strong>Net à Payer</strong></td>-->
+    <!--                                    <td class="text-right">-->
+    <!--                                        <span t-esc="o.separateur_millier_with_vide((o.amount_untaxed - o.get_tax_ir() ),' ')"-->
+    <!--                                            /> <span t-esc="o.currency_id.symbol"/>-->
+    <!--                                    </td>-->
+    <!--                                </tr>-->
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p t-field="o.notes"/>
+                    <br/><br/>
+
+                    <br/>
+                    <div class="row last-page" >
+                        <table width="100%" style="border: 1px solid black;">
+                            <tr class="th_color" style="background-color:#314a97;color:white;">
+                                <th class="text-center"></th>
+                                <th class="text-center"><strong>Service</strong></th>
+                                <th class="text-center"><strong>Nom</strong></th>
+                                <th class="text-center"><strong>Signature</strong></th>
+                            </tr>
+                            <tr>
+                                <td width="30%" style="border: 1px solid black;">
+                                    Prévision:
+                                    <span class="text-right">----/----/--------.</span>
+
+                                </td>
+                                <td width="25%" style="border: 1px solid black;">
+                                    .
+                                </td>
+                                <td width="30%" style="border: 1px solid black;">
+                                    .
+                                </td>
+                                <td width="15%" style="border: 1px solid black;">
+                                    .
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td width="30%" style="border: 1px solid black;">
+                                    Date de livraison:  <span class="text-right">----/----/--------.</span>
+                                </td>
+                                <td width="25%" style="border: 1px solid black;">
+                                    .
+                                </td>
+                                <td width="30%" style="border: 1px solid black;">
+                                    .
+                                </td>
+                                <td width="15%" style="border: 1px solid black;">
+                                    .
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td width="30%" style="border: 1px solid black;">
+                                    Contrôle Autorisé le:   <span class="text-right">----/----/--------.</span>
+                                </td>
+                                <td width="25%" style="border: 1px solid black;">
+                                    .
+                                </td>
+                                <td width="30%" style="border: 1px solid black;">
+                                    .
+                                </td>
+                                <td width="15%" style="border: 1px solid black;">
+                                    .
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td width="30%" style="border: 1px solid black;">
+                                    Transmis par <br/> porteur:
+                                    <span class="text-right">------/ Par  cour. /--------.</span>
+                                </td>
+                                <td width="25%" style="border: 1px solid black;">
+                                    .
+                                </td>
+                                <td width="30%" style="border: 1px solid black;">
+                                    .
+                                </td>
+                                <td width="15%" style="border: 1px solid black;">
+                                    .
+                                </td>
+
+                            </tr>
+
+                        </table>
+
+                        <br/>
+<!--                        <div>-->
+
+
+<!--                        </div>-->
+
+                    </div>
+                     <div class="row last-page" style="">
+                            Règlement par chèque bancaire ou virement après réception et acceptation de la facture dans un délai de:<br/>
+                            <div class="row">
+                                <div class="col-7">45 jours&#160; &#160;<span style="border: 1px solid #000;margin:3px;padding:3px;width:2px;">.</span></div>
+                            </div><br/>
+                            <div class="row">
+                                <div class="col-7">fin de mois&#160; &#160;<span style="border: 1px solid #000;margin:3px;padding:3px;width:2px;">.</span></div>
+                            </div><br/>
+                            <div class="row">
+                                <div class="col-7">60 jours&#160; &#160;<span style="border: 1px solid #000;margin:3px;padding:3px;width:2px;">.</span></div>
+                            </div><br/>
+                     </div>
+
+                    <div class="oe_structure"/>
+                </div>
+
+                <div class="footer">
+                    <hr color="#4682B4" size='1'/>
+                    <div align="center" style="font-family:verdana;text-align:center;font-size:0.9em;">
+                          <strong><h5 style="font-weight: bold;font-size:0.9em;"><span t-field="res_company.x_footer_commercial_informations_l1" /></h5></strong>
+                         <span t-field="res_company.x_footer_commercial_informations_l2" /> <br/>
+                         <span t-field="res_company.x_footer_commercial_informations_l3" /><div class="pull-right"><span class="page"/>/<span class="topage"/></div>
+                    </div>
+		        </div>
+
+
+            </t>
+            </t>
+        </template>
+
+
+
+   </data>
+</odoo>

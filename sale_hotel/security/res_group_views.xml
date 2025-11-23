@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data >
+
+        <record id="sale_hotel_group_category" model="ir.module.category">
+            <field name="name">Sale Hotel</field>
+            <field name="description">Gestion Hotel</field>
+            <field name="sequence">15</field>
+        </record>
+
+        <record id="sale_hotel.group_user" model="res.groups">
+            <field name="name">Simple Utilisateur</field>
+            <field name="comment">Utilisateur </field>
+            <field name="category_id" ref="sale_hotel_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="sale_hotel.group_officer" model="res.groups">
+            <field name="name">Utilisateur</field>
+            <field name="comment">Gestionnaire niveau 1</field>
+            <field name="category_id" ref="sale_hotel_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('sale_hotel.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="sale_hotel.group_manager" model="res.groups">
+            <field name="name">Gestionnaire</field>
+            <field name="comment">Gestionnaire niveau 2 </field>
+            <field name="category_id" ref="sale_hotel_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('sale_hotel.group_officer'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="sale_hotel.group_financial" model="res.groups">
+            <field name="name">Gestionnaire Fond</field>
+            <field name="comment">Gestionnaire fond sale_hotel</field>
+            <field name="category_id" ref="sale_hotel_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('sale_hotel.group_officer'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="sale_hotel.group_wh_manager" model="res.groups">
+            <field name="name">Gestionnaire Inventaire</field>
+            <field name="comment">Gestionnaire Invnetaire sale_hotel</field>
+            <field name="category_id" ref="sale_hotel_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('sale_hotel.group_officer'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="sale_hotel.group_dg" model="res.groups">
+            <field name="name">Gérant Statutaire (DG)</field>
+            <field name="comment">Direction Générale Société</field>
+            <field name="category_id" ref="sale_hotel_group_category"/>
+            <field name="implied_ids" eval="[(4, ref('sale_hotel.group_manager'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+
+    </data>
+    <data noupdate="1">
+        <record id="htph_move_rule" model="ir.rule">
+            <field name="name">HOTEL move multi branch rule</field>
+            <field name="model_id" ref="model_account_move"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+        </record>
+        <record id="htph_journal_rule" model="ir.rule">
+            <field name="name">HOTEL journal multi branch rule</field>
+            <field name="model_id" ref="model_account_journal"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+        </record>
+        <record id="htph_sale_rule" model="ir.rule">
+            <field name="name">HOTEL sale multi branch rule</field>
+            <field name="model_id" ref="model_sale_order"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+        </record>
+
+        <record id="htph_purchase_rule" model="ir.rule">
+            <field name="name">HOTEL purchase multi branch rule</field>
+            <field name="model_id" ref="model_purchase_order"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+        </record>
+
+        <record id="htph_paiement_rule" model="ir.rule">
+            <field name="name">HOTEL payment multi branch rule</field>
+            <field name="model_id" ref="model_account_payment"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+        </record>
+        
+        
+        <record id="NTPH_pos_config_rule" model="ir.rule">
+            <field name="name">HOTEL pos config multi branch rule</field>
+            <field name="model_id" ref="model_pos_config"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+        </record>
+
+        <record id="NTPH_pos_config_work_rule" model="ir.rule">
+            <field name="name">HOTEL pos config work multi branch rule</field>
+            <field name="model_id" ref="model_pos_config"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('work_place_id','=',False),('work_place_id','in',user.work_place_ids.ids)]</field>
+        </record>
+
+        <record id="NTPH_pos_session_rule" model="ir.rule">
+            <field name="name">HOTEL pos session multi branch rule</field>
+            <field name="model_id" ref="model_pos_session"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+        </record>
+        <record id="NTPH_pos_session_work_rule" model="ir.rule">
+            <field name="name">HOTEL pos session work multi branch rule</field>
+            <field name="model_id" ref="model_pos_session"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('work_place_id','=',False),('work_place_id','in',user.work_place_ids.ids)]</field>
+        </record>
+
+        <record id="NTPH_pos_order_rule" model="ir.rule">
+            <field name="name">HOTEL pos order multi branch rule</field>
+            <field name="model_id" ref="model_pos_order"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+        </record>
+
+<!--        <record id="NTPH_pos_order_work_rule" model="ir.rule">-->
+<!--            <field name="name">HOTEL pos order work multi branch rule</field>-->
+<!--            <field name="model_id" ref="model_pos_order"/>-->
+<!--            <field name="global" eval="True"/>-->
+<!--            <field name="domain_force">['|',('work_place_id','=',False),('work_place_id','in',user.work_place_ids.ids)]</field>-->
+<!--        </record>-->
+
+<!--        <record id="NTPH_pos_order_visibly_rule" model="ir.rule">-->
+<!--            <field name="name">HOTEL pos order visibly rule</field>-->
+<!--            <field name="model_id" ref="model_pos_order"/>-->
+<!--            <field name="global" eval="True"/>-->
+<!--            <field name="domain_force">['|',('groups_list','in',user.compute_group_users()),('groups_list','=',False)]</field>-->
+<!--        </record>-->
+
+<!--        <record id="NTPH_sale_order_visibly_rule" model="ir.rule">-->
+<!--            <field name="name">HOTEL sale order visibly rule</field>-->
+<!--            <field name="model_id" ref="model_sale_order"/>-->
+<!--            <field name="global" eval="True"/>-->
+<!--            <field name="domain_force">['|',('groups_list','in',user.compute_group_users()),('groups_list','=',False)]</field>-->
+<!--        </record>-->
+
+        
+        <record id="htph_stat_sale_rule" model="ir.rule">
+            <field name="name">HOTEL statistic sale multi branch rule</field>
+            <field name="model_id" ref="model_statistic_sale_products"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+        </record>
+
+        <record id="htph_stat_prod_rule" model="ir.rule">
+            <field name="name">HOTEL statistic product multi branch rule</field>
+            <field name="model_id" ref="model_product_statistique"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+        </record>
+
+        <record id="ntph_hr_employee_rule" model="ir.rule">
+            <field name="name">HOTEL Hr Employee multi branch rule</field>
+            <field name="model_id" ref="model_hr_employee"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('agence_id','=',False),('agence_id','in',user.branch_ids.ids)]</field>
+        </record>
+        
+        <record id="NTPH_stock_location_work_rule" model="ir.rule">
+            <field name="name">HOTEL stock.location multi branch rule</field>
+            <field name="model_id" ref="model_stock_location"/>
+            <field name="global" eval="True"/>
+            <field name="domain_force">['|',('work_place_id','=',False),('work_place_id','in',user.work_place_ids.ids)]</field>
+        </record>
+
+<!--        <record id="NTPH_stock_move_work_rule" model="ir.rule">-->
+<!--            <field name="name">HOTEL stock.move multi branch rule</field>-->
+<!--            <field name="model_id" ref="model_stock_move"/>-->
+<!--            <field name="global" eval="True"/>-->
+<!--            <field name="domain_force">['|',('work_place_id','=',False),('work_place_id','in',user.work_place_ids.ids)]</field>-->
+<!--        </record>-->
+
+<!--        <record id="NTPH_stock_move_line_work_rule" model="ir.rule">-->
+<!--            <field name="name">HOTEL stock.move.line multi branch rule</field>-->
+<!--            <field name="model_id" ref="model_stock_move_line"/>-->
+<!--            <field name="global" eval="True"/>-->
+<!--            <field name="domain_force">['|',('work_place_id','=',False),('work_place_id','in',user.work_place_ids.ids)]</field>-->
+<!--        </record>-->
+
+<!--        <record id="NTPH_stock_picking_work_rule" model="ir.rule">-->
+<!--            <field name="name">HOTEL stock.picking multi branch rule</field>-->
+<!--            <field name="model_id" ref="model_stock_picking"/>-->
+<!--            <field name="global" eval="True"/>-->
+<!--            <field name="domain_force">['|',('work_place_id','=',False),('work_place_id','in',user.work_place_ids.ids)]</field>-->
+<!--        </record>-->
+    </data>
+</odoo>

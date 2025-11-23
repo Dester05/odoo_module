@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <data>
+       <record id="paperformat_report_sale_stat" model="report.paperformat">
+            <field name="name">French Check report stat</field>
+            <field name="default" eval="True"/>
+            <field name="orientation">Portrait</field>
+        </record>
+
+<!--       <report id="sale_stat_report"-->
+<!--               model="statistic.sale.products"-->
+<!--               string="Stat vente"-->
+<!--               report_type="qweb-pdf"-->
+<!--               attachment_use="True"-->
+<!--               name="sale_hotel.sale_stat_action"-->
+<!--               file="sale_hotel.sale_stat_action"-->
+<!--               paperformat="paperformat_report_sale_stat"-->
+<!--               print_report_name="'Statistique operation - %s' % (object.company_id.name)"-->
+<!--               menu="False"-->
+<!--               />-->
+
+<!--       <template id="sale_stat_action">-->
+<!--            <t t-call="web.html_container">-->
+<!--                <t t-foreach="docs" t-as="doc">-->
+<!--                    <t t-call="sale_hotel.sale_stat_template" t-lang="user.lang"/> &lt;!&ndash; doc.partner_id.lang  user.lang  &ndash;&gt;-->
+<!--                </t>-->
+<!--            </t>-->
+<!--        </template>-->
+
+       <record id="sale_stat_report" model="ir.actions.report">
+            <field name="name">Stat benefice produit</field>
+            <field name="model">statistic.sale.products</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">sale_hotel.sale_stat_template</field>
+            <field name="report_file">sale_hotel.sale_stat_template</field>
+            <field name="paperformat_id" ref="sale_hotel.paperformat_report_sale_stat"/>
+            <field name="print_report_name">'Statistique operation - %s' % (object.company_id.name)</field>
+            <field name="binding_model_id" ref="model_statistic_sale_products"/>
+            <field name="binding_type">report</field>
+        </record>
+
+       <template id="sale_stat_template">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <div class="header">
+                       <div class="row">
+                           <div class="col-6" style="font-family:serif;">
+                                <strong><span t-field="doc.company_id.name"/></strong><br/>
+                                <strong>Tel: <span t-field="doc.company_id.phone"/></strong><br/>
+                                <strong>Adresse: <span t-field="doc.company_id.street"/></strong><br/>
+
+                           </div>
+                           <div class="col-6 text-right">
+                                <strong>Ville: <span t-field="doc.company_id.city"/></strong><br/>
+                                <strong>BP: <span t-field="doc.company_id.zip"/></strong><br/>
+                           </div>
+                       </div>
+
+                   </div>
+
+                    <div class="page" style="font-family:serif;font-size:0.9em;">
+                        <div style="">
+                            <h2 align="center"><font style="border-bottom: 1px solid black;"><strong>STATISTIQUE DES OPERATIONS</strong></font></h2>
+                        </div>
+                           <br/>
+                               <table class="table table-bordered table-condensed">
+                                <thead class="th">
+                                    <th class="center" width="16%">Date.Stat</th>
+                                    <th class="text-center" width="14%" >Vente </th>
+                                    <th class="text-center" width="14%">Encaissement.Vente</th>
+                                    <th class="text-center" width="14%" >Dépense</th>
+                                    <th class="text-center" width="14%" >Achat</th>
+                                    <th class="text-center" width="14%">decaissement Achat</th>
+                                    <th class="text-center" width="14%">Etat caisse</th>
+                                </thead>
+                                   <tbody>
+                                       <t t-foreach="doc.data_stat_json_to_list()" t-as="line">
+                                            <t t-if=" 'ligne' in line ">
+                                                <t t-foreach="line['ligne']" t-as="p">
+                                                    <tr>
+                                                        <td class="text-center"><span t-esc="p.get('date_stat')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('vente_jour'),' ')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('encaissement_jour'),' ')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('depense_jour'),' ')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('achat_jour'),' ')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('decaissement_achat_jour'),' ')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('etat_caisse_jour'),' ')" /></td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                            <t t-if=" 'ligne_total' in line ">
+                                                <t t-foreach="line['ligne_total']" t-as="p">
+                                                    <tr class="thcolor">
+                                                        <td>Total Général</td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('total_vente_jour'),' ')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('total_encaissement_jour'),' ')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('total_depense_jour'),' ')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('total_achat_jour'),' ')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('total_decaissement_achat_jour'),' ')" /></td>
+                                                        <td class="text-right"><span t-esc="doc.separateur_millier(p.get('total_etat_caisse_jour'),' ')" /></td>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                        </t>
+
+                                   </tbody>
+                               </table>
+
+
+                        <div class="row">
+                            <div class="col-7">
+
+                            </div>
+                            <div class="col-5" >
+                                Fait à <strong><span t-esc="doc.user_id.branch_id.name"/>, Le <span t-esc="doc.getNameDate(time.strftime('%Y-%m-%d'))"/>.</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </t>
+            </t>
+       </template>
+
+
+
+   </data>
+</odoo>

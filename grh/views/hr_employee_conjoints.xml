@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="view_hr_employee_conjoints_form" model="ir.ui.view">
+            <field name="name">hr.employee.conjoint.form.grh</field>
+            <field name="model">hr.employee.conjoints</field>
+            <field name="arch" type="xml">
+                <form string="Conjoints ">
+                    <sheet>
+                        <group name="employee_conjoint">
+                            <group>
+                                <field name="name"/>
+                                <field name="surname" />
+                                <field name="reference_wedding" />
+                                <field name="rang" />
+                            </group>
+                            <group>
+                                <field name="profession" />
+                                <field name="company" />
+                                <field name="telephone" />
+                            </group>
+                        </group>
+
+                    </sheet>
+                </form>
+           </field>
+        </record>
+         <record id="view_hr_employee_conjoints_tree" model="ir.ui.view">
+            <field name="name">hr.employee.conjoint.tree.grh</field>
+            <field name="model">hr.employee.conjoints</field>
+            <field name="arch" type="xml">
+                <tree string="Conjoint(s) ">
+
+                                <field name="name"/>
+                                <field name="surname" />
+                                <!--<field name="reference_wedding" />-->
+
+                                <field name="profession" />
+                                <!--<field name="company" />-->
+                                <field name="telephone" />
+
+                </tree>
+           </field>
+        </record>
+    </data>
+</odoo>
